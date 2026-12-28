@@ -59,6 +59,14 @@ for f in files:
 print(f'Файлов: {len(files)}. Отсутствующих ссылок: {len(missing)}')
 for name, where in sorted(missing.items()):
     print(f'  НЕТ ФАЙЛА: {name}  (упомянут в {where})')
+cat = os.path.join(ROOT, 'FOLDERS.md')
+known = open(cat, encoding='utf-8').read() if os.path.exists(cat) else ''
+for d in sorted({os.path.dirname(f) for f in files}):
+    if d and d.split(os.sep)[0] != 'archive':
+        if f'`{d}/`' not in known:
+            problems.append(f'папки нет в FOLDERS.md: {d}/')
+        if re.search(r'20\d{6}', d):
+            problems.append(f'дата в имени папки: {d}/')
 for p in problems:
     print('  ' + p)
 raise SystemExit(1 if missing or problems else 0)

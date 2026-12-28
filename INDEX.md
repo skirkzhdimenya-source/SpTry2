@@ -1,6 +1,7 @@
 # Все файлы репозитория (генерируется tools/check.py, руками не править)
 
 - .gitignore
+- FOLDERS.md
 - RULES.md
 - STATUS.md
 - archive/docs/ASSISTANT_WORKFLOW.md
