@@ -73,6 +73,17 @@
 - archive/docs/SILVER_PALACE_STAGE4_METADATA_READINESS_CLOSURE_CP99_20261224.md
 - archive/docs/UNIVERSAL_CORE_SDK_EXPLORER_PLAN.md
 - archive/docs/UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md
+- archive/local_scripts/MapLuaModuleExport.cs
+- archive/local_scripts/SilverPalace_Map_Tile_Axis_Lua_Probe.py
+- archive/local_scripts/SilverPalace_Map_Tile_Layout_Probe.swift
+- archive/local_scripts/export_verified_keys.py
+- archive/local_scripts/findkey.py
+- archive/local_scripts/scan_multikey.py
+- archive/local_scripts/scan_multikey_all.py
+- archive/local_scripts/scan_multikey_targets.py
+- archive/local_scripts/scancore.py
+- archive/local_scripts/sptool/Program.cs
+- archive/local_scripts/sptool/sptool.csproj
 - archive/source/tools/core_sdk_explorer/README.md
 - archive/source/tools/core_sdk_explorer/build_profiles/README.md
 - archive/source/tools/map_asset_inventory/README.md
