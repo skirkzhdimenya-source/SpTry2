@@ -79,6 +79,13 @@
 - archive/source/tools/core_sdk_explorer/build_profiles/README.md
 - archive/source/tools/map_asset_inventory/README.md
 - archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md
+- game-data/README.md
+- game-data/collections/README.md
+- game-data/items-rewards/README.md
+- game-data/localization/README.md
+- game-data/logic-scripts/README.md
+- game-data/maps/README.md
+- game-data/puzzles-safes/README.md
 - tools/check.py
 - tools/ue_container_tool.cs
 - tools/ue_container_tool.csproj

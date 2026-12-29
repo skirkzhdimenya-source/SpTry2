@@ -684,7 +684,7 @@ Examples:
     --keys "$HOME/neznay/archive/data/AES_Key.txt" \
     --default-key-check-container "$APP/pakchunk0-extern-iosclient.utoc" \
     extract --path SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data \
-    --out-dir "$HOME/SpTry2/tools"
+    --out-dir "$HOME/SpTry2/game-data/collections"
 
 Notes:
   - The tool reads containers and game files; it never modifies source containers.

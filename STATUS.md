@@ -86,4 +86,12 @@
 - Сборка на Mac подтверждена: .NET SDK `11.0.101`, CUE4Parse checkout `a7e32148515693b0ec6debe4ca69141e2ca8b78c`, `dotnet build tools/ue_container_tool.csproj -p:CUE4PARSE_SKIP_NATIVE=true` — SUCCESS. `tools/check.py` до и после сборки: 82 файла, 0 отсутствующих ссылок; `git status --short` пустой.
 - Первый локальный поиск по TableData PAK и Extern UTOC также успешен: зарегистрировано и смонтировано 2/2 контейнера; загружено 511 AES mapping (510 именованных GUID + один нулевой GUID Default). Именованные ключи дали 0 новых mount; Default прошёл `TestAesKey` на указанном Extern UTOC и `SubmitKey` смонтировал оба контейнера. Байты ключей не выводились.
 - В двух контейнерах проиндексировано 123 209 виртуальных путей. Поиск `p_collectiontable.data` вернул ровно одну запись: `SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data`, 16 990 байт, `IsEncrypted=True`, compression `Oodle`. Это подтверждённое обнаружение, но содержимое таблицы ещё не извлечено.
-- Следующий шаг: извлечь только этот точный виртуальный путь в существующий каталог `~/SpTry2/tools` (лимит по умолчанию 50 MiB), затем проверить SHA256 и перейти к анализу её структуры.
+- Следующий шаг: извлечь только этот точный виртуальный путь в `~/SpTry2/game-data/collections/` (лимит по умолчанию 50 MiB), сохранить исходное имя `p_collectiontable.data`, затем проверить SHA256 и перейти к анализу структуры.
+
+
+## Хранилище извлечённых игровых файлов — 29.12.2026
+
+- По прямому указанию пользователя создана корневая папка `game-data/` для payload-файлов, извлечённых из игровых контейнеров. Это отдельное хранилище; `tools/` остаётся только для исходников и служебных скриптов.
+- Разделы: `collections/`, `maps/`, `items-rewards/`, `puzzles-safes/`, `logic-scripts/`, `localization/`. Назначение каждой папки описано в её README и зарегистрировано в `FOLDERS.md`.
+- `p_collectiontable.data` отнесён к `game-data/collections/`: таблица найдена по виртуальному пути `SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data` в `pakchunk0-tabledata-iosclient.pak`; размер по VFS — 16 990 байт. Сам файл на данный момент **ещё не извлечён**.
+- После извлечения в `STATUS.md` нужно добавить фактический SHA256 и результат проверки файла; не указывать предполагаемый hash до чтения файла.
