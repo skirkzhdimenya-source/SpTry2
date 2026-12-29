@@ -276,6 +276,6 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 
 - В двух декомпилированных модулях нет чтения поля `CollectionDropID`; UI-preview читает именно `DropID`. Это не исключает использование `CollectionDropID` в других модулях.
 - Реализация `UIFunctionLibrary:GetDropRewardShow`, тело `CollectionSystem:Send_CS_COLLECTION_OPERATE_Req` и серверное подтверждение/выдача награды не находятся в этих двух файлах.
-- Не раскрыты реализация `instance:Initialize`, recycler и класс самого объекта. В импортах DynamicCollectionSystem видны зависимости `lt_BW_CO_InstanceRecycler` и `lt_BW_CO_CollectionUtil`; оба модуля также требуют `SMC_BW_CO_CollectionObject`.
+- Не раскрыты реализация `instance:Initialize`, recycler и класс самого объекта. В импортах DynamicCollectionSystem видны зависимости `lt_BW_CO_InstanceRecycler` и `lt_BW_CO_CollectionUtil`; оба модуля также требуют `SMC_BW_CollectionObject`.
 - Следующий Lua этап: извлечь и декодировать эти зависимости, а также модуль CollectionSystem и реализацию GetDropRewardShow; затем проследить серверный request/response path. После этого отдельно перейти к полным protobuf-экспортам `.data` по обязательному правилу выше.
 
