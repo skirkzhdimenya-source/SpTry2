@@ -1,5 +1,6 @@
 # Все файлы репозитория (генерируется tools/check.py, руками не править)
 
+- .gitattributes
 - .gitignore
 - BIG_FILES.md
 - FOLDERS.md
@@ -81,12 +82,32 @@
 - archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md
 - game-data/README.md
 - game-data/collections/README.md
+- game-data/collections/c_collectionobjecticoninfo.data
+- game-data/collections/c_mailboxtemplatetable.data
+- game-data/collections/c_worldcollectclientdata.data
 - game-data/collections/p_collectiontable.data
 - game-data/items-rewards/README.md
+- game-data/items-rewards/c_itemuitable.data
+- game-data/items-rewards/p_collectiondroptable.data
+- game-data/items-rewards/p_droptable.data
+- game-data/items-rewards/p_droptable_mono.data
+- game-data/items-rewards/p_droptable_system.data
+- game-data/items-rewards/p_fixeddroptable.data
+- game-data/items-rewards/p_subdroptable.data
+- game-data/items-rewards/p_subdroptable_mono.data
+- game-data/items-rewards/p_subdroptable_system.data
+- game-data/items-rewards/s_droptable.data
 - game-data/localization/README.md
+- game-data/localization/c_zh.data
+- game-data/localization/c_zhtw.data
 - game-data/logic-scripts/README.md
 - game-data/maps/README.md
+- game-data/maps/p_worldcollectobjtable.data
 - game-data/puzzles-safes/README.md
+- game-data/puzzles-safes/c_interactingobjectentrytable.data
+- game-data/puzzles-safes/c_interactingobjectentrytableqd.data
+- game-data/puzzles-safes/c_interactingobjecttypetable.data
+- game-data/puzzles-safes/c_interactingobjecttypetableqd.data
 - tools/check.py
 - tools/ue_container_tool.cs
 - tools/ue_container_tool.csproj
