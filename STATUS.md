@@ -276,6 +276,55 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 
 - В двух декомпилированных модулях нет чтения поля `CollectionDropID`; UI-preview читает именно `DropID`. Это не исключает использование `CollectionDropID` в других модулях.
 - Реализация `UIFunctionLibrary:GetDropRewardShow`, тело `CollectionSystem:Send_CS_COLLECTION_OPERATE_Req` и серверное подтверждение/выдача награды не находятся в этих двух файлах.
-- Не раскрыты реализация `instance:Initialize`, recycler и класс самого объекта. В импортах DynamicCollectionSystem видны зависимости `lt_BW_CO_InstanceRecycler` и `lt_BW_CO_CollectionUtil`; оба модуля также требуют `SMC_BW_CollectionObject`.
-- Следующий Lua этап: извлечь и декодировать эти зависимости, а также модуль CollectionSystem и реализацию GetDropRewardShow; затем проследить серверный request/response path. После этого отдельно перейти к полным protobuf-экспортам `.data` по обязательному правилу выше.
+- Recycler, util и конфигурационный модуль теперь извлечены и декодированы; их результаты и SHA перечислены в разделе «Зависимости динамических коллекционных объектов». Не раскрыты класс `lt_BW_CO_Instance` и тело `instance:Initialize`.
+- Следующий Lua этап: извлечь класс `lt_BW_CO_Instance` по пути `Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/Instance/lt_BW_CO_Instance`, затем найти реализацию CollectionSystem и `UIFunctionLibrary:GetDropRewardShow`, проследить серверный request/response path. После этого отдельно перейти к полным protobuf-экспортам `.data` по обязательному правилу выше.
+
+
+## Зависимости динамических коллекционных объектов
+
+Три импортируемых зависимых Lua-модуля извлечены из того же контейнера и опубликованы вместе с оригинальными bytecode payload и полными результатами jte/lua-decompiler.
+
+- Контейнер: pakchunk0_scriptrelease-iosclient.pak.
+- Виртуальная папка: SilverPalace/Content/ScriptBytecode/MOBILE/.
+- Извлечение: tools/ue_container_tool.cs, CUE4Parse GameFile.Read(), профиль GAME_SilverPalace; 3 файла извлечены, 0 ошибок, 0 пропусков.
+- Декодер: jte/lua-decompiler, commit feef0240126d8b0e34db0dff4c63608ccb2aa265.
+- Все 6 вызовов декодера (3 --decompile и 3 --disassemble) завершились сообщением Done. По структуре результаты содержат все 23 Function-прототипа: 1 + 14 + 8. Реконструкция Lua не является оригинальным исходником; функциональная эквивалентность каждого выражения отдельно не доказана.
+
+| Модуль | Оригинальный payload: байты / SHA256 | Декомпиляция: байты / SHA256 | Дизассемблер: байты / SHA256 | Прототипы / структура |
+|---|---|---|---|---|
+| SMC_BW_CollectionObject.luac | 3759 / 53289CC73DE57FF5ED7B4FC9078D9D6BD9B9C7DE242298EF0654EDC9E47CD2BF | 6039 / b8a91095918e8bbf6940172867c74fad41d242457ff277f9c212ca2dd60bdae9 | 22537 / 94a767764f0b29d14afd8bfcf45f8dfeef9da836f675a6b8f2fd5d1c6ed7083b | 1 основной chunk, 0 вложенных функций; 134 constants |
+| lt_BW_CO_InstanceRecycler.luac | 3563 / 2740A420DD6476B89693A1ACAE9B83B9C92B41186B5D9E74CD40F4FC242A1A82 | 3739 / aa47ae6e729b3c93fe9d5883d0a694862a46ae1692589339cdad89244e5b481e | 18797 / 509f4cfc338785d864c22735c1ab109f523faaf28317414672e37ab81b6cc7ed | 14: основной chunk + 12 методов + 1 вложенный callback |
+| lt_BW_CO_CollectionUtil.luac | 1432 / FE0F4C3134CB84EBB70552284CE8BF1BDC106984CC14A58811D8AED0D3049705 | 1395 / 20f735e26f4ce2cca9ea3de4a61788ddcaf291e6a57db82b78f5b127525188b2 | 6481 / 65f6b8ec98d2b6281867f55937aec7d1d9cd652ecea46c486ba5a03824881f8e | 8: основной chunk + 7 функций |
+
+Размеры декодированных файлов и SHA256 сверены с локальным выводом пользователя. Число Function-заголовков пересчитано по полным опубликованным disassembly; число объявленных функций — по полным .decompiled.lua.
+
+### Подтверждённое поведение
+
+**Конфигурация SMC_BW_CollectionObject:**
+- Статусы: ECS_LOCK=0, ECS_CAN_COLLECT=1, ECS_COLLECTED=2, ECS_DESTROYED=3.
+- Типы источника: GM=0, TABLE=1, COLLECTION=2, BATTLE=3, TASK=4.
+- Операции: COLLECT=1, DESTROY=2; тип коллекционного объекта CHEST=1, NORMAL=0.
+- Основные параметры: EntityPoolSize=50, SpawnQueueSize=1, DestroyQueueSize=1, ForceDestroyTime=20, DYNAMIC_BEGIN_UID=1000000000, LockDistance=5000, VisibilitySafeDistance=2500, MaxBlockCount=64.
+- В этом модуле находятся значения и таблицы конфигурации, не методы игрового поведения. DynamicScaleConfig задаёт отдельные NearLoadRadius / SkyNearLoadRadius, лимит CalcDistanceMaxNum и период StaticItemUpdateTime для PC, Mobile и Console по уровням графики.
+
+**lt_BW_CO_InstanceRecycler:**
+- InitializeInstancePool(poolSize) создаёт заданное число экземпляров класса lt_BW_CO_Instance; DynamicCollectionSystem передаёт сюда EntityPoolSize=50.
+- AllocateInstance() забирает последний элемент из пула (LIFO); при пустом пуле создаёт новый экземпляр, поэтому пул не является жёстким лимитом числа объектов.
+- ReleaseInstance() снимает три делегата, вызывает DestroyObject() у экземпляра и возвращает его в пул.
+- Обычная очередь уничтожения дедуплицируется по UUID. Повторный запрос с clearData=true повышает флаг очистки уже стоящей в очереди записи. За один Tick обрабатывается не более DestroyQueueSize элементов (по текущей конфигурации — один).
+- Отложенное force-destroy хранит остаток времени; повторное планирование для UUID, уже находящегося в таблице, не сбрасывает таймер. По истечении времени callback вызывает DestroyObjectInternal(uuid, true).
+- DestroyObjectInternal в DynamicCollectionSystem возвращает экземпляр в пул, очищает карты/таймеры, удаляет серверную запись при clearData=true (кроме случая OperateExceedLimit) и вызывает ClearPendingForceDestroy. Поэтому счётчик ожидающих force-destroy уменьшается в owner callback, а не в самом цикле TickForceDestroy.
+- Clear() очищает пул и очереди; в OnClear DynamicCollectionSystem перед этим вызывает DestroyObjectInternal для живых объектов.
+
+**lt_BW_CO_CollectionUtil:**
+- Содержит предикаты для четырёх статусов; IsCompletedStatus означает строго ECS_COLLECTED или ECS_DESTROYED.
+- UUID считается динамическим при значении >= 1000000000, статическим — при значении ниже порога; nil возвращает false в обеих проверках.
+
+### Связь с DynamicCollectionSystem и оставшаяся зависимость
+
+- DynamicCollectionSystem:OnInitialize вызывает Recycler:InitializeInstancePool(SubModuleConfig.EntityPoolSize).
+- CreateCollectionObject выделяет экземпляр через recycler, получает ClientConfig по from_id, вызывает instance:Initialize(ItemInfo, ClientConfig, InteractingObjectSystem) и привязывает делегаты operate, destroy и start-spawn-fly.
+- UpdateCollectionObjectInfo и OperateCollectionObjectInfo планируют отложенное уничтожение на ForceDestroyTime=20 для completed-объектов с AutoDestroy=true. Явный статус DESTROYED при обновлении удаляется сразу.
+- Сам recycler создаёт класс по точному пути Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/Instance/lt_BW_CO_Instance. Этот Lua-модуль пока не извлечён и его Initialize не исследован.
+- Ни в трёх новых зависимостях, ни в их декомпиляциях не обнаружено реализации выдачи награды. Они описывают конфигурацию, статусы и жизненный цикл экземпляров, а не серверную выдачу Drop.
 
