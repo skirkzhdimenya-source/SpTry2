@@ -2,12 +2,17 @@
 """Строит INDEX.md и показывает ссылки на отсутствующие файлы (вне archive/docs)."""
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXCLUDED_DIRS = {
+    os.path.join(ROOT, 'big'),
+    os.path.join(ROOT, 'tools', 'bin'),
+    os.path.join(ROOT, 'tools', 'obj'),
+}
 REF = re.compile(r'[\w.-]+\.(?:py|sh|cpp|mm)\b')
 
 files = []
 for d, dirs, names in os.walk(ROOT):
     dirs[:] = [x for x in dirs if x not in ('.git', '__pycache__')
-               and os.path.join(d, x) != os.path.join(ROOT, 'big')]
+               and os.path.abspath(os.path.join(d, x)) not in EXCLUDED_DIRS]
     files += [os.path.relpath(os.path.join(d, n), ROOT) for n in names
               if n not in ('INDEX.md', '.DS_Store')]
 files.sort()

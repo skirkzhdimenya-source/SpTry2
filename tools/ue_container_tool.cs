@@ -414,11 +414,13 @@ static void ExtractFiles(DefaultFileProvider provider, ToolOptions options)
     Console.WriteLine("----------");
     Console.WriteLine("Destination directory: " + outputDirectory);
     Console.WriteLine("Files selected: " + selected.Length);
+    Console.WriteLine("Maximum uncompressed file size: " + options.MaxFileBytes + " bytes");
     Console.WriteLine("Existing files will never be overwritten.");
     Console.WriteLine();
 
     var successes = 0;
     var failures = 0;
+    var skippedBySize = 0;
 
     for (var index = 0; index < selected.Length; index++)
     {
@@ -426,11 +428,30 @@ static void ExtractFiles(DefaultFileProvider provider, ToolOptions options)
         var destination = Path.Combine(outputDirectory, outputNames[index]);
         var created = false;
 
+        if (record.File.Size > options.MaxFileBytes)
+        {
+            Console.Error.WriteLine(
+                "EXTRACT_SKIPPED_SIZE_LIMIT: " + record.File.Path +
+                " | declared bytes=" + record.File.Size +
+                " | limit=" + options.MaxFileBytes);
+            skippedBySize++;
+            continue;
+        }
+
         try
         {
             // GameFile.Read() returns the file payload through CUE4Parse
             // (including the required decompression/decryption handling).
             var bytes = record.File.Read();
+            if (bytes.LongLength > options.MaxFileBytes)
+            {
+                Console.Error.WriteLine(
+                    "EXTRACT_SKIPPED_SIZE_LIMIT_AFTER_READ: " + record.File.Path +
+                    " | actual bytes=" + bytes.LongLength +
+                    " | limit=" + options.MaxFileBytes);
+                skippedBySize++;
+                continue;
+            }
 
             using (var stream = new FileStream(
                 destination,
@@ -467,6 +488,7 @@ static void ExtractFiles(DefaultFileProvider provider, ToolOptions options)
 
     Console.WriteLine();
     Console.WriteLine("Extracted successfully: " + successes);
+    Console.WriteLine("Skipped by size limit: " + skippedBySize);
     Console.WriteLine("Failed: " + failures);
 }
 
@@ -593,6 +615,11 @@ static ToolOptions ParseOptions(string[] arguments)
             case "--out-dir":
                 options.OutputDirectory = Path.GetFullPath(ReadOptionValue(arguments, ref index, option));
                 break;
+            case "--max-bytes":
+                if (!long.TryParse(ReadOptionValue(arguments, ref index, option), out var maxBytes) || maxBytes < 1)
+                    throw new ArgumentException("--max-bytes must be a positive integer.");
+                options.MaxFileBytes = maxBytes;
+                break;
             default:
                 throw new ArgumentException("Unknown command option: " + option);
         }
@@ -636,8 +663,10 @@ Commands:
 
   extract (--path <virtual-path> | --match <text>) [--extension <ext[,ext...]>]
           [--source <container-substring>] --out-dir <existing-SpTry2-directory>
+          [--max-bytes <n>]
       Extract selected files without overwriting. Output is flattened to basenames;
-      duplicate virtual paths or output names are rejected.
+      duplicate virtual paths or output names are rejected. Files larger than 50 MiB
+      are skipped by default; --max-bytes sets a positive byte limit.
 
 Examples:
   dotnet run --project tools/ue_container_tool.csproj -- \
@@ -660,7 +689,9 @@ Examples:
 Notes:
   - The tool reads containers and game files; it never modifies source containers.
   - CUE4Parse returns file payloads, not the encrypted/compressed on-disk byte ranges.
-  - Extraction uses GameFile.Read(), so memory use grows with the largest file read.
+  - Extraction uses GameFile.Read(), which loads a whole file into memory.
+    Files above the default 50 MiB limit are skipped before reading; --max-bytes
+    changes this limit. The returned payload size is checked again after reading.
   - Extraction output must be an existing directory inside the SpTry2 checkout.
   - Existing output files are never overwritten.
 """);
@@ -690,6 +721,7 @@ sealed class ToolOptions
     public int Limit { get; set; } = 200;
     public bool All { get; set; }
     public string? OutputDirectory { get; set; }
+    public long MaxFileBytes { get; set; } = 50L * 1024 * 1024;
 }
 
 static class ToolConstants
