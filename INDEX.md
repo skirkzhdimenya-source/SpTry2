@@ -81,6 +81,7 @@
 - archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md
 - game-data/README.md
 - game-data/collections/README.md
+- game-data/collections/p_collectiontable.data
 - game-data/items-rewards/README.md
 - game-data/localization/README.md
 - game-data/logic-scripts/README.md
