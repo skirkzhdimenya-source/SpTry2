@@ -70,3 +70,17 @@
 ## Следующий шаг
 - Для BigMap продолжать работу в SpMap; исходники этого проекта не переносить в SpTry2.
 - Для AES или Core SDK Explorer выбрать один конкретный инструмент и переносить его из `neznay` по одному вместе с его импортируемыми зависимостями, запуском и фиксацией результата в STATUS.md, как указано в RULES.md.
+
+
+## Универсальный UE-контейнерный инструмент — 29.12.2026
+
+- Исходник: `tools/ue_container_tool.cs`; проект: `tools/ue_container_tool.csproj`. Используется существующая папка `tools/`; новые каталоги не создавались.
+- Основа и повторно использованные механизмы: `neznay/archive/source/tools/map_asset_inventory/chest_probe/SafeCoordinateTableProbe.cs` (регистрация TableData PAK / Extern UTOC, AES, `GameFile.Read()`), `map_asset_inventory/Program.cs` (инвентаризация VFS), `DefaultKeyProbe.cs` (проверка Default key через `IoStoreReader.TestAesKey`). Также полностью проверены близкие целевые экспортёры `MapUiConfigExport.cs`, `MapWorldAssetsExport.cs`, `MapLuaModuleExport.cs` и `SilverPalaceLuaBytecodeExtractV2.cs`; они не дают универсального поиска и извлечения без фиксированных путей/списков.
+- Команды первой версии: `containers` — состояние PAK/IoStore контейнеров; `files` — поиск по виртуальному пути, подстроке, расширению и контейнеру; `extract` — извлечение выбранных файлов. Принимает повторяемые `--container` и `--container-dir`, опциональный `--recursive`, профиль `--game <EGame>` и AES mapping file с динамическим числом записей.
+- Нулевой GUID Default key не отправляется провайдеру без явного `--default-key-check-container`: сначала выполняется `TestAesKey` на точном UTOC, затем — `SubmitKey`. Байты ключей не печатаются.
+- Извлечение использует `GameFile.Read()`: это содержимое файла после обработки CUE4Parse, а не физический зашифрованный диапазон контейнера. Вывод — только в уже существующий каталог внутри SpTry2; имена файлов уплощаются до basename, дубликаты/неоднозначные виртуальные пути отклоняются, перезапись запрещена. Данные разных контейнеров не выбираются молча.
+- Ограничение первой версии: это контейнерный браузер/извлекатель, не protobuf-декодер и не UE package/DataTable analyzer. Большой файл читается в память целиком через `GameFile.Read()`.
+- Профиль игры задаётся параметром. Для Silver Palace используется `GAME_SilverPalace`; в проверенной версии CUE4Parse он объявлен как UE 5.4.
+- Зависимость: существующий checkout `~/CUE4Parse`, ожидаемая ревизия `a7e32148515693b0ec6debe4ca69141e2ca8b78c`; `.csproj` принимает `CUE4ParseRoot` (по умолчанию `$HOME/CUE4Parse`). Целевая платформа проекта — установленный .NET 11.
+- Статус проверки: исходники и API CUE4Parse статически сверены; локальная сборка и запуск на Mac ещё не выполнялись. Из среды GitHub нельзя утверждать, что `dotnet build` или `python3 tools/check.py` прошли. Проверить после синхронизации локального SpTry2.
+- Следующий шаг: собрать проект на Mac с существующим CUE4Parse checkout и затем выполнить `files --match p_collectiontable.data` на TableData PAK. Только после проверки списка извлечь конкретный файл.

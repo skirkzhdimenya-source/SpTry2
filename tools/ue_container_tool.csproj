@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CUE4ParseRoot Condition="'$(CUE4ParseRoot)' == '' and '$(HOME)' != ''">$(HOME)/CUE4Parse</CUE4ParseRoot>
+    <CUE4ParseRoot Condition="'$(CUE4ParseRoot)' == ''">$(UserProfile)/CUE4Parse</CUE4ParseRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ue_container_tool.cs" />
+    <ProjectReference Include="$(CUE4ParseRoot)/CUE4Parse/CUE4Parse.csproj" />
+  </ItemGroup>
+  <Target Name="RequireCUE4ParseSource" BeforeTargets="ResolveProjectReferences">
+    <Error Condition="!Exists('$(CUE4ParseRoot)/CUE4Parse/CUE4Parse.csproj')"
+           Text="CUE4Parse source was not found. Set -p:CUE4ParseRoot to the existing CUE4Parse checkout." />
+  </Target>
+</Project>

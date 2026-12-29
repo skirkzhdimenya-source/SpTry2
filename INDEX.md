@@ -1,9 +1,6 @@
 # Все файлы репозитория (генерируется tools/check.py, руками не править)
 
 - .gitignore
-- FOLDERS.md
-- RULES.md
-- STATUS.md
 - archive/docs/ASSISTANT_WORKFLOW.md
 - archive/docs/CP69_FFIELDCLASS_REGISTRATION_AND_CONSTRUCTION_TRACE_CONTRACT.md
 - archive/docs/CP69_IDA_VTABLE_SLOT_E8_TARGET_BODY_RECON_CONTRACT.md
@@ -46,8 +43,8 @@
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_OFFSET_INTERNAL_CP64.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_OPAQUE_TAIL_IDENTITY_CP70.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_OPTIONALPROPERTY_CP62.md
-- archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCEPARM_CONTEXT_CP60.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCE_TARGETS_CP61.md
+- archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCEPARM_CONTEXT_CP60.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_MAPPING_CP67.md
 - archive/docs/SILVER_PALACE_SDK_FPROPERTY_RESIDUAL_CLASS_MATRIX_AFTER_CP68.md
@@ -57,8 +54,8 @@
 - archive/docs/SILVER_PALACE_SDK_NAVIGATOR_CP34.md
 - archive/docs/SILVER_PALACE_SDK_NESTED_ENUM_BYTE_UOBJECT_CP52.md
 - archive/docs/SILVER_PALACE_SDK_NESTED_FFIELDS_CP38.md
-- archive/docs/SILVER_PALACE_SDK_PROPERTYCOLLECTOR_STRUCT_ALIGNMENT_CP56.md
 - archive/docs/SILVER_PALACE_SDK_PROPERTY_REFERENCES_CP37.md
+- archive/docs/SILVER_PALACE_SDK_PROPERTYCOLLECTOR_STRUCT_ALIGNMENT_CP56.md
 - archive/docs/SILVER_PALACE_SDK_REFLECTION_EXCEPTION_DETAIL_CP44.md
 - archive/docs/SILVER_PALACE_SDK_REFLECTION_RELATIONSHIP_CLOSURE_CP43.md
 - archive/docs/SILVER_PALACE_SDK_UFUNCTION_D8_DATAREF_TRACE_CP85.md
@@ -74,8 +71,14 @@
 - archive/docs/SILVER_PALACE_STAGE4_METADATA_READINESS_CLOSURE_CP99_20261224.md
 - archive/docs/UNIVERSAL_CORE_SDK_EXPLORER_PLAN.md
 - archive/docs/UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md
-- archive/source/tools/core_sdk_explorer/README.md
 - archive/source/tools/core_sdk_explorer/build_profiles/README.md
-- archive/source/tools/map_asset_inventory/README.md
+- archive/source/tools/core_sdk_explorer/README.md
 - archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md
+- archive/source/tools/map_asset_inventory/README.md
+- BIG_FILES.md
+- FOLDERS.md
+- RULES.md
+- STATUS.md
 - tools/check.py
+- tools/ue_container_tool.cs
+- tools/ue_container_tool.csproj
