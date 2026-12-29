@@ -226,8 +226,56 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 | `game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac` | `.luac` | 14599 | `C3EEB1DC1527F73A267E788E714B251B4F79A94C20A1B03DF2ED45C2727C34F1` |
 | `game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua` | `.decompiled.lua` | 21918 | `C05DF17D79419580C339904B9CB9845672A4F231173A0B845EF4C30859AD0750` |
 | `game-data/logic-scripts/s_BW_CO_CollectionUISystem.disassembly.txt` | `.disassembly.txt` | 76906 | `FCB1CA1AD9EAE3A3A3A6774698A92662254F2329969ADE20ECB85B929D47E3F0` |
-| `s_BW_CO_CollectionUISystem` | Число function-прототипов в disassembly | 0 | — |
+| `s_BW_CO_CollectionUISystem` | Число Function-прототипов в disassembly (с main chunk) | 34 | — |
 | `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.luac` | `.luac` | 19222 | `83740A2345080040CC1D27E5628723EF8E41FD52D97F344AAA53FB012B252C99` |
 | `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.decompiled.lua` | `.decompiled.lua` | 24040 | `7EACE47C5655173E273E133A56AB2669A2AEDC368C5ED5A342379888419DA21D` |
 | `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.disassembly.txt` | `.disassembly.txt` | 105926 | `FDCE040E5039C54D6A66718918FB4E05920A3A3C39EC7B0D5E5881DAA19DD1E0` |
-| `s_BW_CO_DynamicCollectionSystem` | Число function-прототипов в disassembly | 0 | — |
+| `s_BW_CO_DynamicCollectionSystem` | Число Function-прототипов в disassembly (с main chunk) | 47 | — |
+
+### Результаты анализа кода двух модулей
+
+Источники: `game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua`,
+`game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.decompiled.lua`
+и их соответствующие полные `.disassembly.txt`.
+
+Счётчики проверены по структуре файлов: CollectionUISystem содержит 29 объявлений методов в реконструированном Lua и 34 Function-прототипа в disassembly (33 closure плюс основной chunk). DynamicCollectionSystem содержит 46 объявлений методов и 47 Function-прототипов (46 closure плюс основной chunk). Ранее записанное значение 0 было ошибкой подсчёта формата заголовков; исправлено.
+
+#### 1. Предварительный показ награды и серверная операция
+
+- `TryOpenRedeemRewardUI` открывает особое окно только для объекта с `FromType=ECOLLECT_FROM_BATTLE`, ненулевым `FromID`, найденной строкой `P_CollectionTable` и положительным `StaminaCost`.
+- `OpenRedeemRewardUI` читает из `P_CollectionTable` массив `DropID`. Для каждого ID вызывается `UIFunctionLibrary:GetDropRewardShow(DropID)`. Возвращённые строки разбираются как `ItemID=ItemCount`; количества одинаковых ItemID суммируются в локальный `RewardList`.
+- Это именно подготовка UI-preview. В этих двух модулях нет локальной выдачи предметов в инвентарь. Обработчик подтверждения вызывает `CollectionSystem:Send_CS_COLLECTION_OPERATE_Req(InCollectionObject)`; фактическая награда после серверной операции здесь не реализована и пока не прослежена.
+- В `DynamicCollectionSystem:OnCollectObjEnterOperateState` при отсутствии UI или когда `TryOpenRedeemRewardUI` возвращает false, тот же запрос отправляется напрямую. При открытом redeem UI отправка происходит после подтверждения пользователем.
+- Отмена ведёт в `ShowExposeAwardGiveUpPopup`; закрытие окна вызывает `ResetOnOperateFailed`.
+
+#### 2. Жизненный цикл динамических коллекционных объектов
+
+- `IsDynamicItem` принимает три типа источника: `ECOLLECT_FROM_COLLECTION`, `ECOLLECT_FROM_BATTLE` и `ECOLLECT_FROM_TASK`.
+- `OnCollectionNtfItem` обрабатывает уведомление с серверными данными: destroyed-объект удаляется; принадлежащий системе объект обновляется; новый объект проходит `FilterWantedPoster`, после чего передаётся в `AddServerItem`.
+- `AddServerItem` копирует запись и раскладывает её в одну из трёх map-таблиц, затем добавляет UUID в `PendingDynamicCandidates`. Фактическое создание откладывается.
+- `OnCoreTick` обрабатывает кандидатов и очередь создания; во время глобальной паузы `UIOpen` выходит без обработки. Для battle-объектов с `CollectionType=CHEST` `CanCreateBattleCO` разрешает создание только в `EWS_Normal`; в других состояниях кандидат остаётся отложенным.
+- `CreateCollectionObject` берёт конфигурацию по `ItemInfo.cfg_id`, клиентскую запись по `ItemInfo.from_id`, выделяет экземпляр через recycler, вызывает `instance:Initialize(ItemInfo, ClientConfig, InteractingObjectSystem)` и привязывает callbacks operate/destroy/spawn-fly. Само тело этого метода не содержит прямой выдачи награды.
+
+#### 3. SpawnCollectObjDropChest
+
+`SpawnCollectObjDropChest(InChestTemplateID)` — отдельный локальный helper внутри DynamicCollectionSystem:
+
+- использует переданный TemplateID или значение по умолчанию 204;
+- генерирует синтетический UUID как `Util.DYNAMIC_BEGIN_UID + math.random(1, 999999)`;
+- формирует item со статусом `ECS_CAN_COLLECT`, типом источника `ECOLLECT_FROM_BATTLE`, `from_id=0`;
+- задаёт позицию примерно в 200 единицах по X от текущей позиции персонажа;
+- вызывает `AddServerItem`, `TryCreateObject`, затем напрямую `CreateCollectionObject`, удаляет эту запись из pending и возвращает boolean успешности.
+
+Внутри этого helper нет вызова `Send_CS_COLLECTION_OPERATE_Req`, сетевого spawn-запроса или прямой выдачи предметов. Поэтому он подтверждает локальный путь тестового/ручного создания коллекционного объекта, но не доказывает штатный серверный алгоритм появления сундука и не устанавливает его таблицу наград.
+
+#### 4. Карта и маркеры
+
+`GetMiniMapTagData` получает запись мира и конфигурацию по TemplateID, затем читает `IconID` из `P_CollectionTable` и `TagType/MapIconID` из `C_CollectionObjectIconInfo`. Координаты берутся из `StaticItemInfo.location`, WorldID — через `ClientBlockID`. При проверке статуса завершённые объекты не возвращаются; при `bCheckStatus=false` этот фильтр пропускается, что позволяет восстановить данные для удаления существующего маркера. Этот путь использует MapIconID, а не требует прямого IconPath.
+
+#### 5. Что пока не доказано и следующие цели
+
+- В двух декомпилированных модулях нет чтения поля `CollectionDropID`; UI-preview читает именно `DropID`. Это не исключает использование `CollectionDropID` в других модулях.
+- Реализация `UIFunctionLibrary:GetDropRewardShow`, тело `CollectionSystem:Send_CS_COLLECTION_OPERATE_Req` и серверное подтверждение/выдача награды не находятся в этих двух файлах.
+- Не раскрыты реализация `instance:Initialize`, recycler и класс самого объекта. В импортах DynamicCollectionSystem видны зависимости `lt_BW_CO_InstanceRecycler` и `lt_BW_CO_CollectionUtil`; оба модуля также требуют `SMC_BW_CO_CollectionObject`.
+- Следующий Lua этап: извлечь и декодировать эти зависимости, а также модуль CollectionSystem и реализацию GetDropRewardShow; затем проследить серверный request/response path. После этого отдельно перейти к полным protobuf-экспортам `.data` по обязательному правилу выше.
+
