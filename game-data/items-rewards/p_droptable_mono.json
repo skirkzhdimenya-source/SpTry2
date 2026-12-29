@@ -1,0 +1,299 @@
+{
+ "format": "protobuf-lossless-readable-export",
+ "version": 1,
+ "source": {
+  "path": "game-data/items-rewards/p_droptable_mono.data",
+  "github_blob_sha1": "19566aefbd25bebdb8de5d7d1eaf2367b1cdeb98",
+  "byte_length": 1155,
+  "sha256": "af12baef25e2fa32db7cededebb4b02c0f864bb276c335629d6ac9caf46fd53b",
+  "container": "unknown from current provenance",
+  "virtual_path": "unknown from current provenance"
+ },
+ "schema": {
+  "encoding": "UTF-8",
+  "text": "syntax = \"proto2\";message P_DropTable_Mono{    /** 掉落ID */    optional uint32 ID = 1;    /** 条件掉落组P_SubDropTable.ID */    repeated uint32 SubDrops = 2;    /** 掉落组IDS_DropGroupTable.ID */    repeated uint32 DropGroupID = 3;    /** 固定掉落 */    repeated bytes FixedDrop = 4;    /** 显示类型        1=读取P_DropTable.FixedDrop        2=手动配置    */    optional uint32 ShowType = 5;    /** 显示用掉落 */    repeated bytes RewardShow = 6;}message P_DropTable_Mono_ARRAY {    repeated P_DropTable_Mono items = 1;}",
+  "fields": [
+   {
+    "number": 1,
+    "label": "repeated",
+    "type": "P_DropTable_Mono",
+    "name": "items"
+   },
+   {
+    "number": 2,
+    "label": "repeated",
+    "type": "uint32",
+    "name": "SubDrops"
+   },
+   {
+    "number": 3,
+    "label": "repeated",
+    "type": "uint32",
+    "name": "DropGroupID"
+   },
+   {
+    "number": 4,
+    "label": "repeated",
+    "type": "bytes",
+    "name": "FixedDrop"
+   },
+   {
+    "number": 5,
+    "label": "optional",
+    "type": "uint32",
+    "name": "ShowType"
+   },
+   {
+    "number": 6,
+    "label": "repeated",
+    "type": "bytes",
+    "name": "RewardShow"
+   }
+  ]
+ },
+ "records": [
+  {
+   "row": 1,
+   "values": {
+    "1": 90000001,
+    "4": [
+     "21100002=10",
+     "1=10000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 2,
+   "values": {
+    "1": 90000002,
+    "4": [
+     "21100005=10",
+     "1=10000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 3,
+   "values": {
+    "1": 90000003,
+    "4": [
+     "11201003=8",
+     "12240001=8",
+     "1=75000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 4,
+   "values": {
+    "1": 90000004,
+    "4": [
+     "14300002=105",
+     "1=90000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 5,
+   "values": {
+    "1": 90000005,
+    "4": [
+     "14300002=450",
+     "11740001=10",
+     "1=180000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 6,
+   "values": {
+    "1": 90000006,
+    "4": [
+     "12250001=32",
+     "11201004=32",
+     "1=350000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 7,
+   "values": {
+    "1": 90000007,
+    "4": "21100001=10",
+    "5": 1
+   }
+  },
+  {
+   "row": 8,
+   "values": {
+    "1": 90000009,
+    "4": [
+     "770002=20",
+     "11201003=1",
+     "1=10000"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 9,
+   "values": {
+    "1": 91000001,
+    "4": [
+     "22300003=1",
+     "22220007=1",
+     "22230011=1",
+     "22240009=1"
+    ],
+    "5": 1
+   }
+  },
+  {
+   "row": 10,
+   "values": {
+    "1": 92101001,
+    "2": 92101001
+   }
+  },
+  {
+   "row": 11,
+   "values": {
+    "1": 92201001,
+    "2": 92201001
+   }
+  },
+  {
+   "row": 12,
+   "values": {
+    "1": 92201002,
+    "2": 92201002
+   }
+  },
+  {
+   "row": 13,
+   "values": {
+    "1": 92202001,
+    "2": 92202001
+   }
+  },
+  {
+   "row": 14,
+   "values": {
+    "1": 92203001,
+    "2": 92203001
+   }
+  },
+  {
+   "row": 15,
+   "values": {
+    "1": 92202002,
+    "2": 92202002
+   }
+  },
+  {
+   "row": 16,
+   "values": {
+    "1": 92203002,
+    "2": 92203002
+   }
+  },
+  {
+   "row": 17,
+   "values": {
+    "1": 92302001,
+    "2": 92302001
+   }
+  },
+  {
+   "row": 18,
+   "values": {
+    "1": 92303001,
+    "2": 92303001
+   }
+  },
+  {
+   "row": 19,
+   "values": {
+    "1": 92302002,
+    "2": 92302002
+   }
+  },
+  {
+   "row": 20,
+   "values": {
+    "1": 92303002,
+    "2": 92303002
+   }
+  },
+  {
+   "row": 21,
+   "values": {
+    "1": 92310011,
+    "2": 92310011
+   }
+  },
+  {
+   "row": 22,
+   "values": {
+    "1": 92401001,
+    "2": 92401001
+   }
+  },
+  {
+   "row": 23,
+   "values": {
+    "1": 92401002,
+    "2": 92401002
+   }
+  },
+  {
+   "row": 24,
+   "values": {
+    "1": 92502001,
+    "4": "11051501=1",
+    "5": 1
+   }
+  },
+  {
+   "row": 25,
+   "values": {
+    "1": 92502002,
+    "4": "11051504=1",
+    "5": 1
+   }
+  },
+  {
+   "row": 26,
+   "values": {
+    "1": 92503001,
+    "4": "12053001=1",
+    "5": 1
+   }
+  },
+  {
+   "row": 27,
+   "values": {
+    "1": 92503002,
+    "4": "12055001=1",
+    "5": 1
+   }
+  }
+ ],
+ "extra_payload_fields": [],
+ "decode": {
+  "record_count": 27,
+  "record_parse_errors": 0,
+  "field_parse_errors": 0,
+  "unknown_fields_preserved": true,
+  "packed_repeated_scalars_expanded": true,
+  "length_delimited_text_decoded_when_valid_utf8": true,
+  "non_utf8_bytes_preserved_as_base64": true,
+  "connector_cp1252_mojibake_reversed": true
+ }
+}

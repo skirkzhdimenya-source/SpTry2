@@ -1,0 +1,103 @@
+{
+ "format": "protobuf-lossless-readable-export",
+ "version": 1,
+ "source": {
+  "path": "game-data/collections/c_collectionobjecticoninfo.data",
+  "github_blob_sha1": "e5e27a19d1df456687da9dedd3b3622996cea7a1",
+  "byte_length": 874,
+  "sha256": "86c4ab0d62fea8472b602646baca38cfc57f9555a07a9234b3d554a25cc3ecc3",
+  "container": "unknown from current provenance",
+  "virtual_path": "unknown from current provenance"
+ },
+ "schema": {
+  "encoding": "UTF-8",
+  "text": "syntax = \"proto2\";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** 信息ID */    optional uint32 ID = 1;    /** 图标名称 */    optional uint64 IconNameID = 2;    /** 图标功能名称 */    optional uint64 IconFuncNameID = 3;    /** 图标偏移 */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** 图标资源路径 */    optional bytes IconPath = 5;    /** 地图所属TagType */    optional int32 TagType = 6;    /** 地图图标ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}",
+  "fields": [
+   {
+    "number": 1,
+    "label": "repeated",
+    "type": "C_CollectionObjectIconInfo",
+    "name": "items"
+   },
+   {
+    "number": 2,
+    "label": "optional",
+    "type": "uint64",
+    "name": "IconNameID"
+   },
+   {
+    "number": 3,
+    "label": "optional",
+    "type": "uint64",
+    "name": "IconFuncNameID"
+   },
+   {
+    "number": 4,
+    "label": "optional",
+    "type": "StringList_C_CollectionObjectIconInfo",
+    "name": "IconOffset"
+   },
+   {
+    "number": 5,
+    "label": "optional",
+    "type": "bytes",
+    "name": "IconPath"
+   },
+   {
+    "number": 6,
+    "label": "optional",
+    "type": "int32",
+    "name": "TagType"
+   },
+   {
+    "number": 7,
+    "label": "optional",
+    "type": "uint32",
+    "name": "MapIconID"
+   }
+  ]
+ },
+ "records": [
+  {
+   "row": 1,
+   "values": {
+    "1": 1,
+    "2": 1830500053,
+    "3": 1930100009,
+    "4": "\n\u0007FVector\n\u00010\n\u00010\n\u0003150",
+    "5": "/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box",
+    "6": 41,
+    "7": 1
+   }
+  },
+  {
+   "row": 2,
+   "values": {
+    "1": 2,
+    "4": "\n\u0007FVector\n\u0000",
+    "6": 41,
+    "7": 72
+   }
+  },
+  {
+   "row": 3,
+   "values": {
+    "1": 3,
+    "4": "\n\u0007FVector\n\u0000",
+    "6": 41,
+    "7": 101033
+   }
+  }
+ ],
+ "extra_payload_fields": [],
+ "decode": {
+  "record_count": 3,
+  "record_parse_errors": 0,
+  "field_parse_errors": 0,
+  "unknown_fields_preserved": true,
+  "packed_repeated_scalars_expanded": true,
+  "length_delimited_text_decoded_when_valid_utf8": true,
+  "non_utf8_bytes_preserved_as_base64": true,
+  "connector_cp1252_mojibake_reversed": false
+ }
+}

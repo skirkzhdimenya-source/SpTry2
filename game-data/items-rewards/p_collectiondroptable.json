@@ -1,0 +1,221 @@
+{
+ "format": "protobuf-lossless-readable-export",
+ "version": 1,
+ "source": {
+  "path": "game-data/items-rewards/p_collectiondroptable.data",
+  "github_blob_sha1": "4a0f100f9327a56fb8148de5cb4f7de9350f798f",
+  "byte_length": 646,
+  "sha256": "673ea0084523e9009ca7f8fb070806f6dd8d80f87c9b42a7edfb2b748c077659",
+  "container": "unknown from current provenance",
+  "virtual_path": "unknown from current provenance"
+ },
+ "schema": {
+  "encoding": "UTF-8",
+  "text": "syntax = \"proto2\";message P_CollectionDropTable{    /** 唯一Key */    optional uint32 ID = 1;    /** 采集物随机掉落ID */    optional uint32 CollectionDropID = 2;    /** 分组 */    optional uint32 GroupID = 3;    /** 采集物ID */    optional uint32 CollectionID = 4;    /** 随机权重 */    optional uint32 Weight = 5;}message P_CollectionDropTable_ARRAY {    repeated P_CollectionDropTable items = 1;}",
+  "fields": [
+   {
+    "number": 1,
+    "label": "repeated",
+    "type": "P_CollectionDropTable",
+    "name": "items"
+   },
+   {
+    "number": 2,
+    "label": "optional",
+    "type": "uint32",
+    "name": "CollectionDropID"
+   },
+   {
+    "number": 3,
+    "label": "optional",
+    "type": "uint32",
+    "name": "GroupID"
+   },
+   {
+    "number": 4,
+    "label": "optional",
+    "type": "uint32",
+    "name": "CollectionID"
+   },
+   {
+    "number": 5,
+    "label": "optional",
+    "type": "uint32",
+    "name": "Weight"
+   }
+  ]
+ },
+ "records": [
+  {
+   "row": 1,
+   "values": {
+    "1": 1,
+    "2": 9002,
+    "3": 1,
+    "4": 13010,
+    "5": 100
+   }
+  },
+  {
+   "row": 2,
+   "values": {
+    "1": 2,
+    "2": 9002,
+    "3": 2,
+    "4": 13020,
+    "5": 100
+   }
+  },
+  {
+   "row": 3,
+   "values": {
+    "1": 3,
+    "2": 9002,
+    "3": 3,
+    "4": 13031,
+    "5": 100
+   }
+  },
+  {
+   "row": 4,
+   "values": {
+    "1": 4,
+    "2": 9002,
+    "3": 3,
+    "4": 13032,
+    "5": 100
+   }
+  },
+  {
+   "row": 5,
+   "values": {
+    "1": 5,
+    "2": 9002,
+    "3": 4,
+    "4": 13041,
+    "5": 100
+   }
+  },
+  {
+   "row": 6,
+   "values": {
+    "1": 6,
+    "2": 9002,
+    "3": 4,
+    "4": 13042,
+    "5": 100
+   }
+  },
+  {
+   "row": 7,
+   "values": {
+    "1": 7,
+    "2": 9001,
+    "3": 1,
+    "4": 12010,
+    "5": 100
+   }
+  },
+  {
+   "row": 8,
+   "values": {
+    "1": 8,
+    "2": 9001,
+    "3": 2,
+    "4": 12020,
+    "5": 100
+   }
+  },
+  {
+   "row": 9,
+   "values": {
+    "1": 9,
+    "2": 9001,
+    "3": 3,
+    "4": 12031,
+    "5": 80
+   }
+  },
+  {
+   "row": 10,
+   "values": {
+    "1": 10,
+    "2": 9001,
+    "3": 3,
+    "4": 12032,
+    "5": 100
+   }
+  },
+  {
+   "row": 11,
+   "values": {
+    "1": 11,
+    "2": 9001,
+    "3": 4,
+    "4": 12041,
+    "5": 80
+   }
+  },
+  {
+   "row": 12,
+   "values": {
+    "1": 12,
+    "2": 9001,
+    "3": 4,
+    "4": 12042,
+    "5": 100
+   }
+  },
+  {
+   "row": 13,
+   "values": {
+    "1": 13,
+    "2": 9000,
+    "3": 1,
+    "4": 11010,
+    "5": 100
+   }
+  },
+  {
+   "row": 14,
+   "values": {
+    "1": 14,
+    "2": 9000,
+    "3": 2,
+    "4": 11020,
+    "5": 100
+   }
+  },
+  {
+   "row": 15,
+   "values": {
+    "1": 15,
+    "2": 9000,
+    "3": 3,
+    "4": 11030,
+    "5": 100
+   }
+  },
+  {
+   "row": 16,
+   "values": {
+    "1": 16,
+    "2": 9000,
+    "3": 4,
+    "4": 11040,
+    "5": 100
+   }
+  }
+ ],
+ "extra_payload_fields": [],
+ "decode": {
+  "record_count": 16,
+  "record_parse_errors": 0,
+  "field_parse_errors": 0,
+  "unknown_fields_preserved": true,
+  "packed_repeated_scalars_expanded": true,
+  "length_delimited_text_decoded_when_valid_utf8": true,
+  "non_utf8_bytes_preserved_as_base64": true,
+  "connector_cp1252_mojibake_reversed": true
+ }
+}

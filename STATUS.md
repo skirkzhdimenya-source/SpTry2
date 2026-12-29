@@ -328,3 +328,44 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 - Сам recycler создаёт класс по точному пути Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/Instance/lt_BW_CO_Instance. Этот Lua-модуль пока не извлечён и его Initialize не исследован.
 - Ни в трёх новых зависимостях, ни в их декомпиляциях не обнаружено реализации выдачи награды. Они описывают конфигурацию, статусы и жизненный цикл экземпляров, а не серверную выдачу Drop.
 
+
+
+## Сверка наградных WorldCollectObjTable и BigMap (29.12.2026)
+
+### Объём и ключи соединения
+- `P_WorldCollectObjTable`: 3 532 мировых размещения, 145 уникальных `TemplateID`.
+- Все 145 значений `TemplateID` найдены в `P_CollectionTable.ID`; связь выполняется по `WorldCollectObjTable.TemplateID = P_CollectionTable.ID`.
+- `C_CollectionObjectIconInfo` связывает `P_CollectionTable.IconID` с `TagType/MapIconID`.
+- В текущем индексе локализации есть `c_zh` и `c_zhtw`, но нет `c_ru`; названия предметов в текущем аудите взяты из `c_zh`.
+
+### Критерий BigMap и оговорки
+- Целевой маркер пользовательского BigMap — `TagType=41 / MapIconID=101033`. В текущем V4.3 UIKit source обычная цель ограничена `CollectType=1`; для `TemplateID=203` предусмотрена отдельная синтетическая подстановка того же маркера.
+- Шаблоны 200, 201, 202, 304 и 6204 имеют `IconID=3`, который разрешается в `TagType=41 / MapIconID=101033`; шаблон 203 не имеет обычного IconID, но обрабатывается отдельным кодом V4.3.
+- Шаблоны 301 и 302 не имеют `IconID`. Старый runtime-log от 27.12.2026 фиксирует отправку всех 520 объектов `CollectType=1`, но актуальный кандидат V4.3 после этого лога не проходил runtime-регрессию; по его текущему исходнику обычная иконка для 301/302 не строится. Их текущее отображение помечено как НЕПОДТВЕРЖДЁННОЕ, а не как установленное «не видно».
+- 3002 имеет `CollectType=0`, `IconID=2` → `TagType=41 / MapIconID=72`; это штатная иконка иного типа, не целевой маркер 101033. Его нельзя считать объектом без любой иконки; он вынесен отдельно.
+- Следовательно, уверенная основная выборка ниже — 133 шаблона с `CollectType=0`, без `IconID` в CollectionObject config, с прямым `DropID`. Для этого пути `GetMiniMapTagData` не строит CollectionObject map-tag при отсутствующем IconID.
+
+### Результат выборки
+- **133 шаблона / 2 695 размещений**: `CollectType=0`, `IconID` отсутствует, `CollectionDropID=0`, `DropCoreCollectionID=0`, прямой `DropID` задан. Предметы и количества раскрыты по `P_DropTable`; когда ID там отсутствует, найденная строка из `P_DropTable_System` указана как системный вариант.
+- **301 / 64 размещения**: `CollectType=1`, `IconID` отсутствует, `CollectionDropID=9000`. Пул 9000 содержит дочерние `CollectionID=11010/11020/11030/11040`; только 11010 имеет прямой `DropID=500004`. Условия выбора дочернего элемента игровым кодом в этом аудите не восстановлены, поэтому это возможный путь к награде, не гарантированная выдача.
+- **302 / 30 размещений**: `CollectType=1`, `IconID` отсутствует, `DropID=500004`, `IsSkyCollection=true`, `StaminaType=1`. В `P_DropTable` показаны реакторные кристаллы ×5, вводная книга исследования ×2, закладка ×2 и унции ×1000; в `P_DropTable_System` добавляется репутация ×10. Это отдельная воздушная коллекция, её текущий BigMap status не подтверждён.
+- **3002 / 148 размещений**: `CollectType=0`, `IconID=2` → `MapIconID=72`, `DropID=413010`, `DropCoreCollectionID=21800001`; содержимое — предмет 21800001 «迷失包裹» (потерянная посылка) ×1. Не является целью маркера 101033; наличие штатной MapIconID=72 отмечено отдельно.
+- Lua caller подтверждает, что `OpenRedeemRewardUI` получает `P_CollectionTable.DropID` и вызывает `UIManager.UIFunctionLibrary:GetDropRewardShow(id)`, затем разбирает строки `ItemID=ItemCount`. Реализация самой функции `GetDropRewardShow` здесь не извлечена. Поэтому содержимое, взятое из `P_DropTable_System` при отсутствии записи в `P_DropTable`, помечается как системное табличное соответствие, а не как runtime-подтверждённый результат вызова helper.
+- Для `CollectionDropID=9000` найдено соответствие 11010 → DropID 500004; для 9001 — 12010 → 500005; для 9002 — 13010 → 500006. Остальные дочерние записи этих трёх групп не содержат прямого DropID. Эти косвенные пути не приписывались основной прямой выборке.
+
+### Полные JSON-экспорты использованных таблиц
+Все файлы ниже содержат полные записи и поля, встроенную protobuf schema, число записей и сведения о разборе. Декодированные JSON сохранены рядом с исходными .data.
+
+| Исходная таблица | Записей | Размер исходника | SHA256 исходника | JSON экспорт | Размер JSON | SHA256 JSON |
+|---|---:|---:|---|---|---:|---|
+| `p_worldcollectobjtable.data` | 3532 | 294627 | `3d9ae6bb9812be5e7bdb17a5747acff5d2a552b1a6b9240c1d6e3e838a9d961e` | `p_worldcollectobjtable.json` | 853142 | `de1655811f5151a0d45ca0f6a64d6abb04217438d97fe139a62536f046d7f0bc` |
+| `p_collectiontable.data` | 431 | 16990 | `35adb6bedd27e47ca1aaf2c81acc6d515541c60e5e8bcc2369ff85f048ec0ab0` | `p_collectiontable.json` | 95107 | `cd091195335551d730b0cfc5ab0854c112adbb213923f2fd81ea046a68a492d0` |
+| `c_collectionobjecticoninfo.data` | 3 | 874 | `86c4ab0d62fea8472b602646baca38cfc57f9555a07a9234b3d554a25cc3ecc3` | `c_collectionobjecticoninfo.json` | 2794 | `3afb9698c817b1d38aa35240892ddabd45706747fea883c6937e2dab3260f9dc` |
+| `p_collectiondroptable.data` | 16 | 646 | `673ea0084523e9009ca7f8fb070806f6dd8d80f87c9b42a7edfb2b748c077659` | `p_collectiondroptable.json` | 3557 | `fb2457a794e684e1c4d90c700cadecdc71c776d3febb24bc2a567ec16b7dc8c4` |
+| `p_droptable.data` | 879 | 30840 | `afd21b6d29cba1c35bdc3e44f7f1978048edf3dd37efa27e6aa0ccedfadc7b5d` | `p_droptable.json` | 113873 | `4d2c5c1df5ca5759320e2e8511ddd96849228034c1f1ab0da51d2bfa1c4951b3` |
+| `p_droptable_system.data` | 1504 | 46580 | `06e91609b48a5afd4d7ed20f43ba1d30af664e3a2be81f475838e2abe8ceb319` | `p_droptable_system.json` | 178028 | `86c305fcd5e624e02a2652d7ba408567fa6b956b56645da0c8ca2de82a8beae9` |
+| `p_droptable_mono.data` | 27 | 1155 | `af12baef25e2fa32db7cededebb4b02c0f864bb276c335629d6ac9caf46fd53b` | `p_droptable_mono.json` | 4722 | `29697cf162b6515335f0c58845f7479502824ba3c23f086de4684f1458054cf5` |
+| `c_itemuitable.data` | 3176 | 679293 | `eec6dee0740aafb70d1d866e983486c7035c60dad9e7b28879fae739707b4861` | `c_itemuitable.json` | 1160077 | `a844b9c9d63f4cf65e5905eb32a8775741aec83e889026b17d8e19721bb22528` |
+| `c_zh.data` | 26112 | 1949814 | `205135d3ae19783a58384a8cd61717cc0ec8ef29cec6f294b6ac6665a3575c5d` | `c_zh.json` | 2908142 | `8a7ac9ced3dbd27b77dd5a0b3c18bd7b7729fcd44102ca5574edd34d8906aa00` |
+
+Контейнер и виртуальный путь для ранее сохранённых payload в текущих provenance-записях не указаны; эти два поля намеренно не угадывались и остаются unknown в JSON. Парсер завершил чтение всех перечисленных таблиц без ошибок. Локальный `python3 tools/check.py` после этой удалённой публикации ещё не запускался.
