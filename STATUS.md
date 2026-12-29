@@ -211,3 +211,14 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 3. Найти игровой call site для `CollectionDropID` и реализации `GetDropRewardShow`; пока известны схема и table-level cross-reference, но не полный runtime resolver.
 4. Декодировать оставшиеся Drop/SubDrop таблицы и проверить точные цепочки наград там, где `P_DropTable.FixedDrop` отсутствует.
 
+
+## Извлечённые Lua bytecode модули коллекционирования
+
+Оригинальные bytecode payload-файлы. Декодирование ещё не выполнено.
+Контейнер: `pakchunk0_scriptrelease-iosclient.pak`.
+Виртуальный каталог: `SilverPalace/Content/ScriptBytecode/MOBILE/`.
+
+| Файл | Размер, байт | SHA256 |
+|---|---:|---|
+| `game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac` | 14599 | `C3EEB1DC1527F73A267E788E714B251B4F79A94C20A1B03DF2ED45C2727C34F1` |
+| `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.luac` | 19222 | `83740A2345080040CC1D27E5628723EF8E41FD52D97F344AAA53FB012B252C99` |
