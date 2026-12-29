@@ -100,3 +100,114 @@
 - Разделы: `collections/`, `maps/`, `items-rewards/`, `puzzles-safes/`, `logic-scripts/`, `localization/`. Назначение каждой папки описано в её README и зарегистрировано в `FOLDERS.md`.
 - `p_collectiontable.data` извлечён в `game-data/collections/p_collectiontable.data` из `pakchunk0-tabledata-iosclient.pak`, виртуальный путь `SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data`; размер 16 990 байт; SHA256 `35ADB6BEDD27E47CA1AAF2C81ACC6D515541C60E5E8BCC2369FF85F048EC0AB0`. Hash подтверждён локальным `shasum -a 256` и совпал с выводом извлекателя.
 - Файл зафиксирован в commit `86b6e02` (`data: extract collection table`) и отправлен в `main`. Локальная проверка после добавления: 90 файлов, 0 отсутствующих ссылок; вывод `git status --short` пустой.
+
+## TableData: извлечение и первичный разбор — 29.12.2026
+
+### Извлечённые payload-файлы
+
+Все перечисленные ниже файлы извлечены через `tools/ue_container_tool.cs` из `pakchunk0-tabledata-iosclient.pak` с успешно проверенным zero-GUID Default AES key. Их виртуальные пути имеют общий префикс `SilverPalace/Content/TableData/Binary/Client/`; имя после префикса совпадает с basename. Payload — результат `GameFile.Read()` после обработки контейнером, а не зашифрованные диапазоны PAK.
+
+Файлы добавлены в commit `9f2bf9c` (`data: extract world collection and reward tables`). Извлекатель сообщил `Extracted successfully` для всех четырёх групп; в сумме 20 новых файлов, `Skipped by size limit: 0`, `Failed: 0`. `tools/check.py` после извлечения сообщил 110 файлов и 0 отсутствующих ссылок. Commit `d5d2d94` добавил `.gitattributes` с правилом `*.data binary`, чтобы Git не показывал эти payload как текст.
+
+| Раздел | Файл | Байты | SHA256 |
+|---|---|---:|---|
+| collections | `c_collectionobjecticoninfo.data` | 874 | `86C4AB0D62FEA8472B602646BACA38CFC57F9555A07A9234B3D554A25CC3ECC3` |
+| collections | `c_mailboxtemplatetable.data` | 2 365 | `C0FB843961C050F04950E2C835BF3473077E2649C897940ABC6AD55374F01639` |
+| collections | `c_worldcollectclientdata.data` | 32 195 | `F573DD82A034CF32E48EEB1E78E60AE9905995FEF10D4FDA6F37F4ED8B0DFC8C` |
+| maps | `p_worldcollectobjtable.data` | 294 627 | `3D9AE6BB9812BE5E7BDB17A5747ACFF5D2A552B1A6B9240C1D6E3E838A9D961E` |
+| puzzles-safes | `c_interactingobjectentrytable.data` | 37 238 | `6838207028ABD16B8B0071C69BDD51664CFA9122E0ADCD2044332C87B5BB8E9F` |
+| puzzles-safes | `c_interactingobjectentrytableqd.data` | 79 272 | `49F2313ABC3D4D62F3F2680EF2B44FD0EEF71604A5983045B1887F930A49D8DA` |
+| puzzles-safes | `c_interactingobjecttypetable.data` | 126 498 | `2AE65C51CB7CF795D9ABACFADB221BC9728DDA55CE4443EBC3A5EFD2932ABF5B` |
+| puzzles-safes | `c_interactingobjecttypetableqd.data` | 198 279 | `859A1ABA29AC4E27F8300A59DB9FB79B1FE8E499CDE80E8ACF77313F3395768B` |
+| items-rewards | `c_itemuitable.data` | 679 293 | `EEC6DEE0740AAFB70D1D866E983486C7035C60DAD9E7B28879FAE739707B4861` |
+| items-rewards | `p_collectiondroptable.data` | 646 | `673EA0084523E9009CA7F8FB070806F6DD8D80F87C9B42A7EDFB2B748C077659` |
+| items-rewards | `p_droptable.data` | 30 840 | `AFD21B6D29CBA1C35BDC3E44F7F1978048EDF3DD37EFA27E6AA0CCEDFADC7B5D` |
+| items-rewards | `p_droptable_mono.data` | 1 155 | `AF12BAEF25E2FA32DB7CEDEDEBB4B02C0F864BB276C335629D6AC9CAF46FD53B` |
+| items-rewards | `p_droptable_system.data` | 46 580 | `06E91609B48A5AFD4D7ED20F43BA1D30AF664E3A2BE81F475838E2ABE8CEB319` |
+| items-rewards | `p_fixeddroptable.data` | 932 | `75A27C723044E00C75CC4A5CB265559D1CC09A6750292E9579AC93F4CCAE034A` |
+| items-rewards | `p_subdroptable.data` | 3 210 | `D523CB381B1E5D0DB38F7C2D178E7EB0F26C3C036B1BD92BA19557E905943DE4` |
+| items-rewards | `p_subdroptable_mono.data` | 486 | `96CD3CA66BFBA73EEE2D936FAE1E7AE19BA8B681B4CA71018089B391A57E93D8` |
+| items-rewards | `p_subdroptable_system.data` | 2 951 | `938537A86C3C7EEDE37DB0D391E5C9D1820A57383F8AE17ED7EDB278AD191D05` |
+| items-rewards | `s_droptable.data` | 83 721 | `0AFB5B99A8B3B8C9BF76D7F9E8CCDF77668E0B2D4AE94443EE9660EF277C0575` |
+| localization | `c_zh.data` | 1 949 814 | `205135D3AE19783A58384A8CD61717CC0EC8EF29CEC6F294B6AC6665A3575C5D` |
+| localization | `c_zhtw.data` | 2 019 809 | `2A03187EA8B93A1A6CB6DE0E7058F2B4DC97DB33705DFF9949DA38656397E6FA` |
+
+### Формат и покрытие таблиц
+
+Файлы `.data` содержат встроенную текстовую protobuf-схему в envelope field 1 и сериализованный массив строк, обычно в envelope field 2. CUE4Parse уже снял шифрование/сжатие контейнера; protobuf-десериализация — отдельный этап. Оригинальные payload-файлы оставлять неизменными.
+
+Подтверждённые текущие объёмы:
+- `P_WorldCollectObjTable`: 3 532 строки.
+- `C_WorldCollectClientData`: 3 532 строки; множества ID полностью совпадают с `P_WorldCollectObjTable` (3 532 уникальных ID с обеих сторон, отсутствующих пар нет).
+- `P_CollectionTable`: 431 строка.
+- `P_CollectionDropTable`: 16 строк.
+- `P_DropTable`: 879 строк.
+- `S_DropTable`: 3 966 строк, 749 различных `DropID`.
+- `C_ItemUITable`: 3 176 строк.
+- `c_zh`: 26 112 строк; `c_zhtw`: 28 376 строк.
+- `C_InteractingObjectTypeTable`: 785 строк; `C_InteractingObjectTypeTableQD`: 1 287 строк.
+- `C_MailBoxTemplateTable`: 1 строка.
+
+### Cross-check мировых коллекционных объектов
+
+Среди 3 532 мировых размещений ровно 520 имеют `CollectType=1`. Их распределение по `TemplateID` и настройке награды из `P_CollectionTable`:
+
+| TemplateID | Размещений | CollectionDropID | Прямой DropID | IconID |
+|---:|---:|---:|---:|---:|
+| 200 | 221 | 9000 | — | 3 |
+| 201 | 85 | 9001 | — | 3 |
+| 202 | 36 | 9002 | — | 3 |
+| 203 | 49 | 9001 | — | — |
+| 301 | 64 | 9000 | — | — |
+| 302 | 30 | — | 500004 | — |
+| 304 | 22 | 9001 | — | 3 |
+| 6204 | 13 | 9001 | — | 3 |
+| **Итого** | **520** | | | |
+
+`TemplateID=302` отдельно помечен в `P_CollectionTable` как `IsSkyCollection=true`, `StaminaType=1`; его 30 размещений не следует автоматически называть обычными сундуками. `TemplateID=3002` — другая группа: 148 размещений с `CollectType=0`, поэтому она не входит в эти 520.
+
+В `C_WorldCollectClientData` по всем 3 532 строкам: `InitialState=0` — 3 432 строки, `InitialState=1002` — 100 строк; `ObjectParam` присутствует в 94 строках. Среди 520 строк `CollectType=1` код 1002 встречается у 100001? Проверенный разбор по шаблонам: TemplateID 200 — 3, 201 — 24, 202 — 8, 203 — 49, 6204 — 13. Значение 1002 пока фиксировать как числовой код; без подтверждённого значения `SubModuleConfig.ServerLockState` не переименовывать его в «locked».
+
+### Связи CollectionDropID и DropID
+
+Схема `P_CollectionTable` описывает `CollectionDropID` как ID случайного выпадения коллекционного объекта. `P_CollectionDropTable` содержит `ID`, `CollectionDropID`, `GroupID`, `CollectionID`, `Weight`. В данных найдены три пула:
+- `CollectionDropID=9000`: 4 строки, `CollectionID=11010/11020/11030/11040`; веса 100.
+- `CollectionDropID=9001`: 6 строк, `CollectionID=12010/12020/12031/12032/12041/12042`; веса 100/100/80/100/80/100.
+- `CollectionDropID=9002`: 6 строк, `CollectionID=13010/13020/13031/13032/13041/13042`; все веса 100.
+
+Cross-reference дочерних `CollectionID` в `P_CollectionTable` показывает:
+- `CollectionID=11010` имеет `DropID=500004`; строки 11020/11030/11040 прямого `DropID` не содержат.
+- `CollectionID=12010` имеет `DropID=500005`; остальные строки пула 9001 прямого `DropID` не содержат.
+- `CollectionID=13010` имеет `DropID=500006`; остальные строки пула 9002 прямого `DropID` не содержат.
+
+`P_DropTable` содержит эти ID и для каждого использует `ShowType=1`, то есть по комментарию встроенной схемы отображение читает `FixedDrop`:
+- `DropID=500004`: `770002=5`, `11201001=2`, `12220001=2`, `1=1000`.
+- `DropID=500005`: `770002=10`, `11201002=2`, `12230001=2`, `1=2000`.
+- `DropID=500006`: `770002=20`, `11201003=2`, `12240001=2`, `1=4000`.
+
+Все перечисленные ItemID найдены в `C_ItemUITable`; ID названий разрешаются через `c_zh`/`c_zhtw`. Например, `770002` — «反应釜晶体», `11201001/2/3` — три уровня «《万物研究》», `12220001/30001/40001` — три варианта книжной закладки, `1` — «盎司». Табличная связь подтверждена; реальный алгоритм выбора строки `P_CollectionDropTable` по `CollectionDropID/GroupID/Weight` в игровом коде ещё не найден, поэтому не утверждать, что все варианты пула обязательно выдаются или что выбор происходит именно указанным способом.
+
+Отдельный прямой Drop path подтверждён для `P_CollectionTable.ID=3002`: `DropID=413010`, `DropCoreCollectionID=21800001`. `P_DropTable.ID=413010` содержит `FixedDrop=["21800001=1"]`; `S_DropTable` также содержит строку `ID=922, DropID=413010, GroupID=1, ItemID=21800001, ItemCount=1, Odds=10000`. `C_ItemUITable` сопоставляет ItemID 21800001 с китайским названием «迷失包裹» (lost parcel). Этот шаблон размещён 148 раз в мире с `CollectType=0`; это не часть списка 520.
+
+Из дизассемблирования `LUA_CollectionUISystem_Disassembly_20261225_103214_upload.txt` подтверждён UI-вызов: lookup `P_CollectionTable` по `TemplateID`, затем чтение поля `DropID` и вызов `UIFunctionLibrary:GetDropRewardShow(DropID)` для каждого ID. Этот конкретный UI path не читает `CollectionDropID`; реализация `GetDropRewardShow` и игровой call site, который потребляет `CollectionDropID`, остаются неустановленными.
+
+### Уточнение C_CollectionObjectIconInfo
+
+Точный payload размером 874 байта (Git blob SHA совпадает с историческим файлом из neznay) декодирован построчно:
+- ID 1: `TagType=41`, `MapIconID=1`, присутствует `IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box...`.
+- ID 2: `TagType=41`, `MapIconID=72`.
+- ID 3: `TagType=41`, `MapIconID=101033`; собственного поля `IconPath` в этой строке нет.
+
+Поэтому прежняя историческая заметка, приписывающая прямой `IconPath` записи ID 3, неточна. Для IconInfo ID 3 путь следует разрешить через `C_MapIconTable.MapIconID=101033`; сама таблица `C_MapIconTable` ещё не извлечена/сопоставлена.
+
+### Связанные interacting-object таблицы
+
+`C_InteractingObjectTypeTable` и QD содержат пути StateLoader Blueprint: например, ID 2 основной таблицы ведёт к `BP_InteractableObjectNormalChest_C`; QD ID 1204001 — к `BP_InteractableObjectClue_C`. Это class/path mapping, а не доказательство конкретного world placement. `C_InteractingObjectEntryTable` и `C_InteractingObjectEntryTableQD` уже извлечены, но их строки ещё не декодированы и не сопоставлены с мировыми TemplateID.
+
+### Следующий шаг по TableData
+
+1. Найти и извлечь `C_MapIconTable`, чтобы разрешить MapIconID 101033, не подменяя его прямым `IconPath`.
+2. Декодировать `C_InteractingObjectEntryTable` и QD, затем связать их с `C_InteractingObjectTypeTable`/QD и объектами мира.
+3. Найти игровой call site для `CollectionDropID` и реализации `GetDropRewardShow`; пока известны схема и table-level cross-reference, но не полный runtime resolver.
+4. Декодировать оставшиеся Drop/SubDrop таблицы и проверить точные цепочки наград там, где `P_DropTable.FixedDrop` отсутствует.
+
