@@ -1,0 +1,2353 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  6
+; #Constants:      56
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "[CollectionObjSystem][Dynamic]"
+;   K6 = "require"
+;   K7 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+;   K8 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_InstanceRecycler"
+;   K9 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+;   K10 = "OnConstruct"
+;   K11 = "OnInitialize"
+;   K12 = "OnClear"
+;   K13 = "OnUnInitialize"
+;   K14 = "GetCollectionSystem"
+;   K15 = "GetUISystem"
+;   K16 = "IsDynamicItem"
+;   K17 = "IsOwnedUUID"
+;   K18 = "AddServerItem"
+;   K19 = "UpdateServerItemData"
+;   K20 = "RemoveServerItem"
+;   K21 = "OnCollectionNtfItem"
+;   K22 = "IsCreatedOrPending"
+;   K23 = "TryCreateObject"
+;   K24 = "CreateCollectionObject"
+;   K25 = "OnNewItemCreated"
+;   K26 = "DestroyObjectInternal"
+;   K27 = "ScheduleDestroy"
+;   K28 = "AddPendingCreate"
+;   K29 = "CreateCollectionObjectInternal"
+;   K30 = "GetInteractingObjectSystem"
+;   K31 = "OnCoreTick"
+;   K32 = "CanCreateBattleCO"
+;   K33 = "RequeueRetainedBattleCandidates"
+;   K34 = "ClearSpawnFlyTimer"
+;   K35 = "OnCollectObjEnterDestroyState"
+;   K36 = "OnCollectObjStartSpawnFly"
+;   K37 = "UpdateCollectionObjectInfo"
+;   K38 = "OperateCollectionObjectInfo"
+;   K39 = "OnOperateExceedLimit"
+;   K40 = "OnOperateFailed"
+;   K41 = "OnOperateServerFail"
+;   K42 = "OnRetryPendingOperateObject"
+;   K43 = "OnCollectObjEnterOperateState"
+;   K44 = "LockAllObjects"
+;   K45 = "UnlockAllObjects"
+;   K46 = "LockSingleObject"
+;   K47 = "OnGlobalHide"
+;   K48 = "GetNearestCandidate"
+;   K49 = "GetNearestRadarCandidate"
+;   K50 = "GetObjTransformByLocateID"
+;   K51 = "GetCollectionObjByUUID"
+;   K52 = "SpawnCollectObjDropChest"
+;   K53 = "Log"
+;   K54 = "LogWarn"
+;   K55 = "LogError"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: LOADK      1 5          ; R1 := "[CollectionObjSystem][Dynamic]"
+    9 [-]: GETTABUP   2 0 6        ; R2 := U0["require"]
+   10 [-]: LOADK      3 7          ; R3 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+   11 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   12 [-]: GETTABUP   3 0 6        ; R3 := U0["require"]
+   13 [-]: LOADK      4 8          ; R4 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_InstanceRecycler"
+   14 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   15 [-]: GETTABUP   4 0 6        ; R4 := U0["require"]
+   16 [-]: LOADK      5 9          ; R5 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+   17 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   18 [-]: CLOSURE    5 0          ; R5 := closure(Function #0_0)
+   19 [-]: SETFIELD   0 10 5       ; R0["OnConstruct"] := R5
+   20 [-]: CLOSURE    5 1          ; R5 := closure(Function #0_1)
+   21 [-]: SETFIELD   0 11 5       ; R0["OnInitialize"] := R5
+   22 [-]: CLOSURE    5 2          ; R5 := closure(Function #0_2)
+   23 [-]: SETFIELD   0 12 5       ; R0["OnClear"] := R5
+   24 [-]: CLOSURE    5 3          ; R5 := closure(Function #0_3)
+   25 [-]: SETFIELD   0 13 5       ; R0["OnUnInitialize"] := R5
+   26 [-]: CLOSURE    5 4          ; R5 := closure(Function #0_4)
+   27 [-]: SETFIELD   0 14 5       ; R0["GetCollectionSystem"] := R5
+   28 [-]: CLOSURE    5 5          ; R5 := closure(Function #0_5)
+   29 [-]: SETFIELD   0 15 5       ; R0["GetUISystem"] := R5
+   30 [-]: CLOSURE    5 6          ; R5 := closure(Function #0_6)
+   31 [-]: SETFIELD   0 16 5       ; R0["IsDynamicItem"] := R5
+   32 [-]: CLOSURE    5 7          ; R5 := closure(Function #0_7)
+   33 [-]: SETFIELD   0 17 5       ; R0["IsOwnedUUID"] := R5
+   34 [-]: CLOSURE    5 8          ; R5 := closure(Function #0_8)
+   35 [-]: SETFIELD   0 18 5       ; R0["AddServerItem"] := R5
+   36 [-]: CLOSURE    5 9          ; R5 := closure(Function #0_9)
+   37 [-]: SETFIELD   0 19 5       ; R0["UpdateServerItemData"] := R5
+   38 [-]: CLOSURE    5 10         ; R5 := closure(Function #0_10)
+   39 [-]: SETFIELD   0 20 5       ; R0["RemoveServerItem"] := R5
+   40 [-]: CLOSURE    5 11         ; R5 := closure(Function #0_11)
+   41 [-]: SETFIELD   0 21 5       ; R0["OnCollectionNtfItem"] := R5
+   42 [-]: CLOSURE    5 12         ; R5 := closure(Function #0_12)
+   43 [-]: SETFIELD   0 22 5       ; R0["IsCreatedOrPending"] := R5
+   44 [-]: CLOSURE    5 13         ; R5 := closure(Function #0_13)
+   45 [-]: SETFIELD   0 23 5       ; R0["TryCreateObject"] := R5
+   46 [-]: CLOSURE    5 14         ; R5 := closure(Function #0_14)
+   47 [-]: SETFIELD   0 24 5       ; R0["CreateCollectionObject"] := R5
+   48 [-]: CLOSURE    5 15         ; R5 := closure(Function #0_15)
+   49 [-]: SETFIELD   0 25 5       ; R0["OnNewItemCreated"] := R5
+   50 [-]: CLOSURE    5 16         ; R5 := closure(Function #0_16)
+   51 [-]: SETFIELD   0 26 5       ; R0["DestroyObjectInternal"] := R5
+   52 [-]: CLOSURE    5 17         ; R5 := closure(Function #0_17)
+   53 [-]: SETFIELD   0 27 5       ; R0["ScheduleDestroy"] := R5
+   54 [-]: CLOSURE    5 18         ; R5 := closure(Function #0_18)
+   55 [-]: SETFIELD   0 28 5       ; R0["AddPendingCreate"] := R5
+   56 [-]: CLOSURE    5 19         ; R5 := closure(Function #0_19)
+   57 [-]: SETFIELD   0 29 5       ; R0["CreateCollectionObjectInternal"] := R5
+   58 [-]: CLOSURE    5 20         ; R5 := closure(Function #0_20)
+   59 [-]: SETFIELD   0 30 5       ; R0["GetInteractingObjectSystem"] := R5
+   60 [-]: CLOSURE    5 21         ; R5 := closure(Function #0_21)
+   61 [-]: SETFIELD   0 31 5       ; R0["OnCoreTick"] := R5
+   62 [-]: CLOSURE    5 22         ; R5 := closure(Function #0_22)
+   63 [-]: SETFIELD   0 32 5       ; R0["CanCreateBattleCO"] := R5
+   64 [-]: CLOSURE    5 23         ; R5 := closure(Function #0_23)
+   65 [-]: SETFIELD   0 33 5       ; R0["RequeueRetainedBattleCandidates"] := R5
+   66 [-]: CLOSURE    5 24         ; R5 := closure(Function #0_24)
+   67 [-]: SETFIELD   0 34 5       ; R0["ClearSpawnFlyTimer"] := R5
+   68 [-]: CLOSURE    5 25         ; R5 := closure(Function #0_25)
+   69 [-]: SETFIELD   0 35 5       ; R0["OnCollectObjEnterDestroyState"] := R5
+   70 [-]: CLOSURE    5 26         ; R5 := closure(Function #0_26)
+   71 [-]: SETFIELD   0 36 5       ; R0["OnCollectObjStartSpawnFly"] := R5
+   72 [-]: CLOSURE    5 27         ; R5 := closure(Function #0_27)
+   73 [-]: SETFIELD   0 37 5       ; R0["UpdateCollectionObjectInfo"] := R5
+   74 [-]: CLOSURE    5 28         ; R5 := closure(Function #0_28)
+   75 [-]: SETFIELD   0 38 5       ; R0["OperateCollectionObjectInfo"] := R5
+   76 [-]: CLOSURE    5 29         ; R5 := closure(Function #0_29)
+   77 [-]: SETFIELD   0 39 5       ; R0["OnOperateExceedLimit"] := R5
+   78 [-]: CLOSURE    5 30         ; R5 := closure(Function #0_30)
+   79 [-]: SETFIELD   0 40 5       ; R0["OnOperateFailed"] := R5
+   80 [-]: CLOSURE    5 31         ; R5 := closure(Function #0_31)
+   81 [-]: SETFIELD   0 41 5       ; R0["OnOperateServerFail"] := R5
+   82 [-]: CLOSURE    5 32         ; R5 := closure(Function #0_32)
+   83 [-]: SETFIELD   0 42 5       ; R0["OnRetryPendingOperateObject"] := R5
+   84 [-]: CLOSURE    5 33         ; R5 := closure(Function #0_33)
+   85 [-]: SETFIELD   0 43 5       ; R0["OnCollectObjEnterOperateState"] := R5
+   86 [-]: CLOSURE    5 34         ; R5 := closure(Function #0_34)
+   87 [-]: SETFIELD   0 44 5       ; R0["LockAllObjects"] := R5
+   88 [-]: CLOSURE    5 35         ; R5 := closure(Function #0_35)
+   89 [-]: SETFIELD   0 45 5       ; R0["UnlockAllObjects"] := R5
+   90 [-]: CLOSURE    5 36         ; R5 := closure(Function #0_36)
+   91 [-]: SETFIELD   0 46 5       ; R0["LockSingleObject"] := R5
+   92 [-]: CLOSURE    5 37         ; R5 := closure(Function #0_37)
+   93 [-]: SETFIELD   0 47 5       ; R0["OnGlobalHide"] := R5
+   94 [-]: CLOSURE    5 38         ; R5 := closure(Function #0_38)
+   95 [-]: SETFIELD   0 48 5       ; R0["GetNearestCandidate"] := R5
+   96 [-]: CLOSURE    5 39         ; R5 := closure(Function #0_39)
+   97 [-]: SETFIELD   0 49 5       ; R0["GetNearestRadarCandidate"] := R5
+   98 [-]: CLOSURE    5 40         ; R5 := closure(Function #0_40)
+   99 [-]: SETFIELD   0 50 5       ; R0["GetObjTransformByLocateID"] := R5
+  100 [-]: CLOSURE    5 41         ; R5 := closure(Function #0_41)
+  101 [-]: SETFIELD   0 51 5       ; R0["GetCollectionObjByUUID"] := R5
+  102 [-]: CLOSURE    5 42         ; R5 := closure(Function #0_42)
+  103 [-]: SETFIELD   0 52 5       ; R0["SpawnCollectObjDropChest"] := R5
+  104 [-]: CLOSURE    5 43         ; R5 := closure(Function #0_43)
+  105 [-]: SETFIELD   0 53 5       ; R0["Log"] := R5
+  106 [-]: CLOSURE    5 44         ; R5 := closure(Function #0_44)
+  107 [-]: SETFIELD   0 54 5       ; R0["LogWarn"] := R5
+  108 [-]: CLOSURE    5 45         ; R5 := closure(Function #0_45)
+  109 [-]: SETFIELD   0 55 5       ; R0["LogError"] := R5
+  110 [-]: RETURN     0 2 1        ; return R0 (1 values)
+  111 [-]: RETURN     5 1 1        ; return R5 (0 values)
+
+; Function:        0_0
+; Defined at line: 12
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      16
+;   K0 = "Recycler"
+;   K1 = "New"
+;   K2 = "DestroyQueueSize"
+;   K3 = "DynamicBoxServerItemMap"
+;   K4 = "DynamicBattleServerItemMap"
+;   K5 = "DynamicTaskServerItemMap"
+;   K6 = "CollectionObjList"
+;   K7 = "RadarObjList"
+;   K8 = "PendingLockObjects"
+;   K9 = "PendingCreateObjects"
+;   K10 = "PendingCreateObjectList"
+;   K11 = "PendingDynamicCandidates"
+;   K12 = "SpawnFlyTimers"
+;   K13 = "CollectFlyingObjIDs"
+;   K14 = "AutoCollectFlyCount"
+;   K15 = 0
+
+    0 [-]: GETUPVAL   2 0          ; R2 := U0
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["New"]
+    2 [-]: MOVE       4 0          ; R4 := R0
+    3 [-]: GETTABUP   5 1 2        ; R5 := U1["DestroyQueueSize"]
+    4 [-]: CALL       2 4 2        ; R2(3 args, 1 results)
+    5 [-]: SETFIELD   0 0 2        ; R0["Recycler"] := R2
+    6 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    7 [-]: EXTRAARG   0            ;
+    8 [-]: SETFIELD   0 3 2        ; R0["DynamicBoxServerItemMap"] := R2
+    9 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   10 [-]: EXTRAARG   0            ;
+   11 [-]: SETFIELD   0 4 2        ; R0["DynamicBattleServerItemMap"] := R2
+   12 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   13 [-]: EXTRAARG   0            ;
+   14 [-]: SETFIELD   0 5 2        ; R0["DynamicTaskServerItemMap"] := R2
+   15 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   16 [-]: EXTRAARG   0            ;
+   17 [-]: SETFIELD   0 6 2        ; R0["CollectionObjList"] := R2
+   18 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   19 [-]: EXTRAARG   0            ;
+   20 [-]: SETFIELD   0 7 2        ; R0["RadarObjList"] := R2
+   21 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   22 [-]: EXTRAARG   0            ;
+   23 [-]: SETFIELD   0 8 2        ; R0["PendingLockObjects"] := R2
+   24 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   25 [-]: EXTRAARG   0            ;
+   26 [-]: SETFIELD   0 9 2        ; R0["PendingCreateObjects"] := R2
+   27 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   28 [-]: EXTRAARG   0            ;
+   29 [-]: SETFIELD   0 10 2       ; R0["PendingCreateObjectList"] := R2
+   30 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   31 [-]: EXTRAARG   0            ;
+   32 [-]: SETFIELD   0 11 2       ; R0["PendingDynamicCandidates"] := R2
+   33 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   34 [-]: EXTRAARG   0            ;
+   35 [-]: SETFIELD   0 12 2       ; R0["SpawnFlyTimers"] := R2
+   36 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   37 [-]: EXTRAARG   0            ;
+   38 [-]: SETFIELD   0 13 2       ; R0["CollectFlyingObjIDs"] := R2
+   39 [-]: SETFIELD   0 14 15k     ; R0["AutoCollectFlyCount"] := 0
+   40 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 34
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      9
+;   K0 = "CollectionSystem"
+;   K1 = "GetSubModuleOtherSystem"
+;   K2 = "UISystem"
+;   K3 = "CollectionUISystem"
+;   K4 = "CollectionObjectTable"
+;   K5 = "WorldClientDataTable"
+;   K6 = "Recycler"
+;   K7 = "InitializeInstancePool"
+;   K8 = "EntityPoolSize"
+
+    0 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["GetSubModuleOtherSystem"]
+    1 [-]: LOADK      4 0          ; R4 := "CollectionSystem"
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: SETFIELD   0 0 2        ; R0["CollectionSystem"] := R2
+    4 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["GetSubModuleOtherSystem"]
+    5 [-]: LOADK      4 3          ; R4 := "CollectionUISystem"
+    6 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    7 [-]: SETFIELD   0 2 2        ; R0["UISystem"] := R2
+    8 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionSystem"]
+    9 [-]: GETFIELD   2 2 4        ; R2 := R2["CollectionObjectTable"]
+   10 [-]: SETFIELD   0 4 2        ; R0["CollectionObjectTable"] := R2
+   11 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionSystem"]
+   12 [-]: GETFIELD   2 2 5        ; R2 := R2["WorldClientDataTable"]
+   13 [-]: SETFIELD   0 5 2        ; R0["WorldClientDataTable"] := R2
+   14 [-]: GETFIELD   2 0 6        ; R2 := R0["Recycler"]
+   15 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["InitializeInstancePool"]
+   16 [-]: GETTABUP   4 0 8        ; R4 := U0["EntityPoolSize"]
+   17 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 42
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      21
+;   K0 = "Log"
+;   K1 = "string"
+;   K2 = "format"
+;   K3 = "Clear all %d"
+;   K4 = "CollectionObjList"
+;   K5 = "pairs"
+;   K6 = "DestroyObjectInternal"
+;   K7 = "RadarObjList"
+;   K8 = "DynamicBoxServerItemMap"
+;   K9 = "DynamicBattleServerItemMap"
+;   K10 = "DynamicTaskServerItemMap"
+;   K11 = "PendingCreateObjects"
+;   K12 = "PendingCreateObjectList"
+;   K13 = "PendingDynamicCandidates"
+;   K14 = "PendingLockObjects"
+;   K15 = "SpawnFlyTimers"
+;   K16 = "CollectFlyingObjIDs"
+;   K17 = "AutoCollectFlyCount"
+;   K18 = 0
+;   K19 = "Recycler"
+;   K20 = "Clear"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["Log"]
+    1 [-]: GETTABUP   4 0 1        ; R4 := U0["string"]
+    2 [-]: GETFIELD   4 4 2        ; R4 := R4["format"]
+    3 [-]: LOADK      5 3          ; R5 := "Clear all %d"
+    4 [-]: GETFIELD   6 0 4        ; R6 := R0["CollectionObjList"]
+    5 [-]: LEN        6 6          ; R6 := #R6
+    6 [-]: CALL       4 3 0        ; R4(2 args, all results)
+    7 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+    8 [-]: GETTABUP   2 0 5        ; R2 := U0["pairs"]
+    9 [-]: GETFIELD   3 0 4        ; R3 := R0["CollectionObjList"]
+   10 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   11 [-]: TFORPREP   2 4          ; goto 16
+   12 [-]: SELF       8 0 6k       ; R9 := R0; R8 := R0["DestroyObjectInternal"]
+   13 [-]: MOVE       10 6         ; R10 := R6
+   14 [-]: LOADTRUE   11           ; R11 := true
+   15 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   16 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   17 [-]: TFORLOOP   2 6          ; if R6 ~= nil then R4 := R6; goto 12
+   18 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   19 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   20 [-]: EXTRAARG   0            ;
+   21 [-]: SETFIELD   0 4 2        ; R0["CollectionObjList"] := R2
+   22 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   23 [-]: EXTRAARG   0            ;
+   24 [-]: SETFIELD   0 7 2        ; R0["RadarObjList"] := R2
+   25 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   26 [-]: EXTRAARG   0            ;
+   27 [-]: SETFIELD   0 8 2        ; R0["DynamicBoxServerItemMap"] := R2
+   28 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   29 [-]: EXTRAARG   0            ;
+   30 [-]: SETFIELD   0 9 2        ; R0["DynamicBattleServerItemMap"] := R2
+   31 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   32 [-]: EXTRAARG   0            ;
+   33 [-]: SETFIELD   0 10 2       ; R0["DynamicTaskServerItemMap"] := R2
+   34 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   35 [-]: EXTRAARG   0            ;
+   36 [-]: SETFIELD   0 11 2       ; R0["PendingCreateObjects"] := R2
+   37 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   38 [-]: EXTRAARG   0            ;
+   39 [-]: SETFIELD   0 12 2       ; R0["PendingCreateObjectList"] := R2
+   40 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   41 [-]: EXTRAARG   0            ;
+   42 [-]: SETFIELD   0 13 2       ; R0["PendingDynamicCandidates"] := R2
+   43 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   44 [-]: EXTRAARG   0            ;
+   45 [-]: SETFIELD   0 14 2       ; R0["PendingLockObjects"] := R2
+   46 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   47 [-]: EXTRAARG   0            ;
+   48 [-]: SETFIELD   0 15 2       ; R0["SpawnFlyTimers"] := R2
+   49 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   50 [-]: EXTRAARG   0            ;
+   51 [-]: SETFIELD   0 16 2       ; R0["CollectFlyingObjIDs"] := R2
+   52 [-]: SETFIELD   0 17 18k     ; R0["AutoCollectFlyCount"] := 0
+   53 [-]: GETFIELD   2 0 19       ; R2 := R0["Recycler"]
+   54 [-]: SELF       2 2 20k      ; R3 := R2; R2 := R2["Clear"]
+   55 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   56 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_3
+; Defined at line: 63
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      5
+;   K0 = "CollectionSystem"
+;   K1 = nil
+;   K2 = "UISystem"
+;   K3 = "CollectionObjectTable"
+;   K4 = "WorldClientDataTable"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["CollectionSystem"] := nil
+    1 [-]: SETFIELD   0 2 1k       ; R0["UISystem"] := nil
+    2 [-]: SETFIELD   0 3 1k       ; R0["CollectionObjectTable"] := nil
+    3 [-]: SETFIELD   0 4 1k       ; R0["WorldClientDataTable"] := nil
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 70
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      3
+;   K0 = "CollectionSystem"
+;   K1 = nil
+;   K2 = "GetSubModuleOtherSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CollectionSystem"]
+    1 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+    4 [-]: LOADK      3 0          ; R3 := "CollectionSystem"
+    5 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    6 [-]: SETFIELD   0 0 1        ; R0["CollectionSystem"] := R1
+    7 [-]: GETFIELD   1 0 0        ; R1 := R0["CollectionSystem"]
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 77
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "UISystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["UISystem"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 83
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "EnmCollectionFromType"
+;   K1 = nil
+;   K2 = "from_type"
+;   K3 = "ECOLLECT_FROM_COLLECTION"
+;   K4 = "ECOLLECT_FROM_BATTLE"
+;   K5 = "ECOLLECT_FROM_TASK"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["EnmCollectionFromType"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        12           ; goto 15
+    3 [-]: GETFIELD   3 1 2        ; R3 := R1["from_type"]
+    4 [-]: GETFIELD   4 2 3        ; R4 := R2["ECOLLECT_FROM_COLLECTION"]
+    5 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 7
+    6 [-]: JMP        9            ; goto 16
+    7 [-]: GETFIELD   3 1 2        ; R3 := R1["from_type"]
+    8 [-]: GETFIELD   4 2 4        ; R4 := R2["ECOLLECT_FROM_BATTLE"]
+    9 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 11
+   10 [-]: JMP        5            ; goto 16
+   11 [-]: GETFIELD   3 1 2        ; R3 := R1["from_type"]
+   12 [-]: GETFIELD   4 2 5        ; R4 := R2["ECOLLECT_FROM_TASK"]
+   13 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 15
+   14 [-]: JMP        1            ; goto 16
+   15 [-]: LFALSESKIP 3            ; R3 := false; goto 17
+   16 [-]: LOADTRUE   3            ; R3 := true
+   17 [-]: RETURN1    3            ; return R3
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 91
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "DynamicBoxServerItemMap"
+;   K1 = nil
+;   K2 = "DynamicBattleServerItemMap"
+;   K3 = "DynamicTaskServerItemMap"
+;   K4 = "CollectionObjList"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["DynamicBoxServerItemMap"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 4
+    3 [-]: JMP        13           ; goto 17
+    4 [-]: GETFIELD   2 0 2        ; R2 := R0["DynamicBattleServerItemMap"]
+    5 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    6 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 8
+    7 [-]: JMP        9            ; goto 17
+    8 [-]: GETFIELD   2 0 3        ; R2 := R0["DynamicTaskServerItemMap"]
+    9 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   10 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 12
+   11 [-]: JMP        5            ; goto 17
+   12 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjList"]
+   13 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   14 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: LFALSESKIP 2            ; R2 := false; goto 18
+   17 [-]: LOADTRUE   2            ; R2 := true
+   18 [-]: RETURN1    2            ; return R2
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 98
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      15
+;   K0 = "IsDynamicItem"
+;   K1 = "IsDestroyedStatus"
+;   K2 = "status"
+;   K3 = "_SP"
+;   K4 = "CopyTable"
+;   K5 = "EnmCollectionFromType"
+;   K6 = "from_type"
+;   K7 = "ECOLLECT_FROM_COLLECTION"
+;   K8 = "DynamicBoxServerItemMap"
+;   K9 = "uniq_id"
+;   K10 = "ECOLLECT_FROM_BATTLE"
+;   K11 = "DynamicBattleServerItemMap"
+;   K12 = "ECOLLECT_FROM_TASK"
+;   K13 = "DynamicTaskServerItemMap"
+;   K14 = "PendingDynamicCandidates"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsDynamicItem"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 0          ; if not R2 == false then goto 5
+    4 [-]: JMP        5            ; goto 10
+    5 [-]: GETTABUP   2 0 1        ; R2 := U0["IsDestroyedStatus"]
+    6 [-]: GETFIELD   3 1 2        ; R3 := R1["status"]
+    7 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    8 [-]: TEST       2 0          ; if not R2 == false then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN0                 ; return
+   11 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   12 [-]: EXTRAARG   0            ;
+   13 [-]: GETTABUP   3 1 3        ; R3 := U1["_SP"]
+   14 [-]: GETFIELD   3 3 4        ; R3 := R3["CopyTable"]
+   15 [-]: MOVE       4 1          ; R4 := R1
+   16 [-]: MOVE       5 2          ; R5 := R2
+   17 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   18 [-]: GETTABUP   3 2 5        ; R3 := U2["EnmCollectionFromType"]
+   19 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   20 [-]: GETFIELD   5 3 7        ; R5 := R3["ECOLLECT_FROM_COLLECTION"]
+   21 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 23
+   22 [-]: JMP        4            ; goto 27
+   23 [-]: GETFIELD   4 0 8        ; R4 := R0["DynamicBoxServerItemMap"]
+   24 [-]: GETFIELD   5 2 9        ; R5 := R2["uniq_id"]
+   25 [-]: SETTABLE   4 5 2        ; R4[R5] := R2
+   26 [-]: JMP        15           ; goto 42
+   27 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   28 [-]: GETFIELD   5 3 10       ; R5 := R3["ECOLLECT_FROM_BATTLE"]
+   29 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 31
+   30 [-]: JMP        4            ; goto 35
+   31 [-]: GETFIELD   4 0 11       ; R4 := R0["DynamicBattleServerItemMap"]
+   32 [-]: GETFIELD   5 2 9        ; R5 := R2["uniq_id"]
+   33 [-]: SETTABLE   4 5 2        ; R4[R5] := R2
+   34 [-]: JMP        7            ; goto 42
+   35 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   36 [-]: GETFIELD   5 3 12       ; R5 := R3["ECOLLECT_FROM_TASK"]
+   37 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 39
+   38 [-]: JMP        3            ; goto 42
+   39 [-]: GETFIELD   4 0 13       ; R4 := R0["DynamicTaskServerItemMap"]
+   40 [-]: GETFIELD   5 2 9        ; R5 := R2["uniq_id"]
+   41 [-]: SETTABLE   4 5 2        ; R4[R5] := R2
+   42 [-]: GETFIELD   4 0 14       ; R4 := R0["PendingDynamicCandidates"]
+   43 [-]: GETFIELD   5 2 9        ; R5 := R2["uniq_id"]
+   44 [-]: SETTABLE   4 5 2        ; R4[R5] := R2
+   45 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 115
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      13
+;   K0 = "IsDynamicItem"
+;   K1 = "EnmCollectionFromType"
+;   K2 = "DynamicBoxServerItemMap"
+;   K3 = nil
+;   K4 = "DynamicBattleServerItemMap"
+;   K5 = "DynamicTaskServerItemMap"
+;   K6 = "from_type"
+;   K7 = "ECOLLECT_FROM_COLLECTION"
+;   K8 = "ECOLLECT_FROM_BATTLE"
+;   K9 = "ECOLLECT_FROM_TASK"
+;   K10 = "CollectionObjList"
+;   K11 = "PendingCreateObjects"
+;   K12 = "PendingDynamicCandidates"
+
+    0 [-]: SELF       3 0 0k       ; R4 := R0; R3 := R0["IsDynamicItem"]
+    1 [-]: MOVE       5 2          ; R5 := R2
+    2 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    3 [-]: TEST       3 1          ; if not R3 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETTABUP   3 0 1        ; R3 := U0["EnmCollectionFromType"]
+    7 [-]: GETFIELD   4 0 2        ; R4 := R0["DynamicBoxServerItemMap"]
+    8 [-]: SETTABLE   4 1 3k       ; R4[R1] := nil
+    9 [-]: GETFIELD   4 0 4        ; R4 := R0["DynamicBattleServerItemMap"]
+   10 [-]: SETTABLE   4 1 3k       ; R4[R1] := nil
+   11 [-]: GETFIELD   4 0 5        ; R4 := R0["DynamicTaskServerItemMap"]
+   12 [-]: SETTABLE   4 1 3k       ; R4[R1] := nil
+   13 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   14 [-]: GETFIELD   5 3 7        ; R5 := R3["ECOLLECT_FROM_COLLECTION"]
+   15 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 17
+   16 [-]: JMP        3            ; goto 20
+   17 [-]: GETFIELD   4 0 2        ; R4 := R0["DynamicBoxServerItemMap"]
+   18 [-]: SETTABLE   4 1 2        ; R4[R1] := R2
+   19 [-]: JMP        13           ; goto 33
+   20 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   21 [-]: GETFIELD   5 3 8        ; R5 := R3["ECOLLECT_FROM_BATTLE"]
+   22 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 24
+   23 [-]: JMP        3            ; goto 27
+   24 [-]: GETFIELD   4 0 4        ; R4 := R0["DynamicBattleServerItemMap"]
+   25 [-]: SETTABLE   4 1 2        ; R4[R1] := R2
+   26 [-]: JMP        6            ; goto 33
+   27 [-]: GETFIELD   4 2 6        ; R4 := R2["from_type"]
+   28 [-]: GETFIELD   5 3 9        ; R5 := R3["ECOLLECT_FROM_TASK"]
+   29 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 31
+   30 [-]: JMP        2            ; goto 33
+   31 [-]: GETFIELD   4 0 5        ; R4 := R0["DynamicTaskServerItemMap"]
+   32 [-]: SETTABLE   4 1 2        ; R4[R1] := R2
+   33 [-]: GETFIELD   4 0 10       ; R4 := R0["CollectionObjList"]
+   34 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+   35 [-]: EQK        4 3 0        ; if (R4 == nil) ~= false then goto 37
+   36 [-]: JMP        7            ; goto 44
+   37 [-]: GETFIELD   4 0 11       ; R4 := R0["PendingCreateObjects"]
+   38 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+   39 [-]: EQK        4 3 0        ; if (R4 == nil) ~= false then goto 41
+   40 [-]: JMP        3            ; goto 44
+   41 [-]: GETFIELD   4 0 12       ; R4 := R0["PendingDynamicCandidates"]
+   42 [-]: SETTABLE   4 1 2        ; R4[R1] := R2
+   43 [-]: JMP        2            ; goto 46
+   44 [-]: GETFIELD   4 0 12       ; R4 := R0["PendingDynamicCandidates"]
+   45 [-]: SETTABLE   4 1 3k       ; R4[R1] := nil
+   46 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 137
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "DynamicBoxServerItemMap"
+;   K1 = nil
+;   K2 = "DynamicBattleServerItemMap"
+;   K3 = "DynamicTaskServerItemMap"
+;   K4 = "PendingDynamicCandidates"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["DynamicBoxServerItemMap"]
+    1 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    2 [-]: GETFIELD   2 0 2        ; R2 := R0["DynamicBattleServerItemMap"]
+    3 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    4 [-]: GETFIELD   2 0 3        ; R2 := R0["DynamicTaskServerItemMap"]
+    5 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    6 [-]: GETFIELD   2 0 4        ; R2 := R0["PendingDynamicCandidates"]
+    7 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 144
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      12
+;   K0 = "IsDynamicItem"
+;   K1 = "uniq_id"
+;   K2 = "IsDestroyedStatus"
+;   K3 = "status"
+;   K4 = "DestroyObjectInternal"
+;   K5 = "IsOwnedUUID"
+;   K6 = "UpdateCollectionObjectInfo"
+;   K7 = "GetCollectionSystem"
+;   K8 = nil
+;   K9 = "FilterWantedPoster"
+;   K10 = false
+;   K11 = "AddServerItem"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsDynamicItem"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 1          ; if not R2 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 1 1        ; R2 := R1["uniq_id"]
+    7 [-]: GETTABUP   3 0 2        ; R3 := U0["IsDestroyedStatus"]
+    8 [-]: GETFIELD   4 1 3        ; R4 := R1["status"]
+    9 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   10 [-]: TEST       3 0          ; if not R3 == false then goto 12
+   11 [-]: JMP        5            ; goto 17
+   12 [-]: SELF       3 0 4k       ; R4 := R0; R3 := R0["DestroyObjectInternal"]
+   13 [-]: MOVE       5 2          ; R5 := R2
+   14 [-]: LOADTRUE   6            ; R6 := true
+   15 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   16 [-]: JMP        22           ; goto 39
+   17 [-]: SELF       3 0 5k       ; R4 := R0; R3 := R0["IsOwnedUUID"]
+   18 [-]: MOVE       5 2          ; R5 := R2
+   19 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   20 [-]: TEST       3 0          ; if not R3 == false then goto 22
+   21 [-]: JMP        5            ; goto 27
+   22 [-]: SELF       3 0 6k       ; R4 := R0; R3 := R0["UpdateCollectionObjectInfo"]
+   23 [-]: MOVE       5 2          ; R5 := R2
+   24 [-]: MOVE       6 1          ; R6 := R1
+   25 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   26 [-]: JMP        12           ; goto 39
+   27 [-]: SELF       3 0 7k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+   28 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   29 [-]: EQK        3 8 1        ; if (R3 == nil) ~= true then goto 31
+   30 [-]: JMP        5            ; goto 36
+   31 [-]: SELF       4 3 9k       ; R5 := R3; R4 := R3["FilterWantedPoster"]
+   32 [-]: MOVE       6 1          ; R6 := R1
+   33 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   34 [-]: EQK        4 10 0       ; if (R4 == false) ~= false then goto 36
+   35 [-]: JMP        3            ; goto 39
+   36 [-]: SELF       4 0 11k      ; R5 := R0; R4 := R0["AddServerItem"]
+   37 [-]: MOVE       6 1          ; R6 := R1
+   38 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   39 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 166
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "CollectionObjList"
+;   K1 = nil
+;   K2 = "PendingCreateObjects"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionObjList"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 4
+    3 [-]: JMP        5            ; goto 9
+    4 [-]: GETFIELD   2 0 2        ; R2 := R0["PendingCreateObjects"]
+    5 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    6 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LFALSESKIP 2            ; R2 := false; goto 10
+    9 [-]: LOADTRUE   2            ; R2 := true
+   10 [-]: RETURN1    2            ; return R2
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 170
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      5
+;   K0 = nil
+;   K1 = "IsCreatedOrPending"
+;   K2 = "uniq_id"
+;   K3 = false
+;   K4 = "PendingCreateObjects"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["IsCreatedOrPending"]
+    3 [-]: GETFIELD   4 1 2        ; R4 := R1["uniq_id"]
+    4 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    5 [-]: EQK        2 3 0        ; if (R2 == false) ~= false then goto 7
+    6 [-]: JMP        3            ; goto 10
+    7 [-]: GETFIELD   2 0 4        ; R2 := R0["PendingCreateObjects"]
+    8 [-]: GETFIELD   3 1 2        ; R3 := R1["uniq_id"]
+    9 [-]: SETTABLE   2 3 1        ; R2[R3] := R1
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 176
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      28
+;   K0 = "_SP"
+;   K1 = "SPUtil"
+;   K2 = "BeginProfile"
+;   K3 = "DynamicCollectionSystem_CreateCollectionObject"
+;   K4 = "IsDestroyedStatus"
+;   K5 = "status"
+;   K6 = "CollectionObjectTable"
+;   K7 = "cfg_id"
+;   K8 = nil
+;   K9 = "IsCollectedStatus"
+;   K10 = "AutoDestroy"
+;   K11 = true
+;   K12 = "WorldClientDataTable"
+;   K13 = "from_id"
+;   K14 = "Recycler"
+;   K15 = "AllocateInstance"
+;   K16 = "GetInteractingObjectSystem"
+;   K17 = "Initialize"
+;   K18 = "Delegate_OnEnterOperateState"
+;   K19 = "Bind"
+;   K20 = "OnCollectObjEnterOperateState"
+;   K21 = "Delegate_OnEnterDestroyState"
+;   K22 = "OnCollectObjEnterDestroyState"
+;   K23 = "Delegate_OnStartSpawnFly"
+;   K24 = "OnCollectObjStartSpawnFly"
+;   K25 = "OnNewItemCreated"
+;   K26 = "uniq_id"
+;   K27 = "EndProfile"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["SPUtil"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["BeginProfile"]
+    3 [-]: LOADK      3 3          ; R3 := "DynamicCollectionSystem_CreateCollectionObject"
+    4 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    5 [-]: GETTABUP   2 1 4        ; R2 := U1["IsDestroyedStatus"]
+    6 [-]: GETFIELD   3 1 5        ; R3 := R1["status"]
+    7 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    8 [-]: TEST       2 0          ; if not R2 == false then goto 10
+    9 [-]: JMP        2            ; goto 12
+   10 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+   11 [-]: RETURN1    2            ; return R2
+   12 [-]: GETFIELD   2 0 6        ; R2 := R0["CollectionObjectTable"]
+   13 [-]: GETFIELD   3 1 7        ; R3 := R1["cfg_id"]
+   14 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+   15 [-]: EQK        2 8 1        ; if (R2 == nil) ~= true then goto 17
+   16 [-]: JMP        10           ; goto 27
+   17 [-]: GETTABUP   3 1 9        ; R3 := U1["IsCollectedStatus"]
+   18 [-]: GETFIELD   4 1 5        ; R4 := R1["status"]
+   19 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   20 [-]: TEST       3 0          ; if not R3 == false then goto 22
+   21 [-]: JMP        5            ; goto 27
+   22 [-]: GETFIELD   3 2 10       ; R3 := R2["AutoDestroy"]
+   23 [-]: EQK        3 11 0       ; if (R3 == true) ~= false then goto 25
+   24 [-]: JMP        2            ; goto 27
+   25 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+   26 [-]: RETURN1    3            ; return R3
+   27 [-]: GETFIELD   3 0 12       ; R3 := R0["WorldClientDataTable"]
+   28 [-]: GETFIELD   4 1 13       ; R4 := R1["from_id"]
+   29 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+   30 [-]: GETFIELD   4 0 14       ; R4 := R0["Recycler"]
+   31 [-]: SELF       4 4 15k      ; R5 := R4; R4 := R4["AllocateInstance"]
+   32 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   33 [-]: SELF       5 0 16k      ; R6 := R0; R5 := R0["GetInteractingObjectSystem"]
+   34 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   35 [-]: SELF       6 4 17k      ; R7 := R4; R6 := R4["Initialize"]
+   36 [-]: MOVE       8 1          ; R8 := R1
+   37 [-]: MOVE       9 3          ; R9 := R3
+   38 [-]: MOVE       10 5         ; R10 := R5
+   39 [-]: CALL       6 5 1        ; R6(4 args, 0 results)
+   40 [-]: GETFIELD   6 4 18       ; R6 := R4["Delegate_OnEnterOperateState"]
+   41 [-]: SELF       6 6 19k      ; R7 := R6; R6 := R6["Bind"]
+   42 [-]: MOVE       8 0          ; R8 := R0
+   43 [-]: GETFIELD   9 0 20       ; R9 := R0["OnCollectObjEnterOperateState"]
+   44 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   45 [-]: GETFIELD   6 4 21       ; R6 := R4["Delegate_OnEnterDestroyState"]
+   46 [-]: SELF       6 6 19k      ; R7 := R6; R6 := R6["Bind"]
+   47 [-]: MOVE       8 0          ; R8 := R0
+   48 [-]: GETFIELD   9 0 22       ; R9 := R0["OnCollectObjEnterDestroyState"]
+   49 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   50 [-]: GETFIELD   6 4 23       ; R6 := R4["Delegate_OnStartSpawnFly"]
+   51 [-]: SELF       6 6 19k      ; R7 := R6; R6 := R6["Bind"]
+   52 [-]: MOVE       8 0          ; R8 := R0
+   53 [-]: GETFIELD   9 0 24       ; R9 := R0["OnCollectObjStartSpawnFly"]
+   54 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   55 [-]: SELF       6 0 25k      ; R7 := R0; R6 := R0["OnNewItemCreated"]
+   56 [-]: GETFIELD   8 1 26       ; R8 := R1["uniq_id"]
+   57 [-]: MOVE       9 4          ; R9 := R4
+   58 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   59 [-]: GETTABUP   6 0 0        ; R6 := U0["_SP"]
+   60 [-]: GETFIELD   6 6 1        ; R6 := R6["SPUtil"]
+   61 [-]: GETFIELD   6 6 27       ; R6 := R6["EndProfile"]
+   62 [-]: CALL       6 1 1        ; R6(0 args, 0 results)
+   63 [-]: RETURN1    4            ; return R4
+   64 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 206
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      10
+;   K0 = nil
+;   K1 = "CollectionObjList"
+;   K2 = "RadarID"
+;   K3 = "RadarObjList"
+;   K4 = "GetCollectionSystem"
+;   K5 = "ShouldLockAllInstances"
+;   K6 = true
+;   K7 = "InWantedPoster"
+;   K8 = false
+;   K9 = "LockSingleObject"
+
+    0 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 2
+    1 [-]: JMP        18           ; goto 20
+    2 [-]: GETFIELD   3 0 1        ; R3 := R0["CollectionObjList"]
+    3 [-]: SETTABLE   3 1 2        ; R3[R1] := R2
+    4 [-]: GETFIELD   3 2 2        ; R3 := R2["RadarID"]
+    5 [-]: GTI        3 127 0      ; if (R3 > 0) ~= false then goto 7
+    6 [-]: JMP        2            ; goto 9
+    7 [-]: GETFIELD   3 0 3        ; R3 := R0["RadarObjList"]
+    8 [-]: SETTABLE   3 1 2        ; R3[R1] := R2
+    9 [-]: SELF       3 0 4k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+   10 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   11 [-]: GETFIELD   4 3 5        ; R4 := R3["ShouldLockAllInstances"]
+   12 [-]: EQK        4 6 0        ; if (R4 == true) ~= false then goto 14
+   13 [-]: JMP        6            ; goto 20
+   14 [-]: GETFIELD   4 3 7        ; R4 := R3["InWantedPoster"]
+   15 [-]: EQK        4 8 0        ; if (R4 == false) ~= false then goto 17
+   16 [-]: JMP        3            ; goto 20
+   17 [-]: SELF       4 0 9k       ; R5 := R0; R4 := R0["LockSingleObject"]
+   18 [-]: MOVE       6 2          ; R6 := R2
+   19 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   20 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 220
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      14
+;   K0 = "PendingCreateObjects"
+;   K1 = nil
+;   K2 = "CollectionObjList"
+;   K3 = "OperateExceedLimit"
+;   K4 = "Recycler"
+;   K5 = "ReleaseInstance"
+;   K6 = "RadarObjList"
+;   K7 = "PendingLockObjects"
+;   K8 = "SpawnFlyTimers"
+;   K9 = "CollectFlyingObjIDs"
+;   K10 = true
+;   K11 = false
+;   K12 = "RemoveServerItem"
+;   K13 = "ClearPendingForceDestroy"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["PendingCreateObjects"]
+    1 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    2 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: GETFIELD   3 0 0        ; R3 := R0["PendingCreateObjects"]
+    5 [-]: SETTABLE   3 1 1k       ; R3[R1] := nil
+    6 [-]: LOADFALSE  3            ; R3 := false
+    7 [-]: GETFIELD   4 0 2        ; R4 := R0["CollectionObjList"]
+    8 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+    9 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 11
+   10 [-]: JMP        13           ; goto 24
+   11 [-]: GETFIELD   4 0 2        ; R4 := R0["CollectionObjList"]
+   12 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+   13 [-]: GETFIELD   3 4 3        ; R3 := R4["OperateExceedLimit"]
+   14 [-]: GETFIELD   5 0 4        ; R5 := R0["Recycler"]
+   15 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["ReleaseInstance"]
+   16 [-]: MOVE       7 4          ; R7 := R4
+   17 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   18 [-]: GETFIELD   5 0 2        ; R5 := R0["CollectionObjList"]
+   19 [-]: SETTABLE   5 1 1k       ; R5[R1] := nil
+   20 [-]: GETFIELD   5 0 6        ; R5 := R0["RadarObjList"]
+   21 [-]: SETTABLE   5 1 1k       ; R5[R1] := nil
+   22 [-]: GETFIELD   5 0 7        ; R5 := R0["PendingLockObjects"]
+   23 [-]: SETTABLE   5 1 1k       ; R5[R1] := nil
+   24 [-]: GETFIELD   4 0 8        ; R4 := R0["SpawnFlyTimers"]
+   25 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+   26 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 28
+   27 [-]: JMP        2            ; goto 30
+   28 [-]: GETFIELD   4 0 8        ; R4 := R0["SpawnFlyTimers"]
+   29 [-]: SETTABLE   4 1 1k       ; R4[R1] := nil
+   30 [-]: GETFIELD   4 0 9        ; R4 := R0["CollectFlyingObjIDs"]
+   31 [-]: GETTABLE   4 4 1        ; R4 := R4[R1]
+   32 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 34
+   33 [-]: JMP        2            ; goto 36
+   34 [-]: GETFIELD   4 0 9        ; R4 := R0["CollectFlyingObjIDs"]
+   35 [-]: SETTABLE   4 1 1k       ; R4[R1] := nil
+   36 [-]: EQK        3 10 0       ; if (R3 == true) ~= false then goto 38
+   37 [-]: JMP        0            ; goto 38
+   38 [-]: TEST       2 0          ; if not R2 == false then goto 40
+   39 [-]: JMP        5            ; goto 45
+   40 [-]: EQK        3 11 0       ; if (R3 == false) ~= false then goto 42
+   41 [-]: JMP        3            ; goto 45
+   42 [-]: SELF       4 0 12k      ; R5 := R0; R4 := R0["RemoveServerItem"]
+   43 [-]: MOVE       6 1          ; R6 := R1
+   44 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   45 [-]: GETFIELD   4 0 4        ; R4 := R0["Recycler"]
+   46 [-]: SELF       4 4 13k      ; R5 := R4; R4 := R4["ClearPendingForceDestroy"]
+   47 [-]: MOVE       6 1          ; R6 := R1
+   48 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   49 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 254
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "Recycler"
+;   K1 = "ScheduleDestroy"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["Recycler"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["ScheduleDestroy"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 258
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "table"
+;   K1 = "insert"
+;   K2 = "PendingCreateObjectList"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["table"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["insert"]
+    2 [-]: GETFIELD   3 0 2        ; R3 := R0["PendingCreateObjectList"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 262
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      4
+;   K0 = "PendingCreateObjectList"
+;   K1 = "ipairs"
+;   K2 = nil
+;   K3 = "CreateCollectionObject"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["PendingCreateObjectList"]
+    1 [-]: LEN        1 1          ; R1 := #R1
+    2 [-]: LEI        1 127 0      ; if (R1 <= 0) ~= false then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN     1 1 0        ; return R1 (0 values)
+    5 [-]: GETTABUP   1 0 1        ; R1 := U0["ipairs"]
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["PendingCreateObjectList"]
+    7 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    8 [-]: TFORPREP   1 4          ; goto 13
+    9 [-]: EQK        6 2 1        ; if (R6 == nil) ~= true then goto 11
+   10 [-]: JMP        2            ; goto 13
+   11 [-]: SELF       7 6 3k       ; R8 := R6; R7 := R6["CreateCollectionObject"]
+   12 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+   13 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   14 [-]: TFORLOOP   1 6          ; if R5 ~= nil then R3 := R5; goto 9
+   15 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   16 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   17 [-]: EXTRAARG   0            ;
+   18 [-]: SETFIELD   0 0 1        ; R0["PendingCreateObjectList"] := R1
+   19 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_20
+; Defined at line: 276
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      8
+;   K0 = "CachedInteractingObjectSystem"
+;   K1 = nil
+;   K2 = "ParentSubModule"
+;   K3 = "MainModule"
+;   K4 = "GetSubModule"
+;   K5 = "InteractingObjectSubModule"
+;   K6 = "GetSubModuleSystem"
+;   K7 = "ObjectLoaderSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CachedInteractingObjectSystem"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        2            ; goto 5
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["CachedInteractingObjectSystem"]
+    4 [-]: RETURN1    1            ; return R1
+    5 [-]: GETFIELD   1 0 2        ; R1 := R0["ParentSubModule"]
+    6 [-]: GETFIELD   1 1 3        ; R1 := R1["MainModule"]
+    7 [-]: SELF       1 1 4k       ; R2 := R1; R1 := R1["GetSubModule"]
+    8 [-]: LOADK      3 5          ; R3 := "InteractingObjectSubModule"
+    9 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   10 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 12
+   11 [-]: JMP        4            ; goto 16
+   12 [-]: SELF       2 1 6k       ; R3 := R1; R2 := R1["GetSubModuleSystem"]
+   13 [-]: LOADK      4 7          ; R4 := "ObjectLoaderSystem"
+   14 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   15 [-]: SETFIELD   0 0 2        ; R0["CachedInteractingObjectSystem"] := R2
+   16 [-]: GETFIELD   2 0 0        ; R2 := R0["CachedInteractingObjectSystem"]
+   17 [-]: RETURN1    2            ; return R2
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_21
+; Defined at line: 293
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  18
+; #Constants:      49
+;   K0 = "ParentSubModule"
+;   K1 = "IsGlobalSystemPauseActive"
+;   K2 = "UE"
+;   K3 = "ESPGameSystemPauseType"
+;   K4 = "UIOpen"
+;   K5 = "CreateCollectionObjectInternal"
+;   K6 = "EnmCollectionFromType"
+;   K7 = "pairs"
+;   K8 = "PendingDynamicCandidates"
+;   K9 = "IsCreatedOrPending"
+;   K10 = false
+;   K11 = "from_type"
+;   K12 = "ECOLLECT_FROM_BATTLE"
+;   K13 = "CanCreateBattleCO"
+;   K14 = "TryCreateObject"
+;   K15 = "SpawnFlyTimers"
+;   K16 = "FlyTime"
+;   K17 = 5
+;   K18 = "LogWarn"
+;   K19 = "string"
+;   K20 = "format"
+;   K21 = "Battle Collect object %d has not been auto collected within %f seconds!"
+;   K22 = nil
+;   K23 = "CollectionObjList"
+;   K24 = "TryAutoCollect"
+;   K25 = "GetDistanceToPlayer"
+;   K26 = "AutoOperateFlyRange"
+;   K27 = "AutoCollectFlyCount"
+;   K28 = "AutoOperateFlyNum"
+;   K29 = "SetEnableCollectFly"
+;   K30 = "CollectFlyingObjIDs"
+;   K31 = true
+;   K32 = "next"
+;   K33 = "_SP"
+;   K34 = "ModuleManager"
+;   K35 = "GetSubModule"
+;   K36 = "RoleManager"
+;   K37 = "GetCurrentCharacterLocation"
+;   K38 = "BaseType"
+;   K39 = "FVector"
+;   K40 = "new"
+;   K41 = "UpdateCollectFlyLocation"
+;   K42 = "Update Flying objects RoleManagerModule is nil"
+;   K43 = 0
+;   K44 = "Recycler"
+;   K45 = "Tick"
+;   K46 = "PendingCreateObjects"
+;   K47 = "CreateCollectionObject"
+;   K48 = "SpawnQueueSize"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["ParentSubModule"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["IsGlobalSystemPauseActive"]
+    2 [-]: GETTABUP   4 0 2        ; R4 := U0["UE"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["ESPGameSystemPauseType"]
+    4 [-]: GETFIELD   4 4 4        ; R4 := R4["UIOpen"]
+    5 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    6 [-]: TEST       2 0          ; if not R2 == false then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: RETURN     2 1 0        ; return R2 (0 values)
+    9 [-]: SELF       2 0 5k       ; R3 := R0; R2 := R0["CreateCollectionObjectInternal"]
+   10 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   11 [-]: GETTABUP   2 1 6        ; R2 := U1["EnmCollectionFromType"]
+   12 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   13 [-]: EXTRAARG   0            ;
+   14 [-]: GETTABUP   4 0 7        ; R4 := U0["pairs"]
+   15 [-]: GETFIELD   5 0 8        ; R5 := R0["PendingDynamicCandidates"]
+   16 [-]: CALL       4 2 5        ; R4(1 args, 4 results)
+   17 [-]: TFORPREP   4 23         ; goto 41
+   18 [-]: SELF       10 0 9k      ; R11 := R0; R10 := R0["IsCreatedOrPending"]
+   19 [-]: MOVE       12 8         ; R12 := R8
+   20 [-]: CALL       10 3 2       ; R10(2 args, 1 results)
+   21 [-]: EQK        10 10 0      ; if (R10 == false) ~= false then goto 23
+   22 [-]: JMP        18           ; goto 41
+   23 [-]: GETFIELD   10 9 11      ; R10 := R9["from_type"]
+   24 [-]: GETFIELD   11 2 12      ; R11 := R2["ECOLLECT_FROM_BATTLE"]
+   25 [-]: EQ         10 11 0      ; if (R10 == R11) ~= false then goto 27
+   26 [-]: JMP        11           ; goto 38
+   27 [-]: SELF       10 0 13k     ; R11 := R0; R10 := R0["CanCreateBattleCO"]
+   28 [-]: MOVE       12 9         ; R12 := R9
+   29 [-]: CALL       10 3 2       ; R10(2 args, 1 results)
+   30 [-]: TEST       10 0         ; if not R10 == false then goto 32
+   31 [-]: JMP        4            ; goto 36
+   32 [-]: SELF       10 0 14k     ; R11 := R0; R10 := R0["TryCreateObject"]
+   33 [-]: MOVE       12 9         ; R12 := R9
+   34 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   35 [-]: JMP        5            ; goto 41
+   36 [-]: SETTABLE   3 8 9        ; R3[R8] := R9
+   37 [-]: JMP        3            ; goto 41
+   38 [-]: SELF       10 0 14k     ; R11 := R0; R10 := R0["TryCreateObject"]
+   39 [-]: MOVE       12 9         ; R12 := R9
+   40 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   41 [-]: TFORCALL   4 2          ; R8 to R9 := R4(R5, R6)
+   42 [-]: TFORLOOP   4 25         ; if R8 ~= nil then R6 := R8; goto 18
+   43 [-]: CLOSE      4            ; close upvalues and to-be-closed variables >= R4
+   44 [-]: SETFIELD   0 8 3        ; R0["PendingDynamicCandidates"] := R3
+   45 [-]: GETTABUP   4 0 7        ; R4 := U0["pairs"]
+   46 [-]: GETFIELD   5 0 15       ; R5 := R0["SpawnFlyTimers"]
+   47 [-]: CALL       4 2 5        ; R4(1 args, 4 results)
+   48 [-]: TFORPREP   4 58         ; goto 107
+   49 [-]: GETFIELD   10 0 15      ; R10 := R0["SpawnFlyTimers"]
+   50 [-]: SUB        11 9 1       ; R11 := R9 - R1
+   51 [-]: MMBIN      9 1 7        ; metamethod 7 of R9, R1
+   52 [-]: SETTABLE   10 8 11      ; R10[R8] := R11
+   53 [-]: GETFIELD   10 0 15      ; R10 := R0["SpawnFlyTimers"]
+   54 [-]: GETTABLE   10 10 8      ; R10 := R10[R8]
+   55 [-]: GETTABUP   11 1 16      ; R11 := U1["FlyTime"]
+   56 [-]: UNM        11 11        ; R11 := -R11
+   57 [-]: MULK       11 11 17     ; R11 := R11 * 5
+   58 [-]: MMBINK     11 17 8      ; metamethod 8 of R11, 5
+   59 [-]: LT         10 11 0      ; if (R10 < R11) ~= false then goto 61
+   60 [-]: JMP        13           ; goto 74
+   61 [-]: SELF       10 0 18k     ; R11 := R0; R10 := R0["LogWarn"]
+   62 [-]: GETTABUP   12 0 19      ; R12 := U0["string"]
+   63 [-]: GETFIELD   12 12 20     ; R12 := R12["format"]
+   64 [-]: LOADK      13 21        ; R13 := "Battle Collect object %d has not been auto collected within %f seconds!"
+   65 [-]: MOVE       14 8         ; R14 := R8
+   66 [-]: GETFIELD   15 0 15      ; R15 := R0["SpawnFlyTimers"]
+   67 [-]: GETTABLE   15 15 8      ; R15 := R15[R8]
+   68 [-]: UNM        15 15        ; R15 := -R15
+   69 [-]: CALL       12 4 0       ; R12(3 args, all results)
+   70 [-]: CALL       10 0 1       ; R10(... args, 0 results)
+   71 [-]: GETFIELD   10 0 15      ; R10 := R0["SpawnFlyTimers"]
+   72 [-]: SETTABLE   10 8 22k     ; R10[R8] := nil
+   73 [-]: JMP        33           ; goto 107
+   74 [-]: GETFIELD   10 0 15      ; R10 := R0["SpawnFlyTimers"]
+   75 [-]: GETTABLE   10 10 8      ; R10 := R10[R8]
+   76 [-]: LEI        10 127 0     ; if (R10 <= 0) ~= false then goto 78
+   77 [-]: JMP        29           ; goto 107
+   78 [-]: GETFIELD   10 0 23      ; R10 := R0["CollectionObjList"]
+   79 [-]: GETTABLE   10 10 8      ; R10 := R10[R8]
+   80 [-]: EQK        10 22 1      ; if (R10 == nil) ~= true then goto 82
+   81 [-]: JMP        25           ; goto 107
+   82 [-]: GETFIELD   10 0 23      ; R10 := R0["CollectionObjList"]
+   83 [-]: GETTABLE   10 10 8      ; R10 := R10[R8]
+   84 [-]: SELF       10 10 24k    ; R11 := R10; R10 := R10["TryAutoCollect"]
+   85 [-]: CALL       10 2 1       ; R10(1 args, 0 results)
+   86 [-]: GETFIELD   10 0 23      ; R10 := R0["CollectionObjList"]
+   87 [-]: GETTABLE   10 10 8      ; R10 := R10[R8]
+   88 [-]: SELF       10 10 25k    ; R11 := R10; R10 := R10["GetDistanceToPlayer"]
+   89 [-]: CALL       10 2 2       ; R10(1 args, 1 results)
+   90 [-]: GETTABUP   11 1 26      ; R11 := U1["AutoOperateFlyRange"]
+   91 [-]: LE         10 11 0      ; if (R10 <= R11) ~= false then goto 93
+   92 [-]: JMP        14           ; goto 107
+   93 [-]: GETFIELD   11 0 27      ; R11 := R0["AutoCollectFlyCount"]
+   94 [-]: GETTABUP   12 1 28      ; R12 := U1["AutoOperateFlyNum"]
+   95 [-]: LT         11 12 0      ; if (R11 < R12) ~= false then goto 97
+   96 [-]: JMP        10           ; goto 107
+   97 [-]: GETFIELD   11 0 27      ; R11 := R0["AutoCollectFlyCount"]
+   98 [-]: ADDI       11 11 1      ; R11 := R11 + 1
+   99 [-]: MMBINI     11 1 6       ; metamethod 6 of R11, 1
+  100 [-]: SETFIELD   0 27 11      ; R0["AutoCollectFlyCount"] := R11
+  101 [-]: GETFIELD   11 0 23      ; R11 := R0["CollectionObjList"]
+  102 [-]: GETTABLE   11 11 8      ; R11 := R11[R8]
+  103 [-]: SELF       11 11 29k    ; R12 := R11; R11 := R11["SetEnableCollectFly"]
+  104 [-]: CALL       11 2 1       ; R11(1 args, 0 results)
+  105 [-]: GETFIELD   11 0 30      ; R11 := R0["CollectFlyingObjIDs"]
+  106 [-]: SETTABLE   11 8 31k     ; R11[R8] := true
+  107 [-]: TFORCALL   4 2          ; R8 to R9 := R4(R5, R6)
+  108 [-]: TFORLOOP   4 60         ; if R8 ~= nil then R6 := R8; goto 49
+  109 [-]: CLOSE      4            ; close upvalues and to-be-closed variables >= R4
+  110 [-]: GETTABUP   4 0 32       ; R4 := U0["next"]
+  111 [-]: GETFIELD   5 0 30       ; R5 := R0["CollectFlyingObjIDs"]
+  112 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+  113 [-]: EQK        4 22 1       ; if (R4 == nil) ~= true then goto 115
+  114 [-]: JMP        38           ; goto 153
+  115 [-]: GETTABUP   4 0 33       ; R4 := U0["_SP"]
+  116 [-]: GETFIELD   4 4 34       ; R4 := R4["ModuleManager"]
+  117 [-]: SELF       4 4 35k      ; R5 := R4; R4 := R4["GetSubModule"]
+  118 [-]: LOADK      6 36         ; R6 := "RoleManager"
+  119 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+  120 [-]: EQK        4 22 1       ; if (R4 == nil) ~= true then goto 122
+  121 [-]: JMP        27           ; goto 149
+  122 [-]: SELF       5 4 37k      ; R6 := R4; R5 := R4["GetCurrentCharacterLocation"]
+  123 [-]: CALL       5 2 4        ; R5(1 args, 3 results)
+  124 [-]: GETTABUP   8 0 33       ; R8 := U0["_SP"]
+  125 [-]: GETFIELD   8 8 38       ; R8 := R8["BaseType"]
+  126 [-]: GETFIELD   8 8 39       ; R8 := R8["FVector"]
+  127 [-]: SELF       8 8 40k      ; R9 := R8; R8 := R8["new"]
+  128 [-]: MOVE       10 5         ; R10 := R5
+  129 [-]: MOVE       11 6         ; R11 := R6
+  130 [-]: MOVE       12 7         ; R12 := R7
+  131 [-]: CALL       8 5 2        ; R8(4 args, 1 results)
+  132 [-]: GETTABUP   9 0 7        ; R9 := U0["pairs"]
+  133 [-]: GETFIELD   10 0 30      ; R10 := R0["CollectFlyingObjIDs"]
+  134 [-]: CALL       9 2 5        ; R9(1 args, 4 results)
+  135 [-]: TFORPREP   9 9          ; goto 145
+  136 [-]: GETFIELD   15 0 23      ; R15 := R0["CollectionObjList"]
+  137 [-]: GETTABLE   15 15 13     ; R15 := R15[R13]
+  138 [-]: EQK        15 22 1      ; if (R15 == nil) ~= true then goto 140
+  139 [-]: JMP        5            ; goto 145
+  140 [-]: GETFIELD   15 0 23      ; R15 := R0["CollectionObjList"]
+  141 [-]: GETTABLE   15 15 13     ; R15 := R15[R13]
+  142 [-]: SELF       15 15 41k    ; R16 := R15; R15 := R15["UpdateCollectFlyLocation"]
+  143 [-]: MOVE       17 8         ; R17 := R8
+  144 [-]: CALL       15 3 1       ; R15(2 args, 0 results)
+  145 [-]: TFORCALL   9 2          ; R13 to R14 := R9(R10, R11)
+  146 [-]: TFORLOOP   9 11         ; if R13 ~= nil then R11 := R13; goto 136
+  147 [-]: CLOSE      9            ; close upvalues and to-be-closed variables >= R9
+  148 [-]: JMP        5            ; goto 154
+  149 [-]: SELF       5 0 18k      ; R6 := R0; R5 := R0["LogWarn"]
+  150 [-]: LOADK      7 42         ; R7 := "Update Flying objects RoleManagerModule is nil"
+  151 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+  152 [-]: JMP        1            ; goto 154
+  153 [-]: SETFIELD   0 27 43k     ; R0["AutoCollectFlyCount"] := 0
+  154 [-]: GETFIELD   4 0 44       ; R4 := R0["Recycler"]
+  155 [-]: SELF       4 4 45k      ; R5 := R4; R4 := R4["Tick"]
+  156 [-]: MOVE       6 1          ; R6 := R1
+  157 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  158 [-]: LOADI      4 0          ; R4 := 0
+  159 [-]: GETTABUP   5 0 7        ; R5 := U0["pairs"]
+  160 [-]: GETFIELD   6 0 46       ; R6 := R0["PendingCreateObjects"]
+  161 [-]: CALL       5 2 5        ; R5(1 args, 4 results)
+  162 [-]: TFORPREP   5 12         ; goto 175
+  163 [-]: SELF       11 0 47k     ; R12 := R0; R11 := R0["CreateCollectionObject"]
+  164 [-]: MOVE       13 10        ; R13 := R10
+  165 [-]: CALL       11 3 2       ; R11(2 args, 1 results)
+  166 [-]: GETFIELD   12 0 46      ; R12 := R0["PendingCreateObjects"]
+  167 [-]: SETTABLE   12 9 22k     ; R12[R9] := nil
+  168 [-]: EQK        11 22 1      ; if (R11 == nil) ~= true then goto 170
+  169 [-]: JMP        5            ; goto 175
+  170 [-]: ADDI       4 4 1        ; R4 := R4 + 1
+  171 [-]: MMBINI     4 1 6        ; metamethod 6 of R4, 1
+  172 [-]: GETTABUP   12 1 48      ; R12 := U1["SpawnQueueSize"]
+  173 [-]: LE         12 4 1       ; if (R12 <= R4) ~= true then goto 175
+  174 [-]: JMP        2            ; goto 177
+  175 [-]: TFORCALL   5 2          ; R9 to R10 := R5(R6, R7)
+  176 [-]: TFORLOOP   5 14         ; if R9 ~= nil then R7 := R9; goto 163
+  177 [-]: CLOSE      5            ; close upvalues and to-be-closed variables >= R5
+  178 [-]: GTI        4 127 0      ; if (R4 > 0) ~= false then goto 180
+  179 [-]: JMP        0            ; goto 180
+  180 [-]: RETURN     5 1 0        ; return R5 (0 values)
+
+; Function:        0_22
+; Defined at line: 388
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      12
+;   K0 = "CollectionObjectTable"
+;   K1 = nil
+;   K2 = "cfg_id"
+;   K3 = "CollectionType"
+;   K4 = "EnmCollectionType"
+;   K5 = "CHEST"
+;   K6 = "_SP"
+;   K7 = "WorldStateSystem"
+;   K8 = "GetCurrentWorldState"
+;   K9 = "UE"
+;   K10 = "EWorldState"
+;   K11 = "EWS_Normal"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionObjectTable"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        2            ; goto 5
+    3 [-]: LOADTRUE   2            ; R2 := true
+    4 [-]: RETURN1    2            ; return R2
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionObjectTable"]
+    6 [-]: GETFIELD   3 1 2        ; R3 := R1["cfg_id"]
+    7 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    8 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 10
+    9 [-]: JMP        2            ; goto 12
+   10 [-]: LOADTRUE   3            ; R3 := true
+   11 [-]: RETURN1    3            ; return R3
+   12 [-]: GETFIELD   3 2 3        ; R3 := R2["CollectionType"]
+   13 [-]: GETTABUP   4 0 4        ; R4 := U0["EnmCollectionType"]
+   14 [-]: GETFIELD   4 4 5        ; R4 := R4["CHEST"]
+   15 [-]: EQ         3 4 0        ; if (R3 == R4) ~= false then goto 17
+   16 [-]: JMP        11           ; goto 28
+   17 [-]: GETTABUP   3 1 6        ; R3 := U1["_SP"]
+   18 [-]: GETFIELD   3 3 7        ; R3 := R3["WorldStateSystem"]
+   19 [-]: SELF       3 3 8k       ; R4 := R3; R3 := R3["GetCurrentWorldState"]
+   20 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   21 [-]: GETTABUP   4 1 9        ; R4 := U1["UE"]
+   22 [-]: GETFIELD   4 4 10       ; R4 := R4["EWorldState"]
+   23 [-]: GETFIELD   4 4 11       ; R4 := R4["EWS_Normal"]
+   24 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 26
+   25 [-]: JMP        2            ; goto 28
+   26 [-]: LOADFALSE  3            ; R3 := false
+   27 [-]: RETURN1    3            ; return R3
+   28 [-]: LOADTRUE   3            ; R3 := true
+   29 [-]: RETURN1    3            ; return R3
+   30 [-]: RETURN0                 ; return
+
+; Function:        0_23
+; Defined at line: 406
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      5
+;   K0 = "pairs"
+;   K1 = "DynamicBattleServerItemMap"
+;   K2 = "IsCreatedOrPending"
+;   K3 = false
+;   K4 = "PendingDynamicCandidates"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["DynamicBattleServerItemMap"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 7          ; goto 11
+    4 [-]: SELF       7 0 2k       ; R8 := R0; R7 := R0["IsCreatedOrPending"]
+    5 [-]: MOVE       9 5          ; R9 := R5
+    6 [-]: CALL       7 3 2        ; R7(2 args, 1 results)
+    7 [-]: EQK        7 3 0        ; if (R7 == false) ~= false then goto 9
+    8 [-]: JMP        2            ; goto 11
+    9 [-]: GETFIELD   7 0 4        ; R7 := R0["PendingDynamicCandidates"]
+   10 [-]: SETTABLE   7 5 6        ; R7[R5] := R6
+   11 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   12 [-]: TFORLOOP   1 9          ; if R5 ~= nil then R3 := R5; goto 4
+   13 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   14 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_24
+; Defined at line: 418
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "SpawnFlyTimers"
+;   K1 = nil
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SpawnFlyTimers"]
+    1 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_25
+; Defined at line: 422
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      13
+;   K0 = "Log"
+;   K1 = "string"
+;   K2 = "format"
+;   K3 = "OnCollectObjEnterDestroyState Obj:%d"
+;   K4 = "CollectionObjList"
+;   K5 = nil
+;   K6 = "AutoDestroy"
+;   K7 = true
+;   K8 = "Delegate_OnEnterDestroyState"
+;   K9 = "UnBind"
+;   K10 = "ScheduleDestroy"
+;   K11 = "LogWarn"
+;   K12 = "OnCollectObjEnterDestroyState Obj:%d is nil"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["Log"]
+    1 [-]: GETTABUP   4 0 1        ; R4 := U0["string"]
+    2 [-]: GETFIELD   4 4 2        ; R4 := R4["format"]
+    3 [-]: LOADK      5 3          ; R5 := "OnCollectObjEnterDestroyState Obj:%d"
+    4 [-]: MOVE       6 1          ; R6 := R1
+    5 [-]: CALL       4 3 0        ; R4(2 args, all results)
+    6 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+    7 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjList"]
+    8 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    9 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 11
+   10 [-]: JMP        11           ; goto 22
+   11 [-]: GETFIELD   3 2 6        ; R3 := R2["AutoDestroy"]
+   12 [-]: EQK        3 7 0        ; if (R3 == true) ~= false then goto 14
+   13 [-]: JMP        15           ; goto 29
+   14 [-]: GETFIELD   3 2 8        ; R3 := R2["Delegate_OnEnterDestroyState"]
+   15 [-]: SELF       3 3 9k       ; R4 := R3; R3 := R3["UnBind"]
+   16 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   17 [-]: SELF       3 0 10k      ; R4 := R0; R3 := R0["ScheduleDestroy"]
+   18 [-]: MOVE       5 1          ; R5 := R1
+   19 [-]: LOADTRUE   6            ; R6 := true
+   20 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   21 [-]: JMP        7            ; goto 29
+   22 [-]: SELF       3 0 11k      ; R4 := R0; R3 := R0["LogWarn"]
+   23 [-]: GETTABUP   5 0 1        ; R5 := U0["string"]
+   24 [-]: GETFIELD   5 5 2        ; R5 := R5["format"]
+   25 [-]: LOADK      6 12         ; R6 := "OnCollectObjEnterDestroyState Obj:%d is nil"
+   26 [-]: MOVE       7 1          ; R7 := R1
+   27 [-]: CALL       5 3 0        ; R5(2 args, all results)
+   28 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 435
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      7
+;   K0 = "DynamicBattleServerItemMap"
+;   K1 = nil
+;   K2 = "SpawnFlyTimers"
+;   K3 = "FlyTime"
+;   K4 = "CollectionObjList"
+;   K5 = "Delegate_OnStartSpawnFly"
+;   K6 = "UnBind"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["DynamicBattleServerItemMap"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        3            ; goto 7
+    4 [-]: GETFIELD   2 0 2        ; R2 := R0["SpawnFlyTimers"]
+    5 [-]: GETTABUP   3 0 3        ; R3 := U0["FlyTime"]
+    6 [-]: SETTABLE   2 1 3        ; R2[R1] := R3
+    7 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjList"]
+    8 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    9 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 11
+   10 [-]: JMP        5            ; goto 16
+   11 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjList"]
+   12 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   13 [-]: GETFIELD   2 2 5        ; R2 := R2["Delegate_OnStartSpawnFly"]
+   14 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["UnBind"]
+   15 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 450
+; #Upvalues:       2
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      14
+;   K0 = "IsDynamicItem"
+;   K1 = "UpdateServerItemData"
+;   K2 = "CollectionObjList"
+;   K3 = nil
+;   K4 = "IsCollectedStatus"
+;   K5 = "status"
+;   K6 = "AutoDestroy"
+;   K7 = true
+;   K8 = "RefreshCollectionItemInfo"
+;   K9 = "Recycler"
+;   K10 = "ScheduleForceDestroy"
+;   K11 = "ForceDestroyTime"
+;   K12 = "IsDestroyedStatus"
+;   K13 = "DestroyObjectInternal"
+
+    0 [-]: SELF       3 0 0k       ; R4 := R0; R3 := R0["IsDynamicItem"]
+    1 [-]: MOVE       5 2          ; R5 := R2
+    2 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    3 [-]: TEST       3 1          ; if not R3 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["UpdateServerItemData"]
+    7 [-]: MOVE       5 1          ; R5 := R1
+    8 [-]: MOVE       6 2          ; R6 := R2
+    9 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   10 [-]: GETFIELD   3 0 2        ; R3 := R0["CollectionObjList"]
+   11 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+   12 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 14
+   13 [-]: JMP        34           ; goto 48
+   14 [-]: GETFIELD   3 0 2        ; R3 := R0["CollectionObjList"]
+   15 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+   16 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 18
+   17 [-]: JMP        30           ; goto 48
+   18 [-]: GETTABUP   4 0 4        ; R4 := U0["IsCollectedStatus"]
+   19 [-]: GETFIELD   5 2 5        ; R5 := R2["status"]
+   20 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   21 [-]: TEST       4 0          ; if not R4 == false then goto 23
+   22 [-]: JMP        12           ; goto 35
+   23 [-]: GETFIELD   4 3 6        ; R4 := R3["AutoDestroy"]
+   24 [-]: EQK        4 7 0        ; if (R4 == true) ~= false then goto 26
+   25 [-]: JMP        9            ; goto 35
+   26 [-]: SELF       4 3 8k       ; R5 := R3; R4 := R3["RefreshCollectionItemInfo"]
+   27 [-]: MOVE       6 2          ; R6 := R2
+   28 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   29 [-]: GETFIELD   4 0 9        ; R4 := R0["Recycler"]
+   30 [-]: SELF       4 4 10k      ; R5 := R4; R4 := R4["ScheduleForceDestroy"]
+   31 [-]: MOVE       6 1          ; R6 := R1
+   32 [-]: GETTABUP   7 1 11       ; R7 := U1["ForceDestroyTime"]
+   33 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   34 [-]: JMP        13           ; goto 48
+   35 [-]: GETTABUP   4 0 12       ; R4 := U0["IsDestroyedStatus"]
+   36 [-]: GETFIELD   5 2 5        ; R5 := R2["status"]
+   37 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   38 [-]: TEST       4 0          ; if not R4 == false then goto 40
+   39 [-]: JMP        5            ; goto 45
+   40 [-]: SELF       4 0 13k      ; R5 := R0; R4 := R0["DestroyObjectInternal"]
+   41 [-]: MOVE       6 1          ; R6 := R1
+   42 [-]: LOADTRUE   7            ; R7 := true
+   43 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   44 [-]: JMP        3            ; goto 48
+   45 [-]: SELF       4 3 8k       ; R5 := R3; R4 := R3["RefreshCollectionItemInfo"]
+   46 [-]: MOVE       6 2          ; R6 := R2
+   47 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   48 [-]: RETURN0                 ; return
+
+; Function:        0_28
+; Defined at line: 471
+; #Upvalues:       2
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      12
+;   K0 = "IsDynamicItem"
+;   K1 = "UpdateServerItemData"
+;   K2 = "CollectionObjList"
+;   K3 = nil
+;   K4 = "IsCompletedStatus"
+;   K5 = "status"
+;   K6 = "AutoDestroy"
+;   K7 = true
+;   K8 = "OperateCollectionItemInfo"
+;   K9 = "Recycler"
+;   K10 = "ScheduleForceDestroy"
+;   K11 = "ForceDestroyTime"
+
+    0 [-]: SELF       3 0 0k       ; R4 := R0; R3 := R0["IsDynamicItem"]
+    1 [-]: MOVE       5 2          ; R5 := R2
+    2 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    3 [-]: TEST       3 1          ; if not R3 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["UpdateServerItemData"]
+    7 [-]: MOVE       5 1          ; R5 := R1
+    8 [-]: MOVE       6 2          ; R6 := R2
+    9 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   10 [-]: GETFIELD   3 0 2        ; R3 := R0["CollectionObjList"]
+   11 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+   12 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 14
+   13 [-]: JMP        24           ; goto 38
+   14 [-]: GETFIELD   3 0 2        ; R3 := R0["CollectionObjList"]
+   15 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+   16 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 18
+   17 [-]: JMP        20           ; goto 38
+   18 [-]: GETTABUP   4 0 4        ; R4 := U0["IsCompletedStatus"]
+   19 [-]: GETFIELD   5 2 5        ; R5 := R2["status"]
+   20 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   21 [-]: TEST       4 0          ; if not R4 == false then goto 23
+   22 [-]: JMP        12           ; goto 35
+   23 [-]: GETFIELD   4 3 6        ; R4 := R3["AutoDestroy"]
+   24 [-]: EQK        4 7 0        ; if (R4 == true) ~= false then goto 26
+   25 [-]: JMP        9            ; goto 35
+   26 [-]: SELF       4 3 8k       ; R5 := R3; R4 := R3["OperateCollectionItemInfo"]
+   27 [-]: MOVE       6 2          ; R6 := R2
+   28 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   29 [-]: GETFIELD   4 0 9        ; R4 := R0["Recycler"]
+   30 [-]: SELF       4 4 10k      ; R5 := R4; R4 := R4["ScheduleForceDestroy"]
+   31 [-]: MOVE       6 1          ; R6 := R1
+   32 [-]: GETTABUP   7 1 11       ; R7 := U1["ForceDestroyTime"]
+   33 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   34 [-]: JMP        3            ; goto 38
+   35 [-]: SELF       4 3 8k       ; R5 := R3; R4 := R3["OperateCollectionItemInfo"]
+   36 [-]: MOVE       6 2          ; R6 := R2
+   37 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   38 [-]: RETURN0                 ; return
+
+; Function:        0_29
+; Defined at line: 489
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      6
+;   K0 = "IsOwnedUUID"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "SetOperateExceedLimit"
+;   K4 = "Recycler"
+;   K5 = "ScheduleForceDestroy"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsOwnedUUID"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 1          ; if not R2 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectionObjList"]
+    7 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    8 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 10
+    9 [-]: JMP        4            ; goto 14
+   10 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectionObjList"]
+   11 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   12 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["SetOperateExceedLimit"]
+   13 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   14 [-]: GETFIELD   2 0 4        ; R2 := R0["Recycler"]
+   15 [-]: SELF       2 2 5k       ; R3 := R2; R2 := R2["ScheduleForceDestroy"]
+   16 [-]: MOVE       4 1          ; R4 := R1
+   17 [-]: LOADI      5 5          ; R5 := 5
+   18 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_30
+; Defined at line: 499
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      8
+;   K0 = "IsOwnedUUID"
+;   K1 = "CollectFlyingObjIDs"
+;   K2 = nil
+;   K3 = "CollectionObjList"
+;   K4 = "ResetOnOperateFailed"
+;   K5 = "Delegate_OnEnterOperateState"
+;   K6 = "Bind"
+;   K7 = "OnCollectObjEnterOperateState"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsOwnedUUID"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 1          ; if not R2 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectFlyingObjIDs"]
+    7 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    8 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 10
+    9 [-]: JMP        2            ; goto 12
+   10 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectFlyingObjIDs"]
+   11 [-]: SETTABLE   2 1 2k       ; R2[R1] := nil
+   12 [-]: GETFIELD   2 0 3        ; R2 := R0["CollectionObjList"]
+   13 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   14 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 16
+   15 [-]: JMP        11           ; goto 27
+   16 [-]: GETFIELD   2 0 3        ; R2 := R0["CollectionObjList"]
+   17 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   18 [-]: SELF       2 2 4k       ; R3 := R2; R2 := R2["ResetOnOperateFailed"]
+   19 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   20 [-]: GETFIELD   2 0 3        ; R2 := R0["CollectionObjList"]
+   21 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   22 [-]: GETFIELD   2 2 5        ; R2 := R2["Delegate_OnEnterOperateState"]
+   23 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["Bind"]
+   24 [-]: MOVE       4 0          ; R4 := R0
+   25 [-]: GETFIELD   5 0 7        ; R5 := R0["OnCollectObjEnterOperateState"]
+   26 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   27 [-]: RETURN0                 ; return
+
+; Function:        0_31
+; Defined at line: 512
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      7
+;   K0 = "IsOwnedUUID"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "ReturnToPreviousStateOnFaild"
+;   K4 = "Delegate_OnEnterOperateState"
+;   K5 = "Bind"
+;   K6 = "OnCollectObjEnterOperateState"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsOwnedUUID"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 1          ; if not R2 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectionObjList"]
+    7 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    8 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 10
+    9 [-]: JMP        9            ; goto 19
+   10 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectionObjList"]
+   11 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   12 [-]: SELF       3 2 3k       ; R4 := R2; R3 := R2["ReturnToPreviousStateOnFaild"]
+   13 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   14 [-]: GETFIELD   3 2 4        ; R3 := R2["Delegate_OnEnterOperateState"]
+   15 [-]: SELF       3 3 5k       ; R4 := R3; R3 := R3["Bind"]
+   16 [-]: MOVE       5 0          ; R5 := R0
+   17 [-]: GETFIELD   6 0 6        ; R6 := R0["OnCollectObjEnterOperateState"]
+   18 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_32
+; Defined at line: 523
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "IsOwnedUUID"
+;   K1 = "OnCollectObjEnterOperateState"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsOwnedUUID"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: TEST       2 0          ; if not R2 == false then goto 5
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["OnCollectObjEnterOperateState"]
+    6 [-]: MOVE       4 1          ; R4 := R1
+    7 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_33
+; Defined at line: 529
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      14
+;   K0 = "Log"
+;   K1 = "string"
+;   K2 = "format"
+;   K3 = "Try Claim Collect Obj:%d"
+;   K4 = "ClearSpawnFlyTimer"
+;   K5 = "CollectionObjList"
+;   K6 = nil
+;   K7 = "GetCollectionSystem"
+;   K8 = "ClearPendingOperateObject"
+;   K9 = "LogWarn"
+;   K10 = "OnCollectObjEnterOperateState Obj:%d is nil"
+;   K11 = "GetUISystem"
+;   K12 = "TryOpenRedeemRewardUI"
+;   K13 = "Send_CS_COLLECTION_OPERATE_Req"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["Log"]
+    1 [-]: GETTABUP   4 0 1        ; R4 := U0["string"]
+    2 [-]: GETFIELD   4 4 2        ; R4 := R4["format"]
+    3 [-]: LOADK      5 3          ; R5 := "Try Claim Collect Obj:%d"
+    4 [-]: MOVE       6 1          ; R6 := R1
+    5 [-]: CALL       4 3 0        ; R4(2 args, all results)
+    6 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+    7 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["ClearSpawnFlyTimer"]
+    8 [-]: MOVE       4 1          ; R4 := R1
+    9 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   10 [-]: GETFIELD   2 0 5        ; R2 := R0["CollectionObjList"]
+   11 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   12 [-]: EQK        2 6 0        ; if (R2 == nil) ~= false then goto 14
+   13 [-]: JMP        13           ; goto 27
+   14 [-]: SELF       3 0 7k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+   15 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   16 [-]: SELF       3 3 8k       ; R4 := R3; R3 := R3["ClearPendingOperateObject"]
+   17 [-]: MOVE       5 1          ; R5 := R1
+   18 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   19 [-]: SELF       3 0 9k       ; R4 := R0; R3 := R0["LogWarn"]
+   20 [-]: GETTABUP   5 0 1        ; R5 := U0["string"]
+   21 [-]: GETFIELD   5 5 2        ; R5 := R5["format"]
+   22 [-]: LOADK      6 10         ; R6 := "OnCollectObjEnterOperateState Obj:%d is nil"
+   23 [-]: MOVE       7 1          ; R7 := R1
+   24 [-]: CALL       5 3 0        ; R5(2 args, all results)
+   25 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   26 [-]: RETURN0                 ; return
+   27 [-]: SELF       3 0 11k      ; R4 := R0; R3 := R0["GetUISystem"]
+   28 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   29 [-]: EQK        3 6 1        ; if (R3 == nil) ~= true then goto 31
+   30 [-]: JMP        6            ; goto 37
+   31 [-]: SELF       4 3 12k      ; R5 := R3; R4 := R3["TryOpenRedeemRewardUI"]
+   32 [-]: MOVE       6 2          ; R6 := R2
+   33 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   34 [-]: TEST       4 0          ; if not R4 == false then goto 36
+   35 [-]: JMP        1            ; goto 37
+   36 [-]: RETURN0                 ; return
+   37 [-]: SELF       4 0 7k       ; R5 := R0; R4 := R0["GetCollectionSystem"]
+   38 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   39 [-]: SELF       4 4 13k      ; R5 := R4; R4 := R4["Send_CS_COLLECTION_OPERATE_Req"]
+   40 [-]: MOVE       6 2          ; R6 := R2
+   41 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   42 [-]: RETURN0                 ; return
+
+; Function:        0_34
+; Defined at line: 551
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      5
+;   K0 = "pairs"
+;   K1 = "CollectionObjList"
+;   K2 = "IsNeedLock"
+;   K3 = true
+;   K4 = "LockSingleObject"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["CollectionObjList"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 7          ; goto 11
+    4 [-]: SELF       7 6 2k       ; R8 := R6; R7 := R6["IsNeedLock"]
+    5 [-]: CALL       7 2 2        ; R7(1 args, 1 results)
+    6 [-]: EQK        7 3 0        ; if (R7 == true) ~= false then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: SELF       7 0 4k       ; R8 := R0; R7 := R0["LockSingleObject"]
+    9 [-]: MOVE       9 6          ; R9 := R6
+   10 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   11 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   12 [-]: TFORLOOP   1 9          ; if R5 ~= nil then R3 := R5; goto 4
+   13 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   14 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_35
+; Defined at line: 559
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      4
+;   K0 = "pairs"
+;   K1 = "PendingLockObjects"
+;   K2 = nil
+;   K3 = "TryUnLockObject"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["PendingLockObjects"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 4          ; goto 8
+    4 [-]: EQK        6 2 1        ; if (R6 == nil) ~= true then goto 6
+    5 [-]: JMP        2            ; goto 8
+    6 [-]: SELF       7 6 3k       ; R8 := R6; R7 := R6["TryUnLockObject"]
+    7 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+    8 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+    9 [-]: TFORLOOP   1 6          ; if R5 ~= nil then R3 := R5; goto 4
+   10 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   11 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   12 [-]: EXTRAARG   0            ;
+   13 [-]: SETFIELD   0 1 1        ; R0["PendingLockObjects"] := R1
+   14 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_36
+; Defined at line: 568
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      4
+;   K0 = nil
+;   K1 = "TryLockObject"
+;   K2 = "PendingLockObjects"
+;   K3 = "ServerID"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        7            ; goto 9
+    2 [-]: SELF       2 1 1k       ; R3 := R1; R2 := R1["TryLockObject"]
+    3 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    4 [-]: TEST       2 0          ; if not R2 == false then goto 6
+    5 [-]: JMP        3            ; goto 9
+    6 [-]: GETFIELD   2 0 2        ; R2 := R0["PendingLockObjects"]
+    7 [-]: GETFIELD   3 1 3        ; R3 := R1["ServerID"]
+    8 [-]: SETTABLE   2 3 1        ; R2[R3] := R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_37
+; Defined at line: 583
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      5
+;   K0 = "pairs"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "DeActiveObject"
+;   K4 = "ActiveObject"
+
+    0 [-]: TEST       1 0          ; if not R1 == false then goto 2
+    1 [-]: JMP        12           ; goto 14
+    2 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+    3 [-]: GETFIELD   3 0 1        ; R3 := R0["CollectionObjList"]
+    4 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    5 [-]: TFORPREP   2 4          ; goto 10
+    6 [-]: EQK        7 2 1        ; if (R7 == nil) ~= true then goto 8
+    7 [-]: JMP        2            ; goto 10
+    8 [-]: SELF       8 7 3k       ; R9 := R7; R8 := R7["DeActiveObject"]
+    9 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   10 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   11 [-]: TFORLOOP   2 6          ; if R6 ~= nil then R4 := R6; goto 6
+   12 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   13 [-]: JMP        11           ; goto 25
+   14 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+   15 [-]: GETFIELD   3 0 1        ; R3 := R0["CollectionObjList"]
+   16 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   17 [-]: TFORPREP   2 4          ; goto 22
+   18 [-]: EQK        7 2 1        ; if (R7 == nil) ~= true then goto 20
+   19 [-]: JMP        2            ; goto 22
+   20 [-]: SELF       8 7 4k       ; R9 := R7; R8 := R7["ActiveObject"]
+   21 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   22 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   23 [-]: TFORLOOP   2 6          ; if R6 ~= nil then R4 := R6; goto 18
+   24 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   25 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_38
+; Defined at line: 603
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      7
+;   K0 = "pairs"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "IsAvailable"
+;   K4 = true
+;   K5 = "GetDistanceToPlayer"
+;   K6 = "GetObjectTransform"
+
+    0 [-]: LOADNIL    1 1          ; R1 to R2 := nil
+    1 [-]: GETTABUP   3 0 0        ; R3 := U0["pairs"]
+    2 [-]: GETFIELD   4 0 1        ; R4 := R0["CollectionObjList"]
+    3 [-]: CALL       3 2 5        ; R3(1 args, 4 results)
+    4 [-]: TFORPREP   3 18         ; goto 23
+    5 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 7
+    6 [-]: JMP        16           ; goto 23
+    7 [-]: SELF       9 8 3k       ; R10 := R8; R9 := R8["IsAvailable"]
+    8 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+    9 [-]: EQK        9 4 0        ; if (R9 == true) ~= false then goto 11
+   10 [-]: JMP        12           ; goto 23
+   11 [-]: SELF       9 8 5k       ; R10 := R8; R9 := R8["GetDistanceToPlayer"]
+   12 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+   13 [-]: GEI        9 127 0      ; if (R9 >= 0) ~= false then goto 15
+   14 [-]: JMP        8            ; goto 23
+   15 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 17
+   16 [-]: JMP        2            ; goto 19
+   17 [-]: LT         9 2 0        ; if (R9 < R2) ~= false then goto 19
+   18 [-]: JMP        4            ; goto 23
+   19 [-]: MOVE       2 9          ; R2 := R9
+   20 [-]: SELF       10 8 6k      ; R11 := R8; R10 := R8["GetObjectTransform"]
+   21 [-]: CALL       10 2 2       ; R10(1 args, 1 results)
+   22 [-]: MOVE       1 10         ; R1 := R10
+   23 [-]: TFORCALL   3 2          ; R7 to R8 := R3(R4, R5)
+   24 [-]: TFORLOOP   3 20         ; if R7 ~= nil then R5 := R7; goto 5
+   25 [-]: CLOSE      3            ; close upvalues and to-be-closed variables >= R3
+   26 [-]: MOVE       3 1          ; R3 := R1
+   27 [-]: MOVE       4 2          ; R4 := R2
+   28 [-]: RETURN     3 3 0        ; return R3 (2 values)
+   29 [-]: RETURN     3 1 0        ; return R3 (0 values)
+
+; Function:        0_39
+; Defined at line: 620
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      7
+;   K0 = "pairs"
+;   K1 = "RadarObjList"
+;   K2 = nil
+;   K3 = "IsAvailable"
+;   K4 = true
+;   K5 = "GetDistanceToPlayer"
+;   K6 = "GetInteractingObjectInstanceID"
+
+    0 [-]: LOADNIL    1 1          ; R1 to R2 := nil
+    1 [-]: GETTABUP   3 0 0        ; R3 := U0["pairs"]
+    2 [-]: GETFIELD   4 0 1        ; R4 := R0["RadarObjList"]
+    3 [-]: CALL       3 2 5        ; R3(1 args, 4 results)
+    4 [-]: TFORPREP   3 18         ; goto 23
+    5 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 7
+    6 [-]: JMP        16           ; goto 23
+    7 [-]: SELF       9 8 3k       ; R10 := R8; R9 := R8["IsAvailable"]
+    8 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+    9 [-]: EQK        9 4 0        ; if (R9 == true) ~= false then goto 11
+   10 [-]: JMP        12           ; goto 23
+   11 [-]: SELF       9 8 5k       ; R10 := R8; R9 := R8["GetDistanceToPlayer"]
+   12 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+   13 [-]: GEI        9 127 0      ; if (R9 >= 0) ~= false then goto 15
+   14 [-]: JMP        8            ; goto 23
+   15 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 17
+   16 [-]: JMP        2            ; goto 19
+   17 [-]: LT         9 2 0        ; if (R9 < R2) ~= false then goto 19
+   18 [-]: JMP        4            ; goto 23
+   19 [-]: MOVE       2 9          ; R2 := R9
+   20 [-]: SELF       10 8 6k      ; R11 := R8; R10 := R8["GetInteractingObjectInstanceID"]
+   21 [-]: CALL       10 2 2       ; R10(1 args, 1 results)
+   22 [-]: MOVE       1 10         ; R1 := R10
+   23 [-]: TFORCALL   3 2          ; R7 to R8 := R3(R4, R5)
+   24 [-]: TFORLOOP   3 20         ; if R7 ~= nil then R5 := R7; goto 5
+   25 [-]: CLOSE      3            ; close upvalues and to-be-closed variables >= R3
+   26 [-]: MOVE       3 1          ; R3 := R1
+   27 [-]: MOVE       4 2          ; R4 := R2
+   28 [-]: RETURN     3 3 0        ; return R3 (2 values)
+   29 [-]: RETURN     3 1 0        ; return R3 (0 values)
+
+; Function:        0_40
+; Defined at line: 637
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  15
+; #Constants:      18
+;   K0 = "pairs"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "FromID"
+;   K4 = "GetObjectTransform"
+;   K5 = "DynamicTaskServerItemMap"
+;   K6 = "from_id"
+;   K7 = "_SP"
+;   K8 = "TypeConversion"
+;   K9 = "NewTransform"
+;   K10 = "BaseType"
+;   K11 = "FVector"
+;   K12 = "new"
+;   K13 = "location"
+;   K14 = "x"
+;   K15 = "y"
+;   K16 = "z"
+;   K17 = "FRotator"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+    1 [-]: GETFIELD   3 0 1        ; R3 := R0["CollectionObjList"]
+    2 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    3 [-]: TFORPREP   2 8          ; goto 12
+    4 [-]: EQK        7 2 1        ; if (R7 == nil) ~= true then goto 6
+    5 [-]: JMP        6            ; goto 12
+    6 [-]: GETFIELD   8 7 3        ; R8 := R7["FromID"]
+    7 [-]: EQ         8 1 0        ; if (R8 == R1) ~= false then goto 9
+    8 [-]: JMP        3            ; goto 12
+    9 [-]: SELF       8 7 4k       ; R9 := R7; R8 := R7["GetObjectTransform"]
+   10 [-]: CALL       8 2 0        ; R8(1 args, all results)
+   11 [-]: RETURN     8 0 0        ; return R8 (... values)
+   12 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   13 [-]: TFORLOOP   2 10         ; if R6 ~= nil then R4 := R6; goto 4
+   14 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   15 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+   16 [-]: GETFIELD   3 0 5        ; R3 := R0["DynamicTaskServerItemMap"]
+   17 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   18 [-]: TFORPREP   2 29         ; goto 48
+   19 [-]: EQK        7 2 1        ; if (R7 == nil) ~= true then goto 21
+   20 [-]: JMP        27           ; goto 48
+   21 [-]: GETFIELD   8 7 6        ; R8 := R7["from_id"]
+   22 [-]: EQ         8 1 0        ; if (R8 == R1) ~= false then goto 24
+   23 [-]: JMP        24           ; goto 48
+   24 [-]: GETTABUP   8 0 7        ; R8 := U0["_SP"]
+   25 [-]: GETFIELD   8 8 8        ; R8 := R8["TypeConversion"]
+   26 [-]: GETFIELD   8 8 9        ; R8 := R8["NewTransform"]
+   27 [-]: GETTABUP   9 0 7        ; R9 := U0["_SP"]
+   28 [-]: GETFIELD   9 9 10       ; R9 := R9["BaseType"]
+   29 [-]: GETFIELD   9 9 11       ; R9 := R9["FVector"]
+   30 [-]: SELF       9 9 12k      ; R10 := R9; R9 := R9["new"]
+   31 [-]: GETFIELD   11 7 13      ; R11 := R7["location"]
+   32 [-]: GETFIELD   11 11 14     ; R11 := R11["x"]
+   33 [-]: GETFIELD   12 7 13      ; R12 := R7["location"]
+   34 [-]: GETFIELD   12 12 15     ; R12 := R12["y"]
+   35 [-]: GETFIELD   13 7 13      ; R13 := R7["location"]
+   36 [-]: GETFIELD   13 13 16     ; R13 := R13["z"]
+   37 [-]: CALL       9 5 2        ; R9(4 args, 1 results)
+   38 [-]: GETTABUP   10 0 7       ; R10 := U0["_SP"]
+   39 [-]: GETFIELD   10 10 10     ; R10 := R10["BaseType"]
+   40 [-]: GETFIELD   10 10 17     ; R10 := R10["FRotator"]
+   41 [-]: SELF       10 10 12k    ; R11 := R10; R10 := R10["new"]
+   42 [-]: LOADI      12 0         ; R12 := 0
+   43 [-]: LOADI      13 0         ; R13 := 0
+   44 [-]: LOADI      14 0         ; R14 := 0
+   45 [-]: CALL       10 5 0       ; R10(4 args, all results)
+   46 [-]: CALL       8 0 0        ; R8(... args, all results)
+   47 [-]: RETURN     8 0 0        ; return R8 (... values)
+   48 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   49 [-]: TFORLOOP   2 31         ; if R6 ~= nil then R4 := R6; goto 19
+   50 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   51 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+   52 [-]: RETURN     2 2 0        ; return R2 (1 values)
+   53 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_41
+; Defined at line: 653
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      1
+;   K0 = "CollectionObjList"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionObjList"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: RETURN1    2            ; return R2
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_42
+; Defined at line: 661
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  18
+; #Constants:      43
+;   K0 = "EnmCollectionFromType"
+;   K1 = "EnmCollectionStatus"
+;   K2 = "_SP"
+;   K3 = "ModuleManager"
+;   K4 = "GetSubModule"
+;   K5 = "RoleManager"
+;   K6 = nil
+;   K7 = "GetCurrentCharacterLocation"
+;   K8 = "DYNAMIC_BEGIN_UID"
+;   K9 = "math"
+;   K10 = "random"
+;   K11 = 999999
+;   K12 = "uniq_id"
+;   K13 = "cfg_id"
+;   K14 = "status"
+;   K15 = "ECS_CAN_COLLECT"
+;   K16 = "status_time"
+;   K17 = 0
+;   K18 = "block_id"
+;   K19 = "location"
+;   K20 = "x"
+;   K21 = 200
+;   K22 = "y"
+;   K23 = "z"
+;   K24 = "rotation"
+;   K25 = "roll"
+;   K26 = "pitch"
+;   K27 = "yaw"
+;   K28 = "from_type"
+;   K29 = "ECOLLECT_FROM_BATTLE"
+;   K30 = "from_id"
+;   K31 = "from_location"
+;   K32 = "AddServerItem"
+;   K33 = "TryCreateObject"
+;   K34 = "DynamicBattleServerItemMap"
+;   K35 = "CreateCollectionObject"
+;   K36 = "PendingCreateObjects"
+;   K37 = "Log"
+;   K38 = "string"
+;   K39 = "format"
+;   K40 = "SpawnDropChest success, cfg_id=%d, uniq_id=%d"
+;   K41 = "LogWarn"
+;   K42 = "SpawnDropChest failed, cfg_id=%d"
+
+    0 [-]: TESTSET    2 1 1        ; if not R1 == true then goto 2 else R2 := R1
+    1 [-]: JMP        1            ; goto 3
+    2 [-]: LOADI      2 204        ; R2 := 204
+    3 [-]: GETTABUP   3 0 0        ; R3 := U0["EnmCollectionFromType"]
+    4 [-]: GETTABUP   4 0 1        ; R4 := U0["EnmCollectionStatus"]
+    5 [-]: LOADI      5 0          ; R5 := 0
+    6 [-]: LOADI      6 0          ; R6 := 0
+    7 [-]: LOADI      7 0          ; R7 := 0
+    8 [-]: GETTABUP   8 1 2        ; R8 := U1["_SP"]
+    9 [-]: GETFIELD   8 8 3        ; R8 := R8["ModuleManager"]
+   10 [-]: SELF       8 8 4k       ; R9 := R8; R8 := R8["GetSubModule"]
+   11 [-]: LOADK      10 5         ; R10 := "RoleManager"
+   12 [-]: CALL       8 3 2        ; R8(2 args, 1 results)
+   13 [-]: EQK        8 6 1        ; if (R8 == nil) ~= true then goto 15
+   14 [-]: JMP        5            ; goto 20
+   15 [-]: SELF       9 8 7k       ; R10 := R8; R9 := R8["GetCurrentCharacterLocation"]
+   16 [-]: CALL       9 2 4        ; R9(1 args, 3 results)
+   17 [-]: MOVE       7 11         ; R7 := R11
+   18 [-]: MOVE       6 10         ; R6 := R10
+   19 [-]: MOVE       5 9          ; R5 := R9
+   20 [-]: GETTABUP   9 2 8        ; R9 := U2["DYNAMIC_BEGIN_UID"]
+   21 [-]: GETTABUP   10 1 9       ; R10 := U1["math"]
+   22 [-]: GETFIELD   10 10 10     ; R10 := R10["random"]
+   23 [-]: LOADI      11 1         ; R11 := 1
+   24 [-]: LOADK      12 11        ; R12 := 999999
+   25 [-]: CALL       10 3 2       ; R10(2 args, 1 results)
+   26 [-]: ADD        9 9 10       ; R9 := R9 + R10
+   27 [-]: MMBIN      9 10 6       ; metamethod 6 of R9, R10
+   28 [-]: NEWTABLE   10 5 0       ; R10 := {}
+   29 [-]: EXTRAARG   0            ;
+   30 [-]: SETFIELD   10 12 9      ; R10["uniq_id"] := R9
+   31 [-]: SETFIELD   10 13 2      ; R10["cfg_id"] := R2
+   32 [-]: GETFIELD   11 4 15      ; R11 := R4["ECS_CAN_COLLECT"]
+   33 [-]: SETFIELD   10 14 11     ; R10["status"] := R11
+   34 [-]: SETFIELD   10 16 17k    ; R10["status_time"] := 0
+   35 [-]: SETFIELD   10 18 17k    ; R10["block_id"] := 0
+   36 [-]: NEWTABLE   11 3 0       ; R11 := {}
+   37 [-]: EXTRAARG   0            ;
+   38 [-]: ADDK       12 5 21      ; R12 := R5 + 200
+   39 [-]: MMBINK     5 21 6       ; metamethod 6 of R5, 200
+   40 [-]: SETFIELD   11 20 12     ; R11["x"] := R12
+   41 [-]: SETFIELD   11 22 6      ; R11["y"] := R6
+   42 [-]: SETFIELD   11 23 7      ; R11["z"] := R7
+   43 [-]: SETFIELD   10 19 11     ; R10["location"] := R11
+   44 [-]: NEWTABLE   11 3 0       ; R11 := {}
+   45 [-]: EXTRAARG   0            ;
+   46 [-]: SETFIELD   11 25 17k    ; R11["roll"] := 0
+   47 [-]: SETFIELD   11 26 17k    ; R11["pitch"] := 0
+   48 [-]: SETFIELD   11 27 17k    ; R11["yaw"] := 0
+   49 [-]: SETFIELD   10 24 11     ; R10["rotation"] := R11
+   50 [-]: GETFIELD   11 3 29      ; R11 := R3["ECOLLECT_FROM_BATTLE"]
+   51 [-]: SETFIELD   10 28 11     ; R10["from_type"] := R11
+   52 [-]: SETFIELD   10 30 17k    ; R10["from_id"] := 0
+   53 [-]: NEWTABLE   11 3 0       ; R11 := {}
+   54 [-]: EXTRAARG   0            ;
+   55 [-]: SETFIELD   11 20 5      ; R11["x"] := R5
+   56 [-]: SETFIELD   11 22 6      ; R11["y"] := R6
+   57 [-]: SETFIELD   11 23 7      ; R11["z"] := R7
+   58 [-]: SETFIELD   10 31 11     ; R10["from_location"] := R11
+   59 [-]: SELF       11 0 32k     ; R12 := R0; R11 := R0["AddServerItem"]
+   60 [-]: MOVE       13 10        ; R13 := R10
+   61 [-]: CALL       11 3 1       ; R11(2 args, 0 results)
+   62 [-]: SELF       11 0 33k     ; R12 := R0; R11 := R0["TryCreateObject"]
+   63 [-]: GETFIELD   13 0 34      ; R13 := R0["DynamicBattleServerItemMap"]
+   64 [-]: GETTABLE   13 13 9      ; R13 := R13[R9]
+   65 [-]: CALL       11 3 1       ; R11(2 args, 0 results)
+   66 [-]: SELF       11 0 35k     ; R12 := R0; R11 := R0["CreateCollectionObject"]
+   67 [-]: GETFIELD   13 0 36      ; R13 := R0["PendingCreateObjects"]
+   68 [-]: GETTABLE   13 13 9      ; R13 := R13[R9]
+   69 [-]: CALL       11 3 2       ; R11(2 args, 1 results)
+   70 [-]: GETFIELD   12 0 36      ; R12 := R0["PendingCreateObjects"]
+   71 [-]: SETTABLE   12 9 6k      ; R12[R9] := nil
+   72 [-]: EQK        11 6 1       ; if (R11 == nil) ~= true then goto 74
+   73 [-]: JMP        9            ; goto 83
+   74 [-]: SELF       12 0 37k     ; R13 := R0; R12 := R0["Log"]
+   75 [-]: GETTABUP   14 1 38      ; R14 := U1["string"]
+   76 [-]: GETFIELD   14 14 39     ; R14 := R14["format"]
+   77 [-]: LOADK      15 40        ; R15 := "SpawnDropChest success, cfg_id=%d, uniq_id=%d"
+   78 [-]: MOVE       16 2         ; R16 := R2
+   79 [-]: MOVE       17 9         ; R17 := R9
+   80 [-]: CALL       14 4 0       ; R14(3 args, all results)
+   81 [-]: CALL       12 0 1       ; R12(... args, 0 results)
+   82 [-]: JMP        7            ; goto 90
+   83 [-]: SELF       12 0 41k     ; R13 := R0; R12 := R0["LogWarn"]
+   84 [-]: GETTABUP   14 1 38      ; R14 := U1["string"]
+   85 [-]: GETFIELD   14 14 39     ; R14 := R14["format"]
+   86 [-]: LOADK      15 42        ; R15 := "SpawnDropChest failed, cfg_id=%d"
+   87 [-]: MOVE       16 2         ; R16 := R2
+   88 [-]: CALL       14 3 0       ; R14(2 args, all results)
+   89 [-]: CALL       12 0 1       ; R12(... args, 0 results)
+   90 [-]: EQK        11 6 0       ; if (R11 == nil) ~= false then goto 92
+   91 [-]: JMP        1            ; goto 93
+   92 [-]: LFALSESKIP 12           ; R12 := false; goto 94
+   93 [-]: LOADTRUE   12           ; R12 := true
+   94 [-]: RETURN1    12           ; return R12
+   95 [-]: RETURN0                 ; return
+
+; Function:        0_43
+; Defined at line: 707
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWithGFrameNumber"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWithGFrameNumber"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_44
+; Defined at line: 711
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWarn"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_45
+; Defined at line: 715
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogError"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogError"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return

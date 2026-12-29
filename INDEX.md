@@ -101,7 +101,11 @@
 - game-data/localization/c_zh.data
 - game-data/localization/c_zhtw.data
 - game-data/logic-scripts/README.md
+- game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua
+- game-data/logic-scripts/s_BW_CO_CollectionUISystem.disassembly.txt
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac
+- game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.decompiled.lua
+- game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.disassembly.txt
 - game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.luac
 - game-data/maps/README.md
 - game-data/maps/p_worldcollectobjtable.data

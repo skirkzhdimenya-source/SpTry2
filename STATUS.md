@@ -211,14 +211,23 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 3. Найти игровой call site для `CollectionDropID` и реализации `GetDropRewardShow`; пока известны схема и table-level cross-reference, но не полный runtime resolver.
 4. Декодировать оставшиеся Drop/SubDrop таблицы и проверить точные цепочки наград там, где `P_DropTable.FixedDrop` отсутствует.
 
-
 ## Извлечённые Lua bytecode модули коллекционирования
 
-Оригинальные bytecode payload-файлы. Декодирование ещё не выполнено.
+Оригинальные bytecode payload сохранены без изменений.
 Контейнер: `pakchunk0_scriptrelease-iosclient.pak`.
 Виртуальный каталог: `SilverPalace/Content/ScriptBytecode/MOBILE/`.
 
-| Файл | Размер, байт | SHA256 |
-|---|---:|---|
-| `game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac` | 14599 | `C3EEB1DC1527F73A267E788E714B251B4F79A94C20A1B03DF2ED45C2727C34F1` |
-| `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.luac` | 19222 | `83740A2345080040CC1D27E5628723EF8E41FD52D97F344AAA53FB012B252C99` |
+Декодер: `jte/lua-decompiler`, commit `feef0240126d8b0e34db0dff4c63608ccb2aa265`.
+Оба вызова CLI завершились с кодом 0. Decompiled Lua — реконструкция, а не оригинальный исходник.
+Полнота семантического восстановления ещё требует проверки; полный disassembly сохранён отдельно.
+
+| Модуль | Артефакт | Байты | SHA256 |
+|---|---|---:|---|
+| `game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac` | `.luac` | 14599 | `C3EEB1DC1527F73A267E788E714B251B4F79A94C20A1B03DF2ED45C2727C34F1` |
+| `game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua` | `.decompiled.lua` | 21918 | `C05DF17D79419580C339904B9CB9845672A4F231173A0B845EF4C30859AD0750` |
+| `game-data/logic-scripts/s_BW_CO_CollectionUISystem.disassembly.txt` | `.disassembly.txt` | 76906 | `FCB1CA1AD9EAE3A3A3A6774698A92662254F2329969ADE20ECB85B929D47E3F0` |
+| `s_BW_CO_CollectionUISystem` | Число function-прототипов в disassembly | 0 | — |
+| `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.luac` | `.luac` | 19222 | `83740A2345080040CC1D27E5628723EF8E41FD52D97F344AAA53FB012B252C99` |
+| `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.decompiled.lua` | `.decompiled.lua` | 24040 | `7EACE47C5655173E273E133A56AB2669A2AEDC368C5ED5A342379888419DA21D` |
+| `game-data/logic-scripts/s_BW_CO_DynamicCollectionSystem.disassembly.txt` | `.disassembly.txt` | 105926 | `FDCE040E5039C54D6A66718918FB4E05920A3A3C39EC7B0D5E5881DAA19DD1E0` |
+| `s_BW_CO_DynamicCollectionSystem` | Число function-прототипов в disassembly | 0 | — |

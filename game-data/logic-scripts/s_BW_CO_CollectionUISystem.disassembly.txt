@@ -1,0 +1,1707 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  6
+; #Constants:      38
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "[CollectionObjSystem][UI]"
+;   K6 = "require"
+;   K7 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+;   K8 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+;   K9 = "OnConstruct"
+;   K10 = "OnInitialize"
+;   K11 = "OnClear"
+;   K12 = "OnUnInitialize"
+;   K13 = "Construct_MiniMap"
+;   K14 = "Initialize_MiniMap"
+;   K15 = "UnInitialize_MiniMap"
+;   K16 = "GetMiniMapTagData"
+;   K17 = "SetCollectionObjectMapTag"
+;   K18 = "RemoveCollectionObjectMapTag"
+;   K19 = "ClearMiniMapTags"
+;   K20 = "OnSetMapTagNotify"
+;   K21 = "OnRemoveMapTagNotify"
+;   K22 = "GetCollectionSystem"
+;   K23 = "TryOpenRedeemRewardUI"
+;   K24 = "RegisterSceneWidgetCompID"
+;   K25 = "UnregisterSceneWidgetCompID"
+;   K26 = "OnCollectionObjectCreated"
+;   K27 = "OnCollectionObjectDestroyed"
+;   K28 = "GetObjectHandleByWidgetCompID"
+;   K29 = "GetIconInfoByComponentID"
+;   K30 = "OpenRedeemRewardUI"
+;   K31 = "ShowExposeAwardGiveUpPopup"
+;   K32 = "CancelPopupOnConfirmClick"
+;   K33 = "CancelPopupOnClickCancel"
+;   K34 = "CancelAndDeleteCollection"
+;   K35 = "Log"
+;   K36 = "LogWarn"
+;   K37 = "LogError"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: LOADK      1 5          ; R1 := "[CollectionObjSystem][UI]"
+    9 [-]: GETTABUP   2 0 6        ; R2 := U0["require"]
+   10 [-]: LOADK      3 7          ; R3 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+   11 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   12 [-]: GETTABUP   3 0 6        ; R3 := U0["require"]
+   13 [-]: LOADK      4 8          ; R4 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+   14 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   15 [-]: CLOSURE    4 0          ; R4 := closure(Function #0_0)
+   16 [-]: CLOSURE    5 1          ; R5 := closure(Function #0_1)
+   17 [-]: SETFIELD   0 9 5        ; R0["OnConstruct"] := R5
+   18 [-]: CLOSURE    5 2          ; R5 := closure(Function #0_2)
+   19 [-]: SETFIELD   0 10 5       ; R0["OnInitialize"] := R5
+   20 [-]: CLOSURE    5 3          ; R5 := closure(Function #0_3)
+   21 [-]: SETFIELD   0 11 5       ; R0["OnClear"] := R5
+   22 [-]: CLOSURE    5 4          ; R5 := closure(Function #0_4)
+   23 [-]: SETFIELD   0 12 5       ; R0["OnUnInitialize"] := R5
+   24 [-]: CLOSURE    5 5          ; R5 := closure(Function #0_5)
+   25 [-]: SETFIELD   0 13 5       ; R0["Construct_MiniMap"] := R5
+   26 [-]: CLOSURE    5 6          ; R5 := closure(Function #0_6)
+   27 [-]: SETFIELD   0 14 5       ; R0["Initialize_MiniMap"] := R5
+   28 [-]: CLOSURE    5 7          ; R5 := closure(Function #0_7)
+   29 [-]: SETFIELD   0 15 5       ; R0["UnInitialize_MiniMap"] := R5
+   30 [-]: CLOSURE    5 8          ; R5 := closure(Function #0_8)
+   31 [-]: SETFIELD   0 16 5       ; R0["GetMiniMapTagData"] := R5
+   32 [-]: CLOSURE    5 9          ; R5 := closure(Function #0_9)
+   33 [-]: SETFIELD   0 17 5       ; R0["SetCollectionObjectMapTag"] := R5
+   34 [-]: CLOSURE    5 10         ; R5 := closure(Function #0_10)
+   35 [-]: SETFIELD   0 18 5       ; R0["RemoveCollectionObjectMapTag"] := R5
+   36 [-]: CLOSURE    5 11         ; R5 := closure(Function #0_11)
+   37 [-]: SETFIELD   0 19 5       ; R0["ClearMiniMapTags"] := R5
+   38 [-]: CLOSURE    5 12         ; R5 := closure(Function #0_12)
+   39 [-]: SETFIELD   0 20 5       ; R0["OnSetMapTagNotify"] := R5
+   40 [-]: CLOSURE    5 13         ; R5 := closure(Function #0_13)
+   41 [-]: SETFIELD   0 21 5       ; R0["OnRemoveMapTagNotify"] := R5
+   42 [-]: CLOSURE    5 14         ; R5 := closure(Function #0_14)
+   43 [-]: SETFIELD   0 22 5       ; R0["GetCollectionSystem"] := R5
+   44 [-]: CLOSURE    5 15         ; R5 := closure(Function #0_15)
+   45 [-]: SETFIELD   0 23 5       ; R0["TryOpenRedeemRewardUI"] := R5
+   46 [-]: CLOSURE    5 16         ; R5 := closure(Function #0_16)
+   47 [-]: SETFIELD   0 24 5       ; R0["RegisterSceneWidgetCompID"] := R5
+   48 [-]: CLOSURE    5 17         ; R5 := closure(Function #0_17)
+   49 [-]: SETFIELD   0 25 5       ; R0["UnregisterSceneWidgetCompID"] := R5
+   50 [-]: CLOSURE    5 18         ; R5 := closure(Function #0_18)
+   51 [-]: SETFIELD   0 26 5       ; R0["OnCollectionObjectCreated"] := R5
+   52 [-]: CLOSURE    5 19         ; R5 := closure(Function #0_19)
+   53 [-]: SETFIELD   0 27 5       ; R0["OnCollectionObjectDestroyed"] := R5
+   54 [-]: CLOSURE    5 20         ; R5 := closure(Function #0_20)
+   55 [-]: SETFIELD   0 28 5       ; R0["GetObjectHandleByWidgetCompID"] := R5
+   56 [-]: CLOSURE    5 21         ; R5 := closure(Function #0_21)
+   57 [-]: SETFIELD   0 29 5       ; R0["GetIconInfoByComponentID"] := R5
+   58 [-]: CLOSURE    5 22         ; R5 := closure(Function #0_22)
+   59 [-]: SETFIELD   0 30 5       ; R0["OpenRedeemRewardUI"] := R5
+   60 [-]: CLOSURE    5 23         ; R5 := closure(Function #0_23)
+   61 [-]: SETFIELD   0 31 5       ; R0["ShowExposeAwardGiveUpPopup"] := R5
+   62 [-]: CLOSURE    5 24         ; R5 := closure(Function #0_24)
+   63 [-]: SETFIELD   0 32 5       ; R0["CancelPopupOnConfirmClick"] := R5
+   64 [-]: CLOSURE    5 25         ; R5 := closure(Function #0_25)
+   65 [-]: SETFIELD   0 33 5       ; R0["CancelPopupOnClickCancel"] := R5
+   66 [-]: CLOSURE    5 26         ; R5 := closure(Function #0_26)
+   67 [-]: SETFIELD   0 34 5       ; R0["CancelAndDeleteCollection"] := R5
+   68 [-]: CLOSURE    5 27         ; R5 := closure(Function #0_27)
+   69 [-]: SETFIELD   0 35 5       ; R0["Log"] := R5
+   70 [-]: CLOSURE    5 28         ; R5 := closure(Function #0_28)
+   71 [-]: SETFIELD   0 36 5       ; R0["LogWarn"] := R5
+   72 [-]: CLOSURE    5 29         ; R5 := closure(Function #0_29)
+   73 [-]: SETFIELD   0 37 5       ; R0["LogError"] := R5
+   74 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   75 [-]: RETURN     5 1 1        ; return R5 (0 values)
+
+; Function:        0_0
+; Defined at line: 10
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = nil
+;   K1 = ""
+
+    0 [-]: EQK        0 0 1        ; if (R0 == nil) ~= true then goto 2
+    1 [-]: JMP        5            ; goto 7
+    2 [-]: EQK        0 1 1        ; if (R0 == "") ~= true then goto 4
+    3 [-]: JMP        3            ; goto 7
+    4 [-]: EQI        0 127 1      ; if (R0 == 0) ~= true then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: LFALSESKIP 1            ; R1 := false; goto 8
+    7 [-]: LOADTRUE   1            ; R1 := true
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 14
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "SceneWidgetCompIDToServerID"
+;   K1 = "ServerIDToSceneWidgetCompID"
+;   K2 = "RedeemRewardUIHandler"
+;   K3 = nil
+;   K4 = "Construct_MiniMap"
+
+    0 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ;
+    2 [-]: SETFIELD   0 0 1        ; R0["SceneWidgetCompIDToServerID"] := R1
+    3 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    4 [-]: EXTRAARG   0            ;
+    5 [-]: SETFIELD   0 1 1        ; R0["ServerIDToSceneWidgetCompID"] := R1
+    6 [-]: SETFIELD   0 2 3k       ; R0["RedeemRewardUIHandler"] := nil
+    7 [-]: SELF       1 0 4k       ; R2 := R0; R1 := R0["Construct_MiniMap"]
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 21
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      1
+;   K0 = "Initialize_MiniMap"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["Initialize_MiniMap"]
+    1 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 25
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      5
+;   K0 = "ClearMiniMapTags"
+;   K1 = "SceneWidgetCompIDToServerID"
+;   K2 = "ServerIDToSceneWidgetCompID"
+;   K3 = "RedeemRewardUIHandler"
+;   K4 = nil
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["ClearMiniMapTags"]
+    1 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    2 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    3 [-]: EXTRAARG   0            ;
+    4 [-]: SETFIELD   0 1 2        ; R0["SceneWidgetCompIDToServerID"] := R2
+    5 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    6 [-]: EXTRAARG   0            ;
+    7 [-]: SETFIELD   0 2 2        ; R0["ServerIDToSceneWidgetCompID"] := R2
+    8 [-]: SETFIELD   0 3 4k       ; R0["RedeemRewardUIHandler"] := nil
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 32
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "UnInitialize_MiniMap"
+;   K1 = "SceneWidgetCompIDToServerID"
+;   K2 = "ServerIDToSceneWidgetCompID"
+;   K3 = "RedeemRewardUIHandler"
+;   K4 = nil
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["UnInitialize_MiniMap"]
+    1 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    2 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    3 [-]: EXTRAARG   0            ;
+    4 [-]: SETFIELD   0 1 1        ; R0["SceneWidgetCompIDToServerID"] := R1
+    5 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    6 [-]: EXTRAARG   0            ;
+    7 [-]: SETFIELD   0 2 1        ; R0["ServerIDToSceneWidgetCompID"] := R1
+    8 [-]: SETFIELD   0 3 4k       ; R0["RedeemRewardUIHandler"] := nil
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 41
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      8
+;   K0 = "MiniMapTagData"
+;   K1 = "MapModule"
+;   K2 = nil
+;   K3 = "MapSystem"
+;   K4 = "WorldRegionModule"
+;   K5 = "WorldCollectionSystem"
+;   K6 = "MapSetTagBindID"
+;   K7 = "MapRemoveTagBindID"
+
+    0 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ;
+    2 [-]: SETFIELD   0 0 1        ; R0["MiniMapTagData"] := R1
+    3 [-]: SETFIELD   0 1 2k       ; R0["MapModule"] := nil
+    4 [-]: SETFIELD   0 3 2k       ; R0["MapSystem"] := nil
+    5 [-]: SETFIELD   0 4 2k       ; R0["WorldRegionModule"] := nil
+    6 [-]: SETFIELD   0 5 2k       ; R0["WorldCollectionSystem"] := nil
+    7 [-]: SETFIELD   0 6 2k       ; R0["MapSetTagBindID"] := nil
+    8 [-]: SETFIELD   0 7 2k       ; R0["MapRemoveTagBindID"] := nil
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 51
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      25
+;   K0 = "SystemIndex"
+;   K1 = "UE"
+;   K2 = "ESPLESystemType"
+;   K3 = "CollectionObjectEditMode"
+;   K4 = "MapModule"
+;   K5 = "ParentSubModule"
+;   K6 = "GetOtherSubModule"
+;   K7 = "MapSubModule"
+;   K8 = "MapSystem"
+;   K9 = "SubSystems"
+;   K10 = "Map"
+;   K11 = "WorldRegionModule"
+;   K12 = "MainModule"
+;   K13 = "GetSubModule"
+;   K14 = "WorldCollectionSystem"
+;   K15 = "GetSubModuleOtherSystem"
+;   K16 = nil
+;   K17 = "LogWarn"
+;   K18 = "Initialize_MiniMap failed, map dependencies are not ready"
+;   K19 = "MapSetTagBindID"
+;   K20 = "RegisterSystemSetTagNotify"
+;   K21 = "OnSetMapTagNotify"
+;   K22 = "MapRemoveTagBindID"
+;   K23 = "RegisterSystemRemoveTagNotify"
+;   K24 = "OnRemoveMapTagNotify"
+
+    0 [-]: GETTABUP   1 0 1        ; R1 := U0["UE"]
+    1 [-]: GETFIELD   1 1 2        ; R1 := R1["ESPLESystemType"]
+    2 [-]: GETFIELD   1 1 3        ; R1 := R1["CollectionObjectEditMode"]
+    3 [-]: SETFIELD   0 0 1        ; R0["SystemIndex"] := R1
+    4 [-]: GETFIELD   1 0 5        ; R1 := R0["ParentSubModule"]
+    5 [-]: SELF       1 1 6k       ; R2 := R1; R1 := R1["GetOtherSubModule"]
+    6 [-]: LOADK      3 7          ; R3 := "MapSubModule"
+    7 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    8 [-]: SETFIELD   0 4 1        ; R0["MapModule"] := R1
+    9 [-]: GETFIELD   1 0 4        ; R1 := R0["MapModule"]
+   10 [-]: TEST       1 0          ; if not R1 == false then goto 12
+   11 [-]: JMP        5            ; goto 17
+   12 [-]: GETFIELD   1 0 4        ; R1 := R0["MapModule"]
+   13 [-]: GETFIELD   1 1 9        ; R1 := R1["SubSystems"]
+   14 [-]: GETFIELD   1 1 10       ; R1 := R1["Map"]
+   15 [-]: TEST       1 1          ; if not R1 == true then goto 17
+   16 [-]: JMP        1            ; goto 18
+   17 [-]: LOADNIL    1 0          ; R1 to R1 := nil
+   18 [-]: SETFIELD   0 8 1        ; R0["MapSystem"] := R1
+   19 [-]: GETFIELD   1 0 5        ; R1 := R0["ParentSubModule"]
+   20 [-]: GETFIELD   1 1 12       ; R1 := R1["MainModule"]
+   21 [-]: SELF       1 1 13k      ; R2 := R1; R1 := R1["GetSubModule"]
+   22 [-]: LOADK      3 11         ; R3 := "WorldRegionModule"
+   23 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   24 [-]: SETFIELD   0 11 1       ; R0["WorldRegionModule"] := R1
+   25 [-]: SELF       1 0 15k      ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+   26 [-]: LOADK      3 14         ; R3 := "WorldCollectionSystem"
+   27 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   28 [-]: SETFIELD   0 14 1       ; R0["WorldCollectionSystem"] := R1
+   29 [-]: GETFIELD   1 0 4        ; R1 := R0["MapModule"]
+   30 [-]: EQK        1 16 1       ; if (R1 == nil) ~= true then goto 32
+   31 [-]: JMP        6            ; goto 38
+   32 [-]: GETFIELD   1 0 8        ; R1 := R0["MapSystem"]
+   33 [-]: EQK        1 16 1       ; if (R1 == nil) ~= true then goto 35
+   34 [-]: JMP        3            ; goto 38
+   35 [-]: GETFIELD   1 0 11       ; R1 := R0["WorldRegionModule"]
+   36 [-]: EQK        1 16 0       ; if (R1 == nil) ~= false then goto 38
+   37 [-]: JMP        4            ; goto 42
+   38 [-]: SELF       1 0 17k      ; R2 := R0; R1 := R0["LogWarn"]
+   39 [-]: LOADK      3 18         ; R3 := "Initialize_MiniMap failed, map dependencies are not ready"
+   40 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   41 [-]: RETURN0                 ; return
+   42 [-]: GETFIELD   1 0 4        ; R1 := R0["MapModule"]
+   43 [-]: SELF       1 1 20k      ; R2 := R1; R1 := R1["RegisterSystemSetTagNotify"]
+   44 [-]: GETFIELD   3 0 0        ; R3 := R0["SystemIndex"]
+   45 [-]: MOVE       4 0          ; R4 := R0
+   46 [-]: GETFIELD   5 0 21       ; R5 := R0["OnSetMapTagNotify"]
+   47 [-]: CALL       1 5 2        ; R1(4 args, 1 results)
+   48 [-]: SETFIELD   0 19 1       ; R0["MapSetTagBindID"] := R1
+   49 [-]: GETFIELD   1 0 4        ; R1 := R0["MapModule"]
+   50 [-]: SELF       1 1 23k      ; R2 := R1; R1 := R1["RegisterSystemRemoveTagNotify"]
+   51 [-]: GETFIELD   3 0 0        ; R3 := R0["SystemIndex"]
+   52 [-]: MOVE       4 0          ; R4 := R0
+   53 [-]: GETFIELD   5 0 24       ; R5 := R0["OnRemoveMapTagNotify"]
+   54 [-]: CALL       1 5 2        ; R1(4 args, 1 results)
+   55 [-]: SETFIELD   0 22 1       ; R0["MapRemoveTagBindID"] := R1
+   56 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 67
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      11
+;   K0 = "ClearMiniMapTags"
+;   K1 = "MapModule"
+;   K2 = nil
+;   K3 = "MapSetTagBindID"
+;   K4 = "UnRegisterSystemSetTagNotify"
+;   K5 = "SystemIndex"
+;   K6 = "MapRemoveTagBindID"
+;   K7 = "UnRegisterSystemRemoveTagNotify"
+;   K8 = "MapSystem"
+;   K9 = "WorldRegionModule"
+;   K10 = "WorldCollectionSystem"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["ClearMiniMapTags"]
+    1 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    2 [-]: GETFIELD   1 0 1        ; R1 := R0["MapModule"]
+    3 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 5
+    4 [-]: JMP        9            ; goto 14
+    5 [-]: GETFIELD   1 0 3        ; R1 := R0["MapSetTagBindID"]
+    6 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 8
+    7 [-]: JMP        6            ; goto 14
+    8 [-]: GETFIELD   1 0 1        ; R1 := R0["MapModule"]
+    9 [-]: SELF       1 1 4k       ; R2 := R1; R1 := R1["UnRegisterSystemSetTagNotify"]
+   10 [-]: GETFIELD   3 0 5        ; R3 := R0["SystemIndex"]
+   11 [-]: GETFIELD   4 0 3        ; R4 := R0["MapSetTagBindID"]
+   12 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   13 [-]: SETFIELD   0 3 2k       ; R0["MapSetTagBindID"] := nil
+   14 [-]: GETFIELD   1 0 1        ; R1 := R0["MapModule"]
+   15 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 17
+   16 [-]: JMP        9            ; goto 26
+   17 [-]: GETFIELD   1 0 6        ; R1 := R0["MapRemoveTagBindID"]
+   18 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 20
+   19 [-]: JMP        6            ; goto 26
+   20 [-]: GETFIELD   1 0 1        ; R1 := R0["MapModule"]
+   21 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["UnRegisterSystemRemoveTagNotify"]
+   22 [-]: GETFIELD   3 0 5        ; R3 := R0["SystemIndex"]
+   23 [-]: GETFIELD   4 0 6        ; R4 := R0["MapRemoveTagBindID"]
+   24 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   25 [-]: SETFIELD   0 6 2k       ; R0["MapRemoveTagBindID"] := nil
+   26 [-]: SETFIELD   0 1 2k       ; R0["MapModule"] := nil
+   27 [-]: SETFIELD   0 8 2k       ; R0["MapSystem"] := nil
+   28 [-]: SETFIELD   0 9 2k       ; R0["WorldRegionModule"] := nil
+   29 [-]: SETFIELD   0 10 2k      ; R0["WorldCollectionSystem"] := nil
+   30 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 88
+; #Upvalues:       2
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  16
+; #Constants:      28
+;   K0 = nil
+;   K1 = "WorldCollectionSystem"
+;   K2 = "GetSubModuleOtherSystem"
+;   K3 = "GetStaticItemInfo"
+;   K4 = false
+;   K5 = "IsCompletedStatus"
+;   K6 = "status"
+;   K7 = "WorldCollectObjTable"
+;   K8 = "CollectionObjectTable"
+;   K9 = "TemplateID"
+;   K10 = "IconID"
+;   K11 = "_SP"
+;   K12 = "DataManager"
+;   K13 = "DBConfig"
+;   K14 = "TableType"
+;   K15 = "C_CollectionObjectIconInfo"
+;   K16 = "GetTableRowByID"
+;   K17 = "TagType"
+;   K18 = "MapIconID"
+;   K19 = "ClientBlockID"
+;   K20 = "WorldRegionModule"
+;   K21 = "GetWorldID"
+;   K22 = "location"
+;   K23 = "WorldID"
+;   K24 = "TagID"
+;   K25 = "ID"
+;   K26 = "BlockID"
+;   K27 = "Location"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        2            ; goto 4
+    2 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+    3 [-]: RETURN1    3            ; return R3
+    4 [-]: GETFIELD   3 0 1        ; R3 := R0["WorldCollectionSystem"]
+    5 [-]: TEST       3 1          ; if not R3 == true then goto 7
+    6 [-]: JMP        3            ; goto 10
+    7 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetSubModuleOtherSystem"]
+    8 [-]: LOADK      5 1          ; R5 := "WorldCollectionSystem"
+    9 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   10 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 12
+   11 [-]: JMP        2            ; goto 14
+   12 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   13 [-]: RETURN1    4            ; return R4
+   14 [-]: SETFIELD   0 1 3        ; R0["WorldCollectionSystem"] := R3
+   15 [-]: SELF       4 3 3k       ; R5 := R3; R4 := R3["GetStaticItemInfo"]
+   16 [-]: MOVE       6 1          ; R6 := R1
+   17 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   18 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 20
+   19 [-]: JMP        2            ; goto 22
+   20 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   21 [-]: RETURN1    5            ; return R5
+   22 [-]: EQK        2 4 1        ; if (R2 == false) ~= true then goto 24
+   23 [-]: JMP        7            ; goto 31
+   24 [-]: GETTABUP   5 0 5        ; R5 := U0["IsCompletedStatus"]
+   25 [-]: GETFIELD   6 4 6        ; R6 := R4["status"]
+   26 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   27 [-]: TEST       5 0          ; if not R5 == false then goto 29
+   28 [-]: JMP        2            ; goto 31
+   29 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   30 [-]: RETURN1    5            ; return R5
+   31 [-]: GETFIELD   5 3 7        ; R5 := R3["WorldCollectObjTable"]
+   32 [-]: GETFIELD   6 3 8        ; R6 := R3["CollectionObjectTable"]
+   33 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 35
+   34 [-]: JMP        2            ; goto 37
+   35 [-]: EQK        6 0 0        ; if (R6 == nil) ~= false then goto 37
+   36 [-]: JMP        2            ; goto 39
+   37 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+   38 [-]: RETURN1    7            ; return R7
+   39 [-]: GETTABLE   7 5 1        ; R7 := R5[R1]
+   40 [-]: EQK        7 0 0        ; if (R7 == nil) ~= false then goto 42
+   41 [-]: JMP        2            ; goto 44
+   42 [-]: LOADNIL    8 0          ; R8 to R8 := nil
+   43 [-]: RETURN1    8            ; return R8
+   44 [-]: GETFIELD   8 7 9        ; R8 := R7["TemplateID"]
+   45 [-]: GETTABLE   8 6 8        ; R8 := R6[R8]
+   46 [-]: EQK        8 0 1        ; if (R8 == nil) ~= true then goto 48
+   47 [-]: JMP        3            ; goto 51
+   48 [-]: GETFIELD   9 8 10       ; R9 := R8["IconID"]
+   49 [-]: EQK        9 0 0        ; if (R9 == nil) ~= false then goto 51
+   50 [-]: JMP        2            ; goto 53
+   51 [-]: LOADNIL    9 0          ; R9 to R9 := nil
+   52 [-]: RETURN1    9            ; return R9
+   53 [-]: GETTABUP   9 1 11       ; R9 := U1["_SP"]
+   54 [-]: GETFIELD   9 9 12       ; R9 := R9["DataManager"]
+   55 [-]: GETFIELD   9 9 13       ; R9 := R9["DBConfig"]
+   56 [-]: GETFIELD   9 9 14       ; R9 := R9["TableType"]
+   57 [-]: GETFIELD   9 9 15       ; R9 := R9["C_CollectionObjectIconInfo"]
+   58 [-]: GETTABUP   10 1 11      ; R10 := U1["_SP"]
+   59 [-]: GETFIELD   10 10 12     ; R10 := R10["DataManager"]
+   60 [-]: SELF       10 10 16k    ; R11 := R10; R10 := R10["GetTableRowByID"]
+   61 [-]: MOVE       12 9         ; R12 := R9
+   62 [-]: GETFIELD   13 8 10      ; R13 := R8["IconID"]
+   63 [-]: CALL       10 4 2       ; R10(3 args, 1 results)
+   64 [-]: EQK        10 0 1       ; if (R10 == nil) ~= true then goto 66
+   65 [-]: JMP        6            ; goto 72
+   66 [-]: GETFIELD   11 10 17     ; R11 := R10["TagType"]
+   67 [-]: EQK        11 0 1       ; if (R11 == nil) ~= true then goto 69
+   68 [-]: JMP        3            ; goto 72
+   69 [-]: GETFIELD   11 10 18     ; R11 := R10["MapIconID"]
+   70 [-]: EQK        11 0 0       ; if (R11 == nil) ~= false then goto 72
+   71 [-]: JMP        2            ; goto 74
+   72 [-]: LOADNIL    11 0         ; R11 to R11 := nil
+   73 [-]: RETURN1    11           ; return R11
+   74 [-]: GETFIELD   11 7 19      ; R11 := R7["ClientBlockID"]
+   75 [-]: GETFIELD   12 0 20      ; R12 := R0["WorldRegionModule"]
+   76 [-]: TEST       12 0         ; if not R12 == false then goto 78
+   77 [-]: JMP        6            ; goto 84
+   78 [-]: GETFIELD   12 0 20      ; R12 := R0["WorldRegionModule"]
+   79 [-]: SELF       12 12 21k    ; R13 := R12; R12 := R12["GetWorldID"]
+   80 [-]: MOVE       14 11        ; R14 := R11
+   81 [-]: CALL       12 3 2       ; R12(2 args, 1 results)
+   82 [-]: TEST       12 1         ; if not R12 == true then goto 84
+   83 [-]: JMP        1            ; goto 85
+   84 [-]: LOADNIL    12 0         ; R12 to R12 := nil
+   85 [-]: EQK        12 0 0       ; if (R12 == nil) ~= false then goto 87
+   86 [-]: JMP        2            ; goto 89
+   87 [-]: LOADNIL    13 0         ; R13 to R13 := nil
+   88 [-]: RETURN1    13           ; return R13
+   89 [-]: GETFIELD   13 4 22      ; R13 := R4["location"]
+   90 [-]: EQK        13 0 0       ; if (R13 == nil) ~= false then goto 92
+   91 [-]: JMP        2            ; goto 94
+   92 [-]: LOADNIL    14 0         ; R14 to R14 := nil
+   93 [-]: RETURN1    14           ; return R14
+   94 [-]: NEWTABLE   14 4 0       ; R14 := {}
+   95 [-]: EXTRAARG   0            ;
+   96 [-]: SETFIELD   14 23 12     ; R14["WorldID"] := R12
+   97 [-]: GETFIELD   15 10 17     ; R15 := R10["TagType"]
+   98 [-]: SETFIELD   14 17 15     ; R14["TagType"] := R15
+   99 [-]: GETFIELD   15 7 25      ; R15 := R7["ID"]
+  100 [-]: SETFIELD   14 24 15     ; R14["TagID"] := R15
+  101 [-]: SETFIELD   14 26 11     ; R14["BlockID"] := R11
+  102 [-]: SETFIELD   14 27 13     ; R14["Location"] := R13
+  103 [-]: GETFIELD   15 10 18     ; R15 := R10["MapIconID"]
+  104 [-]: SETFIELD   14 18 15     ; R14["MapIconID"] := R15
+  105 [-]: RETURN1    14           ; return R14
+  106 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 148
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      22
+;   K0 = "GetMiniMapTagData"
+;   K1 = nil
+;   K2 = "MapModule"
+;   K3 = "MapSystem"
+;   K4 = "GetTagParam"
+;   K5 = "SystemIndex"
+;   K6 = "LocationX"
+;   K7 = "Location"
+;   K8 = "x"
+;   K9 = "LocationY"
+;   K10 = "y"
+;   K11 = "LocationZ"
+;   K12 = "z"
+;   K13 = "SubRegionID"
+;   K14 = "BlockID"
+;   K15 = "IconID"
+;   K16 = "MapIconID"
+;   K17 = "SetTagData"
+;   K18 = "WorldID"
+;   K19 = "TagType"
+;   K20 = "TagID"
+;   K21 = "MiniMapTagData"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetMiniMapTagData"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: LOADTRUE   5            ; R5 := true
+    3 [-]: CALL       2 4 2        ; R2(3 args, 1 results)
+    4 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 6
+    5 [-]: JMP        6            ; goto 12
+    6 [-]: GETFIELD   3 0 2        ; R3 := R0["MapModule"]
+    7 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 9
+    8 [-]: JMP        3            ; goto 12
+    9 [-]: GETFIELD   3 0 3        ; R3 := R0["MapSystem"]
+   10 [-]: EQK        3 1 0        ; if (R3 == nil) ~= false then goto 12
+   11 [-]: JMP        1            ; goto 13
+   12 [-]: RETURN0                 ; return
+   13 [-]: GETFIELD   3 0 3        ; R3 := R0["MapSystem"]
+   14 [-]: SELF       3 3 4k       ; R4 := R3; R3 := R3["GetTagParam"]
+   15 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   16 [-]: GETFIELD   4 0 5        ; R4 := R0["SystemIndex"]
+   17 [-]: SETFIELD   3 5 4        ; R3["SystemIndex"] := R4
+   18 [-]: GETFIELD   4 2 7        ; R4 := R2["Location"]
+   19 [-]: GETFIELD   4 4 8        ; R4 := R4["x"]
+   20 [-]: SETFIELD   3 6 4        ; R3["LocationX"] := R4
+   21 [-]: GETFIELD   4 2 7        ; R4 := R2["Location"]
+   22 [-]: GETFIELD   4 4 10       ; R4 := R4["y"]
+   23 [-]: SETFIELD   3 9 4        ; R3["LocationY"] := R4
+   24 [-]: GETFIELD   4 2 7        ; R4 := R2["Location"]
+   25 [-]: GETFIELD   4 4 12       ; R4 := R4["z"]
+   26 [-]: SETFIELD   3 11 4       ; R3["LocationZ"] := R4
+   27 [-]: GETFIELD   4 2 14       ; R4 := R2["BlockID"]
+   28 [-]: SETFIELD   3 13 4       ; R3["SubRegionID"] := R4
+   29 [-]: GETFIELD   4 2 16       ; R4 := R2["MapIconID"]
+   30 [-]: SETFIELD   3 15 4       ; R3["IconID"] := R4
+   31 [-]: GETFIELD   4 0 2        ; R4 := R0["MapModule"]
+   32 [-]: SELF       4 4 17k      ; R5 := R4; R4 := R4["SetTagData"]
+   33 [-]: GETFIELD   6 2 18       ; R6 := R2["WorldID"]
+   34 [-]: GETFIELD   7 2 19       ; R7 := R2["TagType"]
+   35 [-]: GETFIELD   8 2 20       ; R8 := R2["TagID"]
+   36 [-]: MOVE       9 3          ; R9 := R3
+   37 [-]: CALL       4 6 1        ; R4(5 args, 0 results)
+   38 [-]: GETFIELD   4 0 21       ; R4 := R0["MiniMapTagData"]
+   39 [-]: GETFIELD   5 2 20       ; R5 := R2["TagID"]
+   40 [-]: NEWTABLE   6 2 0        ; R6 := {}
+   41 [-]: EXTRAARG   0            ;
+   42 [-]: GETFIELD   7 2 18       ; R7 := R2["WorldID"]
+   43 [-]: SETFIELD   6 18 7       ; R6["WorldID"] := R7
+   44 [-]: GETFIELD   7 2 19       ; R7 := R2["TagType"]
+   45 [-]: SETFIELD   6 19 7       ; R6["TagType"] := R7
+   46 [-]: SETTABLE   4 5 6        ; R4[R5] := R6
+   47 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 168
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      7
+;   K0 = "MiniMapTagData"
+;   K1 = "GetMiniMapTagData"
+;   K2 = nil
+;   K3 = "MapModule"
+;   K4 = "RemoveTagData"
+;   K5 = "WorldID"
+;   K6 = "TagType"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MiniMapTagData"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: TESTSET    3 2 1        ; if not R2 == true then goto 4 else R3 := R2
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["GetMiniMapTagData"]
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: LOADFALSE  6            ; R6 := false
+    7 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+    8 [-]: EQK        3 2 1        ; if (R3 == nil) ~= true then goto 10
+    9 [-]: JMP        9            ; goto 19
+   10 [-]: GETFIELD   4 0 3        ; R4 := R0["MapModule"]
+   11 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        6            ; goto 19
+   13 [-]: GETFIELD   4 0 3        ; R4 := R0["MapModule"]
+   14 [-]: SELF       4 4 4k       ; R5 := R4; R4 := R4["RemoveTagData"]
+   15 [-]: GETFIELD   6 3 5        ; R6 := R3["WorldID"]
+   16 [-]: GETFIELD   7 3 6        ; R7 := R3["TagType"]
+   17 [-]: MOVE       8 1          ; R8 := R1
+   18 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+   19 [-]: GETFIELD   4 0 0        ; R4 := R0["MiniMapTagData"]
+   20 [-]: SETTABLE   4 1 2k       ; R4[R1] := nil
+   21 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 177
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      6
+;   K0 = "pairs"
+;   K1 = "MiniMapTagData"
+;   K2 = "table"
+;   K3 = "insert"
+;   K4 = "ipairs"
+;   K5 = "RemoveCollectionObjectMapTag"
+
+    0 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ;
+    2 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+    3 [-]: GETFIELD   3 0 1        ; R3 := R0["MiniMapTagData"]
+    4 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    5 [-]: TFORPREP   2 5          ; goto 11
+    6 [-]: GETTABUP   8 0 2        ; R8 := U0["table"]
+    7 [-]: GETFIELD   8 8 3        ; R8 := R8["insert"]
+    8 [-]: MOVE       9 1          ; R9 := R1
+    9 [-]: MOVE       10 6         ; R10 := R6
+   10 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   11 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   12 [-]: TFORLOOP   2 7          ; if R6 ~= nil then R4 := R6; goto 6
+   13 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   14 [-]: GETTABUP   2 0 4        ; R2 := U0["ipairs"]
+   15 [-]: MOVE       3 1          ; R3 := R1
+   16 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   17 [-]: TFORPREP   2 3          ; goto 21
+   18 [-]: SELF       8 0 5k       ; R9 := R0; R8 := R0["RemoveCollectionObjectMapTag"]
+   19 [-]: MOVE       10 7         ; R10 := R7
+   20 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   21 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   22 [-]: TFORLOOP   2 5          ; if R6 ~= nil then R4 := R6; goto 18
+   23 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   24 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   25 [-]: EXTRAARG   0            ;
+   26 [-]: SETFIELD   0 1 2        ; R0["MiniMapTagData"] := R2
+   27 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_12
+; Defined at line: 190
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      3
+;   K0 = false
+;   K1 = "ipairs"
+;   K2 = "SetCollectionObjectMapTag"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == false) ~= true then goto 2
+    1 [-]: JMP        1            ; goto 3
+    2 [-]: RETURN     3 1 0        ; return R3 (0 values)
+    3 [-]: GETTABUP   3 0 1        ; R3 := U0["ipairs"]
+    4 [-]: TESTSET    4 2 1        ; if not R2 == true then goto 6 else R4 := R2
+    5 [-]: JMP        2            ; goto 8
+    6 [-]: NEWTABLE   4 0 0        ; R4 := {}
+    7 [-]: EXTRAARG   0            ;
+    8 [-]: CALL       3 2 5        ; R3(1 args, 4 results)
+    9 [-]: TFORPREP   3 3          ; goto 13
+   10 [-]: SELF       9 0 2k       ; R10 := R0; R9 := R0["SetCollectionObjectMapTag"]
+   11 [-]: MOVE       11 8         ; R11 := R8
+   12 [-]: CALL       9 3 1        ; R9(2 args, 0 results)
+   13 [-]: TFORCALL   3 2          ; R7 to R8 := R3(R4, R5)
+   14 [-]: TFORLOOP   3 5          ; if R7 ~= nil then R5 := R7; goto 10
+   15 [-]: CLOSE      3            ; close upvalues and to-be-closed variables >= R3
+   16 [-]: RETURN     3 1 0        ; return R3 (0 values)
+
+; Function:        0_13
+; Defined at line: 202
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      2
+;   K0 = "ipairs"
+;   K1 = "RemoveCollectionObjectMapTag"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["ipairs"]
+    1 [-]: TESTSET    3 1 1        ; if not R1 == true then goto 3 else R3 := R1
+    2 [-]: JMP        2            ; goto 5
+    3 [-]: NEWTABLE   3 0 0        ; R3 := {}
+    4 [-]: EXTRAARG   0            ;
+    5 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    6 [-]: TFORPREP   2 3          ; goto 10
+    7 [-]: SELF       8 0 1k       ; R9 := R0; R8 := R0["RemoveCollectionObjectMapTag"]
+    8 [-]: MOVE       10 7         ; R10 := R7
+    9 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   10 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   11 [-]: TFORLOOP   2 5          ; if R6 ~= nil then R4 := R6; goto 7
+   12 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   13 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_14
+; Defined at line: 211
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "GetSubModuleOtherSystem"
+;   K1 = "CollectionSystem"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+    1 [-]: LOADK      3 1          ; R3 := "CollectionSystem"
+    2 [-]: TAILCALL   1 3 0        ; return R1(2 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 217
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      15
+;   K0 = nil
+;   K1 = "FromType"
+;   K2 = "EnmCollectionFromType"
+;   K3 = "ECOLLECT_FROM_BATTLE"
+;   K4 = "FromID"
+;   K5 = "_SP"
+;   K6 = "DataManager"
+;   K7 = "DBConfig"
+;   K8 = "TableType"
+;   K9 = "P_CollectionTable"
+;   K10 = "GetTableRowByID"
+;   K11 = "TemplateID"
+;   K12 = "StaminaCost"
+;   K13 = "OpenRedeemRewardUI"
+;   K14 = "StaminaType"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        2            ; goto 4
+    2 [-]: LOADFALSE  2            ; R2 := false
+    3 [-]: RETURN1    2            ; return R2
+    4 [-]: GETFIELD   2 1 1        ; R2 := R1["FromType"]
+    5 [-]: GETTABUP   3 0 2        ; R3 := U0["EnmCollectionFromType"]
+    6 [-]: GETFIELD   3 3 3        ; R3 := R3["ECOLLECT_FROM_BATTLE"]
+    7 [-]: EQ         2 3 0        ; if (R2 == R3) ~= false then goto 9
+    8 [-]: JMP        3            ; goto 12
+    9 [-]: GETFIELD   2 1 4        ; R2 := R1["FromID"]
+   10 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 12
+   11 [-]: JMP        2            ; goto 14
+   12 [-]: LOADFALSE  2            ; R2 := false
+   13 [-]: RETURN1    2            ; return R2
+   14 [-]: GETTABUP   2 1 5        ; R2 := U1["_SP"]
+   15 [-]: GETFIELD   2 2 6        ; R2 := R2["DataManager"]
+   16 [-]: GETFIELD   2 2 7        ; R2 := R2["DBConfig"]
+   17 [-]: GETFIELD   2 2 8        ; R2 := R2["TableType"]
+   18 [-]: GETFIELD   2 2 9        ; R2 := R2["P_CollectionTable"]
+   19 [-]: GETTABUP   3 1 5        ; R3 := U1["_SP"]
+   20 [-]: GETFIELD   3 3 6        ; R3 := R3["DataManager"]
+   21 [-]: SELF       3 3 10k      ; R4 := R3; R3 := R3["GetTableRowByID"]
+   22 [-]: MOVE       5 2          ; R5 := R2
+   23 [-]: GETFIELD   6 1 11       ; R6 := R1["TemplateID"]
+   24 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   25 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 27
+   26 [-]: JMP        6            ; goto 33
+   27 [-]: GETFIELD   4 3 12       ; R4 := R3["StaminaCost"]
+   28 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 30
+   29 [-]: JMP        3            ; goto 33
+   30 [-]: GETFIELD   4 3 12       ; R4 := R3["StaminaCost"]
+   31 [-]: LEI        4 127 0      ; if (R4 <= 0) ~= false then goto 33
+   32 [-]: JMP        2            ; goto 35
+   33 [-]: LOADFALSE  4            ; R4 := false
+   34 [-]: RETURN1    4            ; return R4
+   35 [-]: SELF       4 0 13k      ; R5 := R0; R4 := R0["OpenRedeemRewardUI"]
+   36 [-]: MOVE       6 1          ; R6 := R1
+   37 [-]: GETFIELD   7 3 12       ; R7 := R3["StaminaCost"]
+   38 [-]: GETFIELD   8 3 14       ; R8 := R3["StaminaType"]
+   39 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+   40 [-]: LOADTRUE   4            ; R4 := true
+   41 [-]: RETURN1    4            ; return R4
+   42 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 236
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      3
+;   K0 = nil
+;   K1 = "SceneWidgetCompIDToServerID"
+;   K2 = "ServerIDToSceneWidgetCompID"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        6            ; goto 8
+    2 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: GETFIELD   3 0 1        ; R3 := R0["SceneWidgetCompIDToServerID"]
+    5 [-]: SETTABLE   3 1 2        ; R3[R1] := R2
+    6 [-]: GETFIELD   3 0 2        ; R3 := R0["ServerIDToSceneWidgetCompID"]
+    7 [-]: SETTABLE   3 2 1        ; R3[R2] := R1
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 243
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      3
+;   K0 = nil
+;   K1 = "SceneWidgetCompIDToServerID"
+;   K2 = "ServerIDToSceneWidgetCompID"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        12           ; goto 14
+    2 [-]: GETFIELD   2 0 1        ; R2 := R0["SceneWidgetCompIDToServerID"]
+    3 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    4 [-]: GETFIELD   3 0 1        ; R3 := R0["SceneWidgetCompIDToServerID"]
+    5 [-]: SETTABLE   3 1 0k       ; R3[R1] := nil
+    6 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 8
+    7 [-]: JMP        6            ; goto 14
+    8 [-]: GETFIELD   3 0 2        ; R3 := R0["ServerIDToSceneWidgetCompID"]
+    9 [-]: GETTABLE   3 3 2        ; R3 := R3[R2]
+   10 [-]: EQ         3 1 0        ; if (R3 == R1) ~= false then goto 12
+   11 [-]: JMP        2            ; goto 14
+   12 [-]: GETFIELD   3 0 2        ; R3 := R0["ServerIDToSceneWidgetCompID"]
+   13 [-]: SETTABLE   3 2 0k       ; R3[R2] := nil
+   14 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 255
+; #Upvalues:       3
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      31
+;   K0 = nil
+;   K1 = "HasIcon"
+;   K2 = "_SP"
+;   K3 = "DataManager"
+;   K4 = "GetTableRowByID"
+;   K5 = "DBConfig"
+;   K6 = "TableType"
+;   K7 = "P_CollectionTable"
+;   K8 = "TemplateID"
+;   K9 = "IconID"
+;   K10 = "C_CollectionObjectIconInfo"
+;   K11 = "IconNameID"
+;   K12 = "IconFuncNameID"
+;   K13 = "IconPath"
+;   K14 = "GetCollectionSystem"
+;   K15 = "ParentSubModule"
+;   K16 = "MainModule"
+;   K17 = "GetSubModule"
+;   K18 = "SceneWidgetManager"
+;   K19 = "LogError"
+;   K20 = "[CreateSceneIcon]SceneWidgetManager is nil"
+;   K21 = "CreateSceneWidget"
+;   K22 = "SceneWidgetConfigID"
+;   K23 = "UE"
+;   K24 = "ESPActorType"
+;   K25 = "e_at_Interacting"
+;   K26 = "string"
+;   K27 = "format"
+;   K28 = "[CreateSceneIcon]CreateSceneWidget failed, ID:%d"
+;   K29 = "ServerID"
+;   K30 = "RegisterSceneWidgetCompID"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        3            ; goto 5
+    2 [-]: GETFIELD   3 1 1        ; R3 := R1["HasIcon"]
+    3 [-]: TEST       3 1          ; if not R3 == true then goto 5
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 7
+    6 [-]: JMP        0            ; goto 7
+    7 [-]: RETURN0                 ; return
+    8 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+    9 [-]: GETFIELD   3 3 3        ; R3 := R3["DataManager"]
+   10 [-]: SELF       3 3 4k       ; R4 := R3; R3 := R3["GetTableRowByID"]
+   11 [-]: GETTABUP   5 0 2        ; R5 := U0["_SP"]
+   12 [-]: GETFIELD   5 5 3        ; R5 := R5["DataManager"]
+   13 [-]: GETFIELD   5 5 5        ; R5 := R5["DBConfig"]
+   14 [-]: GETFIELD   5 5 6        ; R5 := R5["TableType"]
+   15 [-]: GETFIELD   5 5 7        ; R5 := R5["P_CollectionTable"]
+   16 [-]: GETFIELD   6 1 8        ; R6 := R1["TemplateID"]
+   17 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   18 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 20
+   19 [-]: JMP        3            ; goto 23
+   20 [-]: GETFIELD   4 3 9        ; R4 := R3["IconID"]
+   21 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 23
+   22 [-]: JMP        1            ; goto 24
+   23 [-]: RETURN0                 ; return
+   24 [-]: GETTABUP   4 0 2        ; R4 := U0["_SP"]
+   25 [-]: GETFIELD   4 4 3        ; R4 := R4["DataManager"]
+   26 [-]: SELF       4 4 4k       ; R5 := R4; R4 := R4["GetTableRowByID"]
+   27 [-]: GETTABUP   6 0 2        ; R6 := U0["_SP"]
+   28 [-]: GETFIELD   6 6 3        ; R6 := R6["DataManager"]
+   29 [-]: GETFIELD   6 6 5        ; R6 := R6["DBConfig"]
+   30 [-]: GETFIELD   6 6 6        ; R6 := R6["TableType"]
+   31 [-]: GETFIELD   6 6 10       ; R6 := R6["C_CollectionObjectIconInfo"]
+   32 [-]: GETFIELD   7 3 9        ; R7 := R3["IconID"]
+   33 [-]: CALL       4 4 2        ; R4(3 args, 1 results)
+   34 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 36
+   35 [-]: JMP        1            ; goto 37
+   36 [-]: RETURN0                 ; return
+   37 [-]: GETUPVAL   5 1          ; R5 := U1
+   38 [-]: GETFIELD   6 4 11       ; R6 := R4["IconNameID"]
+   39 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   40 [-]: TEST       5 0          ; if not R5 == false then goto 42
+   41 [-]: JMP        11           ; goto 53
+   42 [-]: GETUPVAL   5 1          ; R5 := U1
+   43 [-]: GETFIELD   6 4 12       ; R6 := R4["IconFuncNameID"]
+   44 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   45 [-]: TEST       5 0          ; if not R5 == false then goto 47
+   46 [-]: JMP        6            ; goto 53
+   47 [-]: GETUPVAL   5 1          ; R5 := U1
+   48 [-]: GETFIELD   6 4 13       ; R6 := R4["IconPath"]
+   49 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   50 [-]: TEST       5 0          ; if not R5 == false then goto 52
+   51 [-]: JMP        1            ; goto 53
+   52 [-]: RETURN0                 ; return
+   53 [-]: SELF       5 0 14k      ; R6 := R0; R5 := R0["GetCollectionSystem"]
+   54 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   55 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 57
+   56 [-]: JMP        3            ; goto 60
+   57 [-]: GETFIELD   6 5 15       ; R6 := R5["ParentSubModule"]
+   58 [-]: EQK        6 0 0        ; if (R6 == nil) ~= false then goto 60
+   59 [-]: JMP        1            ; goto 61
+   60 [-]: RETURN0                 ; return
+   61 [-]: GETFIELD   6 5 15       ; R6 := R5["ParentSubModule"]
+   62 [-]: GETFIELD   6 6 16       ; R6 := R6["MainModule"]
+   63 [-]: SELF       6 6 17k      ; R7 := R6; R6 := R6["GetSubModule"]
+   64 [-]: LOADK      8 18         ; R8 := "SceneWidgetManager"
+   65 [-]: CALL       6 3 2        ; R6(2 args, 1 results)
+   66 [-]: EQK        6 0 0        ; if (R6 == nil) ~= false then goto 68
+   67 [-]: JMP        4            ; goto 72
+   68 [-]: SELF       7 0 19k      ; R8 := R0; R7 := R0["LogError"]
+   69 [-]: LOADK      9 20         ; R9 := "[CreateSceneIcon]SceneWidgetManager is nil"
+   70 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   71 [-]: RETURN0                 ; return
+   72 [-]: SELF       7 6 21k      ; R8 := R6; R7 := R6["CreateSceneWidget"]
+   73 [-]: GETTABUP   9 2 22       ; R9 := U2["SceneWidgetConfigID"]
+   74 [-]: GETTABUP   10 0 23      ; R10 := U0["UE"]
+   75 [-]: GETFIELD   10 10 24     ; R10 := R10["ESPActorType"]
+   76 [-]: GETFIELD   10 10 25     ; R10 := R10["e_at_Interacting"]
+   77 [-]: MOVE       11 2         ; R11 := R2
+   78 [-]: CALL       7 5 2        ; R7(4 args, 1 results)
+   79 [-]: EQK        7 0 0        ; if (R7 == nil) ~= false then goto 81
+   80 [-]: JMP        8            ; goto 89
+   81 [-]: SELF       8 0 19k      ; R9 := R0; R8 := R0["LogError"]
+   82 [-]: GETTABUP   10 0 26      ; R10 := U0["string"]
+   83 [-]: GETFIELD   10 10 27     ; R10 := R10["format"]
+   84 [-]: LOADK      11 28        ; R11 := "[CreateSceneIcon]CreateSceneWidget failed, ID:%d"
+   85 [-]: GETFIELD   12 1 29      ; R12 := R1["ServerID"]
+   86 [-]: CALL       10 3 0       ; R10(2 args, all results)
+   87 [-]: CALL       8 0 1        ; R8(... args, 0 results)
+   88 [-]: RETURN0                 ; return
+   89 [-]: SELF       8 0 30k      ; R9 := R0; R8 := R0["RegisterSceneWidgetCompID"]
+   90 [-]: MOVE       10 7         ; R10 := R7
+   91 [-]: GETFIELD   11 1 29      ; R11 := R1["ServerID"]
+   92 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   93 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 300
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      10
+;   K0 = nil
+;   K1 = "ServerIDToSceneWidgetCompID"
+;   K2 = "ServerID"
+;   K3 = "GetCollectionSystem"
+;   K4 = "ParentSubModule"
+;   K5 = "MainModule"
+;   K6 = "GetSubModule"
+;   K7 = "SceneWidgetManager"
+;   K8 = "RequestDestroySceneWidget"
+;   K9 = "UnregisterSceneWidgetCompID"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        1            ; goto 3
+    2 [-]: RETURN0                 ; return
+    3 [-]: GETFIELD   2 0 1        ; R2 := R0["ServerIDToSceneWidgetCompID"]
+    4 [-]: GETFIELD   3 1 2        ; R3 := R1["ServerID"]
+    5 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    6 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: RETURN0                 ; return
+    9 [-]: SELF       3 0 3k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+   10 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   11 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 13
+   12 [-]: JMP        13           ; goto 26
+   13 [-]: GETFIELD   4 3 4        ; R4 := R3["ParentSubModule"]
+   14 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 16
+   15 [-]: JMP        10           ; goto 26
+   16 [-]: GETFIELD   4 3 4        ; R4 := R3["ParentSubModule"]
+   17 [-]: GETFIELD   4 4 5        ; R4 := R4["MainModule"]
+   18 [-]: SELF       4 4 6k       ; R5 := R4; R4 := R4["GetSubModule"]
+   19 [-]: LOADK      6 7          ; R6 := "SceneWidgetManager"
+   20 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   21 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 23
+   22 [-]: JMP        3            ; goto 26
+   23 [-]: SELF       5 4 8k       ; R6 := R4; R5 := R4["RequestDestroySceneWidget"]
+   24 [-]: MOVE       7 2          ; R7 := R2
+   25 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   26 [-]: SELF       4 0 9k       ; R5 := R0; R4 := R0["UnregisterSceneWidgetCompID"]
+   27 [-]: MOVE       6 2          ; R6 := R2
+   28 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 321
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      5
+;   K0 = "SceneWidgetCompIDToServerID"
+;   K1 = nil
+;   K2 = "GetCollectionSystem"
+;   K3 = "GetCollectionObjByUUID"
+;   K4 = "InteractingObjectHandle"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SceneWidgetCompIDToServerID"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        12           ; goto 16
+    4 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+    5 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+    6 [-]: SELF       4 3 3k       ; R5 := R3; R4 := R3["GetCollectionObjByUUID"]
+    7 [-]: MOVE       6 2          ; R6 := R2
+    8 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    9 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 11
+   10 [-]: JMP        5            ; goto 16
+   11 [-]: GETFIELD   5 4 4        ; R5 := R4["InteractingObjectHandle"]
+   12 [-]: EQK        5 1 1        ; if (R5 == nil) ~= true then goto 14
+   13 [-]: JMP        2            ; goto 16
+   14 [-]: GETFIELD   5 4 4        ; R5 := R4["InteractingObjectHandle"]
+   15 [-]: RETURN1    5            ; return R5
+   16 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+   17 [-]: RETURN1    3            ; return R3
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_21
+; Defined at line: 333
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      19
+;   K0 = "SceneWidgetCompIDToServerID"
+;   K1 = nil
+;   K2 = "GetCollectionSystem"
+;   K3 = "GetCollectionObjByUUID"
+;   K4 = "_SP"
+;   K5 = "DataManager"
+;   K6 = "DBConfig"
+;   K7 = "TableType"
+;   K8 = "P_CollectionTable"
+;   K9 = "GetTableRowByID"
+;   K10 = "TemplateID"
+;   K11 = "C_CollectionObjectIconInfo"
+;   K12 = "IconID"
+;   K13 = "IconType"
+;   K14 = "ID"
+;   K15 = "IconPath"
+;   K16 = "IconNameID"
+;   K17 = "IconFuncNameID"
+;   K18 = "IconOffset"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SceneWidgetCompIDToServerID"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        46           ; goto 50
+    4 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetCollectionSystem"]
+    5 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+    6 [-]: SELF       4 3 3k       ; R5 := R3; R4 := R3["GetCollectionObjByUUID"]
+    7 [-]: MOVE       6 2          ; R6 := R2
+    8 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    9 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 11
+   10 [-]: JMP        39           ; goto 50
+   11 [-]: GETTABUP   5 0 4        ; R5 := U0["_SP"]
+   12 [-]: GETFIELD   5 5 5        ; R5 := R5["DataManager"]
+   13 [-]: GETFIELD   5 5 6        ; R5 := R5["DBConfig"]
+   14 [-]: GETFIELD   5 5 7        ; R5 := R5["TableType"]
+   15 [-]: GETFIELD   5 5 8        ; R5 := R5["P_CollectionTable"]
+   16 [-]: GETTABUP   6 0 4        ; R6 := U0["_SP"]
+   17 [-]: GETFIELD   6 6 5        ; R6 := R6["DataManager"]
+   18 [-]: SELF       6 6 9k       ; R7 := R6; R6 := R6["GetTableRowByID"]
+   19 [-]: MOVE       8 5          ; R8 := R5
+   20 [-]: GETFIELD   9 4 10       ; R9 := R4["TemplateID"]
+   21 [-]: CALL       6 4 2        ; R6(3 args, 1 results)
+   22 [-]: EQK        6 1 1        ; if (R6 == nil) ~= true then goto 24
+   23 [-]: JMP        26           ; goto 50
+   24 [-]: GETTABUP   7 0 4        ; R7 := U0["_SP"]
+   25 [-]: GETFIELD   7 7 5        ; R7 := R7["DataManager"]
+   26 [-]: GETFIELD   7 7 6        ; R7 := R7["DBConfig"]
+   27 [-]: GETFIELD   7 7 7        ; R7 := R7["TableType"]
+   28 [-]: GETFIELD   7 7 11       ; R7 := R7["C_CollectionObjectIconInfo"]
+   29 [-]: GETTABUP   8 0 4        ; R8 := U0["_SP"]
+   30 [-]: GETFIELD   8 8 5        ; R8 := R8["DataManager"]
+   31 [-]: SELF       8 8 9k       ; R9 := R8; R8 := R8["GetTableRowByID"]
+   32 [-]: MOVE       10 7         ; R10 := R7
+   33 [-]: GETFIELD   11 6 12      ; R11 := R6["IconID"]
+   34 [-]: CALL       8 4 2        ; R8(3 args, 1 results)
+   35 [-]: EQK        8 1 1        ; if (R8 == nil) ~= true then goto 37
+   36 [-]: JMP        13           ; goto 50
+   37 [-]: NEWTABLE   9 4 0        ; R9 := {}
+   38 [-]: EXTRAARG   0            ;
+   39 [-]: GETFIELD   10 8 14      ; R10 := R8["ID"]
+   40 [-]: SETFIELD   9 13 10      ; R9["IconType"] := R10
+   41 [-]: GETFIELD   10 8 15      ; R10 := R8["IconPath"]
+   42 [-]: SETFIELD   9 15 10      ; R9["IconPath"] := R10
+   43 [-]: GETFIELD   10 8 16      ; R10 := R8["IconNameID"]
+   44 [-]: SETFIELD   9 16 10      ; R9["IconNameID"] := R10
+   45 [-]: GETFIELD   10 8 17      ; R10 := R8["IconFuncNameID"]
+   46 [-]: SETFIELD   9 17 10      ; R9["IconFuncNameID"] := R10
+   47 [-]: GETFIELD   10 8 18      ; R10 := R8["IconOffset"]
+   48 [-]: SETFIELD   9 18 10      ; R9["IconOffset"] := R10
+   49 [-]: RETURN1    9            ; return R9
+   50 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+   51 [-]: RETURN1    3            ; return R3
+   52 [-]: RETURN0                 ; return
+
+; Function:        0_22
+; Defined at line: 363
+; #Upvalues:       2
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  24
+; #Constants:      52
+;   K0 = "LogWarn"
+;   K1 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject is nil"
+;   K2 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InStaminaCost is nil"
+;   K3 = "_SP"
+;   K4 = "DataManager"
+;   K5 = "DataEnumTypeConfig"
+;   K6 = "StaminaType"
+;   K7 = "Common"
+;   K8 = "FromID"
+;   K9 = "Log"
+;   K10 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject.FromID is nil"
+;   K11 = "DBConfig"
+;   K12 = "TableType"
+;   K13 = "P_CollectionTable"
+;   K14 = "GetTableRowByID"
+;   K15 = "TemplateID"
+;   K16 = nil
+;   K17 = "DropID"
+;   K18 = "pairs"
+;   K19 = "UIManager"
+;   K20 = "UIFunctionLibrary"
+;   K21 = "GetDropRewardShow"
+;   K22 = "SPUtil"
+;   K23 = "split"
+;   K24 = "="
+;   K25 = "tonumber"
+;   K26 = "GetCollectionSystem"
+;   K27 = "ExchangeRewardTransID"
+;   K28 = 1020000014
+;   K29 = "TitleTransID"
+;   K30 = 1020000011
+;   K31 = "DescTransID"
+;   K32 = "RedeemDescTransID"
+;   K33 = "CancelTransID"
+;   K34 = 1020000013
+;   K35 = "CostStaminaNum"
+;   K36 = "DontExitWhenClickCancelButton"
+;   K37 = true
+;   K38 = "RewardList"
+;   K39 = "item_id"
+;   K40 = "item_amount"
+;   K41 = "OnConfirmExchangeDelegate"
+;   K42 = "OnCancelExchangeDelegate"
+;   K43 = "OnCloseExchangeDelegate"
+;   K44 = "RedeemRewardUIHandler"
+;   K45 = "_SP"
+;   K46 = "SystemFunctionController"
+;   K47 = "SwitchMutexGroup"
+;   K48 = "RedeemRewardUI"
+;   K49 = "Config"
+;   K50 = "SwitchReason"
+;   K51 = "SystemLogic"
+
+    0 [-]: TEST       1 1          ; if not R1 == true then goto 2
+    1 [-]: JMP        4            ; goto 6
+    2 [-]: SELF       4 0 0k       ; R5 := R0; R4 := R0["LogWarn"]
+    3 [-]: LOADK      6 1          ; R6 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject is nil"
+    4 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+    5 [-]: RETURN     4 1 0        ; return R4 (0 values)
+    6 [-]: TEST       2 1          ; if not R2 == true then goto 8
+    7 [-]: JMP        4            ; goto 12
+    8 [-]: SELF       4 0 0k       ; R5 := R0; R4 := R0["LogWarn"]
+    9 [-]: LOADK      6 2          ; R6 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InStaminaCost is nil"
+   10 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   11 [-]: RETURN     4 1 0        ; return R4 (0 values)
+   12 [-]: TEST       3 1          ; if not R3 == true then goto 14
+   13 [-]: JMP        5            ; goto 19
+   14 [-]: GETTABUP   4 0 3        ; R4 := U0["_SP"]
+   15 [-]: GETFIELD   4 4 4        ; R4 := R4["DataManager"]
+   16 [-]: GETFIELD   4 4 5        ; R4 := R4["DataEnumTypeConfig"]
+   17 [-]: GETFIELD   4 4 6        ; R4 := R4["StaminaType"]
+   18 [-]: GETFIELD   3 4 7        ; R3 := R4["Common"]
+   19 [-]: GETFIELD   4 1 8        ; R4 := R1["FromID"]
+   20 [-]: TEST       4 1          ; if not R4 == true then goto 22
+   21 [-]: JMP        4            ; goto 26
+   22 [-]: SELF       4 0 9k       ; R5 := R0; R4 := R0["Log"]
+   23 [-]: LOADK      6 10         ; R6 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject.FromID is nil"
+   24 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   25 [-]: RETURN     4 1 0        ; return R4 (0 values)
+   26 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   27 [-]: EXTRAARG   0            ;
+   28 [-]: GETTABUP   5 0 3        ; R5 := U0["_SP"]
+   29 [-]: GETFIELD   5 5 4        ; R5 := R5["DataManager"]
+   30 [-]: GETFIELD   5 5 11       ; R5 := R5["DBConfig"]
+   31 [-]: GETFIELD   5 5 12       ; R5 := R5["TableType"]
+   32 [-]: GETFIELD   5 5 13       ; R5 := R5["P_CollectionTable"]
+   33 [-]: GETTABUP   6 0 3        ; R6 := U0["_SP"]
+   34 [-]: GETFIELD   6 6 4        ; R6 := R6["DataManager"]
+   35 [-]: SELF       6 6 14k      ; R7 := R6; R6 := R6["GetTableRowByID"]
+   36 [-]: MOVE       8 5          ; R8 := R5
+   37 [-]: GETFIELD   9 1 15       ; R9 := R1["TemplateID"]
+   38 [-]: CALL       6 4 2        ; R6(3 args, 1 results)
+   39 [-]: EQK        6 16 1       ; if (R6 == nil) ~= true then goto 41
+   40 [-]: JMP        50           ; goto 91
+   41 [-]: GETFIELD   7 6 17       ; R7 := R6["DropID"]
+   42 [-]: EQK        7 16 1       ; if (R7 == nil) ~= true then goto 44
+   43 [-]: JMP        47           ; goto 91
+   44 [-]: GETTABUP   7 0 18       ; R7 := U0["pairs"]
+   45 [-]: GETFIELD   8 6 17       ; R8 := R6["DropID"]
+   46 [-]: CALL       7 2 5        ; R7(1 args, 4 results)
+   47 [-]: TFORPREP   7 40         ; goto 88
+   48 [-]: GETTABUP   13 0 3       ; R13 := U0["_SP"]
+   49 [-]: GETFIELD   13 13 19     ; R13 := R13["UIManager"]
+   50 [-]: GETFIELD   13 13 20     ; R13 := R13["UIFunctionLibrary"]
+   51 [-]: SELF       13 13 21k    ; R14 := R13; R13 := R13["GetDropRewardShow"]
+   52 [-]: MOVE       15 12        ; R15 := R12
+   53 [-]: CALL       13 3 2       ; R13(2 args, 1 results)
+   54 [-]: TEST       13 1         ; if not R13 == true then goto 56
+   55 [-]: JMP        2            ; goto 58
+   56 [-]: NEWTABLE   13 0 0       ; R13 := {}
+   57 [-]: EXTRAARG   0            ;
+   58 [-]: GETTABUP   14 0 18      ; R14 := U0["pairs"]
+   59 [-]: MOVE       15 13        ; R15 := R13
+   60 [-]: CALL       14 2 5       ; R14(1 args, 4 results)
+   61 [-]: TFORPREP   14 23        ; goto 85
+   62 [-]: GETTABUP   20 0 3       ; R20 := U0["_SP"]
+   63 [-]: GETFIELD   20 20 22     ; R20 := R20["SPUtil"]
+   64 [-]: GETFIELD   20 20 23     ; R20 := R20["split"]
+   65 [-]: MOVE       21 19        ; R21 := R19
+   66 [-]: LOADK      22 24        ; R22 := "="
+   67 [-]: CALL       20 3 2       ; R20(2 args, 1 results)
+   68 [-]: GETTABUP   21 0 25      ; R21 := U0["tonumber"]
+   69 [-]: GETI       22 20 1      ; R22 := R20[1]
+   70 [-]: CALL       21 2 2       ; R21(1 args, 1 results)
+   71 [-]: GETTABUP   22 0 25      ; R22 := U0["tonumber"]
+   72 [-]: GETI       23 20 2      ; R23 := R20[2]
+   73 [-]: CALL       22 2 2       ; R22(1 args, 1 results)
+   74 [-]: EQK        21 16 1      ; if (R21 == nil) ~= true then goto 76
+   75 [-]: JMP        9            ; goto 85
+   76 [-]: EQK        22 16 1      ; if (R22 == nil) ~= true then goto 78
+   77 [-]: JMP        7            ; goto 85
+   78 [-]: GETTABLE   23 4 21      ; R23 := R4[R21]
+   79 [-]: TEST       23 1         ; if not R23 == true then goto 81
+   80 [-]: JMP        1            ; goto 82
+   81 [-]: LOADI      23 0         ; R23 := 0
+   82 [-]: ADD        23 23 22     ; R23 := R23 + R22
+   83 [-]: MMBIN      23 22 6      ; metamethod 6 of R23, R22
+   84 [-]: SETTABLE   4 21 23      ; R4[R21] := R23
+   85 [-]: TFORCALL   14 2         ; R18 to R19 := R14(R15, R16)
+   86 [-]: TFORLOOP   14 25        ; if R18 ~= nil then R16 := R18; goto 62
+   87 [-]: CLOSE      14           ; close upvalues and to-be-closed variables >= R14
+   88 [-]: TFORCALL   7 2          ; R11 to R12 := R7(R8, R9)
+   89 [-]: TFORLOOP   7 42         ; if R11 ~= nil then R9 := R11; goto 48
+   90 [-]: CLOSE      7            ; close upvalues and to-be-closed variables >= R7
+   91 [-]: SELF       7 0 26k      ; R8 := R0; R7 := R0["GetCollectionSystem"]
+   92 [-]: CALL       7 2 2        ; R7(1 args, 1 results)
+   93 [-]: NEWTABLE   8 0 0        ; R8 := {}
+   94 [-]: EXTRAARG   0            ;
+   95 [-]: SETFIELD   8 27 28k     ; R8["ExchangeRewardTransID"] := 1020000014
+   96 [-]: SETFIELD   8 29 30k     ; R8["TitleTransID"] := 1020000011
+   97 [-]: GETTABUP   9 1 32       ; R9 := U1["RedeemDescTransID"]
+   98 [-]: GETTABLE   9 9 3        ; R9 := R9[R3]
+   99 [-]: TEST       9 1          ; if not R9 == true then goto 101
+  100 [-]: JMP        7            ; goto 108
+  101 [-]: GETTABUP   9 1 32       ; R9 := U1["RedeemDescTransID"]
+  102 [-]: GETTABUP   10 0 3       ; R10 := U0["_SP"]
+  103 [-]: GETFIELD   10 10 4      ; R10 := R10["DataManager"]
+  104 [-]: GETFIELD   10 10 5      ; R10 := R10["DataEnumTypeConfig"]
+  105 [-]: GETFIELD   10 10 6      ; R10 := R10["StaminaType"]
+  106 [-]: GETFIELD   10 10 7      ; R10 := R10["Common"]
+  107 [-]: GETTABLE   9 9 10       ; R9 := R9[R10]
+  108 [-]: SETFIELD   8 31 9       ; R8["DescTransID"] := R9
+  109 [-]: SETFIELD   8 33 34k     ; R8["CancelTransID"] := 1020000013
+  110 [-]: SETFIELD   8 6 3        ; R8["StaminaType"] := R3
+  111 [-]: SETFIELD   8 35 2       ; R8["CostStaminaNum"] := R2
+  112 [-]: SETFIELD   8 36 37k     ; R8["DontExitWhenClickCancelButton"] := true
+  113 [-]: NEWTABLE   9 0 0        ; R9 := {}
+  114 [-]: EXTRAARG   0            ;
+  115 [-]: SETFIELD   8 38 9       ; R8["RewardList"] := R9
+  116 [-]: GETTABUP   9 0 18       ; R9 := U0["pairs"]
+  117 [-]: MOVE       10 4         ; R10 := R4
+  118 [-]: CALL       9 2 5        ; R9(1 args, 4 results)
+  119 [-]: TFORPREP   9 10         ; goto 130
+  120 [-]: GETFIELD   15 8 38      ; R15 := R8["RewardList"]
+  121 [-]: GETFIELD   16 8 38      ; R16 := R8["RewardList"]
+  122 [-]: LEN        16 16        ; R16 := #R16
+  123 [-]: ADDI       16 16 1      ; R16 := R16 + 1
+  124 [-]: MMBINI     16 1 6       ; metamethod 6 of R16, 1
+  125 [-]: NEWTABLE   17 2 0       ; R17 := {}
+  126 [-]: EXTRAARG   0            ;
+  127 [-]: SETFIELD   17 39 13     ; R17["item_id"] := R13
+  128 [-]: SETFIELD   17 40 14     ; R17["item_amount"] := R14
+  129 [-]: SETTABLE   15 16 17     ; R15[R16] := R17
+  130 [-]: TFORCALL   9 2          ; R13 to R14 := R9(R10, R11)
+  131 [-]: TFORLOOP   9 12         ; if R13 ~= nil then R11 := R13; goto 120
+  132 [-]: CLOSE      9            ; close upvalues and to-be-closed variables >= R9
+  133 [-]: CLOSURE    9 0          ; R9 := closure(Function #0_22_0)
+  134 [-]: SETFIELD   8 41 9       ; R8["OnConfirmExchangeDelegate"] := R9
+  135 [-]: CLOSURE    9 1          ; R9 := closure(Function #0_22_1)
+  136 [-]: SETFIELD   8 42 9       ; R8["OnCancelExchangeDelegate"] := R9
+  137 [-]: CLOSURE    9 2          ; R9 := closure(Function #0_22_2)
+  138 [-]: SETFIELD   8 43 9       ; R8["OnCloseExchangeDelegate"] := R9
+  139 [-]: GETTABUP   9 0 45       ; R9 := U0["_SP"]
+  140 [-]: GETFIELD   9 9 46       ; R9 := R9["SystemFunctionController"]
+  141 [-]: SELF       9 9 47k      ; R10 := R9; R9 := R9["SwitchMutexGroup"]
+  142 [-]: LOADK      11 48        ; R11 := "RedeemRewardUI"
+  143 [-]: GETTABUP   12 0 45      ; R12 := U0["_SP"]
+  144 [-]: GETFIELD   12 12 46     ; R12 := R12["SystemFunctionController"]
+  145 [-]: GETFIELD   12 12 49     ; R12 := R12["Config"]
+  146 [-]: GETFIELD   12 12 50     ; R12 := R12["SwitchReason"]
+  147 [-]: GETFIELD   12 12 51     ; R12 := R12["SystemLogic"]
+  148 [-]: LOADK      13 48        ; R13 := "RedeemRewardUI"
+  149 [-]: MOVE       14 8         ; R14 := R8
+  150 [-]: LOADFALSE  15           ; R15 := false
+  151 [-]: CALL       9 7 2        ; R9(6 args, 1 results)
+  152 [-]: SETFIELD   0 44 9       ; R0["RedeemRewardUIHandler"] := R9
+  153 [-]: RETURN     9 1 0        ; return R9 (0 values)
+
+; Function:        0_22_0
+; Defined at line: 410
+; #Upvalues:       4
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      8
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "Log"
+;   K3 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Confirm Redeem Reward"
+;   K4 = nil
+;   K5 = "LogWarn"
+;   K6 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - CollectionSystem is nil"
+;   K7 = "Send_CS_COLLECTION_OPERATE_Req"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["Log"]
+    3 [-]: LOADK      2 3          ; R2 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Confirm Redeem Reward"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: GETUPVAL   1 1          ; R1 := U1
+    6 [-]: EQK        1 4 0        ; if (R1 == nil) ~= false then goto 8
+    7 [-]: JMP        5            ; goto 13
+    8 [-]: GETUPVAL   1 2          ; R1 := U2
+    9 [-]: SELF       1 1 5k       ; R2 := R1; R1 := R1["LogWarn"]
+   10 [-]: LOADK      3 6          ; R3 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - CollectionSystem is nil"
+   11 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   12 [-]: RETURN0                 ; return
+   13 [-]: GETUPVAL   1 1          ; R1 := U1
+   14 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["Send_CS_COLLECTION_OPERATE_Req"]
+   15 [-]: GETUPVAL   3 3          ; R3 := U3
+   16 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   17 [-]: RETURN0                 ; return
+
+; Function:        0_22_1
+; Defined at line: 419
+; #Upvalues:       3
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "Log"
+;   K3 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Cancel Redeem Reward"
+;   K4 = "ShowExposeAwardGiveUpPopup"
+
+    0 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    1 [-]: GETFIELD   0 0 1        ; R0 := R0["Logger"]
+    2 [-]: GETFIELD   0 0 2        ; R0 := R0["Log"]
+    3 [-]: LOADK      1 3          ; R1 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Cancel Redeem Reward"
+    4 [-]: CALL       0 2 1        ; R0(1 args, 0 results)
+    5 [-]: GETUPVAL   0 1          ; R0 := U1
+    6 [-]: SELF       0 0 4k       ; R1 := R0; R0 := R0["ShowExposeAwardGiveUpPopup"]
+    7 [-]: GETUPVAL   2 2          ; R2 := U2
+    8 [-]: CALL       0 3 1        ; R0(2 args, 0 results)
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_22_2
+; Defined at line: 423
+; #Upvalues:       2
+; #Parameters:     0
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      5
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "Log"
+;   K3 = "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Close Redeem Reward"
+;   K4 = "ResetOnOperateFailed"
+
+    0 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    1 [-]: GETFIELD   0 0 1        ; R0 := R0["Logger"]
+    2 [-]: GETFIELD   0 0 2        ; R0 := R0["Log"]
+    3 [-]: LOADK      1 3          ; R1 := "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Close Redeem Reward"
+    4 [-]: CALL       0 2 1        ; R0(1 args, 0 results)
+    5 [-]: GETUPVAL   0 1          ; R0 := U1
+    6 [-]: SELF       0 0 4k       ; R1 := R0; R0 := R0["ResetOnOperateFailed"]
+    7 [-]: CALL       0 2 1        ; R0(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_23
+; Defined at line: 430
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      19
+;   K0 = "GetOtherSubModule"
+;   K1 = "Popup"
+;   K2 = nil
+;   K3 = "GetSubModuleSystem"
+;   K4 = "PopupSystem"
+;   K5 = "title"
+;   K6 = "_SP"
+;   K7 = "MultiLanguageManager"
+;   K8 = "GetLanguageTransData"
+;   K9 = 1000100014
+;   K10 = "content"
+;   K11 = 1020000016
+;   K12 = "dates"
+;   K13 = "confirmCallBack"
+;   K14 = "CancelPopupOnConfirmClick"
+;   K15 = "cancelCallBack"
+;   K16 = "CancelPopupOnClickCancel"
+;   K17 = "luaObject"
+;   K18 = "OnOpenDialog"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      4 1          ; R4 := "Popup"
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: EQK        2 2 0        ; if (R2 == nil) ~= false then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: SELF       3 2 3k       ; R4 := R2; R3 := R2["GetSubModuleSystem"]
+    7 [-]: LOADK      5 4          ; R5 := "PopupSystem"
+    8 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    9 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   10 [-]: EXTRAARG   0            ;
+   11 [-]: GETTABUP   5 0 6        ; R5 := U0["_SP"]
+   12 [-]: GETFIELD   5 5 7        ; R5 := R5["MultiLanguageManager"]
+   13 [-]: SELF       5 5 8k       ; R6 := R5; R5 := R5["GetLanguageTransData"]
+   14 [-]: LOADK      7 9          ; R7 := 1000100014
+   15 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   16 [-]: SETFIELD   4 5 5        ; R4["title"] := R5
+   17 [-]: GETTABUP   5 0 6        ; R5 := U0["_SP"]
+   18 [-]: GETFIELD   5 5 7        ; R5 := R5["MultiLanguageManager"]
+   19 [-]: SELF       5 5 8k       ; R6 := R5; R5 := R5["GetLanguageTransData"]
+   20 [-]: LOADK      7 11         ; R7 := 1020000016
+   21 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   22 [-]: SETFIELD   4 10 5       ; R4["content"] := R5
+   23 [-]: SETFIELD   4 12 1       ; R4["dates"] := R1
+   24 [-]: GETFIELD   5 0 14       ; R5 := R0["CancelPopupOnConfirmClick"]
+   25 [-]: SETFIELD   4 13 5       ; R4["confirmCallBack"] := R5
+   26 [-]: GETFIELD   5 0 16       ; R5 := R0["CancelPopupOnClickCancel"]
+   27 [-]: SETFIELD   4 15 5       ; R4["cancelCallBack"] := R5
+   28 [-]: SETFIELD   4 17 0       ; R4["luaObject"] := R0
+   29 [-]: EQK        3 2 1        ; if (R3 == nil) ~= true then goto 31
+   30 [-]: JMP        3            ; goto 34
+   31 [-]: SELF       5 3 18k      ; R6 := R3; R5 := R3["OnOpenDialog"]
+   32 [-]: MOVE       7 4          ; R7 := R4
+   33 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   34 [-]: RETURN0                 ; return
+
+; Function:        0_24
+; Defined at line: 446
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      5
+;   K0 = "RedeemRewardUIHandler"
+;   K1 = "ServerID"
+;   K2 = "CancelAndDeleteCollection"
+;   K3 = "OnSystemExit"
+;   K4 = nil
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RedeemRewardUIHandler"]
+    1 [-]: TEST       2 0          ; if not R2 == false then goto 3
+    2 [-]: JMP        12           ; goto 15
+    3 [-]: TEST       1 0          ; if not R1 == false then goto 5
+    4 [-]: JMP        6            ; goto 11
+    5 [-]: GETFIELD   2 1 1        ; R2 := R1["ServerID"]
+    6 [-]: TEST       2 0          ; if not R2 == false then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: SELF       2 0 2k       ; R3 := R0; R2 := R0["CancelAndDeleteCollection"]
+    9 [-]: GETFIELD   4 1 1        ; R4 := R1["ServerID"]
+   10 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   11 [-]: GETFIELD   2 0 0        ; R2 := R0["RedeemRewardUIHandler"]
+   12 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["OnSystemExit"]
+   13 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   14 [-]: SETFIELD   0 0 4k       ; R0["RedeemRewardUIHandler"] := nil
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_25
+; Defined at line: 456
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 459
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      14
+;   K0 = "GetCollectionSystem"
+;   K1 = "GetCollectionObjByUUID"
+;   K2 = nil
+;   K3 = "LogError"
+;   K4 = "string"
+;   K5 = "format"
+;   K6 = "CancelAndDeleteCollection Error Not Find Object %s"
+;   K7 = "tostring"
+;   K8 = "Log"
+;   K9 = "CancelAndDeleteCollection uuid : %s templateID : %s"
+;   K10 = "TemplateID"
+;   K11 = "Delegate_OnEnterOperateState"
+;   K12 = "UnBind"
+;   K13 = "OnSimulationCompleted"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetCollectionSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       3 2 1k       ; R4 := R2; R3 := R2["GetCollectionObjByUUID"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    5 [-]: EQK        3 2 0        ; if (R3 == nil) ~= false then goto 7
+    6 [-]: JMP        10           ; goto 17
+    7 [-]: SELF       4 0 3k       ; R5 := R0; R4 := R0["LogError"]
+    8 [-]: GETTABUP   6 0 4        ; R6 := U0["string"]
+    9 [-]: GETFIELD   6 6 5        ; R6 := R6["format"]
+   10 [-]: LOADK      7 6          ; R7 := "CancelAndDeleteCollection Error Not Find Object %s"
+   11 [-]: GETTABUP   8 0 7        ; R8 := U0["tostring"]
+   12 [-]: MOVE       9 1          ; R9 := R1
+   13 [-]: CALL       8 2 0        ; R8(1 args, all results)
+   14 [-]: CALL       6 0 0        ; R6(... args, all results)
+   15 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   16 [-]: RETURN0                 ; return
+   17 [-]: SELF       4 0 8k       ; R5 := R0; R4 := R0["Log"]
+   18 [-]: GETTABUP   6 0 4        ; R6 := U0["string"]
+   19 [-]: GETFIELD   6 6 5        ; R6 := R6["format"]
+   20 [-]: LOADK      7 9          ; R7 := "CancelAndDeleteCollection uuid : %s templateID : %s"
+   21 [-]: GETTABUP   8 0 7        ; R8 := U0["tostring"]
+   22 [-]: MOVE       9 1          ; R9 := R1
+   23 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   24 [-]: GETTABUP   9 0 7        ; R9 := U0["tostring"]
+   25 [-]: GETFIELD   10 3 10      ; R10 := R3["TemplateID"]
+   26 [-]: CALL       9 2 0        ; R9(1 args, all results)
+   27 [-]: CALL       6 0 0        ; R6(... args, all results)
+   28 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   29 [-]: GETFIELD   4 3 11       ; R4 := R3["Delegate_OnEnterOperateState"]
+   30 [-]: SELF       4 4 12k      ; R5 := R4; R4 := R4["UnBind"]
+   31 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   32 [-]: SELF       4 3 13k      ; R5 := R3; R4 := R3["OnSimulationCompleted"]
+   33 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   34 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 474
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWithGFrameNumber"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWithGFrameNumber"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_28
+; Defined at line: 478
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWarn"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_29
+; Defined at line: 482
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogError"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogError"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
