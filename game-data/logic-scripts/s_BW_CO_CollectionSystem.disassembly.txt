@@ -1,0 +1,2989 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  7
+; #Constants:      68
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "[CollectionObjSystem]"
+;   K6 = "require"
+;   K7 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+;   K8 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+;   K9 = "OnConstruct"
+;   K10 = "OnInitialize"
+;   K11 = "OnInitializeNetworkData"
+;   K12 = "OnActive"
+;   K13 = "OnClear"
+;   K14 = "OnUnInitialize"
+;   K15 = "GetWorldSystem"
+;   K16 = "GetDynamicSystem"
+;   K17 = "GetUISystem"
+;   K18 = "OnCoreTick"
+;   K19 = "OnWorldCollectClientDataLoaded"
+;   K20 = "OnCollectionObjectTableLoaded"
+;   K21 = "OnWorldCollectObjTableLoaded"
+;   K22 = "RequestInitialCollectionData"
+;   K23 = "SendCollectionGetListRequests"
+;   K24 = "SendNextCollectionGetListRequest"
+;   K25 = "QueryCollectionStatistics"
+;   K26 = "GetCollectionStatisticsList"
+;   K27 = "BuildZeroCountList"
+;   K28 = "FinishCollectionDataWaiting"
+;   K29 = "DrainPendingCollectionServerItems"
+;   K30 = "OnCollectionGetListFromServer"
+;   K31 = "RegisterOnCollectionStateRefreshDelegate"
+;   K32 = "UnRegisterOnCollectionStateRefreshDelegate"
+;   K33 = "RegisterOnCollectionStatisticsDelegate"
+;   K34 = "UnRegisterOnCollectionStatisticsDelegate"
+;   K35 = "DispatchCollectionItem"
+;   K36 = "OnCollectionNtfFromServer"
+;   K37 = "OnCollectionObectOperateFromServer"
+;   K38 = "ClearPendingOperateObject"
+;   K39 = "Send_CS_COLLECTION_OPERATE_Req"
+;   K40 = "GetCollectionObjByUUID"
+;   K41 = "OnWorldStateEnter"
+;   K42 = "OnWorldStateLeave"
+;   K43 = "OnBattleStarted"
+;   K44 = "OnBattleFinished"
+;   K45 = "ConfirmBattleStarted"
+;   K46 = "ConfirmBattleFinished"
+;   K47 = "SetInFight"
+;   K48 = "IsInFight"
+;   K49 = "TryLockAllObjects"
+;   K50 = "TryUnlockAllObjects"
+;   K51 = "IsGlobalHide"
+;   K52 = "OnCollectionObjectEnableChanged"
+;   K53 = "SetCollectObjLoadDist"
+;   K54 = "SetSkyCollectObjLoadDist"
+;   K55 = "SetCalcDistanceMaxNum"
+;   K56 = "SetCalcDistanceTimeInterval"
+;   K57 = "FilterWantedPoster"
+;   K58 = "InitWantedPosterCollectionList"
+;   K59 = "GetNearestObjTransform"
+;   K60 = "GetNearestRadarObjInfo"
+;   K61 = "GetObjTransform"
+;   K62 = "GetTableConfigData"
+;   K63 = "GetGMInfo"
+;   K64 = "PrintItemInfo"
+;   K65 = "Log"
+;   K66 = "LogWarn"
+;   K67 = "LogError"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: LOADK      1 5          ; R1 := "[CollectionObjSystem]"
+    9 [-]: LOADI      2 0          ; R2 := 0
+   10 [-]: GETTABUP   3 0 6        ; R3 := U0["require"]
+   11 [-]: LOADK      4 7          ; R4 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+   12 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   13 [-]: GETTABUP   4 0 6        ; R4 := U0["require"]
+   14 [-]: LOADK      5 8          ; R5 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+   15 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   16 [-]: CLOSURE    5 0          ; R5 := closure(Function #0_0)
+   17 [-]: SETFIELD   0 9 5        ; R0["OnConstruct"] := R5
+   18 [-]: CLOSURE    5 1          ; R5 := closure(Function #0_1)
+   19 [-]: SETFIELD   0 10 5       ; R0["OnInitialize"] := R5
+   20 [-]: CLOSURE    5 2          ; R5 := closure(Function #0_2)
+   21 [-]: SETFIELD   0 11 5       ; R0["OnInitializeNetworkData"] := R5
+   22 [-]: CLOSURE    5 3          ; R5 := closure(Function #0_3)
+   23 [-]: SETFIELD   0 12 5       ; R0["OnActive"] := R5
+   24 [-]: CLOSURE    5 4          ; R5 := closure(Function #0_4)
+   25 [-]: SETFIELD   0 13 5       ; R0["OnClear"] := R5
+   26 [-]: CLOSURE    5 5          ; R5 := closure(Function #0_5)
+   27 [-]: SETFIELD   0 14 5       ; R0["OnUnInitialize"] := R5
+   28 [-]: CLOSURE    5 6          ; R5 := closure(Function #0_6)
+   29 [-]: SETFIELD   0 15 5       ; R0["GetWorldSystem"] := R5
+   30 [-]: CLOSURE    5 7          ; R5 := closure(Function #0_7)
+   31 [-]: SETFIELD   0 16 5       ; R0["GetDynamicSystem"] := R5
+   32 [-]: CLOSURE    5 8          ; R5 := closure(Function #0_8)
+   33 [-]: SETFIELD   0 17 5       ; R0["GetUISystem"] := R5
+   34 [-]: CLOSURE    5 9          ; R5 := closure(Function #0_9)
+   35 [-]: SETFIELD   0 18 5       ; R0["OnCoreTick"] := R5
+   36 [-]: CLOSURE    5 10         ; R5 := closure(Function #0_10)
+   37 [-]: SETFIELD   0 19 5       ; R0["OnWorldCollectClientDataLoaded"] := R5
+   38 [-]: CLOSURE    5 11         ; R5 := closure(Function #0_11)
+   39 [-]: SETFIELD   0 20 5       ; R0["OnCollectionObjectTableLoaded"] := R5
+   40 [-]: CLOSURE    5 12         ; R5 := closure(Function #0_12)
+   41 [-]: SETFIELD   0 21 5       ; R0["OnWorldCollectObjTableLoaded"] := R5
+   42 [-]: CLOSURE    5 13         ; R5 := closure(Function #0_13)
+   43 [-]: SETFIELD   0 22 5       ; R0["RequestInitialCollectionData"] := R5
+   44 [-]: CLOSURE    5 14         ; R5 := closure(Function #0_14)
+   45 [-]: SETFIELD   0 23 5       ; R0["SendCollectionGetListRequests"] := R5
+   46 [-]: CLOSURE    5 15         ; R5 := closure(Function #0_15)
+   47 [-]: SETFIELD   0 24 5       ; R0["SendNextCollectionGetListRequest"] := R5
+   48 [-]: CLOSURE    5 16         ; R5 := closure(Function #0_16)
+   49 [-]: SETFIELD   0 25 5       ; R0["QueryCollectionStatistics"] := R5
+   50 [-]: CLOSURE    5 17         ; R5 := closure(Function #0_17)
+   51 [-]: SETFIELD   0 26 5       ; R0["GetCollectionStatisticsList"] := R5
+   52 [-]: CLOSURE    5 18         ; R5 := closure(Function #0_18)
+   53 [-]: SETFIELD   0 27 5       ; R0["BuildZeroCountList"] := R5
+   54 [-]: CLOSURE    5 19         ; R5 := closure(Function #0_19)
+   55 [-]: SETFIELD   0 28 5       ; R0["FinishCollectionDataWaiting"] := R5
+   56 [-]: CLOSURE    5 20         ; R5 := closure(Function #0_20)
+   57 [-]: SETFIELD   0 29 5       ; R0["DrainPendingCollectionServerItems"] := R5
+   58 [-]: CLOSURE    5 21         ; R5 := closure(Function #0_21)
+   59 [-]: SETFIELD   0 30 5       ; R0["OnCollectionGetListFromServer"] := R5
+   60 [-]: CLOSURE    5 22         ; R5 := closure(Function #0_22)
+   61 [-]: SETFIELD   0 31 5       ; R0["RegisterOnCollectionStateRefreshDelegate"] := R5
+   62 [-]: LOADK      5 32         ; R5 := "UnRegisterOnCollectionStateRefreshDelegate"
+   63 [-]: CLOSURE    6 23         ; R6 := closure(Function #0_23)
+   64 [-]: SETTABLE   0 5 6        ; R0[R5] := R6
+   65 [-]: CLOSURE    5 24         ; R5 := closure(Function #0_24)
+   66 [-]: SETFIELD   0 33 5       ; R0["RegisterOnCollectionStatisticsDelegate"] := R5
+   67 [-]: CLOSURE    5 25         ; R5 := closure(Function #0_25)
+   68 [-]: SETFIELD   0 34 5       ; R0["UnRegisterOnCollectionStatisticsDelegate"] := R5
+   69 [-]: CLOSURE    5 26         ; R5 := closure(Function #0_26)
+   70 [-]: SETFIELD   0 35 5       ; R0["DispatchCollectionItem"] := R5
+   71 [-]: CLOSURE    5 27         ; R5 := closure(Function #0_27)
+   72 [-]: SETFIELD   0 36 5       ; R0["OnCollectionNtfFromServer"] := R5
+   73 [-]: CLOSURE    5 28         ; R5 := closure(Function #0_28)
+   74 [-]: SETFIELD   0 37 5       ; R0["OnCollectionObectOperateFromServer"] := R5
+   75 [-]: CLOSURE    5 29         ; R5 := closure(Function #0_29)
+   76 [-]: SETFIELD   0 38 5       ; R0["ClearPendingOperateObject"] := R5
+   77 [-]: CLOSURE    5 30         ; R5 := closure(Function #0_30)
+   78 [-]: SETFIELD   0 39 5       ; R0["Send_CS_COLLECTION_OPERATE_Req"] := R5
+   79 [-]: CLOSURE    5 31         ; R5 := closure(Function #0_31)
+   80 [-]: SETFIELD   0 40 5       ; R0["GetCollectionObjByUUID"] := R5
+   81 [-]: CLOSURE    5 32         ; R5 := closure(Function #0_32)
+   82 [-]: SETFIELD   0 41 5       ; R0["OnWorldStateEnter"] := R5
+   83 [-]: CLOSURE    5 33         ; R5 := closure(Function #0_33)
+   84 [-]: SETFIELD   0 42 5       ; R0["OnWorldStateLeave"] := R5
+   85 [-]: CLOSURE    5 34         ; R5 := closure(Function #0_34)
+   86 [-]: SETFIELD   0 43 5       ; R0["OnBattleStarted"] := R5
+   87 [-]: CLOSURE    5 35         ; R5 := closure(Function #0_35)
+   88 [-]: SETFIELD   0 44 5       ; R0["OnBattleFinished"] := R5
+   89 [-]: CLOSURE    5 36         ; R5 := closure(Function #0_36)
+   90 [-]: SETFIELD   0 45 5       ; R0["ConfirmBattleStarted"] := R5
+   91 [-]: CLOSURE    5 37         ; R5 := closure(Function #0_37)
+   92 [-]: SETFIELD   0 46 5       ; R0["ConfirmBattleFinished"] := R5
+   93 [-]: CLOSURE    5 38         ; R5 := closure(Function #0_38)
+   94 [-]: SETFIELD   0 47 5       ; R0["SetInFight"] := R5
+   95 [-]: CLOSURE    5 39         ; R5 := closure(Function #0_39)
+   96 [-]: SETFIELD   0 48 5       ; R0["IsInFight"] := R5
+   97 [-]: CLOSURE    5 40         ; R5 := closure(Function #0_40)
+   98 [-]: SETFIELD   0 49 5       ; R0["TryLockAllObjects"] := R5
+   99 [-]: CLOSURE    5 41         ; R5 := closure(Function #0_41)
+  100 [-]: SETFIELD   0 50 5       ; R0["TryUnlockAllObjects"] := R5
+  101 [-]: CLOSURE    5 42         ; R5 := closure(Function #0_42)
+  102 [-]: SETFIELD   0 51 5       ; R0["IsGlobalHide"] := R5
+  103 [-]: CLOSURE    5 43         ; R5 := closure(Function #0_43)
+  104 [-]: SETFIELD   0 52 5       ; R0["OnCollectionObjectEnableChanged"] := R5
+  105 [-]: CLOSURE    5 44         ; R5 := closure(Function #0_44)
+  106 [-]: SETFIELD   0 53 5       ; R0["SetCollectObjLoadDist"] := R5
+  107 [-]: CLOSURE    5 45         ; R5 := closure(Function #0_45)
+  108 [-]: SETFIELD   0 54 5       ; R0["SetSkyCollectObjLoadDist"] := R5
+  109 [-]: CLOSURE    5 46         ; R5 := closure(Function #0_46)
+  110 [-]: SETFIELD   0 55 5       ; R0["SetCalcDistanceMaxNum"] := R5
+  111 [-]: CLOSURE    5 47         ; R5 := closure(Function #0_47)
+  112 [-]: SETFIELD   0 56 5       ; R0["SetCalcDistanceTimeInterval"] := R5
+  113 [-]: CLOSURE    5 48         ; R5 := closure(Function #0_48)
+  114 [-]: SETFIELD   0 57 5       ; R0["FilterWantedPoster"] := R5
+  115 [-]: CLOSURE    5 49         ; R5 := closure(Function #0_49)
+  116 [-]: SETFIELD   0 58 5       ; R0["InitWantedPosterCollectionList"] := R5
+  117 [-]: CLOSURE    5 50         ; R5 := closure(Function #0_50)
+  118 [-]: SETFIELD   0 59 5       ; R0["GetNearestObjTransform"] := R5
+  119 [-]: CLOSURE    5 51         ; R5 := closure(Function #0_51)
+  120 [-]: SETFIELD   0 60 5       ; R0["GetNearestRadarObjInfo"] := R5
+  121 [-]: CLOSURE    5 52         ; R5 := closure(Function #0_52)
+  122 [-]: SETFIELD   0 61 5       ; R0["GetObjTransform"] := R5
+  123 [-]: CLOSURE    5 53         ; R5 := closure(Function #0_53)
+  124 [-]: SETFIELD   0 62 5       ; R0["GetTableConfigData"] := R5
+  125 [-]: CLOSURE    5 54         ; R5 := closure(Function #0_54)
+  126 [-]: SETFIELD   0 63 5       ; R0["GetGMInfo"] := R5
+  127 [-]: CLOSURE    5 55         ; R5 := closure(Function #0_55)
+  128 [-]: SETFIELD   0 64 5       ; R0["PrintItemInfo"] := R5
+  129 [-]: CLOSURE    5 56         ; R5 := closure(Function #0_56)
+  130 [-]: SETFIELD   0 65 5       ; R0["Log"] := R5
+  131 [-]: CLOSURE    5 57         ; R5 := closure(Function #0_57)
+  132 [-]: SETFIELD   0 66 5       ; R0["LogWarn"] := R5
+  133 [-]: CLOSURE    5 58         ; R5 := closure(Function #0_58)
+  134 [-]: SETFIELD   0 67 5       ; R0["LogError"] := R5
+  135 [-]: RETURN     0 2 1        ; return R0 (1 values)
+  136 [-]: RETURN     5 1 1        ; return R5 (0 values)
+
+; Function:        0_0
+; Defined at line: 24
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      90
+;   K0 = "CollectionGetListRspEventId"
+;   K1 = "_SP"
+;   K2 = "NetWork"
+;   K3 = "RegisterNetHandler"
+;   K4 = "MsgInfo"
+;   K5 = "MsgType"
+;   K6 = "SC_COLLECTION_GET_LIST"
+;   K7 = "cmd"
+;   K8 = "OnCollectionGetListFromServer"
+;   K9 = "CollectionOperateRspEventId"
+;   K10 = "SC_COLLECTION_OPERATE"
+;   K11 = "OnCollectionObectOperateFromServer"
+;   K12 = "CollectionNTFRspEventId"
+;   K13 = "SC_COLLECTION_DATA_NTF"
+;   K14 = "OnCollectionNtfFromServer"
+;   K15 = "CollectionStateRefreshDelegate"
+;   K16 = "DeclarationUtil"
+;   K17 = "LuaMultiCastDelegate"
+;   K18 = "CollectionStatisticsDelegate"
+;   K19 = "PendingOperateObject"
+;   K20 = "PendingCollectionServerItems"
+;   K21 = "PendingCollectionGetListRequestCount"
+;   K22 = 0
+;   K23 = "CollectionGetListQueue"
+;   K24 = "ActiveCollectionGetListRequest"
+;   K25 = nil
+;   K26 = "SyncedCollectionMapIDs"
+;   K27 = "SetInFight"
+;   K28 = "ShouldLockAllInstances"
+;   K29 = false
+;   K30 = "InWantedPoster"
+;   K31 = "bGlobalHide"
+;   K32 = "DataManager"
+;   K33 = "DBConfig"
+;   K34 = "TableType"
+;   K35 = "C_CollectSystemConst"
+;   K36 = "GetTableRowByID"
+;   K37 = "DestroyState"
+;   K38 = "DestroyStateID"
+;   K39 = "ExitInteractiveState"
+;   K40 = "LockState"
+;   K41 = "LockStateID"
+;   K42 = "OperatedStartState"
+;   K43 = "OperatedInitialStateID"
+;   K44 = "OperatedState"
+;   K45 = "OperatedStateID"
+;   K46 = "StartLockPickingStateID"
+;   K47 = "FlyState"
+;   K48 = "FlyStateID"
+;   K49 = "FlyTime"
+;   K50 = "ServerLockState"
+;   K51 = "ServerLockStateID"
+;   K52 = "ServerUnlockState"
+;   K53 = "ServerUnlockedStateID"
+;   K54 = "ServerUnlockLogicEvent"
+;   K55 = "AutoOperateLogicEvent"
+;   K56 = "AutoOperateFlyRange"
+;   K57 = "AutoCollectRange"
+;   K58 = "AutoOperateFlyNum"
+;   K59 = "AutoCollectNum"
+;   K60 = "CollectSuccessLogicKey"
+;   K61 = "CollectSuccessLogicEvent"
+;   K62 = "CollectFailedRestartKey"
+;   K63 = "RestartOnCollectFailedKey"
+;   K64 = "FlyLogicKey"
+;   K65 = "FlyLogicEvent"
+;   K66 = "LockLogicKey"
+;   K67 = "LockLogicEvent"
+;   K68 = "UnlocLogicKeyPrefix"
+;   K69 = "UnlockLogicEvent"
+;   K70 = "_"
+;   K71 = "ExceedLimitTipsID"
+;   K72 = "PreloadAssetPath"
+;   K73 = "Logger"
+;   K74 = "LogCfgError"
+;   K75 = "OnConstruct can't find CollectSystemConst for from CollectSystemConstTable"
+;   K76 = "WorldCollectClientDataWaitingHandle"
+;   K77 = "RegisterWaitingList"
+;   K78 = "CollectionWorldClientData"
+;   K79 = "C_WorldCollectClientData"
+;   K80 = "LoadTable"
+;   K81 = "OnWorldCollectClientDataLoaded"
+;   K82 = "CollectionObjectTableWaitingHandle"
+;   K83 = "CollectionObjectInstanceTable"
+;   K84 = "P_CollectionTable"
+;   K85 = "OnCollectionObjectTableLoaded"
+;   K86 = "WorldCollectObjTableWaitingHandle"
+;   K87 = "WorldCollectObjTable"
+;   K88 = "P_WorldCollectObjTable"
+;   K89 = "OnWorldCollectObjTableLoaded"
+
+    0 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 2        ; R2 := R2["NetWork"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["RegisterNetHandler"]
+    3 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+    4 [-]: GETFIELD   4 4 4        ; R4 := R4["MsgInfo"]
+    5 [-]: GETFIELD   4 4 5        ; R4 := R4["MsgType"]
+    6 [-]: GETFIELD   4 4 6        ; R4 := R4["SC_COLLECTION_GET_LIST"]
+    7 [-]: GETFIELD   4 4 7        ; R4 := R4["cmd"]
+    8 [-]: MOVE       5 0          ; R5 := R0
+    9 [-]: GETFIELD   6 0 8        ; R6 := R0["OnCollectionGetListFromServer"]
+   10 [-]: CALL       2 5 2        ; R2(4 args, 1 results)
+   11 [-]: SETFIELD   0 0 2        ; R0["CollectionGetListRspEventId"] := R2
+   12 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   13 [-]: GETFIELD   2 2 2        ; R2 := R2["NetWork"]
+   14 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["RegisterNetHandler"]
+   15 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+   16 [-]: GETFIELD   4 4 4        ; R4 := R4["MsgInfo"]
+   17 [-]: GETFIELD   4 4 5        ; R4 := R4["MsgType"]
+   18 [-]: GETFIELD   4 4 10       ; R4 := R4["SC_COLLECTION_OPERATE"]
+   19 [-]: GETFIELD   4 4 7        ; R4 := R4["cmd"]
+   20 [-]: MOVE       5 0          ; R5 := R0
+   21 [-]: GETFIELD   6 0 11       ; R6 := R0["OnCollectionObectOperateFromServer"]
+   22 [-]: CALL       2 5 2        ; R2(4 args, 1 results)
+   23 [-]: SETFIELD   0 9 2        ; R0["CollectionOperateRspEventId"] := R2
+   24 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   25 [-]: GETFIELD   2 2 2        ; R2 := R2["NetWork"]
+   26 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["RegisterNetHandler"]
+   27 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+   28 [-]: GETFIELD   4 4 4        ; R4 := R4["MsgInfo"]
+   29 [-]: GETFIELD   4 4 5        ; R4 := R4["MsgType"]
+   30 [-]: GETFIELD   4 4 13       ; R4 := R4["SC_COLLECTION_DATA_NTF"]
+   31 [-]: GETFIELD   4 4 7        ; R4 := R4["cmd"]
+   32 [-]: MOVE       5 0          ; R5 := R0
+   33 [-]: GETFIELD   6 0 14       ; R6 := R0["OnCollectionNtfFromServer"]
+   34 [-]: CALL       2 5 2        ; R2(4 args, 1 results)
+   35 [-]: SETFIELD   0 12 2       ; R0["CollectionNTFRspEventId"] := R2
+   36 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   37 [-]: GETFIELD   2 2 16       ; R2 := R2["DeclarationUtil"]
+   38 [-]: GETFIELD   2 2 17       ; R2 := R2["LuaMultiCastDelegate"]
+   39 [-]: CALL       2 1 2        ; R2(0 args, 1 results)
+   40 [-]: SETFIELD   0 15 2       ; R0["CollectionStateRefreshDelegate"] := R2
+   41 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   42 [-]: GETFIELD   2 2 16       ; R2 := R2["DeclarationUtil"]
+   43 [-]: GETFIELD   2 2 17       ; R2 := R2["LuaMultiCastDelegate"]
+   44 [-]: CALL       2 1 2        ; R2(0 args, 1 results)
+   45 [-]: SETFIELD   0 18 2       ; R0["CollectionStatisticsDelegate"] := R2
+   46 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   47 [-]: EXTRAARG   0            ; 
+   48 [-]: SETFIELD   0 19 2       ; R0["PendingOperateObject"] := R2
+   49 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   50 [-]: EXTRAARG   0            ; 
+   51 [-]: SETFIELD   0 20 2       ; R0["PendingCollectionServerItems"] := R2
+   52 [-]: SETFIELD   0 21 22k     ; R0["PendingCollectionGetListRequestCount"] := 0
+   53 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   54 [-]: EXTRAARG   0            ; 
+   55 [-]: SETFIELD   0 23 2       ; R0["CollectionGetListQueue"] := R2
+   56 [-]: SETFIELD   0 24 25k     ; R0["ActiveCollectionGetListRequest"] := nil
+   57 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   58 [-]: EXTRAARG   0            ; 
+   59 [-]: SETFIELD   0 26 2       ; R0["SyncedCollectionMapIDs"] := R2
+   60 [-]: SELF       2 0 27k      ; R3 := R0; R2 := R0["SetInFight"]
+   61 [-]: LOADFALSE  4            ; R4 := false
+   62 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   63 [-]: SETFIELD   0 28 29k     ; R0["ShouldLockAllInstances"] := false
+   64 [-]: SETFIELD   0 30 29k     ; R0["InWantedPoster"] := false
+   65 [-]: SETFIELD   0 31 29k     ; R0["bGlobalHide"] := false
+   66 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   67 [-]: GETFIELD   2 2 32       ; R2 := R2["DataManager"]
+   68 [-]: GETFIELD   2 2 33       ; R2 := R2["DBConfig"]
+   69 [-]: GETFIELD   2 2 34       ; R2 := R2["TableType"]
+   70 [-]: GETFIELD   2 2 35       ; R2 := R2["C_CollectSystemConst"]
+   71 [-]: GETTABUP   3 0 1        ; R3 := U0["_SP"]
+   72 [-]: GETFIELD   3 3 32       ; R3 := R3["DataManager"]
+   73 [-]: SELF       3 3 36k      ; R4 := R3; R3 := R3["GetTableRowByID"]
+   74 [-]: MOVE       5 2          ; R5 := R2
+   75 [-]: LOADI      6 1          ; R6 := 1
+   76 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   77 [-]: EQK        3 25 1       ; if (R3 == nil) ~= true then goto 79
+   78 [-]: JMP        45           ; goto 124
+   79 [-]: GETFIELD   4 3 38       ; R4 := R3["DestroyStateID"]
+   80 [-]: SETTABUP   1 37 4       ; U1["DestroyState"] := R4
+   81 [-]: GETFIELD   4 3 39       ; R4 := R3["ExitInteractiveState"]
+   82 [-]: SETTABUP   1 39 4       ; U1["ExitInteractiveState"] := R4
+   83 [-]: GETFIELD   4 3 41       ; R4 := R3["LockStateID"]
+   84 [-]: SETTABUP   1 40 4       ; U1["LockState"] := R4
+   85 [-]: GETFIELD   4 3 43       ; R4 := R3["OperatedInitialStateID"]
+   86 [-]: SETTABUP   1 42 4       ; U1["OperatedStartState"] := R4
+   87 [-]: GETFIELD   4 3 45       ; R4 := R3["OperatedStateID"]
+   88 [-]: SETTABUP   1 44 4       ; U1["OperatedState"] := R4
+   89 [-]: GETFIELD   4 3 46       ; R4 := R3["StartLockPickingStateID"]
+   90 [-]: SETTABUP   1 46 4       ; U1["StartLockPickingStateID"] := R4
+   91 [-]: GETFIELD   4 3 48       ; R4 := R3["FlyStateID"]
+   92 [-]: SETTABUP   1 47 4       ; U1["FlyState"] := R4
+   93 [-]: GETFIELD   4 3 49       ; R4 := R3["FlyTime"]
+   94 [-]: SETTABUP   1 49 4       ; U1["FlyTime"] := R4
+   95 [-]: GETFIELD   4 3 51       ; R4 := R3["ServerLockStateID"]
+   96 [-]: SETTABUP   1 50 4       ; U1["ServerLockState"] := R4
+   97 [-]: GETFIELD   4 3 53       ; R4 := R3["ServerUnlockedStateID"]
+   98 [-]: SETTABUP   1 52 4       ; U1["ServerUnlockState"] := R4
+   99 [-]: GETFIELD   4 3 54       ; R4 := R3["ServerUnlockLogicEvent"]
+  100 [-]: SETTABUP   1 54 4       ; U1["ServerUnlockLogicEvent"] := R4
+  101 [-]: GETFIELD   4 3 55       ; R4 := R3["AutoOperateLogicEvent"]
+  102 [-]: SETTABUP   1 55 4       ; U1["AutoOperateLogicEvent"] := R4
+  103 [-]: GETFIELD   4 3 57       ; R4 := R3["AutoCollectRange"]
+  104 [-]: SETTABUP   1 56 4       ; U1["AutoOperateFlyRange"] := R4
+  105 [-]: GETFIELD   4 3 59       ; R4 := R3["AutoCollectNum"]
+  106 [-]: SETTABUP   1 58 4       ; U1["AutoOperateFlyNum"] := R4
+  107 [-]: GETFIELD   4 3 61       ; R4 := R3["CollectSuccessLogicEvent"]
+  108 [-]: SETTABUP   1 60 4       ; U1["CollectSuccessLogicKey"] := R4
+  109 [-]: GETFIELD   4 3 63       ; R4 := R3["RestartOnCollectFailedKey"]
+  110 [-]: SETTABUP   1 62 4       ; U1["CollectFailedRestartKey"] := R4
+  111 [-]: GETFIELD   4 3 65       ; R4 := R3["FlyLogicEvent"]
+  112 [-]: SETTABUP   1 64 4       ; U1["FlyLogicKey"] := R4
+  113 [-]: GETFIELD   4 3 67       ; R4 := R3["LockLogicEvent"]
+  114 [-]: SETTABUP   1 66 4       ; U1["LockLogicKey"] := R4
+  115 [-]: GETFIELD   4 3 69       ; R4 := R3["UnlockLogicEvent"]
+  116 [-]: LOADK      5 70         ; R5 := "_"
+  117 [-]: CONCAT     4 2          ; R4 := R4 .. ... .. R5
+  118 [-]: SETTABUP   1 68 4       ; U1["UnlocLogicKeyPrefix"] := R4
+  119 [-]: GETFIELD   4 3 71       ; R4 := R3["ExceedLimitTipsID"]
+  120 [-]: SETTABUP   1 71 4       ; U1["ExceedLimitTipsID"] := R4
+  121 [-]: GETFIELD   4 3 72       ; R4 := R3["PreloadAssetPath"]
+  122 [-]: SETTABUP   1 72 4       ; U1["PreloadAssetPath"] := R4
+  123 [-]: JMP        8            ; goto 132
+  124 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+  125 [-]: GETFIELD   4 4 73       ; R4 := R4["Logger"]
+  126 [-]: GETFIELD   4 4 74       ; R4 := R4["LogCfgError"]
+  127 [-]: LOADK      5 35         ; R5 := "C_CollectSystemConst"
+  128 [-]: LOADI      6 1          ; R6 := 1
+  129 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+  130 [-]: LOADK      8 75         ; R8 := "OnConstruct can't find CollectSystemConst for from CollectSystemConstTable"
+  131 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+  132 [-]: SELF       4 1 77k      ; R5 := R1; R4 := R1["RegisterWaitingList"]
+  133 [-]: LOADK      6 78         ; R6 := "CollectionWorldClientData"
+  134 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+  135 [-]: SETFIELD   0 76 4       ; R0["WorldCollectClientDataWaitingHandle"] := R4
+  136 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+  137 [-]: GETFIELD   4 4 32       ; R4 := R4["DataManager"]
+  138 [-]: GETFIELD   4 4 33       ; R4 := R4["DBConfig"]
+  139 [-]: GETFIELD   4 4 34       ; R4 := R4["TableType"]
+  140 [-]: GETFIELD   4 4 79       ; R4 := R4["C_WorldCollectClientData"]
+  141 [-]: GETTABUP   5 0 1        ; R5 := U0["_SP"]
+  142 [-]: GETFIELD   5 5 32       ; R5 := R5["DataManager"]
+  143 [-]: SELF       5 5 80k      ; R6 := R5; R5 := R5["LoadTable"]
+  144 [-]: MOVE       7 4          ; R7 := R4
+  145 [-]: MOVE       8 0          ; R8 := R0
+  146 [-]: GETFIELD   9 0 81       ; R9 := R0["OnWorldCollectClientDataLoaded"]
+  147 [-]: CALL       5 5 1        ; R5(4 args, 0 results)
+  148 [-]: SELF       5 1 77k      ; R6 := R1; R5 := R1["RegisterWaitingList"]
+  149 [-]: LOADK      7 83         ; R7 := "CollectionObjectInstanceTable"
+  150 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+  151 [-]: SETFIELD   0 82 5       ; R0["CollectionObjectTableWaitingHandle"] := R5
+  152 [-]: GETTABUP   5 0 1        ; R5 := U0["_SP"]
+  153 [-]: GETFIELD   5 5 32       ; R5 := R5["DataManager"]
+  154 [-]: GETFIELD   5 5 33       ; R5 := R5["DBConfig"]
+  155 [-]: GETFIELD   5 5 34       ; R5 := R5["TableType"]
+  156 [-]: GETFIELD   5 5 84       ; R5 := R5["P_CollectionTable"]
+  157 [-]: GETTABUP   6 0 1        ; R6 := U0["_SP"]
+  158 [-]: GETFIELD   6 6 32       ; R6 := R6["DataManager"]
+  159 [-]: SELF       6 6 80k      ; R7 := R6; R6 := R6["LoadTable"]
+  160 [-]: MOVE       8 5          ; R8 := R5
+  161 [-]: MOVE       9 0          ; R9 := R0
+  162 [-]: GETFIELD   10 0 85      ; R10 := R0["OnCollectionObjectTableLoaded"]
+  163 [-]: CALL       6 5 1        ; R6(4 args, 0 results)
+  164 [-]: SELF       6 1 77k      ; R7 := R1; R6 := R1["RegisterWaitingList"]
+  165 [-]: LOADK      8 87         ; R8 := "WorldCollectObjTable"
+  166 [-]: CALL       6 3 2        ; R6(2 args, 1 results)
+  167 [-]: SETFIELD   0 86 6       ; R0["WorldCollectObjTableWaitingHandle"] := R6
+  168 [-]: GETTABUP   6 0 1        ; R6 := U0["_SP"]
+  169 [-]: GETFIELD   6 6 32       ; R6 := R6["DataManager"]
+  170 [-]: GETFIELD   6 6 33       ; R6 := R6["DBConfig"]
+  171 [-]: GETFIELD   6 6 34       ; R6 := R6["TableType"]
+  172 [-]: GETFIELD   6 6 88       ; R6 := R6["P_WorldCollectObjTable"]
+  173 [-]: GETTABUP   7 0 1        ; R7 := U0["_SP"]
+  174 [-]: GETFIELD   7 7 32       ; R7 := R7["DataManager"]
+  175 [-]: SELF       7 7 80k      ; R8 := R7; R7 := R7["LoadTable"]
+  176 [-]: MOVE       9 6          ; R9 := R6
+  177 [-]: MOVE       10 0         ; R10 := R0
+  178 [-]: GETFIELD   11 0 89      ; R11 := R0["OnWorldCollectObjTableLoaded"]
+  179 [-]: CALL       7 5 1        ; R7(4 args, 0 results)
+  180 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 84
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      36
+;   K0 = "ShouldLockAllInstances"
+;   K1 = false
+;   K2 = "WorldSystem"
+;   K3 = "GetSubModuleOtherSystem"
+;   K4 = "WorldCollectionSystem"
+;   K5 = "DynamicSystem"
+;   K6 = "DynamicCollectionSystem"
+;   K7 = "UISystem"
+;   K8 = "CollectionUISystem"
+;   K9 = "_SP"
+;   K10 = "ModuleManager"
+;   K11 = "GetSubModule"
+;   K12 = "WorldEnemyEncounter"
+;   K13 = nil
+;   K14 = "DelegateHandle_OnBattleStarted"
+;   K15 = "RegisterOnWorldBattleStarted"
+;   K16 = "OnBattleStarted"
+;   K17 = "DelegateHandle_OnBattleFinished"
+;   K18 = "RegisterOnWorldBattleFinished"
+;   K19 = "OnBattleFinished"
+;   K20 = "OnWorldStateEnterHandle"
+;   K21 = "WorldStateSystem"
+;   K22 = "RegisterOnWorldStateEnter"
+;   K23 = "OnWorldStateEnter"
+;   K24 = "OnWorldStateLeaveHandle"
+;   K25 = "RegisterOnWorldStateLeave"
+;   K26 = "OnWorldStateLeave"
+;   K27 = "SystemStateObserver"
+;   K28 = "GetOtherSubModule"
+;   K29 = "CollectionObjectEnableHandle"
+;   K30 = "RegisterOnFunctionalStateChanged"
+;   K31 = "DataManager"
+;   K32 = "DataEnumTypeConfig"
+;   K33 = "GameFunctionalType"
+;   K34 = "CollectionObject"
+;   K35 = "OnCollectionObjectEnableChanged"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["ShouldLockAllInstances"] := false
+    1 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["GetSubModuleOtherSystem"]
+    2 [-]: LOADK      4 4          ; R4 := "WorldCollectionSystem"
+    3 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    4 [-]: SETFIELD   0 2 2        ; R0["WorldSystem"] := R2
+    5 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["GetSubModuleOtherSystem"]
+    6 [-]: LOADK      4 6          ; R4 := "DynamicCollectionSystem"
+    7 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    8 [-]: SETFIELD   0 5 2        ; R0["DynamicSystem"] := R2
+    9 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["GetSubModuleOtherSystem"]
+   10 [-]: LOADK      4 8          ; R4 := "CollectionUISystem"
+   11 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   12 [-]: SETFIELD   0 7 2        ; R0["UISystem"] := R2
+   13 [-]: GETTABUP   2 0 9        ; R2 := U0["_SP"]
+   14 [-]: GETFIELD   2 2 10       ; R2 := R2["ModuleManager"]
+   15 [-]: SELF       2 2 11k      ; R3 := R2; R2 := R2["GetSubModule"]
+   16 [-]: LOADK      4 12         ; R4 := "WorldEnemyEncounter"
+   17 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   18 [-]: EQK        2 13 1       ; if (R2 == nil) ~= true then goto 20
+   19 [-]: JMP        11           ; goto 31
+   20 [-]: SELF       3 2 15k      ; R4 := R2; R3 := R2["RegisterOnWorldBattleStarted"]
+   21 [-]: MOVE       5 0          ; R5 := R0
+   22 [-]: GETFIELD   6 0 16       ; R6 := R0["OnBattleStarted"]
+   23 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   24 [-]: SETFIELD   0 14 3       ; R0["DelegateHandle_OnBattleStarted"] := R3
+   25 [-]: SELF       3 2 18k      ; R4 := R2; R3 := R2["RegisterOnWorldBattleFinished"]
+   26 [-]: MOVE       5 0          ; R5 := R0
+   27 [-]: GETFIELD   6 0 19       ; R6 := R0["OnBattleFinished"]
+   28 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   29 [-]: SETFIELD   0 17 3       ; R0["DelegateHandle_OnBattleFinished"] := R3
+   30 [-]: JMP        14           ; goto 45
+   31 [-]: GETTABUP   3 0 9        ; R3 := U0["_SP"]
+   32 [-]: GETFIELD   3 3 21       ; R3 := R3["WorldStateSystem"]
+   33 [-]: SELF       3 3 22k      ; R4 := R3; R3 := R3["RegisterOnWorldStateEnter"]
+   34 [-]: MOVE       5 0          ; R5 := R0
+   35 [-]: GETFIELD   6 0 23       ; R6 := R0["OnWorldStateEnter"]
+   36 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   37 [-]: SETFIELD   0 20 3       ; R0["OnWorldStateEnterHandle"] := R3
+   38 [-]: GETTABUP   3 0 9        ; R3 := U0["_SP"]
+   39 [-]: GETFIELD   3 3 21       ; R3 := R3["WorldStateSystem"]
+   40 [-]: SELF       3 3 25k      ; R4 := R3; R3 := R3["RegisterOnWorldStateLeave"]
+   41 [-]: MOVE       5 0          ; R5 := R0
+   42 [-]: GETFIELD   6 0 26       ; R6 := R0["OnWorldStateLeave"]
+   43 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   44 [-]: SETFIELD   0 24 3       ; R0["OnWorldStateLeaveHandle"] := R3
+   45 [-]: SELF       3 0 28k      ; R4 := R0; R3 := R0["GetOtherSubModule"]
+   46 [-]: LOADK      5 27         ; R5 := "SystemStateObserver"
+   47 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   48 [-]: SETFIELD   0 27 3       ; R0["SystemStateObserver"] := R3
+   49 [-]: GETFIELD   3 0 27       ; R3 := R0["SystemStateObserver"]
+   50 [-]: TEST       3 0          ; if not R3 == false then goto 52
+   51 [-]: JMP        11           ; goto 63
+   52 [-]: GETFIELD   3 0 27       ; R3 := R0["SystemStateObserver"]
+   53 [-]: SELF       3 3 30k      ; R4 := R3; R3 := R3["RegisterOnFunctionalStateChanged"]
+   54 [-]: GETTABUP   5 0 9        ; R5 := U0["_SP"]
+   55 [-]: GETFIELD   5 5 31       ; R5 := R5["DataManager"]
+   56 [-]: GETFIELD   5 5 32       ; R5 := R5["DataEnumTypeConfig"]
+   57 [-]: GETFIELD   5 5 33       ; R5 := R5["GameFunctionalType"]
+   58 [-]: GETFIELD   5 5 34       ; R5 := R5["CollectionObject"]
+   59 [-]: MOVE       6 0          ; R6 := R0
+   60 [-]: GETFIELD   7 0 35       ; R7 := R0["OnCollectionObjectEnableChanged"]
+   61 [-]: CALL       3 5 2        ; R3(4 args, 1 results)
+   62 [-]: SETFIELD   0 29 3       ; R0["CollectionObjectEnableHandle"] := R3
+   63 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 110
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      4
+;   K0 = "CollectionDataWaitingHandle"
+;   K1 = "RegisterWaitingList"
+;   K2 = "CollectionServerData"
+;   K3 = "RequestInitialCollectionData"
+
+    0 [-]: SELF       2 1 1k       ; R3 := R1; R2 := R1["RegisterWaitingList"]
+    1 [-]: LOADK      4 2          ; R4 := "CollectionServerData"
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: SETFIELD   0 0 2        ; R0["CollectionDataWaitingHandle"] := R2
+    4 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["RequestInitialCollectionData"]
+    5 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 115
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      1
+;   K0 = "DrainPendingCollectionServerItems"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["DrainPendingCollectionServerItems"]
+    1 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 119
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  18
+; #Constants:      22
+;   K0 = "CollectionGetListQueue"
+;   K1 = "SyncedCollectionMapIDs"
+;   K2 = "ActiveCollectionGetListRequest"
+;   K3 = nil
+;   K4 = "Cancelled"
+;   K5 = true
+;   K6 = "FinishCollectionDataWaiting"
+;   K7 = "SetInFight"
+;   K8 = "ShouldLockAllInstances"
+;   K9 = false
+;   K10 = "InWantedPoster"
+;   K11 = "bGlobalHide"
+;   K12 = "PendingOperateObject"
+;   K13 = "PendingCollectionServerItems"
+;   K14 = "PendingCollectionGetListRequestCount"
+;   K15 = 0
+;   K16 = "Categories"
+;   K17 = "CollectionStatisticsDelegate"
+;   K18 = "Broadcast"
+;   K19 = "BlockList"
+;   K20 = "BuildZeroCountList"
+;   K21 = "ipairs"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionGetListQueue"]
+    1 [-]: NEWTABLE   3 0 0        ; R3 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: SETFIELD   0 0 3        ; R0["CollectionGetListQueue"] := R3
+    4 [-]: NEWTABLE   3 0 0        ; R3 := {}
+    5 [-]: EXTRAARG   0            ; 
+    6 [-]: SETFIELD   0 1 3        ; R0["SyncedCollectionMapIDs"] := R3
+    7 [-]: GETFIELD   3 0 2        ; R3 := R0["ActiveCollectionGetListRequest"]
+    8 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: SETFIELD   3 4 5k       ; R3["Cancelled"] := true
+   11 [-]: SELF       4 0 6k       ; R5 := R0; R4 := R0["FinishCollectionDataWaiting"]
+   12 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   13 [-]: SELF       4 0 7k       ; R5 := R0; R4 := R0["SetInFight"]
+   14 [-]: LOADFALSE  6            ; R6 := false
+   15 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   16 [-]: SETFIELD   0 8 9k       ; R0["ShouldLockAllInstances"] := false
+   17 [-]: SETFIELD   0 10 9k      ; R0["InWantedPoster"] := false
+   18 [-]: SETFIELD   0 11 9k      ; R0["bGlobalHide"] := false
+   19 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   20 [-]: EXTRAARG   0            ; 
+   21 [-]: SETFIELD   0 12 4       ; R0["PendingOperateObject"] := R4
+   22 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   23 [-]: EXTRAARG   0            ; 
+   24 [-]: SETFIELD   0 13 4       ; R0["PendingCollectionServerItems"] := R4
+   25 [-]: SETFIELD   0 14 15k     ; R0["PendingCollectionGetListRequestCount"] := 0
+   26 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 28
+   27 [-]: JMP        15           ; goto 43
+   28 [-]: GETFIELD   4 3 16       ; R4 := R3["Categories"]
+   29 [-]: EQK        4 3 1        ; if (R4 == nil) ~= true then goto 31
+   30 [-]: JMP        12           ; goto 43
+   31 [-]: GETFIELD   4 0 17       ; R4 := R0["CollectionStatisticsDelegate"]
+   32 [-]: SELF       4 4 18k      ; R5 := R4; R4 := R4["Broadcast"]
+   33 [-]: GETFIELD   6 3 19       ; R6 := R3["BlockList"]
+   34 [-]: GETI       6 6 1        ; R6 := R6[1]
+   35 [-]: GETFIELD   7 3 16       ; R7 := R3["Categories"]
+   36 [-]: SELF       8 0 20k      ; R9 := R0; R8 := R0["BuildZeroCountList"]
+   37 [-]: GETFIELD   10 3 16      ; R10 := R3["Categories"]
+   38 [-]: CALL       8 3 2        ; R8(2 args, 1 results)
+   39 [-]: SELF       9 0 20k      ; R10 := R0; R9 := R0["BuildZeroCountList"]
+   40 [-]: GETFIELD   11 3 16      ; R11 := R3["Categories"]
+   41 [-]: CALL       9 3 0        ; R9(2 args, all results)
+   42 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   43 [-]: GETTABUP   4 0 21       ; R4 := U0["ipairs"]
+   44 [-]: MOVE       5 2          ; R5 := R2
+   45 [-]: CALL       4 2 5        ; R4(1 args, 4 results)
+   46 [-]: TFORPREP   4 15         ; goto 62
+   47 [-]: GETFIELD   10 9 16      ; R10 := R9["Categories"]
+   48 [-]: EQK        10 3 1       ; if (R10 == nil) ~= true then goto 50
+   49 [-]: JMP        12           ; goto 62
+   50 [-]: GETFIELD   10 0 17      ; R10 := R0["CollectionStatisticsDelegate"]
+   51 [-]: SELF       10 10 18k    ; R11 := R10; R10 := R10["Broadcast"]
+   52 [-]: GETFIELD   12 9 19      ; R12 := R9["BlockList"]
+   53 [-]: GETI       12 12 1      ; R12 := R12[1]
+   54 [-]: GETFIELD   13 9 16      ; R13 := R9["Categories"]
+   55 [-]: SELF       14 0 20k     ; R15 := R0; R14 := R0["BuildZeroCountList"]
+   56 [-]: GETFIELD   16 9 16      ; R16 := R9["Categories"]
+   57 [-]: CALL       14 3 2       ; R14(2 args, 1 results)
+   58 [-]: SELF       15 0 20k     ; R16 := R0; R15 := R0["BuildZeroCountList"]
+   59 [-]: GETFIELD   17 9 16      ; R17 := R9["Categories"]
+   60 [-]: CALL       15 3 0       ; R15(2 args, all results)
+   61 [-]: CALL       10 0 1       ; R10(... args, 0 results)
+   62 [-]: TFORCALL   4 2          ; R8 to R9 := R4(R5, R6)
+   63 [-]: TFORLOOP   4 17         ; if R8 ~= nil then R6 := R8; goto 47
+   64 [-]: CLOSE      4            ; close upvalues and to-be-closed variables >= R4
+   65 [-]: RETURN     4 1 0        ; return R4 (0 values)
+
+; Function:        0_5
+; Defined at line: 148
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      28
+;   K0 = "DelegateHandle_OnBattleStarted"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "ModuleManager"
+;   K4 = "GetSubModule"
+;   K5 = "WorldEnemyEncounter"
+;   K6 = "UnRegisterOnWorldBattleStarted"
+;   K7 = "UnRegisterOnWorldBattleFinished"
+;   K8 = "DelegateHandle_OnBattleFinished"
+;   K9 = "OnWorldStateEnterHandle"
+;   K10 = "WorldStateSystem"
+;   K11 = "UnRegisterOnWorldStateEnter"
+;   K12 = "UnRegisterOnWorldStateLeave"
+;   K13 = "OnWorldStateLeaveHandle"
+;   K14 = "NetWork"
+;   K15 = "UnRegisterNetHandler"
+;   K16 = "CollectionGetListRspEventId"
+;   K17 = "CollectionOperateRspEventId"
+;   K18 = "CollectionNTFRspEventId"
+;   K19 = "CollectionGetListQueue"
+;   K20 = "ActiveCollectionGetListRequest"
+;   K21 = "SyncedCollectionMapIDs"
+;   K22 = "CollectionObjectEnableHandle"
+;   K23 = "SystemStateObserver"
+;   K24 = "UnRegisterOnFunctionalStateChanged"
+;   K25 = "WorldSystem"
+;   K26 = "DynamicSystem"
+;   K27 = "UISystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["DelegateHandle_OnBattleStarted"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        13           ; goto 16
+    3 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 3        ; R1 := R1["ModuleManager"]
+    5 [-]: SELF       1 1 4k       ; R2 := R1; R1 := R1["GetSubModule"]
+    6 [-]: LOADK      3 5          ; R3 := "WorldEnemyEncounter"
+    7 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    8 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 10
+    9 [-]: JMP        6            ; goto 16
+   10 [-]: SELF       2 1 6k       ; R3 := R1; R2 := R1["UnRegisterOnWorldBattleStarted"]
+   11 [-]: GETFIELD   4 0 0        ; R4 := R0["DelegateHandle_OnBattleStarted"]
+   12 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   13 [-]: SELF       2 1 7k       ; R3 := R1; R2 := R1["UnRegisterOnWorldBattleFinished"]
+   14 [-]: GETFIELD   4 0 8        ; R4 := R0["DelegateHandle_OnBattleFinished"]
+   15 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   16 [-]: SETFIELD   0 0 1k       ; R0["DelegateHandle_OnBattleStarted"] := nil
+   17 [-]: SETFIELD   0 8 1k       ; R0["DelegateHandle_OnBattleFinished"] := nil
+   18 [-]: GETFIELD   1 0 9        ; R1 := R0["OnWorldStateEnterHandle"]
+   19 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 21
+   20 [-]: JMP        10           ; goto 31
+   21 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+   22 [-]: GETFIELD   1 1 10       ; R1 := R1["WorldStateSystem"]
+   23 [-]: SELF       1 1 11k      ; R2 := R1; R1 := R1["UnRegisterOnWorldStateEnter"]
+   24 [-]: GETFIELD   3 0 9        ; R3 := R0["OnWorldStateEnterHandle"]
+   25 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   26 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+   27 [-]: GETFIELD   1 1 10       ; R1 := R1["WorldStateSystem"]
+   28 [-]: SELF       1 1 12k      ; R2 := R1; R1 := R1["UnRegisterOnWorldStateLeave"]
+   29 [-]: GETFIELD   3 0 13       ; R3 := R0["OnWorldStateLeaveHandle"]
+   30 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   31 [-]: SETFIELD   0 9 1k       ; R0["OnWorldStateEnterHandle"] := nil
+   32 [-]: SETFIELD   0 13 1k      ; R0["OnWorldStateLeaveHandle"] := nil
+   33 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+   34 [-]: GETFIELD   1 1 14       ; R1 := R1["NetWork"]
+   35 [-]: SELF       1 1 15k      ; R2 := R1; R1 := R1["UnRegisterNetHandler"]
+   36 [-]: GETFIELD   3 0 16       ; R3 := R0["CollectionGetListRspEventId"]
+   37 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   38 [-]: SETFIELD   0 16 1k      ; R0["CollectionGetListRspEventId"] := nil
+   39 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+   40 [-]: GETFIELD   1 1 14       ; R1 := R1["NetWork"]
+   41 [-]: SELF       1 1 15k      ; R2 := R1; R1 := R1["UnRegisterNetHandler"]
+   42 [-]: GETFIELD   3 0 17       ; R3 := R0["CollectionOperateRspEventId"]
+   43 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   44 [-]: SETFIELD   0 17 1k      ; R0["CollectionOperateRspEventId"] := nil
+   45 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+   46 [-]: GETFIELD   1 1 14       ; R1 := R1["NetWork"]
+   47 [-]: SELF       1 1 15k      ; R2 := R1; R1 := R1["UnRegisterNetHandler"]
+   48 [-]: GETFIELD   3 0 18       ; R3 := R0["CollectionNTFRspEventId"]
+   49 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   50 [-]: SETFIELD   0 18 1k      ; R0["CollectionNTFRspEventId"] := nil
+   51 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   52 [-]: EXTRAARG   0            ; 
+   53 [-]: SETFIELD   0 19 1       ; R0["CollectionGetListQueue"] := R1
+   54 [-]: SETFIELD   0 20 1k      ; R0["ActiveCollectionGetListRequest"] := nil
+   55 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   56 [-]: EXTRAARG   0            ; 
+   57 [-]: SETFIELD   0 21 1       ; R0["SyncedCollectionMapIDs"] := R1
+   58 [-]: GETFIELD   1 0 22       ; R1 := R0["CollectionObjectEnableHandle"]
+   59 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 61
+   60 [-]: JMP        5            ; goto 66
+   61 [-]: GETFIELD   1 0 23       ; R1 := R0["SystemStateObserver"]
+   62 [-]: SELF       1 1 24k      ; R2 := R1; R1 := R1["UnRegisterOnFunctionalStateChanged"]
+   63 [-]: GETFIELD   3 0 22       ; R3 := R0["CollectionObjectEnableHandle"]
+   64 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   65 [-]: SETFIELD   0 22 1k      ; R0["CollectionObjectEnableHandle"] := nil
+   66 [-]: SETFIELD   0 25 1k      ; R0["WorldSystem"] := nil
+   67 [-]: SETFIELD   0 26 1k      ; R0["DynamicSystem"] := nil
+   68 [-]: SETFIELD   0 27 1k      ; R0["UISystem"] := nil
+   69 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 188
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      4
+;   K0 = "WorldSystem"
+;   K1 = nil
+;   K2 = "GetSubModuleOtherSystem"
+;   K3 = "WorldCollectionSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["WorldSystem"]
+    1 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+    4 [-]: LOADK      3 3          ; R3 := "WorldCollectionSystem"
+    5 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    6 [-]: SETFIELD   0 0 1        ; R0["WorldSystem"] := R1
+    7 [-]: GETFIELD   1 0 0        ; R1 := R0["WorldSystem"]
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 195
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      4
+;   K0 = "DynamicSystem"
+;   K1 = nil
+;   K2 = "GetSubModuleOtherSystem"
+;   K3 = "DynamicCollectionSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["DynamicSystem"]
+    1 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+    4 [-]: LOADK      3 3          ; R3 := "DynamicCollectionSystem"
+    5 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    6 [-]: SETFIELD   0 0 1        ; R0["DynamicSystem"] := R1
+    7 [-]: GETFIELD   1 0 0        ; R1 := R0["DynamicSystem"]
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 202
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      4
+;   K0 = "UISystem"
+;   K1 = nil
+;   K2 = "GetSubModuleOtherSystem"
+;   K3 = "CollectionUISystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["UISystem"]
+    1 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["GetSubModuleOtherSystem"]
+    4 [-]: LOADK      3 3          ; R3 := "CollectionUISystem"
+    5 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    6 [-]: SETFIELD   0 0 1        ; R0["UISystem"] := R1
+    7 [-]: GETFIELD   1 0 0        ; R1 := R0["UISystem"]
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 213
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      10
+;   K0 = "ParentSubModule"
+;   K1 = "IsGlobalSystemPauseActive"
+;   K2 = "UE"
+;   K3 = "ESPGameSystemPauseType"
+;   K4 = "UIOpen"
+;   K5 = "pairs"
+;   K6 = "PendingOperateObject"
+;   K7 = "WorldSystem"
+;   K8 = "OnRetryPendingOperateObject"
+;   K9 = "DynamicSystem"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["ParentSubModule"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["IsGlobalSystemPauseActive"]
+    2 [-]: GETTABUP   4 0 2        ; R4 := U0["UE"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["ESPGameSystemPauseType"]
+    4 [-]: GETFIELD   4 4 4        ; R4 := R4["UIOpen"]
+    5 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    6 [-]: TEST       2 0          ; if not R2 == false then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: RETURN     2 1 0        ; return R2 (0 values)
+    9 [-]: GETTABUP   2 0 5        ; R2 := U0["pairs"]
+   10 [-]: GETFIELD   3 0 6        ; R3 := R0["PendingOperateObject"]
+   11 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   12 [-]: TFORPREP   2 14         ; goto 27
+   13 [-]: SUB        7 7 1        ; R7 := R7 - R1
+   14 [-]: MMBIN      7 1 7        ; metamethod 7 of R7, R1
+   15 [-]: GETFIELD   8 0 6        ; R8 := R0["PendingOperateObject"]
+   16 [-]: SETTABLE   8 6 7        ; R8[R6] := R7
+   17 [-]: LEI        7 127 0      ; if (R7 <= 0) ~= false then goto 19
+   18 [-]: JMP        8            ; goto 27
+   19 [-]: GETFIELD   8 0 7        ; R8 := R0["WorldSystem"]
+   20 [-]: SELF       8 8 8k       ; R9 := R8; R8 := R8["OnRetryPendingOperateObject"]
+   21 [-]: MOVE       10 6         ; R10 := R6
+   22 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   23 [-]: GETFIELD   8 0 9        ; R8 := R0["DynamicSystem"]
+   24 [-]: SELF       8 8 8k       ; R9 := R8; R8 := R8["OnRetryPendingOperateObject"]
+   25 [-]: MOVE       10 6         ; R10 := R6
+   26 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   27 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   28 [-]: TFORLOOP   2 16         ; if R6 ~= nil then R4 := R6; goto 13
+   29 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   30 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_10
+; Defined at line: 239
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "WorldClientDataTable"
+;   K1 = "_SP"
+;   K2 = "DataManager"
+;   K3 = "GetTable"
+;   K4 = "WorldCollectClientDataWaitingHandle"
+;   K5 = nil
+;   K6 = "OnWaitingOver"
+
+    0 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 2        ; R2 := R2["DataManager"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["GetTable"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    5 [-]: SETFIELD   0 0 2        ; R0["WorldClientDataTable"] := R2
+    6 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldCollectClientDataWaitingHandle"]
+    7 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 9
+    8 [-]: JMP        4            ; goto 13
+    9 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldCollectClientDataWaitingHandle"]
+   10 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["OnWaitingOver"]
+   11 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   12 [-]: SETFIELD   0 4 5k       ; R0["WorldCollectClientDataWaitingHandle"] := nil
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 247
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "CollectionObjectTable"
+;   K1 = "_SP"
+;   K2 = "DataManager"
+;   K3 = "GetTable"
+;   K4 = "CollectionObjectTableWaitingHandle"
+;   K5 = nil
+;   K6 = "OnWaitingOver"
+
+    0 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 2        ; R2 := R2["DataManager"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["GetTable"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    5 [-]: SETFIELD   0 0 2        ; R0["CollectionObjectTable"] := R2
+    6 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjectTableWaitingHandle"]
+    7 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 9
+    8 [-]: JMP        4            ; goto 13
+    9 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjectTableWaitingHandle"]
+   10 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["OnWaitingOver"]
+   11 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   12 [-]: SETFIELD   0 4 5k       ; R0["CollectionObjectTableWaitingHandle"] := nil
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 255
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "WorldCollectObjTable"
+;   K1 = "_SP"
+;   K2 = "DataManager"
+;   K3 = "GetTable"
+;   K4 = "WorldCollectObjTableWaitingHandle"
+;   K5 = nil
+;   K6 = "OnWaitingOver"
+
+    0 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 2        ; R2 := R2["DataManager"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["GetTable"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    5 [-]: SETFIELD   0 0 2        ; R0["WorldCollectObjTable"] := R2
+    6 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldCollectObjTableWaitingHandle"]
+    7 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 9
+    8 [-]: JMP        4            ; goto 13
+    9 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldCollectObjTableWaitingHandle"]
+   10 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["OnWaitingOver"]
+   11 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   12 [-]: SETFIELD   0 4 5k       ; R0["WorldCollectObjTableWaitingHandle"] := nil
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 263
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      13
+;   K0 = "WorldCollectObjTable"
+;   K1 = nil
+;   K2 = "WorldClientDataTable"
+;   K3 = "LogError"
+;   K4 = "RequestInitialCollectionData collection tables are not loaded"
+;   K5 = "FinishCollectionDataWaiting"
+;   K6 = "_SP"
+;   K7 = "ModuleManager"
+;   K8 = "GetSubModule"
+;   K9 = "WorldRegionModule"
+;   K10 = "RequestInitialCollectionData WorldRegionModule is nil"
+;   K11 = "SendCollectionGetListRequests"
+;   K12 = "GetCurrentWorldMapIDs"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["WorldCollectObjTable"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        3            ; goto 6
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["WorldClientDataTable"]
+    4 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 6
+    5 [-]: JMP        6            ; goto 12
+    6 [-]: SELF       1 0 3k       ; R2 := R0; R1 := R0["LogError"]
+    7 [-]: LOADK      3 4          ; R3 := "RequestInitialCollectionData collection tables are not loaded"
+    8 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    9 [-]: SELF       1 0 5k       ; R2 := R0; R1 := R0["FinishCollectionDataWaiting"]
+   10 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   11 [-]: RETURN0                 ; return
+   12 [-]: GETTABUP   1 0 6        ; R1 := U0["_SP"]
+   13 [-]: GETFIELD   1 1 7        ; R1 := R1["ModuleManager"]
+   14 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["GetSubModule"]
+   15 [-]: LOADK      3 9          ; R3 := "WorldRegionModule"
+   16 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   17 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 19
+   18 [-]: JMP        6            ; goto 25
+   19 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["LogError"]
+   20 [-]: LOADK      4 10         ; R4 := "RequestInitialCollectionData WorldRegionModule is nil"
+   21 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   22 [-]: SELF       2 0 5k       ; R3 := R0; R2 := R0["FinishCollectionDataWaiting"]
+   23 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   24 [-]: RETURN0                 ; return
+   25 [-]: SELF       2 0 11k      ; R3 := R0; R2 := R0["SendCollectionGetListRequests"]
+   26 [-]: SELF       4 1 12k      ; R5 := R1; R4 := R1["GetCurrentWorldMapIDs"]
+   27 [-]: CALL       4 2 0        ; R4(1 args, all results)
+   28 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 278
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  18
+; #Constants:      21
+;   K0 = "MaxBlockCount"
+;   K1 = "FinishCollectionDataWaiting"
+;   K2 = "ipairs"
+;   K3 = "table"
+;   K4 = "insert"
+;   K5 = "tostring"
+;   K6 = "Log"
+;   K7 = "string"
+;   K8 = "format"
+;   K9 = "SendCollectionGetListRequests block_ids=[%s]"
+;   K10 = "concat"
+;   K11 = ","
+;   K12 = "LogError"
+;   K13 = "Collection block count %d exceeds max %d, split requests"
+;   K14 = "PendingCollectionGetListRequestCount"
+;   K15 = "math"
+;   K16 = "ceil"
+;   K17 = "min"
+;   K18 = "CollectionGetListQueue"
+;   K19 = "BlockList"
+;   K20 = "SendNextCollectionGetListRequest"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["MaxBlockCount"]
+    1 [-]: TESTSET    3 1 1        ; if not R1 == true then goto 3 else R3 := R1
+    2 [-]: JMP        2            ; goto 5
+    3 [-]: NEWTABLE   3 0 0        ; R3 := {}
+    4 [-]: EXTRAARG   0            ; 
+    5 [-]: LEN        3 3          ; R3 := #R3
+    6 [-]: EQI        3 127 0      ; if (R3 == 0) ~= false then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["FinishCollectionDataWaiting"]
+    9 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   10 [-]: RETURN     4 1 0        ; return R4 (0 values)
+   11 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   12 [-]: EXTRAARG   0            ; 
+   13 [-]: GETTABUP   5 1 2        ; R5 := U1["ipairs"]
+   14 [-]: MOVE       6 1          ; R6 := R1
+   15 [-]: CALL       5 2 5        ; R5(1 args, 4 results)
+   16 [-]: TFORPREP   5 7          ; goto 24
+   17 [-]: GETTABUP   11 1 3       ; R11 := U1["table"]
+   18 [-]: GETFIELD   11 11 4      ; R11 := R11["insert"]
+   19 [-]: MOVE       12 4         ; R12 := R4
+   20 [-]: GETTABUP   13 1 5       ; R13 := U1["tostring"]
+   21 [-]: MOVE       14 10        ; R14 := R10
+   22 [-]: CALL       13 2 0       ; R13(1 args, all results)
+   23 [-]: CALL       11 0 1       ; R11(... args, 0 results)
+   24 [-]: TFORCALL   5 2          ; R9 to R10 := R5(R6, R7)
+   25 [-]: TFORLOOP   5 9          ; if R9 ~= nil then R7 := R9; goto 17
+   26 [-]: CLOSE      5            ; close upvalues and to-be-closed variables >= R5
+   27 [-]: SELF       5 0 6k       ; R6 := R0; R5 := R0["Log"]
+   28 [-]: GETTABUP   7 1 7        ; R7 := U1["string"]
+   29 [-]: GETFIELD   7 7 8        ; R7 := R7["format"]
+   30 [-]: LOADK      8 9          ; R8 := "SendCollectionGetListRequests block_ids=[%s]"
+   31 [-]: GETTABUP   9 1 3        ; R9 := U1["table"]
+   32 [-]: GETFIELD   9 9 10       ; R9 := R9["concat"]
+   33 [-]: MOVE       10 4         ; R10 := R4
+   34 [-]: LOADK      11 11        ; R11 := ","
+   35 [-]: CALL       9 3 0        ; R9(2 args, all results)
+   36 [-]: CALL       7 0 0        ; R7(... args, all results)
+   37 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+   38 [-]: LT         2 3 0        ; if (R2 < R3) ~= false then goto 40
+   39 [-]: JMP        8            ; goto 48
+   40 [-]: SELF       5 0 12k      ; R6 := R0; R5 := R0["LogError"]
+   41 [-]: GETTABUP   7 1 7        ; R7 := U1["string"]
+   42 [-]: GETFIELD   7 7 8        ; R7 := R7["format"]
+   43 [-]: LOADK      8 13         ; R8 := "Collection block count %d exceeds max %d, split requests"
+   44 [-]: MOVE       9 3          ; R9 := R3
+   45 [-]: MOVE       10 2         ; R10 := R2
+   46 [-]: CALL       7 4 0        ; R7(3 args, all results)
+   47 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+   48 [-]: GETFIELD   5 0 14       ; R5 := R0["PendingCollectionGetListRequestCount"]
+   49 [-]: GETTABUP   6 1 15       ; R6 := U1["math"]
+   50 [-]: GETFIELD   6 6 16       ; R6 := R6["ceil"]
+   51 [-]: DIV        7 3 2        ; R7 := R3 / R2
+   52 [-]: MMBIN      3 2 11       ; metamethod 11 of R3, R2
+   53 [-]: CALL       6 2 2        ; R6(1 args, 1 results)
+   54 [-]: ADD        5 5 6        ; R5 := R5 + R6
+   55 [-]: MMBIN      5 6 6        ; metamethod 6 of R5, R6
+   56 [-]: SETFIELD   0 14 5       ; R0["PendingCollectionGetListRequestCount"] := R5
+   57 [-]: LOADI      5 1          ; R5 := 1
+   58 [-]: MOVE       6 3          ; R6 := R3
+   59 [-]: MOVE       7 2          ; R7 := R2
+   60 [-]: FORPREP    5 29         ; prepare R5..R8; if no iterations then goto 91
+   61 [-]: NEWTABLE   9 0 0        ; R9 := {}
+   62 [-]: EXTRAARG   0            ; 
+   63 [-]: GETTABUP   10 1 15      ; R10 := U1["math"]
+   64 [-]: GETFIELD   10 10 17     ; R10 := R10["min"]
+   65 [-]: ADD        11 8 2       ; R11 := R8 + R2
+   66 [-]: MMBIN      8 2 6        ; metamethod 6 of R8, R2
+   67 [-]: ADDI       11 11 -1     ; R11 := R11 + -1
+   68 [-]: MMBINI     11 1 7       ; metamethod 7 of R11, 1
+   69 [-]: MOVE       12 3         ; R12 := R3
+   70 [-]: CALL       10 3 2       ; R10(2 args, 1 results)
+   71 [-]: MOVE       11 8         ; R11 := R8
+   72 [-]: MOVE       12 10        ; R12 := R10
+   73 [-]: LOADI      13 1         ; R13 := 1
+   74 [-]: FORPREP    11 5         ; prepare R11..R14; if no iterations then goto 81
+   75 [-]: GETTABUP   15 1 3       ; R15 := U1["table"]
+   76 [-]: GETFIELD   15 15 4      ; R15 := R15["insert"]
+   77 [-]: MOVE       16 9         ; R16 := R9
+   78 [-]: GETTABLE   17 1 14      ; R17 := R1[R14]
+   79 [-]: CALL       15 3 1       ; R15(2 args, 0 results)
+   80 [-]: FORLOOP    11 6         ; R11 += R13; if loop continues then R14 := R11; goto 75
+   81 [-]: GETFIELD   11 0 18      ; R11 := R0["CollectionGetListQueue"]
+   82 [-]: GETFIELD   12 0 18      ; R12 := R0["CollectionGetListQueue"]
+   83 [-]: LEN        12 12        ; R12 := #R12
+   84 [-]: ADDI       12 12 1      ; R12 := R12 + 1
+   85 [-]: MMBINI     12 1 6       ; metamethod 6 of R12, 1
+   86 [-]: NEWTABLE   13 1 0       ; R13 := {}
+   87 [-]: EXTRAARG   0            ; 
+   88 [-]: SETFIELD   13 19 9      ; R13["BlockList"] := R9
+   89 [-]: SETTABLE   11 12 13     ; R11[R12] := R13
+   90 [-]: FORLOOP    5 30         ; R5 += R7; if loop continues then R8 := R5; goto 61
+   91 [-]: SELF       5 0 20k      ; R6 := R0; R5 := R0["SendNextCollectionGetListRequest"]
+   92 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+   93 [-]: RETURN     5 1 0        ; return R5 (0 values)
+
+; Function:        0_15
+; Defined at line: 305
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      19
+;   K0 = "ActiveCollectionGetListRequest"
+;   K1 = nil
+;   K2 = "CollectionGetListQueue"
+;   K3 = "table"
+;   K4 = "remove"
+;   K5 = "BlockList"
+;   K6 = "Categories"
+;   K7 = "SyncedCollectionMapIDs"
+;   K8 = "GetCollectionStatisticsList"
+;   K9 = "CollectionStatisticsDelegate"
+;   K10 = "Broadcast"
+;   K11 = "_SP"
+;   K12 = "NetWork"
+;   K13 = "SendPak"
+;   K14 = "MsgInfo"
+;   K15 = "MsgType"
+;   K16 = "CS_COLLECTION_GET_LIST"
+;   K17 = "block_list"
+;   K18 = "skip_dynamic"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["ActiveCollectionGetListRequest"]
+    1 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 3
+    2 [-]: JMP        53           ; goto 56
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["CollectionGetListQueue"]
+    4 [-]: LEN        1 1          ; R1 := #R1
+    5 [-]: GTI        1 127 0      ; if (R1 > 0) ~= false then goto 7
+    6 [-]: JMP        49           ; goto 56
+    7 [-]: GETTABUP   1 0 3        ; R1 := U0["table"]
+    8 [-]: GETFIELD   1 1 4        ; R1 := R1["remove"]
+    9 [-]: GETFIELD   2 0 2        ; R2 := R0["CollectionGetListQueue"]
+   10 [-]: LOADI      3 1          ; R3 := 1
+   11 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   12 [-]: GETFIELD   2 1 5        ; R2 := R1["BlockList"]
+   13 [-]: GETI       2 2 1        ; R2 := R2[1]
+   14 [-]: GETFIELD   3 1 6        ; R3 := R1["Categories"]
+   15 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 17
+   16 [-]: JMP        16           ; goto 33
+   17 [-]: GETFIELD   3 0 7        ; R3 := R0["SyncedCollectionMapIDs"]
+   18 [-]: GETTABLE   3 3 2        ; R3 := R3[R2]
+   19 [-]: TEST       3 0          ; if not R3 == false then goto 21
+   20 [-]: JMP        12           ; goto 33
+   21 [-]: SELF       3 0 8k       ; R4 := R0; R3 := R0["GetCollectionStatisticsList"]
+   22 [-]: MOVE       5 2          ; R5 := R2
+   23 [-]: GETFIELD   6 1 6        ; R6 := R1["Categories"]
+   24 [-]: CALL       3 4 3        ; R3(3 args, 2 results)
+   25 [-]: GETFIELD   5 0 9        ; R5 := R0["CollectionStatisticsDelegate"]
+   26 [-]: SELF       5 5 10k      ; R6 := R5; R5 := R5["Broadcast"]
+   27 [-]: MOVE       7 2          ; R7 := R2
+   28 [-]: GETFIELD   8 1 6        ; R8 := R1["Categories"]
+   29 [-]: MOVE       9 3          ; R9 := R3
+   30 [-]: MOVE       10 4         ; R10 := R4
+   31 [-]: CALL       5 6 1        ; R5(5 args, 0 results)
+   32 [-]: JMP        -33          ; goto 0
+   33 [-]: SETFIELD   0 0 1        ; R0["ActiveCollectionGetListRequest"] := R1
+   34 [-]: GETTABUP   3 0 11       ; R3 := U0["_SP"]
+   35 [-]: GETFIELD   3 3 12       ; R3 := R3["NetWork"]
+   36 [-]: SELF       3 3 13k      ; R4 := R3; R3 := R3["SendPak"]
+   37 [-]: GETTABUP   5 0 11       ; R5 := U0["_SP"]
+   38 [-]: GETFIELD   5 5 14       ; R5 := R5["MsgInfo"]
+   39 [-]: GETFIELD   5 5 15       ; R5 := R5["MsgType"]
+   40 [-]: GETFIELD   5 5 16       ; R5 := R5["CS_COLLECTION_GET_LIST"]
+   41 [-]: NEWTABLE   6 2 0        ; R6 := {}
+   42 [-]: EXTRAARG   0            ; 
+   43 [-]: GETFIELD   7 1 5        ; R7 := R1["BlockList"]
+   44 [-]: SETFIELD   6 17 7       ; R6["block_list"] := R7
+   45 [-]: GETFIELD   7 1 6        ; R7 := R1["Categories"]
+   46 [-]: EQK        7 1 0        ; if (R7 == nil) ~= false then goto 48
+   47 [-]: JMP        1            ; goto 49
+   48 [-]: LFALSESKIP 7            ; R7 := false; goto 50
+   49 [-]: LOADTRUE   7            ; R7 := true
+   50 [-]: SETFIELD   6 18 7       ; R6["skip_dynamic"] := R7
+   51 [-]: LOADFALSE  7            ; R7 := false
+   52 [-]: LOADFALSE  8            ; R8 := false
+   53 [-]: LOADNIL    9 0          ; R9 to R9 := nil
+   54 [-]: CALL       3 7 1        ; R3(6 args, 0 results)
+   55 [-]: JMP        -56          ; goto 0
+   56 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 324
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      9
+;   K0 = "SyncedCollectionMapIDs"
+;   K1 = "DrainPendingCollectionServerItems"
+;   K2 = "GetCollectionStatisticsList"
+;   K3 = "CollectionStatisticsDelegate"
+;   K4 = "Broadcast"
+;   K5 = "CollectionGetListQueue"
+;   K6 = "BlockList"
+;   K7 = "Categories"
+;   K8 = "SendNextCollectionGetListRequest"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SyncedCollectionMapIDs"]
+    1 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    2 [-]: TEST       3 0          ; if not R3 == false then goto 4
+    3 [-]: JMP        14           ; goto 18
+    4 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["DrainPendingCollectionServerItems"]
+    5 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    6 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetCollectionStatisticsList"]
+    7 [-]: MOVE       5 1          ; R5 := R1
+    8 [-]: MOVE       6 2          ; R6 := R2
+    9 [-]: CALL       3 4 3        ; R3(3 args, 2 results)
+   10 [-]: GETFIELD   5 0 3        ; R5 := R0["CollectionStatisticsDelegate"]
+   11 [-]: SELF       5 5 4k       ; R6 := R5; R5 := R5["Broadcast"]
+   12 [-]: MOVE       7 1          ; R7 := R1
+   13 [-]: MOVE       8 2          ; R8 := R2
+   14 [-]: MOVE       9 3          ; R9 := R3
+   15 [-]: MOVE       10 4         ; R10 := R4
+   16 [-]: CALL       5 6 1        ; R5(5 args, 0 results)
+   17 [-]: RETURN0                 ; return
+   18 [-]: GETFIELD   3 0 5        ; R3 := R0["CollectionGetListQueue"]
+   19 [-]: GETFIELD   4 0 5        ; R4 := R0["CollectionGetListQueue"]
+   20 [-]: LEN        4 4          ; R4 := #R4
+   21 [-]: ADDI       4 4 1        ; R4 := R4 + 1
+   22 [-]: MMBINI     4 1 6        ; metamethod 6 of R4, 1
+   23 [-]: NEWTABLE   5 2 0        ; R5 := {}
+   24 [-]: EXTRAARG   0            ; 
+   25 [-]: NEWTABLE   6 0 1        ; R6 := {}
+   26 [-]: EXTRAARG   0            ; 
+   27 [-]: MOVE       7 1          ; R7 := R1
+   28 [-]: SETLIST    6 1 0        ; R6[0 + i] := R6 + i, 1 <= i <= 1
+   29 [-]: SETFIELD   5 6 6        ; R5["BlockList"] := R6
+   30 [-]: SETFIELD   5 7 2        ; R5["Categories"] := R2
+   31 [-]: SETTABLE   3 4 5        ; R3[R4] := R5
+   32 [-]: SELF       3 0 8k       ; R4 := R0; R3 := R0["SendNextCollectionGetListRequest"]
+   33 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   34 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 344
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  18
+; #Constants:      3
+;   K0 = "GetWorldSystem"
+;   K1 = "ipairs"
+;   K2 = "GetCollectionStatistics"
+
+    0 [-]: SELF       4 0 0k       ; R5 := R0; R4 := R0["GetWorldSystem"]
+    1 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+    2 [-]: NEWTABLE   5 0 0        ; R5 := {}
+    3 [-]: EXTRAARG   0            ; 
+    4 [-]: NEWTABLE   6 0 0        ; R6 := {}
+    5 [-]: EXTRAARG   0            ; 
+    6 [-]: GETTABUP   7 0 1        ; R7 := U0["ipairs"]
+    7 [-]: MOVE       8 2          ; R8 := R2
+    8 [-]: CALL       7 2 5        ; R7(1 args, 4 results)
+    9 [-]: TFORPREP   7 7          ; goto 17
+   10 [-]: SELF       13 4 2k      ; R14 := R4; R13 := R4["GetCollectionStatistics"]
+   11 [-]: MOVE       15 1         ; R15 := R1
+   12 [-]: MOVE       16 12        ; R16 := R12
+   13 [-]: MOVE       17 3         ; R17 := R3
+   14 [-]: CALL       13 5 3       ; R13(4 args, 2 results)
+   15 [-]: SETTABLE   6 11 14      ; R6[R11] := R14
+   16 [-]: SETTABLE   5 11 13      ; R5[R11] := R13
+   17 [-]: TFORCALL   7 2          ; R11 to R12 := R7(R8, R9)
+   18 [-]: TFORLOOP   7 9          ; if R11 ~= nil then R9 := R11; goto 10
+   19 [-]: CLOSE      7            ; close upvalues and to-be-closed variables >= R7
+   20 [-]: MOVE       7 5          ; R7 := R5
+   21 [-]: MOVE       8 6          ; R8 := R6
+   22 [-]: RETURN     7 3 0        ; return R7 (2 values)
+   23 [-]: RETURN     7 1 0        ; return R7 (0 values)
+
+; Function:        0_18
+; Defined at line: 357
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      1
+;   K0 = 0
+
+    0 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    1 [-]: EXTRAARG   0            ; 
+    2 [-]: LOADI      3 1          ; R3 := 1
+    3 [-]: LEN        4 1          ; R4 := #R1
+    4 [-]: LOADI      5 1          ; R5 := 1
+    5 [-]: FORPREP    3 1          ; prepare R3..R6; if no iterations then goto 8
+    6 [-]: SETTABLE   2 6 0k       ; R2[R6] := 0
+    7 [-]: FORLOOP    3 2          ; R3 += R5; if loop continues then R6 := R3; goto 6
+    8 [-]: RETURN1    2            ; return R2
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 365
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "CollectionDataWaitingHandle"
+;   K1 = nil
+;   K2 = "OnWaitingOver"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CollectionDataWaitingHandle"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["CollectionDataWaitingHandle"]
+    4 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["OnWaitingOver"]
+    5 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    6 [-]: SETFIELD   0 0 1k       ; R0["CollectionDataWaitingHandle"] := nil
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 372
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      3
+;   K0 = "PendingCollectionServerItems"
+;   K1 = "ipairs"
+;   K2 = "DispatchCollectionItem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["PendingCollectionServerItems"]
+    1 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: SETFIELD   0 0 2        ; R0["PendingCollectionServerItems"] := R2
+    4 [-]: GETTABUP   2 0 1        ; R2 := U0["ipairs"]
+    5 [-]: MOVE       3 1          ; R3 := R1
+    6 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    7 [-]: TFORPREP   2 3          ; goto 11
+    8 [-]: SELF       8 0 2k       ; R9 := R0; R8 := R0["DispatchCollectionItem"]
+    9 [-]: MOVE       10 7         ; R10 := R7
+   10 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   11 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   12 [-]: TFORLOOP   2 5          ; if R6 ~= nil then R4 := R6; goto 8
+   13 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   14 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_21
+; Defined at line: 384
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  25
+; #Constants:      32
+;   K0 = "ActiveCollectionGetListRequest"
+;   K1 = nil
+;   K2 = "LogError"
+;   K3 = "OnCollectionGetListFromServer has no pending request"
+;   K4 = "Cancelled"
+;   K5 = "SendNextCollectionGetListRequest"
+;   K6 = "result"
+;   K7 = "Log"
+;   K8 = "string"
+;   K9 = "format"
+;   K10 = "GetList : %d"
+;   K11 = "item_list"
+;   K12 = "Categories"
+;   K13 = "ipairs"
+;   K14 = "IsStaticCollectionUID"
+;   K15 = "uniq_id"
+;   K16 = "status"
+;   K17 = "GetCollectionStatisticsList"
+;   K18 = "BlockList"
+;   K19 = "GetWorldSystem"
+;   K20 = "pairs"
+;   K21 = "CollectionStatisticsIDs"
+;   K22 = "CollectionStatisticsStatus"
+;   K23 = "DispatchCollectionItem"
+;   K24 = "SyncedCollectionMapIDs"
+;   K25 = true
+;   K26 = "OnCollectionGetListFromServer ret is %s"
+;   K27 = "BuildZeroCountList"
+;   K28 = "PendingCollectionGetListRequestCount"
+;   K29 = "FinishCollectionDataWaiting"
+;   K30 = "CollectionStatisticsDelegate"
+;   K31 = "Broadcast"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["ActiveCollectionGetListRequest"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["LogError"]
+    4 [-]: LOADK      5 3          ; R5 := "OnCollectionGetListFromServer has no pending request"
+    5 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+    6 [-]: RETURN     3 1 0        ; return R3 (0 values)
+    7 [-]: GETFIELD   3 2 4        ; R3 := R2["Cancelled"]
+    8 [-]: TEST       3 0          ; if not R3 == false then goto 10
+    9 [-]: JMP        4            ; goto 14
+   10 [-]: SETFIELD   0 0 1k       ; R0["ActiveCollectionGetListRequest"] := nil
+   11 [-]: SELF       3 0 5k       ; R4 := R0; R3 := R0["SendNextCollectionGetListRequest"]
+   12 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   13 [-]: RETURN     3 1 0        ; return R3 (0 values)
+   14 [-]: LOADNIL    3 1          ; R3 to R4 := nil
+   15 [-]: GETFIELD   5 1 6        ; R5 := R1["result"]
+   16 [-]: GETUPVAL   6 0          ; R6 := U0
+   17 [-]: EQ         5 6 0        ; if (R5 == R6) ~= false then goto 19
+   18 [-]: JMP        99           ; goto 118
+   19 [-]: SELF       5 0 7k       ; R6 := R0; R5 := R0["Log"]
+   20 [-]: GETTABUP   7 1 8        ; R7 := U1["string"]
+   21 [-]: GETFIELD   7 7 9        ; R7 := R7["format"]
+   22 [-]: LOADK      8 10         ; R8 := "GetList : %d"
+   23 [-]: GETFIELD   9 1 11       ; R9 := R1["item_list"]
+   24 [-]: TEST       9 1          ; if not R9 == true then goto 26
+   25 [-]: JMP        2            ; goto 28
+   26 [-]: NEWTABLE   9 0 0        ; R9 := {}
+   27 [-]: EXTRAARG   0            ; 
+   28 [-]: LEN        9 9          ; R9 := #R9
+   29 [-]: CALL       7 3 0        ; R7(2 args, all results)
+   30 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+   31 [-]: GETFIELD   5 2 12       ; R5 := R2["Categories"]
+   32 [-]: EQK        5 1 1        ; if (R5 == nil) ~= true then goto 34
+   33 [-]: JMP        30           ; goto 64
+   34 [-]: NEWTABLE   5 0 0        ; R5 := {}
+   35 [-]: EXTRAARG   0            ; 
+   36 [-]: GETTABUP   6 1 13       ; R6 := U1["ipairs"]
+   37 [-]: GETFIELD   7 1 11       ; R7 := R1["item_list"]
+   38 [-]: TEST       7 1          ; if not R7 == true then goto 40
+   39 [-]: JMP        2            ; goto 42
+   40 [-]: NEWTABLE   7 0 0        ; R7 := {}
+   41 [-]: EXTRAARG   0            ; 
+   42 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+   43 [-]: TFORPREP   6 8          ; goto 52
+   44 [-]: GETTABUP   12 2 14      ; R12 := U2["IsStaticCollectionUID"]
+   45 [-]: GETFIELD   13 11 15     ; R13 := R11["uniq_id"]
+   46 [-]: CALL       12 2 2       ; R12(1 args, 1 results)
+   47 [-]: TEST       12 0         ; if not R12 == false then goto 49
+   48 [-]: JMP        3            ; goto 52
+   49 [-]: GETFIELD   12 11 15     ; R12 := R11["uniq_id"]
+   50 [-]: GETFIELD   13 11 16     ; R13 := R11["status"]
+   51 [-]: SETTABLE   5 12 13      ; R5[R12] := R13
+   52 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+   53 [-]: TFORLOOP   6 10         ; if R10 ~= nil then R8 := R10; goto 44
+   54 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+   55 [-]: SELF       6 0 17k      ; R7 := R0; R6 := R0["GetCollectionStatisticsList"]
+   56 [-]: GETFIELD   8 2 18       ; R8 := R2["BlockList"]
+   57 [-]: GETI       8 8 1        ; R8 := R8[1]
+   58 [-]: GETFIELD   9 2 12       ; R9 := R2["Categories"]
+   59 [-]: MOVE       10 5         ; R10 := R5
+   60 [-]: CALL       6 5 3        ; R6(4 args, 2 results)
+   61 [-]: MOVE       4 7          ; R4 := R7
+   62 [-]: MOVE       3 6          ; R3 := R6
+   63 [-]: JMP        72           ; goto 136
+   64 [-]: SELF       5 0 19k      ; R6 := R0; R5 := R0["GetWorldSystem"]
+   65 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   66 [-]: GETTABUP   6 1 13       ; R6 := U1["ipairs"]
+   67 [-]: GETFIELD   7 2 18       ; R7 := R2["BlockList"]
+   68 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+   69 [-]: TFORPREP   6 21         ; goto 91
+   70 [-]: GETTABUP   12 1 20      ; R12 := U1["pairs"]
+   71 [-]: GETFIELD   13 5 21      ; R13 := R5["CollectionStatisticsIDs"]
+   72 [-]: GETTABLE   13 13 11     ; R13 := R13[R11]
+   73 [-]: TEST       13 1         ; if not R13 == true then goto 75
+   74 [-]: JMP        2            ; goto 77
+   75 [-]: NEWTABLE   13 0 0       ; R13 := {}
+   76 [-]: EXTRAARG   0            ; 
+   77 [-]: CALL       12 2 5       ; R12(1 args, 4 results)
+   78 [-]: TFORPREP   12 9         ; goto 88
+   79 [-]: GETTABUP   18 1 13      ; R18 := U1["ipairs"]
+   80 [-]: MOVE       19 17        ; R19 := R17
+   81 [-]: CALL       18 2 5       ; R18(1 args, 4 results)
+   82 [-]: TFORPREP   18 2         ; goto 85
+   83 [-]: GETFIELD   24 5 22      ; R24 := R5["CollectionStatisticsStatus"]
+   84 [-]: SETTABLE   24 23 1k     ; R24[R23] := nil
+   85 [-]: TFORCALL   18 2         ; R22 to R23 := R18(R19, R20)
+   86 [-]: TFORLOOP   18 4         ; if R22 ~= nil then R20 := R22; goto 83
+   87 [-]: CLOSE      18           ; close upvalues and to-be-closed variables >= R18
+   88 [-]: TFORCALL   12 2         ; R16 to R17 := R12(R13, R14)
+   89 [-]: TFORLOOP   12 11        ; if R16 ~= nil then R14 := R16; goto 79
+   90 [-]: CLOSE      12           ; close upvalues and to-be-closed variables >= R12
+   91 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+   92 [-]: TFORLOOP   6 23         ; if R10 ~= nil then R8 := R10; goto 70
+   93 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+   94 [-]: GETTABUP   6 1 13       ; R6 := U1["ipairs"]
+   95 [-]: GETFIELD   7 1 11       ; R7 := R1["item_list"]
+   96 [-]: TEST       7 1          ; if not R7 == true then goto 98
+   97 [-]: JMP        2            ; goto 100
+   98 [-]: NEWTABLE   7 0 0        ; R7 := {}
+   99 [-]: EXTRAARG   0            ; 
+  100 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+  101 [-]: TFORPREP   6 3          ; goto 105
+  102 [-]: SELF       12 0 23k     ; R13 := R0; R12 := R0["DispatchCollectionItem"]
+  103 [-]: MOVE       14 11        ; R14 := R11
+  104 [-]: CALL       12 3 1       ; R12(2 args, 0 results)
+  105 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+  106 [-]: TFORLOOP   6 5          ; if R10 ~= nil then R8 := R10; goto 102
+  107 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+  108 [-]: GETTABUP   6 1 13       ; R6 := U1["ipairs"]
+  109 [-]: GETFIELD   7 2 18       ; R7 := R2["BlockList"]
+  110 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+  111 [-]: TFORPREP   6 2          ; goto 114
+  112 [-]: GETFIELD   12 0 24      ; R12 := R0["SyncedCollectionMapIDs"]
+  113 [-]: SETTABLE   12 11 25k    ; R12[R11] := true
+  114 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+  115 [-]: TFORLOOP   6 4          ; if R10 ~= nil then R8 := R10; goto 112
+  116 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+  117 [-]: JMP        18           ; goto 136
+  118 [-]: SELF       5 0 2k       ; R6 := R0; R5 := R0["LogError"]
+  119 [-]: GETTABUP   7 1 8        ; R7 := U1["string"]
+  120 [-]: GETFIELD   7 7 9        ; R7 := R7["format"]
+  121 [-]: LOADK      8 26         ; R8 := "OnCollectionGetListFromServer ret is %s"
+  122 [-]: GETFIELD   9 1 6        ; R9 := R1["result"]
+  123 [-]: CALL       7 3 0        ; R7(2 args, all results)
+  124 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+  125 [-]: GETFIELD   5 2 12       ; R5 := R2["Categories"]
+  126 [-]: EQK        5 1 1        ; if (R5 == nil) ~= true then goto 128
+  127 [-]: JMP        8            ; goto 136
+  128 [-]: SELF       5 0 27k      ; R6 := R0; R5 := R0["BuildZeroCountList"]
+  129 [-]: GETFIELD   7 2 12       ; R7 := R2["Categories"]
+  130 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+  131 [-]: MOVE       3 5          ; R3 := R5
+  132 [-]: SELF       5 0 27k      ; R6 := R0; R5 := R0["BuildZeroCountList"]
+  133 [-]: GETFIELD   7 2 12       ; R7 := R2["Categories"]
+  134 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+  135 [-]: MOVE       4 5          ; R4 := R5
+  136 [-]: GETFIELD   5 2 12       ; R5 := R2["Categories"]
+  137 [-]: EQK        5 1 0        ; if (R5 == nil) ~= false then goto 139
+  138 [-]: JMP        9            ; goto 148
+  139 [-]: GETFIELD   5 0 28       ; R5 := R0["PendingCollectionGetListRequestCount"]
+  140 [-]: ADDI       5 5 -1       ; R5 := R5 + -1
+  141 [-]: MMBINI     5 1 7        ; metamethod 7 of R5, 1
+  142 [-]: SETFIELD   0 28 5       ; R0["PendingCollectionGetListRequestCount"] := R5
+  143 [-]: GETFIELD   5 0 28       ; R5 := R0["PendingCollectionGetListRequestCount"]
+  144 [-]: EQI        5 127 0      ; if (R5 == 0) ~= false then goto 146
+  145 [-]: JMP        2            ; goto 148
+  146 [-]: SELF       5 0 29k      ; R6 := R0; R5 := R0["FinishCollectionDataWaiting"]
+  147 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+  148 [-]: SETFIELD   0 0 1k       ; R0["ActiveCollectionGetListRequest"] := nil
+  149 [-]: GETFIELD   5 2 12       ; R5 := R2["Categories"]
+  150 [-]: EQK        5 1 1        ; if (R5 == nil) ~= true then goto 152
+  151 [-]: JMP        8            ; goto 160
+  152 [-]: GETFIELD   5 0 30       ; R5 := R0["CollectionStatisticsDelegate"]
+  153 [-]: SELF       5 5 31k      ; R6 := R5; R5 := R5["Broadcast"]
+  154 [-]: GETFIELD   7 2 18       ; R7 := R2["BlockList"]
+  155 [-]: GETI       7 7 1        ; R7 := R7[1]
+  156 [-]: GETFIELD   8 2 12       ; R8 := R2["Categories"]
+  157 [-]: MOVE       9 3          ; R9 := R3
+  158 [-]: MOVE       10 4         ; R10 := R4
+  159 [-]: CALL       5 6 1        ; R5(5 args, 0 results)
+  160 [-]: SELF       5 0 5k       ; R6 := R0; R5 := R0["SendNextCollectionGetListRequest"]
+  161 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+  162 [-]: RETURN     5 1 0        ; return R5 (0 values)
+
+; Function:        0_22
+; Defined at line: 449
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       1
+; Max Stack Size:  8
+; #Constants:      2
+;   K0 = "CollectionStateRefreshDelegate"
+;   K1 = "Register"
+
+    0 [-]: VARARGPREP 3            ; adjust varargs
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["CollectionStateRefreshDelegate"]
+    2 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["Register"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: MOVE       6 2          ; R6 := R2
+    5 [-]: VARARG     7 0          ; R7 to R5 := ...
+    6 [-]: TAILCALL   3 0 4        ; return R3(... args, 3 results)
+    7 [-]: RETURN     3 0 4        ; return R3 (... values)
+    8 [-]: RETURN     3 1 4        ; return R3 (0 values)
+
+; Function:        0_23
+; Defined at line: 454
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "CollectionStateRefreshDelegate"
+;   K1 = "UnRegister"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionStateRefreshDelegate"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["UnRegister"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_24
+; Defined at line: 462
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       1
+; Max Stack Size:  8
+; #Constants:      2
+;   K0 = "CollectionStatisticsDelegate"
+;   K1 = "Register"
+
+    0 [-]: VARARGPREP 3            ; adjust varargs
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["CollectionStatisticsDelegate"]
+    2 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["Register"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: MOVE       6 2          ; R6 := R2
+    5 [-]: VARARG     7 0          ; R7 to R5 := ...
+    6 [-]: TAILCALL   3 0 4        ; return R3(... args, 3 results)
+    7 [-]: RETURN     3 0 4        ; return R3 (... values)
+    8 [-]: RETURN     3 1 4        ; return R3 (0 values)
+
+; Function:        0_25
+; Defined at line: 467
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "CollectionStatisticsDelegate"
+;   K1 = "UnRegister"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionStatisticsDelegate"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["UnRegister"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 471
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      25
+;   K0 = nil
+;   K1 = "uniq_id"
+;   K2 = "LogWarn"
+;   K3 = "DispatchCollectionItem missing uniq_id"
+;   K4 = "WorldSystem"
+;   K5 = "DynamicSystem"
+;   K6 = "table"
+;   K7 = "insert"
+;   K8 = "PendingCollectionServerItems"
+;   K9 = "IsDynamicCollectionUID"
+;   K10 = "GetDynamicSystem"
+;   K11 = "AddServerItem"
+;   K12 = "status"
+;   K13 = "string"
+;   K14 = "format"
+;   K15 = "DispatchCollectionItem static ID=%s missing status"
+;   K16 = "tostring"
+;   K17 = "GetOrCreateServerItem"
+;   K18 = "LogError"
+;   K19 = "DispatchCollectionItem static item create failed, ID=%s"
+;   K20 = "OnStaticStatusChanged"
+;   K21 = "IsDestroyedStatus"
+;   K22 = "FilterWantedPoster"
+;   K23 = false
+;   K24 = "PrintItemInfo"
+
+    0 [-]: EQK        1 0 1        ; if (R1 == nil) ~= true then goto 2
+    1 [-]: JMP        3            ; goto 5
+    2 [-]: GETFIELD   2 1 1        ; R2 := R1["uniq_id"]
+    3 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 5
+    4 [-]: JMP        4            ; goto 9
+    5 [-]: SELF       2 0 2k       ; R3 := R0; R2 := R0["LogWarn"]
+    6 [-]: LOADK      4 3          ; R4 := "DispatchCollectionItem missing uniq_id"
+    7 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    8 [-]: RETURN0                 ; return
+    9 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldSystem"]
+   10 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 12
+   11 [-]: JMP        3            ; goto 15
+   12 [-]: GETFIELD   2 0 5        ; R2 := R0["DynamicSystem"]
+   13 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 15
+   14 [-]: JMP        6            ; goto 21
+   15 [-]: GETTABUP   2 0 6        ; R2 := U0["table"]
+   16 [-]: GETFIELD   2 2 7        ; R2 := R2["insert"]
+   17 [-]: GETFIELD   3 0 8        ; R3 := R0["PendingCollectionServerItems"]
+   18 [-]: MOVE       4 1          ; R4 := R1
+   19 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   20 [-]: RETURN0                 ; return
+   21 [-]: GETTABUP   2 1 9        ; R2 := U1["IsDynamicCollectionUID"]
+   22 [-]: GETFIELD   3 1 1        ; R3 := R1["uniq_id"]
+   23 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   24 [-]: TEST       2 0          ; if not R2 == false then goto 26
+   25 [-]: JMP        6            ; goto 32
+   26 [-]: SELF       2 0 10k      ; R3 := R0; R2 := R0["GetDynamicSystem"]
+   27 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   28 [-]: SELF       2 2 11k      ; R3 := R2; R2 := R2["AddServerItem"]
+   29 [-]: MOVE       4 1          ; R4 := R1
+   30 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   31 [-]: RETURN0                 ; return
+   32 [-]: GETFIELD   2 1 12       ; R2 := R1["status"]
+   33 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 35
+   34 [-]: JMP        10           ; goto 45
+   35 [-]: SELF       2 0 2k       ; R3 := R0; R2 := R0["LogWarn"]
+   36 [-]: GETTABUP   4 0 13       ; R4 := U0["string"]
+   37 [-]: GETFIELD   4 4 14       ; R4 := R4["format"]
+   38 [-]: LOADK      5 15         ; R5 := "DispatchCollectionItem static ID=%s missing status"
+   39 [-]: GETTABUP   6 0 16       ; R6 := U0["tostring"]
+   40 [-]: GETFIELD   7 1 1        ; R7 := R1["uniq_id"]
+   41 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   42 [-]: CALL       4 0 0        ; R4(... args, all results)
+   43 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   44 [-]: RETURN0                 ; return
+   45 [-]: GETFIELD   2 0 4        ; R2 := R0["WorldSystem"]
+   46 [-]: SELF       2 2 17k      ; R3 := R2; R2 := R2["GetOrCreateServerItem"]
+   47 [-]: GETFIELD   4 1 1        ; R4 := R1["uniq_id"]
+   48 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   49 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 51
+   50 [-]: JMP        10           ; goto 61
+   51 [-]: SELF       3 0 18k      ; R4 := R0; R3 := R0["LogError"]
+   52 [-]: GETTABUP   5 0 13       ; R5 := U0["string"]
+   53 [-]: GETFIELD   5 5 14       ; R5 := R5["format"]
+   54 [-]: LOADK      6 19         ; R6 := "DispatchCollectionItem static item create failed, ID=%s"
+   55 [-]: GETTABUP   7 0 16       ; R7 := U0["tostring"]
+   56 [-]: GETFIELD   8 1 1        ; R8 := R1["uniq_id"]
+   57 [-]: CALL       7 2 0        ; R7(1 args, all results)
+   58 [-]: CALL       5 0 0        ; R5(... args, all results)
+   59 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   60 [-]: RETURN0                 ; return
+   61 [-]: GETFIELD   3 0 4        ; R3 := R0["WorldSystem"]
+   62 [-]: SELF       3 3 20k      ; R4 := R3; R3 := R3["OnStaticStatusChanged"]
+   63 [-]: GETFIELD   5 1 1        ; R5 := R1["uniq_id"]
+   64 [-]: GETFIELD   6 1 12       ; R6 := R1["status"]
+   65 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   66 [-]: GETTABUP   3 1 21       ; R3 := U1["IsDestroyedStatus"]
+   67 [-]: GETFIELD   4 1 12       ; R4 := R1["status"]
+   68 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   69 [-]: TEST       3 1          ; if not R3 == true then goto 71
+   70 [-]: JMP        9            ; goto 80
+   71 [-]: SELF       3 0 22k      ; R4 := R0; R3 := R0["FilterWantedPoster"]
+   72 [-]: MOVE       5 2          ; R5 := R2
+   73 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   74 [-]: EQK        3 23 0       ; if (R3 == false) ~= false then goto 76
+   75 [-]: JMP        4            ; goto 80
+   76 [-]: SELF       3 0 24k      ; R4 := R0; R3 := R0["PrintItemInfo"]
+   77 [-]: MOVE       5 2          ; R5 := R2
+   78 [-]: LOADFALSE  6            ; R6 := false
+   79 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   80 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 500
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      16
+;   K0 = "delete_uid"
+;   K1 = "pairs"
+;   K2 = "PendingOperateObject"
+;   K3 = nil
+;   K4 = "IsDynamicCollectionUID"
+;   K5 = "GetDynamicSystem"
+;   K6 = "DestroyObjectInternal"
+;   K7 = "GetWorldSystem"
+;   K8 = "OnStaticStatusChanged"
+;   K9 = "EnmCollectionStatus"
+;   K10 = "ECS_DESTROYED"
+;   K11 = "ntf_list"
+;   K12 = "IsDestroyedStatus"
+;   K13 = "status"
+;   K14 = "uniq_id"
+;   K15 = "DispatchCollectionItem"
+
+    0 [-]: GETFIELD   2 1 0        ; R2 := R1["delete_uid"]
+    1 [-]: LEN        2 2          ; R2 := #R2
+    2 [-]: GTI        2 127 0      ; if (R2 > 0) ~= false then goto 4
+    3 [-]: JMP        28           ; goto 32
+    4 [-]: GETTABUP   2 0 1        ; R2 := U0["pairs"]
+    5 [-]: GETFIELD   3 1 0        ; R3 := R1["delete_uid"]
+    6 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    7 [-]: TFORPREP   2 21         ; goto 29
+    8 [-]: GETFIELD   8 0 2        ; R8 := R0["PendingOperateObject"]
+    9 [-]: SETTABLE   8 7 3k       ; R8[R7] := nil
+   10 [-]: GETTABUP   8 1 4        ; R8 := U1["IsDynamicCollectionUID"]
+   11 [-]: MOVE       9 7          ; R9 := R7
+   12 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   13 [-]: TEST       8 0          ; if not R8 == false then goto 15
+   14 [-]: JMP        7            ; goto 22
+   15 [-]: SELF       8 0 5k       ; R9 := R0; R8 := R0["GetDynamicSystem"]
+   16 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   17 [-]: SELF       8 8 6k       ; R9 := R8; R8 := R8["DestroyObjectInternal"]
+   18 [-]: MOVE       10 7         ; R10 := R7
+   19 [-]: LOADTRUE   11           ; R11 := true
+   20 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   21 [-]: JMP        7            ; goto 29
+   22 [-]: SELF       8 0 7k       ; R9 := R0; R8 := R0["GetWorldSystem"]
+   23 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   24 [-]: SELF       8 8 8k       ; R9 := R8; R8 := R8["OnStaticStatusChanged"]
+   25 [-]: MOVE       10 7         ; R10 := R7
+   26 [-]: GETTABUP   11 2 9       ; R11 := U2["EnmCollectionStatus"]
+   27 [-]: GETFIELD   11 11 10     ; R11 := R11["ECS_DESTROYED"]
+   28 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   29 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   30 [-]: TFORLOOP   2 23         ; if R6 ~= nil then R4 := R6; goto 8
+   31 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   32 [-]: GETFIELD   2 1 11       ; R2 := R1["ntf_list"]
+   33 [-]: LEN        2 2          ; R2 := #R2
+   34 [-]: GTI        2 127 0      ; if (R2 > 0) ~= false then goto 36
+   35 [-]: JMP        18           ; goto 54
+   36 [-]: GETTABUP   2 0 1        ; R2 := U0["pairs"]
+   37 [-]: GETFIELD   3 1 11       ; R3 := R1["ntf_list"]
+   38 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   39 [-]: TFORPREP   2 11         ; goto 51
+   40 [-]: GETTABUP   8 1 12       ; R8 := U1["IsDestroyedStatus"]
+   41 [-]: GETFIELD   9 7 13       ; R9 := R7["status"]
+   42 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   43 [-]: TEST       8 0          ; if not R8 == false then goto 45
+   44 [-]: JMP        3            ; goto 48
+   45 [-]: GETFIELD   8 0 2        ; R8 := R0["PendingOperateObject"]
+   46 [-]: GETFIELD   9 7 14       ; R9 := R7["uniq_id"]
+   47 [-]: SETTABLE   8 9 3k       ; R8[R9] := nil
+   48 [-]: SELF       8 0 15k      ; R9 := R0; R8 := R0["DispatchCollectionItem"]
+   49 [-]: MOVE       10 7         ; R10 := R7
+   50 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   51 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   52 [-]: TFORLOOP   2 13         ; if R6 ~= nil then R4 := R6; goto 40
+   53 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   54 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_28
+; Defined at line: 526
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      43
+;   K0 = nil
+;   K1 = "LogWarn"
+;   K2 = "OnCollectionObectOperateFromServer msginfo == nil"
+;   K3 = "collection_item"
+;   K4 = "OnCollectionObectOperateFromServer msginfo.collection_item == nil"
+;   K5 = "Log"
+;   K6 = "string"
+;   K7 = "format"
+;   K8 = "OnCollectionObectOperateFromServer Result:%s, UUID:%d"
+;   K9 = "tostring"
+;   K10 = "result"
+;   K11 = "uniq_id"
+;   K12 = "PendingOperateObject"
+;   K13 = "EnmCollectionOperateResult"
+;   K14 = "SUCCESS"
+;   K15 = "IsDynamicCollectionUID"
+;   K16 = "PrintItemInfo"
+;   K17 = "GetDynamicSystem"
+;   K18 = "OperateCollectionObjectInfo"
+;   K19 = "GetWorldSystem"
+;   K20 = "EXCEED_LIMIT"
+;   K21 = "Collect Object Operate Exceed Limit! result is %s"
+;   K22 = "GetOtherSubModule"
+;   K23 = "Popup"
+;   K24 = "ExceedLimitTipsID"
+;   K25 = "GetSubModuleSystem"
+;   K26 = "PopupSystem"
+;   K27 = "ShowToastWidgetByID"
+;   K28 = "OnOperateExceedLimit"
+;   K29 = "SERVER_FAIL_1"
+;   K30 = "SERVER_FAIL_2"
+;   K31 = "OnOperateServerFail"
+;   K32 = "OnCollectionObectOperateFromServer result is %s"
+;   K33 = "NOT_EXISTS"
+;   K34 = "Collect Object does not exists!"
+;   K35 = "INVALID_OP"
+;   K36 = "Invalid operate type!"
+;   K37 = "INVALID_STATE"
+;   K38 = "Invalid Collect Object State!"
+;   K39 = "Undefined server errorcode [%s]!"
+;   K40 = "OnOperateFailed"
+;   K41 = "CollectionStateRefreshDelegate"
+;   K42 = "Broadcast"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        4            ; goto 6
+    2 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["LogWarn"]
+    3 [-]: LOADK      4 2          ; R4 := "OnCollectionObectOperateFromServer msginfo == nil"
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 1 3        ; R2 := R1["collection_item"]
+    7 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 9
+    8 [-]: JMP        4            ; goto 13
+    9 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["LogWarn"]
+   10 [-]: LOADK      4 4          ; R4 := "OnCollectionObectOperateFromServer msginfo.collection_item == nil"
+   11 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   12 [-]: RETURN0                 ; return
+   13 [-]: SELF       2 0 5k       ; R3 := R0; R2 := R0["Log"]
+   14 [-]: GETTABUP   4 0 6        ; R4 := U0["string"]
+   15 [-]: GETFIELD   4 4 7        ; R4 := R4["format"]
+   16 [-]: LOADK      5 8          ; R5 := "OnCollectionObectOperateFromServer Result:%s, UUID:%d"
+   17 [-]: GETTABUP   6 0 9        ; R6 := U0["tostring"]
+   18 [-]: GETFIELD   7 1 10       ; R7 := R1["result"]
+   19 [-]: CALL       6 2 2        ; R6(1 args, 1 results)
+   20 [-]: GETFIELD   7 1 3        ; R7 := R1["collection_item"]
+   21 [-]: GETFIELD   7 7 11       ; R7 := R7["uniq_id"]
+   22 [-]: CALL       4 4 0        ; R4(3 args, all results)
+   23 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   24 [-]: GETFIELD   2 1 3        ; R2 := R1["collection_item"]
+   25 [-]: GETFIELD   2 2 11       ; R2 := R2["uniq_id"]
+   26 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 28
+   27 [-]: JMP        6            ; goto 34
+   28 [-]: GETFIELD   3 0 12       ; R3 := R0["PendingOperateObject"]
+   29 [-]: GETTABLE   3 3 2        ; R3 := R3[R2]
+   30 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 32
+   31 [-]: JMP        2            ; goto 34
+   32 [-]: GETFIELD   3 0 12       ; R3 := R0["PendingOperateObject"]
+   33 [-]: SETTABLE   3 2 0k       ; R3[R2] := nil
+   34 [-]: GETTABUP   3 1 13       ; R3 := U1["EnmCollectionOperateResult"]
+   35 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+   36 [-]: GETFIELD   5 3 14       ; R5 := R3["SUCCESS"]
+   37 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 39
+   38 [-]: JMP        23           ; goto 62
+   39 [-]: GETTABUP   4 2 15       ; R4 := U2["IsDynamicCollectionUID"]
+   40 [-]: MOVE       5 2          ; R5 := R2
+   41 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   42 [-]: TEST       4 0          ; if not R4 == false then goto 44
+   43 [-]: JMP        11           ; goto 55
+   44 [-]: SELF       4 0 16k      ; R5 := R0; R4 := R0["PrintItemInfo"]
+   45 [-]: GETFIELD   6 1 3        ; R6 := R1["collection_item"]
+   46 [-]: LOADTRUE   7            ; R7 := true
+   47 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   48 [-]: SELF       4 0 17k      ; R5 := R0; R4 := R0["GetDynamicSystem"]
+   49 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   50 [-]: SELF       4 4 18k      ; R5 := R4; R4 := R4["OperateCollectionObjectInfo"]
+   51 [-]: MOVE       6 2          ; R6 := R2
+   52 [-]: GETFIELD   7 1 3        ; R7 := R1["collection_item"]
+   53 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   54 [-]: JMP        115          ; goto 170
+   55 [-]: SELF       4 0 19k      ; R5 := R0; R4 := R0["GetWorldSystem"]
+   56 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   57 [-]: SELF       4 4 18k      ; R5 := R4; R4 := R4["OperateCollectionObjectInfo"]
+   58 [-]: MOVE       6 2          ; R6 := R2
+   59 [-]: GETFIELD   7 1 3        ; R7 := R1["collection_item"]
+   60 [-]: CALL       4 4 1        ; R4(3 args, 0 results)
+   61 [-]: JMP        108          ; goto 170
+   62 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+   63 [-]: GETFIELD   5 3 20       ; R5 := R3["EXCEED_LIMIT"]
+   64 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 66
+   65 [-]: JMP        35           ; goto 101
+   66 [-]: SELF       4 0 5k       ; R5 := R0; R4 := R0["Log"]
+   67 [-]: GETTABUP   6 0 6        ; R6 := U0["string"]
+   68 [-]: GETFIELD   6 6 7        ; R6 := R6["format"]
+   69 [-]: LOADK      7 21         ; R7 := "Collect Object Operate Exceed Limit! result is %s"
+   70 [-]: GETFIELD   8 1 10       ; R8 := R1["result"]
+   71 [-]: CALL       6 3 0        ; R6(2 args, all results)
+   72 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   73 [-]: SELF       4 0 22k      ; R5 := R0; R4 := R0["GetOtherSubModule"]
+   74 [-]: LOADK      6 23         ; R6 := "Popup"
+   75 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   76 [-]: TEST       4 0          ; if not R4 == false then goto 78
+   77 [-]: JMP        12           ; goto 90
+   78 [-]: GETTABUP   4 1 24       ; R4 := U1["ExceedLimitTipsID"]
+   79 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 81
+   80 [-]: JMP        9            ; goto 90
+   81 [-]: SELF       4 0 22k      ; R5 := R0; R4 := R0["GetOtherSubModule"]
+   82 [-]: LOADK      6 23         ; R6 := "Popup"
+   83 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   84 [-]: SELF       4 4 25k      ; R5 := R4; R4 := R4["GetSubModuleSystem"]
+   85 [-]: LOADK      6 26         ; R6 := "PopupSystem"
+   86 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   87 [-]: SELF       4 4 27k      ; R5 := R4; R4 := R4["ShowToastWidgetByID"]
+   88 [-]: GETTABUP   6 1 24       ; R6 := U1["ExceedLimitTipsID"]
+   89 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   90 [-]: SELF       4 0 19k      ; R5 := R0; R4 := R0["GetWorldSystem"]
+   91 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   92 [-]: SELF       4 4 28k      ; R5 := R4; R4 := R4["OnOperateExceedLimit"]
+   93 [-]: MOVE       6 2          ; R6 := R2
+   94 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   95 [-]: SELF       4 0 17k      ; R5 := R0; R4 := R0["GetDynamicSystem"]
+   96 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   97 [-]: SELF       4 4 28k      ; R5 := R4; R4 := R4["OnOperateExceedLimit"]
+   98 [-]: MOVE       6 2          ; R6 := R2
+   99 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  100 [-]: JMP        69           ; goto 170
+  101 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+  102 [-]: GETFIELD   5 3 29       ; R5 := R3["SERVER_FAIL_1"]
+  103 [-]: EQ         4 5 1        ; if (R4 == R5) ~= true then goto 105
+  104 [-]: JMP        4            ; goto 109
+  105 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+  106 [-]: GETFIELD   5 3 30       ; R5 := R3["SERVER_FAIL_2"]
+  107 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 109
+  108 [-]: JMP        11           ; goto 120
+  109 [-]: SELF       4 0 19k      ; R5 := R0; R4 := R0["GetWorldSystem"]
+  110 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+  111 [-]: SELF       4 4 31k      ; R5 := R4; R4 := R4["OnOperateServerFail"]
+  112 [-]: MOVE       6 2          ; R6 := R2
+  113 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  114 [-]: SELF       4 0 17k      ; R5 := R0; R4 := R0["GetDynamicSystem"]
+  115 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+  116 [-]: SELF       4 4 31k      ; R5 := R4; R4 := R4["OnOperateServerFail"]
+  117 [-]: MOVE       6 2          ; R6 := R2
+  118 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  119 [-]: JMP        50           ; goto 170
+  120 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["LogWarn"]
+  121 [-]: GETTABUP   6 0 6        ; R6 := U0["string"]
+  122 [-]: GETFIELD   6 6 7        ; R6 := R6["format"]
+  123 [-]: LOADK      7 32         ; R7 := "OnCollectionObectOperateFromServer result is %s"
+  124 [-]: GETFIELD   8 1 10       ; R8 := R1["result"]
+  125 [-]: CALL       6 3 0        ; R6(2 args, all results)
+  126 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+  127 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+  128 [-]: GETFIELD   5 3 33       ; R5 := R3["NOT_EXISTS"]
+  129 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 131
+  130 [-]: JMP        4            ; goto 135
+  131 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["LogWarn"]
+  132 [-]: LOADK      6 34         ; R6 := "Collect Object does not exists!"
+  133 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  134 [-]: JMP        25           ; goto 160
+  135 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+  136 [-]: GETFIELD   5 3 35       ; R5 := R3["INVALID_OP"]
+  137 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 139
+  138 [-]: JMP        4            ; goto 143
+  139 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["LogWarn"]
+  140 [-]: LOADK      6 36         ; R6 := "Invalid operate type!"
+  141 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  142 [-]: JMP        17           ; goto 160
+  143 [-]: GETFIELD   4 1 10       ; R4 := R1["result"]
+  144 [-]: GETFIELD   5 3 37       ; R5 := R3["INVALID_STATE"]
+  145 [-]: EQ         4 5 0        ; if (R4 == R5) ~= false then goto 147
+  146 [-]: JMP        4            ; goto 151
+  147 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["LogWarn"]
+  148 [-]: LOADK      6 38         ; R6 := "Invalid Collect Object State!"
+  149 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  150 [-]: JMP        9            ; goto 160
+  151 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["LogWarn"]
+  152 [-]: GETTABUP   6 0 6        ; R6 := U0["string"]
+  153 [-]: GETFIELD   6 6 7        ; R6 := R6["format"]
+  154 [-]: LOADK      7 39         ; R7 := "Undefined server errorcode [%s]!"
+  155 [-]: GETTABUP   8 0 9        ; R8 := U0["tostring"]
+  156 [-]: GETFIELD   9 1 10       ; R9 := R1["result"]
+  157 [-]: CALL       8 2 0        ; R8(1 args, all results)
+  158 [-]: CALL       6 0 0        ; R6(... args, all results)
+  159 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+  160 [-]: SELF       4 0 19k      ; R5 := R0; R4 := R0["GetWorldSystem"]
+  161 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+  162 [-]: SELF       4 4 40k      ; R5 := R4; R4 := R4["OnOperateFailed"]
+  163 [-]: MOVE       6 2          ; R6 := R2
+  164 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  165 [-]: SELF       4 0 17k      ; R5 := R0; R4 := R0["GetDynamicSystem"]
+  166 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+  167 [-]: SELF       4 4 40k      ; R5 := R4; R4 := R4["OnOperateFailed"]
+  168 [-]: MOVE       6 2          ; R6 := R2
+  169 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+  170 [-]: GETFIELD   4 0 41       ; R4 := R0["CollectionStateRefreshDelegate"]
+  171 [-]: SELF       4 4 42k      ; R5 := R4; R4 := R4["Broadcast"]
+  172 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+  173 [-]: RETURN0                 ; return
+
+; Function:        0_29
+; Defined at line: 585
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "PendingOperateObject"
+;   K1 = nil
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["PendingOperateObject"]
+    1 [-]: SETTABLE   2 1 1k       ; R2[R1] := nil
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_30
+; Defined at line: 589
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      24
+;   K0 = "FromID"
+;   K1 = "ServerID"
+;   K2 = "Log"
+;   K3 = "string"
+;   K4 = "format"
+;   K5 = "Obj: %d:%d Send CS_COLLECTION_OPERATE"
+;   K6 = "uniq_id"
+;   K7 = "type"
+;   K8 = 0
+;   K9 = "op"
+;   K10 = 1
+;   K11 = "param_place_hold"
+;   K12 = "_SP"
+;   K13 = "NetWork"
+;   K14 = "SendPak"
+;   K15 = "MsgInfo"
+;   K16 = "MsgType"
+;   K17 = "CS_COLLECTION_OPERATE"
+;   K18 = "PendingOperateObject"
+;   K19 = "OperateTimeoutTime"
+;   K20 = "Delegate_OnEnterOperateState"
+;   K21 = "UnBind"
+;   K22 = "LogWarn"
+;   K23 = "Send_CS_COLLECTION_OPERATE_Req InCollectionObject.FromID or InCollectionObject.ServerID is nil"
+
+    0 [-]: GETFIELD   2 1 0        ; R2 := R1["FromID"]
+    1 [-]: TEST       2 0          ; if not R2 == false then goto 3
+    2 [-]: JMP        38           ; goto 41
+    3 [-]: GETFIELD   2 1 1        ; R2 := R1["ServerID"]
+    4 [-]: TEST       2 0          ; if not R2 == false then goto 6
+    5 [-]: JMP        35           ; goto 41
+    6 [-]: SELF       2 0 2k       ; R3 := R0; R2 := R0["Log"]
+    7 [-]: GETTABUP   4 0 3        ; R4 := U0["string"]
+    8 [-]: GETFIELD   4 4 4        ; R4 := R4["format"]
+    9 [-]: LOADK      5 5          ; R5 := "Obj: %d:%d Send CS_COLLECTION_OPERATE"
+   10 [-]: GETFIELD   6 1 0        ; R6 := R1["FromID"]
+   11 [-]: GETFIELD   7 1 1        ; R7 := R1["ServerID"]
+   12 [-]: CALL       4 4 0        ; R4(3 args, all results)
+   13 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   14 [-]: NEWTABLE   2 3 0        ; R2 := {}
+   15 [-]: EXTRAARG   0            ; 
+   16 [-]: GETFIELD   3 1 1        ; R3 := R1["ServerID"]
+   17 [-]: SETFIELD   2 6 3        ; R2["uniq_id"] := R3
+   18 [-]: SETFIELD   2 7 8k       ; R2["type"] := 0
+   19 [-]: SETFIELD   2 9 10k      ; R2["op"] := 1
+   20 [-]: SETFIELD   2 11 8k      ; R2["param_place_hold"] := 0
+   21 [-]: GETTABUP   3 0 12       ; R3 := U0["_SP"]
+   22 [-]: GETFIELD   3 3 13       ; R3 := R3["NetWork"]
+   23 [-]: SELF       3 3 14k      ; R4 := R3; R3 := R3["SendPak"]
+   24 [-]: GETTABUP   5 0 12       ; R5 := U0["_SP"]
+   25 [-]: GETFIELD   5 5 15       ; R5 := R5["MsgInfo"]
+   26 [-]: GETFIELD   5 5 16       ; R5 := R5["MsgType"]
+   27 [-]: GETFIELD   5 5 17       ; R5 := R5["CS_COLLECTION_OPERATE"]
+   28 [-]: MOVE       6 2          ; R6 := R2
+   29 [-]: LOADFALSE  7            ; R7 := false
+   30 [-]: LOADFALSE  8            ; R8 := false
+   31 [-]: LOADNIL    9 0          ; R9 to R9 := nil
+   32 [-]: CALL       3 7 1        ; R3(6 args, 0 results)
+   33 [-]: GETFIELD   3 0 18       ; R3 := R0["PendingOperateObject"]
+   34 [-]: GETFIELD   4 1 1        ; R4 := R1["ServerID"]
+   35 [-]: GETTABUP   5 1 19       ; R5 := U1["OperateTimeoutTime"]
+   36 [-]: SETTABLE   3 4 5        ; R3[R4] := R5
+   37 [-]: GETFIELD   3 1 20       ; R3 := R1["Delegate_OnEnterOperateState"]
+   38 [-]: SELF       3 3 21k      ; R4 := R3; R3 := R3["UnBind"]
+   39 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   40 [-]: JMP        3            ; goto 44
+   41 [-]: SELF       2 0 22k      ; R3 := R0; R2 := R0["LogWarn"]
+   42 [-]: LOADK      4 23         ; R4 := "Send_CS_COLLECTION_OPERATE_Req InCollectionObject.FromID or InCollectionObject.ServerID is nil"
+   43 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   44 [-]: RETURN0                 ; return
+
+; Function:        0_31
+; Defined at line: 611
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "GetWorldSystem"
+;   K1 = "CollectionObjList"
+;   K2 = nil
+;   K3 = "GetDynamicSystem"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: GETFIELD   3 2 1        ; R3 := R2["CollectionObjList"]
+    3 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    4 [-]: EQK        3 2 1        ; if (R3 == nil) ~= true then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: RETURN1    3            ; return R3
+    7 [-]: SELF       4 0 3k       ; R5 := R0; R4 := R0["GetDynamicSystem"]
+    8 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+    9 [-]: GETFIELD   5 4 1        ; R5 := R4["CollectionObjList"]
+   10 [-]: GETTABLE   5 5 1        ; R5 := R5[R1]
+   11 [-]: RETURN1    5            ; return R5
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_32
+; Defined at line: 625
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      5
+;   K0 = "EWS"
+;   K1 = "UE"
+;   K2 = "EWorldState"
+;   K3 = "EWS_PreFight"
+;   K4 = "ConfirmBattleStarted"
+
+    0 [-]: GETFIELD   3 2 0        ; R3 := R2["EWS"]
+    1 [-]: GETTABUP   4 0 1        ; R4 := U0["UE"]
+    2 [-]: GETFIELD   4 4 2        ; R4 := R4["EWorldState"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["EWS_PreFight"]
+    4 [-]: EQ         3 4 0        ; if (R3 == R4) ~= false then goto 6
+    5 [-]: JMP        2            ; goto 8
+    6 [-]: SELF       3 0 4k       ; R4 := R0; R3 := R0["ConfirmBattleStarted"]
+    7 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_33
+; Defined at line: 631
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "EWS"
+;   K1 = "UE"
+;   K2 = "EWorldState"
+;   K3 = "EWS_PostFight"
+;   K4 = "EWS_Die"
+;   K5 = "ConfirmBattleFinished"
+
+    0 [-]: GETFIELD   3 2 0        ; R3 := R2["EWS"]
+    1 [-]: GETTABUP   4 0 1        ; R4 := U0["UE"]
+    2 [-]: GETFIELD   4 4 2        ; R4 := R4["EWorldState"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["EWS_PostFight"]
+    4 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 6
+    5 [-]: JMP        6            ; goto 12
+    6 [-]: GETFIELD   3 2 0        ; R3 := R2["EWS"]
+    7 [-]: GETTABUP   4 0 1        ; R4 := U0["UE"]
+    8 [-]: GETFIELD   4 4 2        ; R4 := R4["EWorldState"]
+    9 [-]: GETFIELD   4 4 4        ; R4 := R4["EWS_Die"]
+   10 [-]: EQ         3 4 0        ; if (R3 == R4) ~= false then goto 12
+   11 [-]: JMP        2            ; goto 14
+   12 [-]: SELF       3 0 5k       ; R4 := R0; R3 := R0["ConfirmBattleFinished"]
+   13 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   14 [-]: RETURN0                 ; return
+
+; Function:        0_34
+; Defined at line: 637
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      1
+;   K0 = "ConfirmBattleStarted"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["ConfirmBattleStarted"]
+    1 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_35
+; Defined at line: 641
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      1
+;   K0 = "ConfirmBattleFinished"
+
+    0 [-]: SELF       3 0 0k       ; R4 := R0; R3 := R0["ConfirmBattleFinished"]
+    1 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_36
+; Defined at line: 645
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      6
+;   K0 = "Log"
+;   K1 = "ConfirmBattleStarted"
+;   K2 = "IsInFight"
+;   K3 = false
+;   K4 = "TryLockAllObjects"
+;   K5 = "SetInFight"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["Log"]
+    1 [-]: LOADK      3 1          ; R3 := "ConfirmBattleStarted"
+    2 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["IsInFight"]
+    4 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    5 [-]: EQK        1 3 0        ; if (R1 == false) ~= false then goto 7
+    6 [-]: JMP        5            ; goto 12
+    7 [-]: SELF       1 0 4k       ; R2 := R0; R1 := R0["TryLockAllObjects"]
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: SELF       1 0 5k       ; R2 := R0; R1 := R0["SetInFight"]
+   10 [-]: LOADTRUE   3            ; R3 := true
+   11 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_37
+; Defined at line: 655
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      8
+;   K0 = "Log"
+;   K1 = "ConfirmBattleFinished"
+;   K2 = "IsInFight"
+;   K3 = true
+;   K4 = "TryUnlockAllObjects"
+;   K5 = "SetInFight"
+;   K6 = "GetDynamicSystem"
+;   K7 = "RequeueRetainedBattleCandidates"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["Log"]
+    1 [-]: LOADK      3 1          ; R3 := "ConfirmBattleFinished"
+    2 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    3 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["IsInFight"]
+    4 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    5 [-]: EQK        1 3 0        ; if (R1 == true) ~= false then goto 7
+    6 [-]: JMP        9            ; goto 16
+    7 [-]: SELF       1 0 4k       ; R2 := R0; R1 := R0["TryUnlockAllObjects"]
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: SELF       1 0 5k       ; R2 := R0; R1 := R0["SetInFight"]
+   10 [-]: LOADFALSE  3            ; R3 := false
+   11 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   12 [-]: SELF       1 0 6k       ; R2 := R0; R1 := R0["GetDynamicSystem"]
+   13 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   14 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["RequeueRetainedBattleCandidates"]
+   15 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_38
+; Defined at line: 666
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "InFight"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["InFight"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_39
+; Defined at line: 670
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = "InFight"
+;   K1 = true
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["InFight"]
+    1 [-]: EQK        1 1 1        ; if (R1 == true) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_40
+; Defined at line: 674
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      9
+;   K0 = "InWantedPoster"
+;   K1 = true
+;   K2 = "ShouldLockAllInstances"
+;   K3 = false
+;   K4 = "Log"
+;   K5 = "Enter Fight State, Lock All Collection Objects"
+;   K6 = "GetWorldSystem"
+;   K7 = "LockAllObjects"
+;   K8 = "GetDynamicSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["InWantedPoster"]
+    1 [-]: EQK        1 1 0        ; if (R1 == true) ~= false then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETFIELD   1 0 2        ; R1 := R0["ShouldLockAllInstances"]
+    5 [-]: EQK        1 3 0        ; if (R1 == false) ~= false then goto 7
+    6 [-]: JMP        12           ; goto 19
+    7 [-]: SELF       1 0 4k       ; R2 := R0; R1 := R0["Log"]
+    8 [-]: LOADK      3 5          ; R3 := "Enter Fight State, Lock All Collection Objects"
+    9 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   10 [-]: SETFIELD   0 2 1k       ; R0["ShouldLockAllInstances"] := true
+   11 [-]: SELF       1 0 6k       ; R2 := R0; R1 := R0["GetWorldSystem"]
+   12 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   13 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["LockAllObjects"]
+   14 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   15 [-]: SELF       1 0 8k       ; R2 := R0; R1 := R0["GetDynamicSystem"]
+   16 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   17 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["LockAllObjects"]
+   18 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_41
+; Defined at line: 687
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      9
+;   K0 = "InWantedPoster"
+;   K1 = true
+;   K2 = "ShouldLockAllInstances"
+;   K3 = "Log"
+;   K4 = "Leave Fight State, Unlock All Collection Objects"
+;   K5 = false
+;   K6 = "GetWorldSystem"
+;   K7 = "UnlockAllObjects"
+;   K8 = "GetDynamicSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["InWantedPoster"]
+    1 [-]: EQK        1 1 0        ; if (R1 == true) ~= false then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETFIELD   1 0 2        ; R1 := R0["ShouldLockAllInstances"]
+    5 [-]: EQK        1 1 0        ; if (R1 == true) ~= false then goto 7
+    6 [-]: JMP        12           ; goto 19
+    7 [-]: SELF       1 0 3k       ; R2 := R0; R1 := R0["Log"]
+    8 [-]: LOADK      3 4          ; R3 := "Leave Fight State, Unlock All Collection Objects"
+    9 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   10 [-]: SETFIELD   0 2 5k       ; R0["ShouldLockAllInstances"] := false
+   11 [-]: SELF       1 0 6k       ; R2 := R0; R1 := R0["GetWorldSystem"]
+   12 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   13 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["UnlockAllObjects"]
+   14 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   15 [-]: SELF       1 0 8k       ; R2 := R0; R1 := R0["GetDynamicSystem"]
+   16 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   17 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["UnlockAllObjects"]
+   18 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_42
+; Defined at line: 705
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "bGlobalHide"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["bGlobalHide"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_43
+; Defined at line: 709
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      9
+;   K0 = "bGlobalHide"
+;   K1 = "Log"
+;   K2 = "string"
+;   K3 = "format"
+;   K4 = "OnCollectionObjectEnableChanged, bGlobalHide=%s"
+;   K5 = "tostring"
+;   K6 = "GetWorldSystem"
+;   K7 = "OnGlobalHide"
+;   K8 = "GetDynamicSystem"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["bGlobalHide"]
+    1 [-]: EQ         2 1 0        ; if (R2 == R1) ~= false then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: SETFIELD   0 0 1        ; R0["bGlobalHide"] := R1
+    5 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["Log"]
+    6 [-]: GETTABUP   4 0 2        ; R4 := U0["string"]
+    7 [-]: GETFIELD   4 4 3        ; R4 := R4["format"]
+    8 [-]: LOADK      5 4          ; R5 := "OnCollectionObjectEnableChanged, bGlobalHide=%s"
+    9 [-]: GETTABUP   6 0 5        ; R6 := U0["tostring"]
+   10 [-]: GETFIELD   7 0 0        ; R7 := R0["bGlobalHide"]
+   11 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   12 [-]: CALL       4 0 0        ; R4(... args, all results)
+   13 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   14 [-]: SELF       2 0 6k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+   15 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   16 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["OnGlobalHide"]
+   17 [-]: MOVE       4 1          ; R4 := R1
+   18 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   19 [-]: SELF       2 0 8k       ; R3 := R0; R2 := R0["GetDynamicSystem"]
+   20 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   21 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["OnGlobalHide"]
+   22 [-]: MOVE       4 1          ; R4 := R1
+   23 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   24 [-]: RETURN0                 ; return
+
+; Function:        0_44
+; Defined at line: 727
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "GetWorldSystem"
+;   K1 = "SetCollectObjLoadDist"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCollectObjLoadDist"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_45
+; Defined at line: 731
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "GetWorldSystem"
+;   K1 = "SetSkyCollectObjLoadDist"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetSkyCollectObjLoadDist"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_46
+; Defined at line: 735
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "GetWorldSystem"
+;   K1 = "SetCalcDistanceMaxNum"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCalcDistanceMaxNum"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_47
+; Defined at line: 739
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "GetWorldSystem"
+;   K1 = "SetCalcDistanceTimeInterval"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCalcDistanceTimeInterval"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_48
+; Defined at line: 747
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      9
+;   K0 = "InWantedPoster"
+;   K1 = true
+;   K2 = "is_unlock"
+;   K3 = false
+;   K4 = "CollectionObjectTable"
+;   K5 = nil
+;   K6 = "GetTableConfigData"
+;   K7 = "cfg_id"
+;   K8 = "WantedPosterUsed"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["InWantedPoster"]
+    1 [-]: EQK        2 1 0        ; if (R2 == true) ~= false then goto 3
+    2 [-]: JMP        18           ; goto 21
+    3 [-]: GETFIELD   2 1 2        ; R2 := R1["is_unlock"]
+    4 [-]: EQK        2 3 0        ; if (R2 == false) ~= false then goto 6
+    5 [-]: JMP        2            ; goto 8
+    6 [-]: LOADTRUE   2            ; R2 := true
+    7 [-]: RETURN1    2            ; return R2
+    8 [-]: GETFIELD   2 0 4        ; R2 := R0["CollectionObjectTable"]
+    9 [-]: EQK        2 5 0        ; if (R2 == nil) ~= false then goto 11
+   10 [-]: JMP        2            ; goto 13
+   11 [-]: LOADFALSE  2            ; R2 := false
+   12 [-]: RETURN1    2            ; return R2
+   13 [-]: SELF       2 0 6k       ; R3 := R0; R2 := R0["GetTableConfigData"]
+   14 [-]: GETFIELD   4 1 7        ; R4 := R1["cfg_id"]
+   15 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   16 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 18
+   17 [-]: JMP        3            ; goto 21
+   18 [-]: GETFIELD   3 2 8        ; R3 := R2["WantedPosterUsed"]
+   19 [-]: NOT        3 3          ; R3 := not R3
+   20 [-]: RETURN1    3            ; return R3
+   21 [-]: LOADFALSE  2            ; R2 := false
+   22 [-]: RETURN1    2            ; return R2
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_49
+; Defined at line: 764
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "InWantedPoster"
+;   K1 = true
+;   K2 = "SendCollectionGetListRequests"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["InWantedPoster"] := true
+    1 [-]: SELF       2 0 2k       ; R3 := R0; R2 := R0["SendCollectionGetListRequests"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_50
+; Defined at line: 773
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      4
+;   K0 = "GetWorldSystem"
+;   K1 = "GetNearestCandidate"
+;   K2 = "GetDynamicSystem"
+;   K3 = nil
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetWorldSystem"]
+    1 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    2 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetNearestCandidate"]
+    3 [-]: CALL       1 2 3        ; R1(1 args, 2 results)
+    4 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetDynamicSystem"]
+    5 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+    6 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["GetNearestCandidate"]
+    7 [-]: CALL       3 2 3        ; R3(1 args, 2 results)
+    8 [-]: EQK        2 3 0        ; if (R2 == nil) ~= false then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN1    3            ; return R3
+   11 [-]: EQK        4 3 0        ; if (R4 == nil) ~= false then goto 13
+   12 [-]: JMP        1            ; goto 14
+   13 [-]: RETURN1    1            ; return R1
+   14 [-]: LE         2 4 0        ; if (R2 <= R4) ~= false then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: RETURN1    1            ; return R1
+   17 [-]: RETURN1    3            ; return R3
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_51
+; Defined at line: 789
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      6
+;   K0 = "IsInFight"
+;   K1 = true
+;   K2 = "GetWorldSystem"
+;   K3 = "GetNearestRadarCandidate"
+;   K4 = "GetDynamicSystem"
+;   K5 = nil
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["IsInFight"]
+    1 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    2 [-]: EQK        1 1 0        ; if (R1 == true) ~= false then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADNIL    1 1          ; R1 to R2 := nil
+    5 [-]: RETURN     1 3 0        ; return R1 (2 values)
+    6 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["GetWorldSystem"]
+    7 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    8 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["GetNearestRadarCandidate"]
+    9 [-]: CALL       1 2 3        ; R1(1 args, 2 results)
+   10 [-]: SELF       3 0 4k       ; R4 := R0; R3 := R0["GetDynamicSystem"]
+   11 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   12 [-]: SELF       3 3 3k       ; R4 := R3; R3 := R3["GetNearestRadarCandidate"]
+   13 [-]: CALL       3 2 3        ; R3(1 args, 2 results)
+   14 [-]: EQK        2 5 0        ; if (R2 == nil) ~= false then goto 16
+   15 [-]: JMP        3            ; goto 19
+   16 [-]: MOVE       5 3          ; R5 := R3
+   17 [-]: MOVE       6 4          ; R6 := R4
+   18 [-]: RETURN     5 3 0        ; return R5 (2 values)
+   19 [-]: EQK        4 5 0        ; if (R4 == nil) ~= false then goto 21
+   20 [-]: JMP        3            ; goto 24
+   21 [-]: MOVE       5 1          ; R5 := R1
+   22 [-]: MOVE       6 2          ; R6 := R2
+   23 [-]: RETURN     5 3 0        ; return R5 (2 values)
+   24 [-]: LE         2 4 0        ; if (R2 <= R4) ~= false then goto 26
+   25 [-]: JMP        3            ; goto 29
+   26 [-]: MOVE       5 1          ; R5 := R1
+   27 [-]: MOVE       6 2          ; R6 := R2
+   28 [-]: RETURN     5 3 0        ; return R5 (2 values)
+   29 [-]: MOVE       5 3          ; R5 := R3
+   30 [-]: MOVE       6 4          ; R6 := R4
+   31 [-]: RETURN     5 3 0        ; return R5 (2 values)
+   32 [-]: RETURN0                 ; return
+
+; Function:        0_52
+; Defined at line: 809
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "GetWorldSystem"
+;   K1 = "GetObjTransformByLocateID"
+;   K2 = nil
+;   K3 = "GetDynamicSystem"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetWorldSystem"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["GetObjTransformByLocateID"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    5 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 7
+    6 [-]: JMP        1            ; goto 8
+    7 [-]: RETURN1    2            ; return R2
+    8 [-]: SELF       3 0 3k       ; R4 := R0; R3 := R0["GetDynamicSystem"]
+    9 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   10 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["GetObjTransformByLocateID"]
+   11 [-]: MOVE       5 1          ; R5 := R1
+   12 [-]: TAILCALL   3 3 0        ; return R3(2 args, all results)
+   13 [-]: RETURN     3 0 0        ; return R3 (... values)
+   14 [-]: RETURN0                 ; return
+
+; Function:        0_53
+; Defined at line: 817
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      1
+;   K0 = "CollectionObjectTable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CollectionObjectTable"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: RETURN1    2            ; return R2
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_54
+; Defined at line: 826
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "GetWorldSystem"
+;   K1 = "GetGMInfo"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetWorldSystem"]
+    1 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    2 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetGMInfo"]
+    3 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    4 [-]: RETURN     1 0 0        ; return R1 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_55
+; Defined at line: 834
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  21
+; #Constants:      23
+;   K0 = nil
+;   K1 = "string"
+;   K2 = "format"
+;   K3 = "ItemInfo: uniq_id:%d cfg_id:%d status:%s status_time:%d block_id:%s Location:(%d,%d,%d) Rotation(%d,%d,%d) from_type:%s, from_id:%d, FromLocation(%d,%d,%d)"
+;   K4 = "uniq_id"
+;   K5 = "cfg_id"
+;   K6 = "status"
+;   K7 = "status_time"
+;   K8 = "block_id"
+;   K9 = "location"
+;   K10 = "x"
+;   K11 = "y"
+;   K12 = "z"
+;   K13 = "rotation"
+;   K14 = "roll"
+;   K15 = "pitch"
+;   K16 = "yaw"
+;   K17 = "tostring"
+;   K18 = "from_type"
+;   K19 = "from_id"
+;   K20 = "from_location"
+;   K21 = true
+;   K22 = "Log"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        1            ; goto 3
+    2 [-]: RETURN0                 ; return
+    3 [-]: GETTABUP   3 0 1        ; R3 := U0["string"]
+    4 [-]: GETFIELD   3 3 2        ; R3 := R3["format"]
+    5 [-]: LOADK      4 3          ; R4 := "ItemInfo: uniq_id:%d cfg_id:%d status:%s status_time:%d block_id:%s Location:(%d,%d,%d) Rotation(%d,%d,%d) from_type:%s, from_id:%d, FromLocation(%d,%d,%d)"
+    6 [-]: GETFIELD   5 1 4        ; R5 := R1["uniq_id"]
+    7 [-]: GETFIELD   6 1 5        ; R6 := R1["cfg_id"]
+    8 [-]: GETFIELD   7 1 6        ; R7 := R1["status"]
+    9 [-]: GETFIELD   8 1 7        ; R8 := R1["status_time"]
+   10 [-]: GETFIELD   9 1 8        ; R9 := R1["block_id"]
+   11 [-]: GETFIELD   10 1 9       ; R10 := R1["location"]
+   12 [-]: GETFIELD   10 10 10     ; R10 := R10["x"]
+   13 [-]: GETFIELD   11 1 9       ; R11 := R1["location"]
+   14 [-]: GETFIELD   11 11 11     ; R11 := R11["y"]
+   15 [-]: GETFIELD   12 1 9       ; R12 := R1["location"]
+   16 [-]: GETFIELD   12 12 12     ; R12 := R12["z"]
+   17 [-]: GETFIELD   13 1 13      ; R13 := R1["rotation"]
+   18 [-]: GETFIELD   13 13 14     ; R13 := R13["roll"]
+   19 [-]: GETFIELD   14 1 13      ; R14 := R1["rotation"]
+   20 [-]: GETFIELD   14 14 15     ; R14 := R14["pitch"]
+   21 [-]: GETFIELD   15 1 13      ; R15 := R1["rotation"]
+   22 [-]: GETFIELD   15 15 16     ; R15 := R15["yaw"]
+   23 [-]: GETTABUP   16 0 17      ; R16 := U0["tostring"]
+   24 [-]: GETFIELD   17 1 18      ; R17 := R1["from_type"]
+   25 [-]: CALL       16 2 2       ; R16(1 args, 1 results)
+   26 [-]: GETFIELD   17 1 19      ; R17 := R1["from_id"]
+   27 [-]: GETFIELD   18 1 20      ; R18 := R1["from_location"]
+   28 [-]: GETFIELD   18 18 10     ; R18 := R18["x"]
+   29 [-]: GETFIELD   19 1 20      ; R19 := R1["from_location"]
+   30 [-]: GETFIELD   19 19 11     ; R19 := R19["y"]
+   31 [-]: GETFIELD   20 1 20      ; R20 := R1["from_location"]
+   32 [-]: GETFIELD   20 20 12     ; R20 := R20["z"]
+   33 [-]: CALL       3 18 2       ; R3(17 args, 1 results)
+   34 [-]: EQK        2 21 0       ; if (R2 == true) ~= false then goto 36
+   35 [-]: JMP        4            ; goto 40
+   36 [-]: SELF       4 0 22k      ; R5 := R0; R4 := R0["Log"]
+   37 [-]: MOVE       6 3          ; R6 := R3
+   38 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   39 [-]: JMP        0            ; goto 40
+   40 [-]: RETURN0                 ; return
+
+; Function:        0_56
+; Defined at line: 853
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWithGFrameNumber"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWithGFrameNumber"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_57
+; Defined at line: 857
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogWarn"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_58
+; Defined at line: 861
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogError"
+;   K3 = " "
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["LogError"]
+    3 [-]: GETUPVAL   3 1          ; R3 := U1
+    4 [-]: LOADK      4 3          ; R4 := " "
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: CONCAT     3 3          ; R3 := R3 .. ... .. R5
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+

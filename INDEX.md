@@ -118,6 +118,9 @@
 - game-data/logic-scripts/lt_BW_CO_InstanceRecycler.decompiled.lua
 - game-data/logic-scripts/lt_BW_CO_InstanceRecycler.disassembly.txt
 - game-data/logic-scripts/lt_BW_CO_InstanceRecycler.luac
+- game-data/logic-scripts/s_BW_CO_CollectionSystem.decompiled.lua
+- game-data/logic-scripts/s_BW_CO_CollectionSystem.disassembly.txt
+- game-data/logic-scripts/s_BW_CO_CollectionSystem.luac
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.disassembly.txt
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac
