@@ -101,6 +101,15 @@
 - game-data/localization/c_zh.data
 - game-data/localization/c_zhtw.data
 - game-data/logic-scripts/README.md
+- game-data/logic-scripts/SMC_BW_CollectionObject.decompiled.lua
+- game-data/logic-scripts/SMC_BW_CollectionObject.disassembly.txt
+- game-data/logic-scripts/SMC_BW_CollectionObject.luac
+- game-data/logic-scripts/lt_BW_CO_CollectionUtil.decompiled.lua
+- game-data/logic-scripts/lt_BW_CO_CollectionUtil.disassembly.txt
+- game-data/logic-scripts/lt_BW_CO_CollectionUtil.luac
+- game-data/logic-scripts/lt_BW_CO_InstanceRecycler.decompiled.lua
+- game-data/logic-scripts/lt_BW_CO_InstanceRecycler.disassembly.txt
+- game-data/logic-scripts/lt_BW_CO_InstanceRecycler.luac
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.decompiled.lua
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.disassembly.txt
 - game-data/logic-scripts/s_BW_CO_CollectionUISystem.luac

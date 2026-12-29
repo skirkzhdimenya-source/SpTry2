@@ -1,0 +1,174 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  4
+; #Constants:      11
+;   K0 = "require"
+;   K1 = "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+;   K2 = "EnmCollectionStatus"
+;   K3 = "DYNAMIC_BEGIN_UID"
+;   K4 = "IsLockedStatus"
+;   K5 = "IsCanCollectStatus"
+;   K6 = "IsCollectedStatus"
+;   K7 = "IsDestroyedStatus"
+;   K8 = "IsCompletedStatus"
+;   K9 = "IsDynamicCollectionUID"
+;   K10 = "IsStaticCollectionUID"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: NEWTABLE   0 0 0        ; R0 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["require"]
+    4 [-]: LOADK      2 1          ; R2 := "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+    5 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    6 [-]: GETFIELD   2 1 2        ; R2 := R1["EnmCollectionStatus"]
+    7 [-]: GETFIELD   3 1 3        ; R3 := R1["DYNAMIC_BEGIN_UID"]
+    8 [-]: SETFIELD   0 3 3        ; R0["DYNAMIC_BEGIN_UID"] := R3
+    9 [-]: CLOSURE    3 0          ; R3 := closure(Function #0_0)
+   10 [-]: SETFIELD   0 4 3        ; R0["IsLockedStatus"] := R3
+   11 [-]: CLOSURE    3 1          ; R3 := closure(Function #0_1)
+   12 [-]: SETFIELD   0 5 3        ; R0["IsCanCollectStatus"] := R3
+   13 [-]: CLOSURE    3 2          ; R3 := closure(Function #0_2)
+   14 [-]: SETFIELD   0 6 3        ; R0["IsCollectedStatus"] := R3
+   15 [-]: CLOSURE    3 3          ; R3 := closure(Function #0_3)
+   16 [-]: SETFIELD   0 7 3        ; R0["IsDestroyedStatus"] := R3
+   17 [-]: CLOSURE    3 4          ; R3 := closure(Function #0_4)
+   18 [-]: SETFIELD   0 8 3        ; R0["IsCompletedStatus"] := R3
+   19 [-]: CLOSURE    3 5          ; R3 := closure(Function #0_5)
+   20 [-]: SETFIELD   0 9 3        ; R0["IsDynamicCollectionUID"] := R3
+   21 [-]: CLOSURE    3 6          ; R3 := closure(Function #0_6)
+   22 [-]: SETFIELD   0 10 3       ; R0["IsStaticCollectionUID"] := R3
+   23 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   24 [-]: RETURN     3 1 1        ; return R3 (0 values)
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "ECS_LOCK"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["ECS_LOCK"]
+    1 [-]: EQ         0 1 1        ; if (R0 == R1) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 13
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "ECS_CAN_COLLECT"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["ECS_CAN_COLLECT"]
+    1 [-]: EQ         0 1 1        ; if (R0 == R1) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 17
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "ECS_COLLECTED"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["ECS_COLLECTED"]
+    1 [-]: EQ         0 1 1        ; if (R0 == R1) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 21
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "ECS_DESTROYED"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["ECS_DESTROYED"]
+    1 [-]: EQ         0 1 1        ; if (R0 == R1) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 25
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "IsCollectedStatus"
+;   K1 = "IsDestroyedStatus"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["IsCollectedStatus"]
+    1 [-]: MOVE       2 0          ; R2 := R0
+    2 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    3 [-]: TEST       1 1          ; if not R1 == true then goto 5
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: GETTABUP   1 0 1        ; R1 := U0["IsDestroyedStatus"]
+    6 [-]: MOVE       2 0          ; R2 := R0
+    7 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 30
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = nil
+;   K1 = "DYNAMIC_BEGIN_UID"
+
+    0 [-]: EQK        0 0 1        ; if (R0 == nil) ~= true then goto 2
+    1 [-]: JMP        3            ; goto 5
+    2 [-]: GETTABUP   1 0 1        ; R1 := U0["DYNAMIC_BEGIN_UID"]
+    3 [-]: LE         1 0 1        ; if (R1 <= R0) ~= true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: LFALSESKIP 1            ; R1 := false; goto 7
+    6 [-]: LOADTRUE   1            ; R1 := true
+    7 [-]: RETURN1    1            ; return R1
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 34
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = nil
+;   K1 = "DYNAMIC_BEGIN_UID"
+
+    0 [-]: EQK        0 0 1        ; if (R0 == nil) ~= true then goto 2
+    1 [-]: JMP        3            ; goto 5
+    2 [-]: GETTABUP   1 0 1        ; R1 := U0["DYNAMIC_BEGIN_UID"]
+    3 [-]: LT         0 1 1        ; if (R0 < R1) ~= true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: LFALSESKIP 1            ; R1 := false; goto 7
+    6 [-]: LOADTRUE   1            ; R1 := true
+    7 [-]: RETURN1    1            ; return R1
+    8 [-]: RETURN0                 ; return
+
