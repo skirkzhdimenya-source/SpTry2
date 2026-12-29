@@ -166,7 +166,7 @@
 
 `TemplateID=302` отдельно помечен в `P_CollectionTable` как `IsSkyCollection=true`, `StaminaType=1`; его 30 размещений не следует автоматически называть обычными сундуками. `TemplateID=3002` — другая группа: 148 размещений с `CollectType=0`, поэтому она не входит в эти 520.
 
-В `C_WorldCollectClientData` по всем 3 532 строкам: `InitialState=0` — 3 432 строки, `InitialState=1002` — 100 строк; `ObjectParam` присутствует в 94 строках. Среди 520 строк `CollectType=1` код 1002 встречается у 100001? Проверенный разбор по шаблонам: TemplateID 200 — 3, 201 — 24, 202 — 8, 203 — 49, 6204 — 13. Значение 1002 пока фиксировать как числовой код; без подтверждённого значения `SubModuleConfig.ServerLockState` не переименовывать его в «locked».
+В `C_WorldCollectClientData` по всем 3 532 строкам: `InitialState=0` — 3 432 строки, `InitialState=1002` — 100 строк; `ObjectParam` присутствует в 94 строках. Среди 520 строк `CollectType=1` код 1002 встречается в 97 строках: TemplateID 200 — 3, 201 — 24, 202 — 8, 203 — 49, 6204 — 13. Остальные 3 строки с `InitialState=1002` относятся к другим `CollectType`. Значение 1002 пока фиксировать как числовой код; без подтверждённого значения `SubModuleConfig.ServerLockState` не переименовывать его в «locked».
 
 ### Связи CollectionDropID и DropID
 
