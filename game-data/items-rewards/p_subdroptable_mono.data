@@ -1,0 +1,16 @@
+
+ÿsyntax = "proto2";message P_SubDropTable_Mono{    /** å­æ‰è½ID */    optional uint32 ID = 1;    /** æ‰è½æ¡ä»¶P_DropCondition.ID */    repeated uint32 Condition = 2;    /** æ‰è½ç»„IDS_DropGroupTable.ID */    repeated uint32 DropGroupID = 3;    /** å›ºå®šæ‰è½ */    repeated bytes FixedDrop = 4;}message P_SubDropTable_Mono_ARRAY {    repeated P_SubDropTable_Mono items = 1;}b
+‰³õ+
+©Àû+
+ªÀû+
+‘Èû+
+ùÏû+
+’Èû+
+úÏû+
+±Õ,
+™İ,
+²Õ,
+šİ,
+û“‚,
+éÚ‡,
+êÚ‡,

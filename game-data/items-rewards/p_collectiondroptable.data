@@ -1,0 +1,19 @@
+
+ syntax = "proto2";message P_CollectionDropTable{    /** å”¯ä¸€Key */    optional uint32 ID = 1;    /** é‡‡é›†ç‰©éšæœºæ‰è½ID */    optional uint32 CollectionDropID = 2;    /** åˆ†ç»„ */    optional uint32 GroupID = 3;    /** é‡‡é›†ç‰©ID */    optional uint32 CollectionID = 4;    /** éšæœºæƒé‡ */    optional uint32 Weight = 5;}message P_CollectionDropTable_ARRAY {    repeated P_CollectionDropTable items = 1;}à
+ªF Òe(d
+ªF Üe(d
+ªF çe(d
+ªF èe(d
+ªF ñe(d
+ªF òe(d
+©F ê](d
+©F ô](d
+	©F ÿ](P
+
+©F €^(d
+©F ‰^(P
+©F Š^(d
+¨F ‚V(d
+¨F ŒV(d
+¨F –V(d
+¨F  V(d
