@@ -258,8 +258,8 @@ def scan_strings():
     # bounded string sample even when the general FPS/rhi filter finds many matches.
     quality_priority = re.compile(
         r"(?:PlayerStateOptimization|Enable player state driven CVar optimization|"
-        r"LogPlayerStateOptimization|r\\.Streaming\\.|r\\.MipMapLODBias|"
-        r"r\\.HighQualityLightMaps)",
+        r"LogPlayerStateOptimization|r\.Streaming\.|r\.MipMapLODBias|"
+        r"r\.HighQualityLightMaps)",
         re.IGNORECASE,
     )
     matches.sort(key=lambda item: (0 if quality_priority.search(item[1]) else 1, item[0]))
