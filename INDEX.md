@@ -182,6 +182,7 @@
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
 - reports/IDA_FPS_FramePacing_InitFunc_10321_20261230.md
+- reports/IDA_FramePacer_AutoTrace_20261230_214649_561197.txt
 - reports/IDA_StringXrefAudit_20261230_193922_520063.txt
 - reports/IDA_StringXrefAudit_20261230_194716_261771.txt
 - reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
