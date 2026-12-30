@@ -1097,3 +1097,97 @@ The call-site argument values and surrounding caller logic have not yet been ins
 
 Confirmed here: the user-supplied pseudocode, the three Xref call sites, the config lookup path/key, the 60-versus-UIScreen maximum branch, the integer-division formula, and the virtual call target offset.  
 Not confirmed here: exact Mach-O identity, actual runtime value of the config byte, caller-provided a1 values, object class at qword_10D21E050, virtual method identity, or runtime effect of changing the value. No binary patch or runtime test is represented by this report.
+
+## IDA — first caller of iOS frame-pacer rate selection (sub_1014993B4)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt supplied by the user in chat.  
+Caller VA: 0x1014993B4 (from IDA symbol label).  
+Call site: sub_1014993B4+0x70, BL sub_1014921E4.  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following pseudocode is preserved from the user's submission, with only whitespace and Markdown formatting normalized. It is decompiler output, not original source code.
+
+~~~cpp
+void __fastcall sub_1014993B4(__int64 a1, __int64 a2)
+{
+  __int16 *v2; // x0
+  __int64 v3; // x2
+  __int64 v4; // x3
+  __int64 v5; // x4
+  __int64 v6; // x5
+  __int64 v7; // x6
+  __int64 v8; // x7
+  __int64 v9; // x19
+  __int64 v10; // x2
+  __int64 v11; // x3
+  __int64 v12; // x4
+  __int64 v13; // x5
+  __int64 v14; // x6
+  __int64 v15; // x7
+  char v16; // [xsp+0h] [xbp-20h]
+
+  if ( *(int *)(a2 + 8) < 1 )
+  {
+    if ( (unsigned __int8)byte_10D21E08C[0] >= 4u )
+    {
+      v16 = sub_10149233C();
+      sub_10106FB24(
+        a1: (__int64)byte_10D21E08C,
+        a2: off_10B64DC48,
+        a3: v3,
+        a4: v4,
+        a5: v5,
+        a6: v6,
+        a7: v7,
+        a8: v8,
+        a9: v16);
+    }
+  }
+  else
+  {
+    if ( *(_DWORD *)(*(_QWORD *)a2 + 8LL) != 0 )
+      v2 = **(__int16 ***)a2;
+    else
+      v2 = &word_10A89FC26;
+    v9 = (unsigned int)(int)sub_100FB7490(a1: v2);
+    sub_1014921E4(a1: v9);
+    if ( (unsigned __int8)byte_10D21E08C[0] >= 4u )
+      sub_10106FB24(
+        a1: (__int64)byte_10D21E08C,
+        a2: &off_10B64DC28,
+        a3: v10,
+        a4: v11,
+        a5: v12,
+        a6: v13,
+        a7: v14,
+        a8: v15,
+        a9: v9);
+  }
+}
+~~~
+
+### Facts directly visible in this caller
+
+1. The call to `sub_1014921E4` occurs only in the `else` branch where `*(int *)(a2 + 8) >= 1`.
+2. The caller chooses a UTF-16 pointer (`__int16 *v2`): if `*(_DWORD *)(*(_QWORD *)a2 + 8LL) != 0`, it uses `**(__int16 ***)a2`; otherwise it uses the empty-string-like global `word_10A89FC26`.
+3. It passes that pointer to `sub_100FB7490`, casts the returned value to `int` and then to an unsigned 32-bit value stored in `v9`, and passes `v9` as `a1` to `sub_1014921E4`.
+4. At log verbosity 4 or higher, the caller logs `v9` after the frame-pacer call.
+5. The branch where `*(int *)(a2 + 8) < 1` does not call `sub_1014921E4`; it takes a separate diagnostic path when logging is enabled.
+
+### Interpretation boundary
+
+- This caller establishes that its `a1` argument to `sub_1014921E4` is derived from the return value of `sub_100FB7490`, with a UTF-16 string pointer as that helper's input.
+- The helper's exact conversion semantics, accepted input format, error behavior, and the origin/meaning of the supplied text are not yet established. Do not yet label the result as a particular FPS setting or menu option.
+- Only the caller at `sub_1014993B4` has been examined. The other two call sites remain unresolved.
+
+### Next single IDA target
+
+Open and decompile `sub_100FB7490` to identify what it does with the UTF-16 input and what value it returns. Do not move to the other callers until this helper is understood.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied caller pseudocode; the call to `sub_1014921E4`; the selected UTF-16 pointer source; the call to `sub_100FB7490`; and the cast/forwarding of its return value as `v9`.  
+Not confirmed here: the helper's conversion behavior, the semantic meaning of the text, actual runtime input values, or any relation to a specific CVar. No binary patch or runtime test is represented by this caller excerpt.
