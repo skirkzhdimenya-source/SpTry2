@@ -33,7 +33,7 @@ Implementation: `src/sdk/universal_sdk_exporter.py`, introduced in commit `e2ea4
 - The two target .41 ScriptStruct records `0x99D7C2E70` and `0x9A16C3AB0` were both found; their verified immediate Outers are `ABP_ALI_N_CynthiaCatLocomotion_C` and `ABP_Horse_SkeletalConrtol_C`. The assertions confirmed distinct qualified C++ identifiers and the expected owner evidence.
 - The full-catalog unresolved owner-path groups remain outside the selected Preview declaration scope: one in .31 (`UMG_Common_Toast_C`) and two in .41 (`BP_InteractableActorCollectableNormal_flower_C`, `UMG_Common_Toast_C`), each because the immediate Outer is absent from the U5 Reflection Catalog. This does not contradict zero collisions in the generated Preview scope.
 - Full exporter output and generated headers are preserved as `.txt` and `.hpp` artifacts for both builds. Full JSON models are local-only in `big/sdk/`; their exact sizes and SHA256 values are recorded in `BIG_FILES.md`.
-- `tools/check.py` found 207 files and zero missing references, but returned failure because the two new local JSON entries still had `НЕТ ОПИСАНИЯ` placeholders. Those descriptions have since been replaced with the exact report sizes and SHA256 values. A local checker rerun after pulling that metadata fix is still required.
+- После исправления двух BIG_FILES placeholders пользователь выполнил локальную проверку 30.12.2026 17:14: JSON sizes/SHA256 — PASS; `tools/check.py` — exit 0, 207 файлов и 0 отсутствующих ссылок; BIG_FILES metadata assertions — PASS; push — up-to-date; локальный и удалённый SHA совпали (`da20ebfa4b768636b986a6181d015fb0aad6a2b0`); рабочая копия чистая.
 - Generated-header compiler validation remains `NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 
 Reports:
@@ -44,6 +44,18 @@ Reports:
 
 Примечание: `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` — метрика по полному U5 Catalog, а не по выбранной Preview-выборке. Для acceptance конкретного Preview используй выбранный `CPP_IDENTIFIER_AUDIT`: ноль collision groups и проверку адресно ожидаемых type records.
 
+
+## Compiler preflight — 2026-12-30
+
+Статический осмотр обоих сохранённых Preview headers выявил структурные причины, по которым прямую компиляцию нельзя считать осмысленно выполненной:
+
+- В обоих файлах нет `#include`. Первая декларация — `class Actor : public Object` (строка 9), а полное определение `class Object` стоит на строке 4085. На момент объявления Actor базовый класс ещё не объявлен.
+- В `universal_sdk_exporter.py` результат `stage5.add_parent_chain()` позднее теряет parent-first порядок из-за повторной сортировки `selected_types` по category/name/address.
+- `StructProperty` отображается как тип-член по значению. Полный ScriptStruct dependency должен быть определён до owner; forward declaration этого не решает.
+- В .31 191 field declaration и в .41 194 field declarations используют имена UEnum, хотя активные UEnum declarations намеренно не генерируются и остаются комментариями. Подтверждённый underlying type неизвестен, поэтому нельзя просто придумать enum declaration.
+- Header использует Unreal Core types/templates (`FName`, `FString`, `FText`, `TArray`, `TMap`, `TSet`, delegates, pointer wrappers) без подключённого UE Core header.
+
+Компилятор не запускался: исходная структура уже доказывает блокирующие ошибки порядка/объявлений. Поэтому `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN` не меняется. Следующий инженерный этап — исправить declaration dependency ordering, сохранить UEnum неизвестность без ложного типа и установить подтверждённый UE include/test environment. Любой standalone shim должен маркироваться только как syntax smoke test, не как валидация настоящего Unreal SDK.
 
 ## Owner-path name normalization regression
 
