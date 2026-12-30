@@ -1523,3 +1523,33 @@ Open and decompile `sub_107C079A8` (jump to `0x107C079A8` with `G`, then `F5`). 
 
 Confirmed here: the user-supplied decompilation; use of `__cxa_guard_acquire` with `byte_10D21E058`; the conditional initialization path; the helper-call order; and the explicit passing of `&qword_10D21E050` to `sub_107C079A8`.  
 Not confirmed here: the meaning of `sub_107C07994`, `sub_107C05510`, `sub_107C07988`, `sub_107C079A8`, or `sub_107C079AC`; the source of `v0`; the exact object class; whether the helper stores the pointer directly; or the meaning of the vtable method at offset `0x90`. No binary patch or runtime test is represented by this decompilation.
+
+
+## IDA automation — iOS frame-pacer autotrace
+
+Date: 2026-12-30
+Purpose: automate the next static pass after identifying the iOS frame-pacer entrypoint and the guarded object-storage path.
+
+### Existing-tool review and implementation choice
+
+- The existing SpTry2/tools/ida_string_xref_audit.py already scans FPS/frame-rate strings and the known t.MaxFPS registration/value globals. It was the closest reusable tool in SpTry2, so it was extended rather than creating a duplicate IDA script.
+- The neznay tool inventory was reviewed by directory and README: archive/source/tools/core_sdk_explorer/ (183 entries) is focused on core/reflection/FName/SDK extraction; archive/source/tools/map_asset_inventory/chest_probe/ida/ (20 entries) and the related root-level IDA probes (62 entries) cover map, Lua, IoStore, and other specific subsystems. No FPS/frame-pacer trace tool was found.
+- The closest neznay candidates were read in full: ida_pak_iostore_xrefs.py traces Pak/IoStore symbol/data-record xrefs but uses IoStore-specific string filters and fixed startup EAs; ida_iostore_provider_vtable_trace.py traces a different provider vtable using fixed EAs/slots; ida_ios_commandline_config_provenance_trace.py follows unrelated command-line configuration and applies an IDB rename/comment delta. None is a safe direct fit for this frame-pacer path.
+- The updated SpTry2 helper therefore reuses the established string/xref collector and adds this investigation-specific trace within the same file.
+
+### Added trace coverage
+
+- Resolves functions by their active IDA symbol names, not absolute EAs: sub_1014921E4, sub_1014993B4, sub_101499460, sub_1019AFBE8, sub_109E74C14, sub_107C079A8, and sub_100FB7490.
+- Adds qword_10D21E050 to the existing data-symbol incoming-xref audit.
+- For each resolved target, records code callers, disassembly, direct call targets, referenced data-symbol names, indirect BLR-family callsites and their surrounding instruction windows, plus Hex-Rays pseudocode when available.
+- Automatically dumps one-hop direct callees of sub_109E74C14 and sub_107C079A8, so the object-storage helper and its immediate implementation helpers are collected in one IDA run.
+- Heuristically marks an indirect-call context that contains an immediate matching 0x90/144 as a possible vtable-slot candidate. This is a lead only; the disassembly and pseudocode must confirm the actual load/dispatch chain.
+
+### Output and safety boundaries
+
+- Report path: the existing ~/SpTry2/reports/IDA_FramePacer_AutoTrace_<timestamp>.txt; the script refuses to create the report if the established reports directory is missing or if its timestamped output already exists.
+- Read-only: no IDB renames/comments, no executable-byte patches, no process attachment, no live-memory reads, and no core scan.
+- Dependencies: IDAPython modules available inside IDA; Hex-Rays is optional for pseudocode. No separate Python packages or UE installation are required.
+- The script source was updated and read back from GitHub. It has not yet been executed in the user's IDA database; the actual xref counts, helper bodies, vtable method target, and cause of the 60 FPS presentation limit remain unverified.
+- This autotrace supersedes the manual next action of opening only sub_107C079A8: run the updated script once and review its consolidated report. Do not patch qword_10D21E050, the config byte, or a guessed sync-interval setting based only on the heuristic.
+

@@ -1,4 +1,7 @@
-# Reusable read-only IDAPython string/xref audit.
+# Reusable read-only IDAPython FPS/string/xref audit.
+# Extension rationale: the existing string audit found FPS and t.MaxFPS references,
+# but did not trace the iOS frame-pacer function, its object initializer, or vtable call.
+# This extension reuses that audit rather than adding a second overlapping IDA tool.
 # Run in the open Silver Palace IDA database: File -> Script file...
 # It reads IDB strings, xrefs, instructions, and optional pseudocode only.
 # It does not patch executable bytes or alter IDB metadata.
@@ -24,7 +27,7 @@ except Exception:
 
 OUTPUT_DIR = Path.home() / "SpTry2" / "reports"
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-OUTPUT = OUTPUT_DIR / ("IDA_StringXrefAudit_" + STAMP + ".txt")
+OUTPUT = OUTPUT_DIR / ("IDA_FramePacer_AutoTrace_" + STAMP + ".txt")
 
 # Reusable filter: edit this expression for another investigation.
 SEARCH_PATTERN_TEXT = (
@@ -44,6 +47,7 @@ DATA_TARGET_SYMBOLS = (
     ("qword_10D3510A8", "t.MaxFPS registration object"),
     ("qword_10D3510B0", "t.MaxFPS value/interface object"),
     ("qword_10D3510B8", "t.MaxFPS accessor result"),
+    ("qword_10D21E050", "iOS frame-pacer target object storage slot"),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -54,6 +58,31 @@ MAX_XREFS_PER_STRING = 100
 MAX_CONTEXT_INSTRUCTIONS = 10
 MAX_DECOMPILE_FUNCTIONS = 32
 MAX_PSEUDOCODE_CHARS = 14000
+
+# Symbol names are looked up in the active IDB; no build-specific EAs are embedded.
+# These are the already observed frame-pacer path and its known callers.
+FRAME_PACER_FUNCTION_SYMBOLS = (
+    ("sub_1014921E4", "iOS frame-pacer rate selector"),
+    ("sub_1014993B4", "first text-to-rate caller"),
+    ("sub_101499460", "second text-to-rate caller"),
+    ("sub_1019AFBE8", "conditional reset caller that requests 60"),
+    ("sub_109E74C14", "guarded initializer for qword_10D21E050"),
+    ("sub_107C079A8", "helper receiving &qword_10D21E050"),
+    ("sub_100FB7490", "UTF-16 numeric-text conversion helper"),
+)
+TRACE_DIRECT_HELPER_PARENT_SYMBOLS = ("sub_109E74C14", "sub_107C079A8")
+MAX_FRAME_TRACE_CALLERS = 160
+MAX_FRAME_TRACE_INSTRUCTIONS = 1800
+MAX_FRAME_TRACE_PSEUDOCODE_CHARS = 36000
+MAX_FRAME_TRACE_DIRECT_HELPERS = 48
+INDIRECT_CALL_MNEMONICS = (
+    "BLR", "BLRAA", "BLRAB", "BLRAAZ", "BLRABZ",
+)
+
+trace_dumped_functions = set()
+trace_direct_callees = {}
+trace_indirect_call_count = 0
+trace_slot90_candidate_count = 0
 
 lines = []
 discovered_functions = []
@@ -428,6 +457,7 @@ def dump_pseudocode():
     ordered = list(priority_functions) + [
         item for item in discovered_functions if item[0] not in priority_starts
     ]
+    ordered = [item for item in ordered if item[0] not in trace_dumped_functions]
     selected = ordered[:MAX_DECOMPILE_FUNCTIONS]
     add("DISCOVERED_FUNCTIONS=%d" % len(discovered_functions))
     add("PRIORITY_DATA_XREF_FUNCTIONS=%d" % len(priority_functions))
@@ -453,8 +483,223 @@ def dump_pseudocode():
             add(traceback.format_exc())
 
 
+
+def dump_frame_pacer_function(function_ea, label):
+    """Dump one function, its callers, direct callees, indirect calls and pseudocode."""
+    global trace_indirect_call_count, trace_slot90_candidate_count
+
+    func = ida_funcs.get_func(function_ea)
+    if func is None:
+        add("FRAME_TRACE_FUNCTION_NOT_DEFINED symbol_or_ea=%s label=%s" % (
+            clean(function_ea), clean(label, 320)
+        ))
+        return set()
+
+    start, end = func.start_ea, func.end_ea
+    name = idc.get_func_name(start) or ("sub_%X" % start)
+    if start in trace_dumped_functions:
+        add("FRAME_TRACE_FUNCTION_ALREADY_DUMPED 0x%X %s" % (start, clean(name)))
+        return set(trace_direct_callees.get(start, set()))
+
+    trace_dumped_functions.add(start)
+    remember_function((start, end, name), priority=True)
+    add("=" * 104)
+    add("FRAME-PACER FUNCTION: %s" % clean(label, 320))
+    add("FUNCTION=0x%X-0x%X | %s | %s" % (
+        start, end, clean(name, 320), segment_info(start)
+    ))
+
+    try:
+        callers = sorted(set(int(x) for x in idautils.CodeRefsTo(start, False)))
+    except Exception as exc:
+        callers = []
+        add("CALLER_ENUMERATION_ERROR=%s: %s" % (
+            type(exc).__name__, clean(exc, 500)
+        ))
+    add("CODE_CALLERS=%d" % len(callers))
+    for ref_ea in callers[:MAX_FRAME_TRACE_CALLERS]:
+        caller = owner(ref_ea)
+        if caller:
+            add("  CALLER 0x%X | FUNC 0x%X-0x%X %s | %s" % (
+                ref_ea, caller[0], caller[1], clean(caller[2], 320), disasm(ref_ea)
+            ))
+            if caller[0] != start:
+                remember_function(caller, priority=True)
+        else:
+            add("  CALLER 0x%X | %s | %s" % (
+                ref_ea, segment_info(ref_ea), disasm(ref_ea)
+            ))
+    if len(callers) > MAX_FRAME_TRACE_CALLERS:
+        add("CALLERS_TRUNCATED=%d" % (len(callers) - MAX_FRAME_TRACE_CALLERS))
+
+    try:
+        items = list(idautils.FuncItems(start))
+    except Exception as exc:
+        items = []
+        add("FUNCTION_ITEM_ENUMERATION_ERROR=%s: %s" % (
+            type(exc).__name__, clean(exc, 500)
+        ))
+
+    direct_callees = {}
+    indirect_sites = []
+    data_names = set()
+    add("DISASSEMBLY")
+    for index, insn_ea in enumerate(items[:MAX_FRAME_TRACE_INSTRUCTIONS]):
+        mnemonic = (idc.print_insn_mnem(insn_ea) or "").upper()
+        add("  0x%X  %s" % (insn_ea, disasm(insn_ea)))
+
+        if mnemonic == "BL":
+            try:
+                targets = list(idautils.CodeRefsFrom(insn_ea, False))
+            except Exception:
+                targets = []
+            for target_ea in targets:
+                target_ea = int(target_ea)
+                target_func = owner(target_ea)
+                if target_func:
+                    direct_callees[target_func[0]] = target_func
+                else:
+                    add("    DIRECT_CALL_TARGET=0x%X | %s" % (
+                        target_ea, disasm(target_ea)
+                    ))
+
+        if mnemonic in INDIRECT_CALL_MNEMONICS:
+            indirect_sites.append((index, insn_ea, mnemonic))
+
+        try:
+            for data_ea in idautils.DataRefsFrom(insn_ea):
+                data_name = idc.get_name(int(data_ea)) or ""
+                if data_name:
+                    data_names.add(data_name)
+        except Exception:
+            pass
+
+    if len(items) > MAX_FRAME_TRACE_INSTRUCTIONS:
+        add("DISASSEMBLY_TRUNCATED=%d" % (
+            len(items) - MAX_FRAME_TRACE_INSTRUCTIONS
+        ))
+
+    add("DIRECT_CALL_TARGET_FUNCTIONS=%d" % len(direct_callees))
+    for target_start, target_func in sorted(direct_callees.items()):
+        add("  CALLEE 0x%X-0x%X %s" % (
+            target_func[0], target_func[1], clean(target_func[2], 320)
+        ))
+    add("REFERENCED_DATA_SYMBOLS=%d" % len(data_names))
+    for data_name in sorted(data_names, key=str.lower):
+        add("  DATA_SYMBOL " + clean(data_name, 320))
+
+    add("INDIRECT_CALL_SITES=%d" % len(indirect_sites))
+    for index, insn_ea, mnemonic in indirect_sites:
+        lo = max(0, index - 12)
+        hi = min(len(items), index + 3)
+        context = [disasm(items[i]) for i in range(lo, hi)]
+        context_text = "\n".join(context)
+        slot_candidate = bool(re.search(
+            r"(?:#|\+|,)\s*(?:0x0*90|144)\b",
+            context_text,
+            re.IGNORECASE
+        ))
+        trace_indirect_call_count += 1
+        if slot_candidate:
+            trace_slot90_candidate_count += 1
+        add("  INDIRECT_CALL 0x%X %s | POSSIBLE_VTABLE_SLOT_0x90=%s" % (
+            insn_ea, mnemonic, "YES" if slot_candidate else "NO"
+        ))
+        for context_ea in items[lo:hi]:
+            marker = "  <== INDIRECT CALL" if context_ea == insn_ea else ""
+            add("    0x%X  %s%s" % (
+                context_ea, disasm(context_ea), marker
+            ))
+
+    if ida_hexrays is None:
+        add("PSEUDOCODE=IDA_HEXRAYS_IMPORT_UNAVAILABLE")
+    else:
+        add("PSEUDOCODE")
+        try:
+            if not ida_hexrays.init_hexrays_plugin():
+                add("  HEXRAYS_PLUGIN_NOT_INITIALIZED")
+            else:
+                pseudocode = ida_hexrays.decompile(start)
+                if pseudocode is None:
+                    add("  DECOMPILE_RETURNED_NONE")
+                else:
+                    body = str(pseudocode)
+                    if len(body) > MAX_FRAME_TRACE_PSEUDOCODE_CHARS:
+                        body = body[:MAX_FRAME_TRACE_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
+                    add(body)
+        except Exception:
+            add("  DECOMPILE_ERROR")
+            add(traceback.format_exc())
+
+    trace_direct_callees[start] = set(direct_callees)
+    return set(direct_callees)
+
+
+def dump_frame_pacer_trace():
+    add("=" * 104)
+    add("AUTOMATIC iOS FRAME-PACER CALL / OBJECT TRACE")
+    add("LOOKUP_MODE=IDA symbol names; no absolute EAs are configured")
+    add("DATA_TARGET=qword_10D21E050")
+    add("INDIRECT_CALL_SCAN=BLR-family; 0x90/144 context match is heuristic, not proof")
+    add("")
+
+    resolved = {}
+    root_starts = set()
+    for symbol_name, label in FRAME_PACER_FUNCTION_SYMBOLS:
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        if symbol_ea is None:
+            add("ROOT_SYMBOL_NOT_FOUND name=%s | %s" % (
+                symbol_name, clean(label, 320)
+            ))
+            continue
+        func = owner(symbol_ea)
+        if func is None:
+            add("ROOT_SYMBOL_NOT_A_FUNCTION name=%s | EA=0x%X | %s" % (
+                symbol_name, symbol_ea, clean(label, 320)
+            ))
+            continue
+        resolved[symbol_name] = func[0]
+        root_starts.add(func[0])
+        add("ROOT_SYMBOL_RESOLVED name=%s | EA=0x%X | FUNCTION=0x%X-0x%X %s" % (
+            symbol_name, symbol_ea, func[0], func[1], clean(func[2], 320)
+        ))
+        dump_frame_pacer_function(symbol_ea, label)
+
+    helper_candidates = {}
+    for parent_symbol in TRACE_DIRECT_HELPER_PARENT_SYMBOLS:
+        parent_start = resolved.get(parent_symbol)
+        if parent_start is None:
+            continue
+        for helper_start in trace_direct_callees.get(parent_start, set()):
+            helper_func = owner(helper_start)
+            if helper_func and helper_start not in root_starts:
+                helper_candidates[helper_start] = (
+                    helper_func,
+                    "one-hop direct callee of %s" % parent_symbol
+                )
+
+    add("=" * 104)
+    add("ONE-HOP HELPERS OF THE GUARDED INITIALIZER / STORAGE HELPER")
+    add("CANDIDATE_HELPER_FUNCTIONS=%d" % len(helper_candidates))
+    selected_helpers = sorted(helper_candidates.items())[:MAX_FRAME_TRACE_DIRECT_HELPERS]
+    for helper_start, (helper_func, label) in selected_helpers:
+        dump_frame_pacer_function(helper_start, label)
+    if len(helper_candidates) > MAX_FRAME_TRACE_DIRECT_HELPERS:
+        add("HELPER_FUNCTIONS_TRUNCATED=%d" % (
+            len(helper_candidates) - MAX_FRAME_TRACE_DIRECT_HELPERS
+        ))
+
+    add("FRAME_PACER_ROOT_SYMBOLS_CONFIGURED=%d" % len(FRAME_PACER_FUNCTION_SYMBOLS))
+    add("FRAME_PACER_ROOT_SYMBOLS_RESOLVED=%d" % len(resolved))
+    add("FRAME_PACER_FUNCTIONS_TRACED=%d" % len(trace_dumped_functions))
+    add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
+    add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
+    add("")
+
+
+
 def main():
-    add("SILVER PALACE — READ-ONLY IDA STRING / XREF AUDIT")
+    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER AUTOTRACE")
     add("=" * 96)
     add("DATABASE=" + clean(idc.get_root_filename(), 600))
     add("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 1200))
@@ -476,6 +721,7 @@ def main():
         total_strings, matched_strings = scan_strings()
         resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
         data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
+        dump_frame_pacer_trace()
         dump_pseudocode()
 
     add("")
@@ -491,7 +737,11 @@ def main():
     add("DATA_FUNCTION_INCOMING_XREFS_TOTAL=%d" % (data_function_xrefs if OUTPUT_DIR.is_dir() else 0))
     add("UNIQUE_CALLER_FUNCTIONS=%d" % (data_caller_functions if OUTPUT_DIR.is_dir() else 0))
     add("FUNCTIONS_WITH_STRING_DATA_OR_CALLER_XREFS=%d" % len(discovered_functions))
-    add("STRING_DATA_AND_FUNCTION_CALLER_AUDIT_COMPLETE=YES")
+    add("FRAME_PACER_ROOT_SYMBOLS_CONFIGURED=%d" % len(FRAME_PACER_FUNCTION_SYMBOLS))
+    add("FRAME_PACER_FUNCTIONS_TRACED=%d" % len(trace_dumped_functions))
+    add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
+    add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
+    add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
 
@@ -510,7 +760,7 @@ def run_and_save_report():
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_BYTES=%d" % OUTPUT.stat().st_size)
         print("REPORT_WRITE_STATUS=PASS")
-        print("IDA_STRING_XREF_AUDIT_COMPLETE=YES")
+        print("IDA_FRAME_PACER_AUTOTRACE_COMPLETE=YES")
     except Exception:
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_WRITE_STATUS=FAILED")
