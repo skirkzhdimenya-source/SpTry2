@@ -1,0 +1,976 @@
+# Silver Palace — FPS / frame-pacing CVar registration
+
+Date: 2026-12-30  
+Repository: \`skirkzhdimenya-source/SpTry2\`  
+Evidence source: decompiled function supplied by the user in the conversation.  
+Function label: \`InitFunc_10321\`  
+Function VA / original instruction bytes: not included in the supplied excerpt.  
+Binary version / Mach-O identity: not included in this excerpt.
+
+## Raw decompilation supplied by the user
+
+The block below preserves the complete text supplied in the conversation. It is decompiler output, not original source code.
+
+\`\`\`cpp
+__int64 InitFunc_10321()
+{
+  __int64 v0; // x0
+  __int64 v1; // x0
+  __int64 v2; // x0
+  __int64 v3; // x0
+  void *v4; // x19
+  __int64 v5; // x20
+  _QWORD *v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x0
+  unsigned int v11; // w0
+  __int64 v12; // x0
+  __int64 v13; // x0
+  __int64 v14; // x0
+  __int64 v15; // x0
+  __int64 v16; // x0
+  __int64 v17; // x0
+  __int64 v18; // x0
+  __int64 v19; // x0
+  __int64 v20; // x0
+  __int64 v21; // x0
+  __int64 v22; // x0
+  __int64 v23; // x0
+  __int64 v24; // x0
+  __int64 v25; // x0
+  __int64 (__fastcall ***v26)(_QWORD, const char *, __int64, const __int16 *, __int64); // x0
+  __int64 v27; // x0
+  __int64 v34; // x0
+  __int64 v35; // x0
+  __int64 v36; // x0
+  __int64 v37; // x0
+  __int64 v38; // x0
+  __int64 v39; // x0
+  __int64 v40; // x0
+  __int64 v41; // x0
+  __int64 v42; // x0
+  __int64 v43; // x0
+  __int64 v44; // x0
+  __int64 v45; // x0
+  __int64 v46; // x0
+  __int64 v47; // x0
+  __int64 v48; // x0
+  __int64 v49; // x0
+  __int64 v50; // x0
+  __int64 v51; // x0
+  __int64 v52; // x0
+  __int64 v53; // x0
+  __int64 v54; // x0
+  __int64 v55; // x0
+  _QWORD *v56; // x24
+  unsigned __int64 v57; // x0
+  __int64 v58; // x0
+  __int64 v59; // x0
+  _QWORD *v60; // x25
+  unsigned __int64 v61; // x0
+  __int64 v62; // x0
+  __int64 v63; // x0
+  __int64 v64; // x0
+  __int64 v65; // x0
+  __int64 v66; // x0
+  __int64 v67; // x0
+  __int64 v68; // x0
+  __int64 v69; // x0
+  __int64 v70; // x0
+  __int64 v71; // x0
+  __int64 v72; // x0
+  __int64 v73; // x0
+  __int64 (__fastcall ***v74)(_QWORD, const __int16 *, __int64, const char *, __int64); // x0
+  __int64 v75; // x0
+  __int64 (__fastcall ***v76)(_QWORD, const __int16 *, _QWORD, const char *, _QWORD); // x0
+  __int64 v77; // x0
+  _QWORD *v78; // x21
+  unsigned __int64 v79; // x0
+  __int64 v80; // x0
+  __int64 v81; // x0
+  __int64 v82; // x0
+  __int64 v83; // x0
+  _QWORD *v84; // x21
+  unsigned __int64 v85; // x0
+  __int64 v86; // x0
+  __int64 v87; // x0
+  __int64 v89; // [xsp+10h] [xbp-70h] BYREF
+  __int64 v90; // [xsp+18h] [xbp-68h] BYREF
+  void *__p; // [xsp+20h] [xbp-60h] BYREF
+  __int64 v92; // [xsp+28h] [xbp-58h]
+
+  sub_101185C68(result: (unsigned __int64 *)&unk_10D350B48, __s: "bone", a3: 1);
+  sub_101185C68(result: &qword_10D57B628, __s: ".UnknownData", a3: 1);
+  sub_101185C68(result: &qword_10D57B630, __s: ".ScriptData", a3: 1);
+  sub_101185BE8(a1: &qword_10D350B58, a2: (char *)L"Trigger");
+  sub_10140D4A0(a1: "/", a2: off_10BCEF6B0, a3: 1, a4: 0, a5: 0, a6: 0, a7: 0);
+  sub_10140D4A0(a1: "/", a2: off_10BCEFE90, a3: 1, a4: 0, a5: 0, a6: 0, a7: 0);
+  v0 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v0 = qword_10D4D3600;
+  }
+  v1 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const __int16 *, _QWORD))(*(_QWORD *)v0 + 8LL))(
+         a1: v0,
+         a2: L"AllowFuzzySearchInPIE",
+         a3: 0,
+         a4: L"Allow fuzzy search in PIE mode",
+         a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350FD0, a2: v1);
+  qword_10D350FD0 = (__int64)off_10CD5CFF0;
+  qword_10D350FE0 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D350FD8 + 104LL))(a1: qword_10D350FD8);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D350FD0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v2 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v2 = qword_10D4D3600;
+  }
+  v3 = (*(__int64 (__fastcall **)(__int64, const char *, _QWORD, const __int16 *, _QWORD))(*(_QWORD *)v2 + 8LL))(
+         a1: v2,
+         a2: "F",
+         a3: 0,
+         a4: L"Load object if fuzzy search found an object in PIE mode",
+         a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350FE8, a2: v3);
+  qword_10D350FE8 = (__int64)off_10CD5CFF0;
+  qword_10D350FF8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D350FF0 + 104LL))(a1: qword_10D350FF0);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D350FE8,
+    lpdso_handle: (void *)&_mh_execute_header);
+  byte_10D57B668 = -1;
+  byte_10D57B669 = -1;
+  byte_10D57B66A = -1;
+  byte_10D57B66B = -1;
+  sub_101185BE8(a1: &__p, a2: "L");
+  sub_10107E2D0(a1: &byte_10D350E40, a2: &__p, a3: 5u, a4: 7u);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_10478A6F8,
+    obj: &byte_10D350E40,
+    lpdso_handle: (void *)&_mh_execute_header);
+  sub_101185BE8(a1: &v90, a2: "/");
+  sub_101185BE8(a1: &v89, a2: "P");
+  __p = nullptr;
+  v92 = 0;
+  sub_101405468(a1: &__p, a2: v90, a3: v89);
+  v4 = __p;
+  v5 = v92;
+  v6 = operator new(__sz: 0x10u);
+  v6[1] = 0x1000000C60LL;
+  *v6 = &off_10BA26768;
+  sub_1012970E4(a1: v4, a2: v5, a3: v6);
+  v7 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v7 = qword_10D4D3600;
+  }
+  v8 = (*(__int64 (__fastcall **)(__int64, const char *, void *, const __int16 *, _QWORD))(*(_QWORD *)v7 + 48LL))(
+         a1: v7,
+         a2: "r",
+         a3: &unk_10D350AE8,
+         a4: L"Enables GPU capture of hit proxy rendering on the next update.",
+         a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350E50, a2: v8);
+  qword_10D350E50 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350E50,
+    lpdso_handle: (void *)&_mh_execute_header);
+  sub_101185BE8(a1: &qword_10D350B70, a2: "D");
+  xmmword_10D57B6A0 = 0u;
+  unk_10D57B6B0 = 2;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100FA4DA8,
+    obj: &xmmword_10D57B6A0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  xmmword_10D57B6B8 = 0u;
+  qword_10D57B6C8 = 2;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_103FC0378,
+    obj: &xmmword_10D57B6B8,
+    lpdso_handle: (void *)&_mh_execute_header);
+  qword_10D57B670 = 0;
+  qword_10D57B678 = 0;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F591C0,
+    obj: &qword_10D57B670,
+    lpdso_handle: (void *)&_mh_execute_header);
+  qword_10D57B6D0 = 0;
+  qword_10D57B6D8 = 0;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F591C0,
+    obj: &qword_10D57B6D0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  qword_10D57B688 = 0;
+  qword_10D57B690 = 0;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_10162317C,
+    obj: &qword_10D57B688,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v9 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v9 = qword_10D4D3600;
+  }
+  v10 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const __int16 *, _QWORD))(*(_QWORD *)v9 + 8LL))(
+          a1: v9,
+          a2: L"FullSizeUnitGraph",
+          a3: 0,
+          a4: L"If true, the unit graph is the old full size, full brightness version.",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D351000, a2: v10);
+  qword_10D351000 = (__int64)off_10CD5CFF0;
+  qword_10D351010 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351008 + 104LL))(a1: qword_10D351008);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351000,
+    lpdso_handle: (void *)&_mh_execute_header);
+  xmmword_10D57B6E0 = 0u;
+  unk_10D57B6F0 = 2;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_10478E7C4,
+    obj: &xmmword_10D57B6E0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  sub_101185C68(result: &qword_10D350BD8, __s: "SMInstance", a3: 1);
+  sub_101185C68(result: &qword_10D350BE0, __s: "AssetRegistry", a3: 1);
+  sub_101185BE8(a1: &__p, a2: (char *)L"LogEngine");
+  sub_10107E2D0(a1: byte_10D57B710, a2: &__p, a3: 5u, a4: 7u);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_104792EFC,
+    obj: byte_10D57B710,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v11 = sub_1011882B4(a1: (unsigned __int64)L"Engine", a2: 6);
+  sub_1047B83B0(a1: &unk_10D350AE1, a2: 0x800000010A8C0408LL, a3: v11 | (unsigned __int64)&_mh_execute_header);
+  qword_10D57B6F8 = 0;
+  dword_10D57B700 = 2;
+  byte_10D57B704 = 0;
+  v12 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v12 = qword_10D4D3600;
+  }
+  v13 = (*(__int64 (__fastcall **)(__int64, const char *, __int64, const __int16 *, __int64))(*(_QWORD *)v12 + 8LL))(
+          a1: v12,
+          a2: "r",
+          a3: 1,
+          a4: L"Whether to allow the rendering thread to lag one frame behind the game thread (0: disabled, otherwise enabled)",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D57B720, a2: v13);
+  qword_10D57B720 = (__int64)off_10CD5CFF0;
+  qword_10D57B730 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D57B728 + 104LL))(a1: qword_10D57B728);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D57B720,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v14 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v14 = qword_10D4D3600;
+  }
+  v15 = (*(__int64 (__fastcall **)(__int64, const char *, const char *, const char *, _QWORD))(*(_QWORD *)v14 + 24LL))(
+          a1: v14,
+          a2: "r",
+          a3: "1",
+          a4: "S",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350E60, a2: v15);
+  qword_10D350E60 = (__int64)off_10BC52910;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100FC02B0,
+    obj: &qword_10D350E60,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v16 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v16 = qword_10D4D3600;
+  }
+  v17 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const __int16 *, __int64))(*(_QWORD *)v16 + 8LL))(
+          a1: v16,
+          a2: L"r",
+          a3: 0,
+          a4: L"Select the operation mode for dynamic resolution.\n"
+           " 0: Disabled (default);\n"
+           " 1: Enable according to the game user settings;\n"
+           " 2: Enable regardless of the game user settings.",
+          a5: 32);
+  sub_100F6B5C4(a1: &qword_10D351018, a2: v17);
+  qword_10D351018 = (__int64)off_10CD5CFF0;
+  qword_10D351028 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351020 + 104LL))(a1: qword_10D351020);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351018,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v18 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v18 = qword_10D4D3600;
+  }
+  v19 = (*(__int64 (__fastcall **)(__int64, const char *, void *, const char *, _QWORD))(*(_QWORD *)v18 + 48LL))(
+          a1: v18,
+          a2: "E",
+          a3: &unk_10D57B738,
+          a4: "0",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350E70, a2: v19);
+  qword_10D350E70 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350E70,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v20 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v20 = qword_10D4D3600;
+  }
+  v21 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const __int16 *, _QWORD))(*(_QWORD *)v20 + 48LL))(
+          a1: v20,
+          a2: L"Engine.DelayTrimMemoryDuringMapLoadMode",
+          a3: &dword_10D57B73C,
+          a4: L"0: TrimMemory during LoadMap as normal\n"
+           "1: Delay TrimMemory until the end of LoadMap (initial boot up)\n"
+           "2: Delay TrimMemory in _every_ LoadMap call",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350E80, a2: v21);
+  qword_10D350E80 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350E80,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v22 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v22 = qword_10D4D3600;
+  }
+  v23 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const char *, _QWORD))(*(_QWORD *)v22 + 48LL))(
+          a1: v22,
+          a2: L"Engine.VerifyLoadMapWorldCleanup.Severity.Shipping",
+          a3: &dword_10D0BFCAC,
+          a4: "C",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350E90, a2: v23);
+  qword_10D350E90 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350E90,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v24 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v24 = qword_10D4D3600;
+  }
+  v25 = (*(__int64 (__fastcall **)(__int64, const char *, int *, const char *, _QWORD))(*(_QWORD *)v24 + 48LL))(
+          a1: v24,
+          a2: "E",
+          a3: &dword_10D350AF0,
+          a4: "C",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350EA0, a2: v25);
+  qword_10D350EA0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350EA0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v26 = (__int64 (__fastcall ***)(_QWORD, const char *, __int64, const __int16 *, __int64))qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v26 = (__int64 (__fastcall ***)(_QWORD, const char *, __int64, const __int16 *, __int64))qword_10D4D3600;
+  }
+  v27 = (**v26)(
+          a1: v26,
+          a2: "r",
+          a3: 1,
+          a4: L"When enabled, stat fps shows the output framerate after frame generation if available.",
+          a5: 32);
+  sub_100F6B5C4(a1: &qword_10D351030, a2: v27);
+  qword_10D351030 = (__int64)off_10B608F08;
+  qword_10D351040 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351038 + 96LL))(a1: qword_10D351038);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100FFD480,
+    obj: &qword_10D351030,
+    lpdso_handle: (void *)&_mh_execute_header);
+  qword_10D35113C = -1;
+  qword_10D35114C = -1;
+  __asm { FMOV            V1.2S, #-1.0 }
+  qword_10D351154 = _D1;
+  __asm { FMOV            V1.2S, #1.0 }
+  qword_10D351160 = _D1;
+  byte_10D351138 = 0;
+  dword_10D351144 = 0;
+  byte_10D351148 = 4;
+  dword_10D351168 = -1;
+  qword_10D57B760 = 0;
+  xmmword_10D57B768 = 0u;
+  unk_10D57B778 = 2;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_104795ACC,
+    obj: &xmmword_10D57B768,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v34 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v34 = qword_10D4D3600;
+  }
+  v35 = (*(__int64 (__fastcall **)(__int64, const char *, int *, const char *, _QWORD))(*(_QWORD *)v34 + 48LL))(
+          a1: v34,
+          a2: "g",
+          a3: &dword_10D57B780,
+          a4: "A",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350EB0, a2: v35);
+  qword_10D350EB0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350EB0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v36 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v36 = qword_10D4D3600;
+  }
+  v37 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const __int16 *, _QWORD))(*(_QWORD *)v36 + 8LL))(
+          a1: v36,
+          a2: L"gc.CollectGarbageEveryFrame",
+          a3: 0,
+          a4: L"Used to debug garbage collection...Collects garbage every N frames if the value is > 0.",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D351048, a2: v37);
+  qword_10D351048 = (__int64)off_10CD5CFF0;
+  qword_10D351058 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351050 + 104LL))(a1: qword_10D351050);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351048,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v38 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v38 = qword_10D4D3600;
+  }
+  v39 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const char *, _QWORD))(*(_QWORD *)v38 + 8LL))(
+          a1: v38,
+          a2: L"gc.ContinuousIncrementalGC",
+          a3: 0,
+          a4: "U",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D351060, a2: v39);
+  qword_10D351060 = (__int64)off_10CD5CFF0;
+  qword_10D351070 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351068 + 104LL))(a1: qword_10D351068);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351060,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v40 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v40 = qword_10D4D3600;
+  }
+  v41 = (*(__int64 (__fastcall **)(__int64, const char *, int *, const char *, _QWORD))(*(_QWORD *)v40 + 56LL))(
+          a1: v40,
+          a2: "g",
+          a3: &dword_10D0BFCB0,
+          a4: "T",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350EC0, a2: v41);
+  qword_10D350EC0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350EC0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v42 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v42 = qword_10D4D3600;
+  }
+  v43 = (*(__int64 (__fastcall **)(__int64, const __int16 *, void *, const __int16 *, _QWORD))(*(_QWORD *)v42 + 56LL))(
+          a1: v42,
+          a2: L"gc.TimeBetweenPurgingPendingKillObjectsOnIdleServerMultiplier",
+          a3: &unk_10D0BFCB4,
+          a4: L"Multiplier to apply to time between purging pending kill objects when on an idle server.",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350ED0, a2: v43);
+  qword_10D350ED0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350ED0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v44 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v44 = qword_10D4D3600;
+  }
+  v45 = (*(__int64 (__fastcall **)(__int64, const char *, int *, const char *, _QWORD))(*(_QWORD *)v44 + 56LL))(
+          a1: v44,
+          a2: "g",
+          a3: &dword_10D0BFCB8,
+          a4: "T",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350EE0, a2: v45);
+  qword_10D350EE0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350EE0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v46 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v46 = qword_10D4D3600;
+  }
+  v47 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const char *, _QWORD))(*(_QWORD *)v46 + 56LL))(
+          a1: v46,
+          a2: L"gc.LowMemory.TimeBetweenPurgingPendingLevels",
+          a3: &unk_10D0BFCBC,
+          a4: "T",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350EF0, a2: v47);
+  qword_10D350EF0 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350EF0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v48 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v48 = qword_10D4D3600;
+  }
+  v49 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const char *, _QWORD))(*(_QWORD *)v48 + 56LL))(
+          a1: v48,
+          a2: L"gc.LowMemory.MemoryThresholdMB",
+          a3: &dword_10D350B0C,
+          a4: "M",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350F00, a2: v49);
+  qword_10D350F00 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350F00,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v50 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v50 = qword_10D4D3600;
+  }
+  v51 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const char *, _QWORD))(*(_QWORD *)v50 + 56LL))(
+          a1: v50,
+          a2: L"gc.LowMemory.IncrementalGCTimePerFrame",
+          a3: &dword_10D0BFCC0,
+          a4: "H",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350F10, a2: v51);
+  qword_10D350F10 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350F10,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v52 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v52 = qword_10D4D3600;
+  }
+  v53 = (*(__int64 (__fastcall **)(__int64, const __int16 *, int *, const char *, _QWORD))(*(_QWORD *)v52 + 56LL))(
+          a1: v52,
+          a2: L"gc.IncrementalGCTimePerFrame",
+          a3: &dword_10D0BFCC4,
+          a4: "H",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D350F20, a2: v53);
+  qword_10D350F20 = (__int64)off_10B642870;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F61658,
+    obj: &qword_10D350F20,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v54 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v54 = qword_10D4D3600;
+  }
+  v55 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const char *, __int64))(*(_QWORD *)v54 + 8LL))(
+          a1: v54,
+          a2: L"t.FramePacing.SleepForFrameRemainder",
+          a3: 0,
+          a4: "C",
+          a5: 4);
+  sub_100F6B5C4(a1: &qword_10D351078, a2: v55);
+  qword_10D351078 = (__int64)off_10CD5CFF0;
+  qword_10D351088 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351080 + 104LL))(a1: qword_10D351080);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351078,
+    lpdso_handle: (void *)&_mh_execute_header);
+  __p = nullptr;
+  LODWORD(v92) = 0;
+  sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 2u, a4: 16);
+  LODWORD(v92) = 2;
+  v56 = __p;
+  *(_QWORD *)__p = off_10BB5D8F0;
+  v57 = sub_100F8F154();
+  *v56 = &off_10B602318;
+  v56[2] = v57;
+  v56[3] = sub_10479CE2C;
+  v58 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v58 = qword_10D4D3600;
+  }
+  v59 = (*(__int64 (__fastcall **)(__int64, const char *, const __int16 *, void **, _QWORD))(*(_QWORD *)v58 + 104LL))(
+          a1: v58,
+          a2: "C",
+          a3: L"Resets the current custom step.",
+          a4: &__p,
+          a5: 0);
+  *sub_100F6B5C4(a1: qword_10D350F30, a2: v59) = off_10B601F28;
+  if ( (_DWORD)v92 != 0 )
+  {
+    if ( __p == nullptr )
+      goto LABEL_54;
+    (**(void (__fastcall ***)(void *))__p)(a1: __p);
+    sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 0, a4: 16);
+    LODWORD(v92) = 0;
+  }
+  if ( __p != nullptr )
+    operator delete(__p);
+LABEL_54:
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F651E4,
+    obj: qword_10D350F30,
+    lpdso_handle: (void *)&_mh_execute_header);
+  __p = nullptr;
+  LODWORD(v92) = 0;
+  sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 2u, a4: 16);
+  LODWORD(v92) = 2;
+  v60 = __p;
+  *(_QWORD *)__p = off_10BB5D8F0;
+  v61 = sub_100F8F154();
+  *v60 = &off_10B602318;
+  v60[2] = v61;
+  v60[3] = sub_10479CE38;
+  v62 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v62 = qword_10D4D3600;
+  }
+  v63 = (*(__int64 (__fastcall **)(__int64, const __int16 *, const char *, void **, _QWORD))(*(_QWORD *)v62 + 104LL))(
+          a1: v62,
+          a2: L"TimecodeProvider.reset",
+          a3: "R",
+          a4: &__p,
+          a5: 0);
+  *sub_100F6B5C4(a1: qword_10D350F40, a2: v63) = off_10B601F28;
+  if ( (_DWORD)v92 != 0 )
+  {
+    if ( __p == nullptr )
+      goto LABEL_61;
+    (**(void (__fastcall ***)(void *))__p)(a1: __p);
+    sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 0, a4: 16);
+    LODWORD(v92) = 0;
+  }
+  if ( __p != nullptr )
+    operator delete(__p);
+LABEL_61:
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F651E4,
+    obj: qword_10D350F40,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v64 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v64 = qword_10D4D3600;
+  }
+  v65 = (*(__int64 (__fastcall **)(__int64, const __int16 *, const __int16 *, _QWORD, float))(*(_QWORD *)v64 + 16LL))(
+          a1: v64,
+          a2: L"t.MaxFPS",
+          a3: L"Caps FPS to the given value.  Set to <= 0 to be uncapped.",
+          a4: 0,
+          a5: 0.0);
+  sub_100F6B5C4(a1: &qword_10D3510A8, a2: v65);
+  qword_10D3510A8 = (__int64)off_10BB5DD40;
+  qword_10D3510B8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D3510B0 + 112LL))(a1: qword_10D3510B0);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BEDC,
+    obj: &qword_10D3510A8,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v66 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v66 = qword_10D4D3600;
+  }
+  v67 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const char *, _QWORD))(*(_QWORD *)v66 + 8LL))(
+          a1: v66,
+          a2: L"CauseHitches",
+          a3: 0,
+          a4: "C",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D3510C0, a2: v67);
+  qword_10D3510C0 = (__int64)off_10CD5CFF0;
+  qword_10D3510D0 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D3510C8 + 104LL))(a1: qword_10D3510C8);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D3510C0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v68 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v68 = qword_10D4D3600;
+  }
+  v69 = (*(__int64 (__fastcall **)(__int64, const char *, __int64, const char *, _QWORD))(*(_QWORD *)v68 + 8LL))(
+          a1: v68,
+          a2: "C",
+          a3: 200,
+          a4: "C",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D3510D8, a2: v69);
+  qword_10D3510D8 = (__int64)off_10CD5CFF0;
+  qword_10D3510E8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D3510E0 + 104LL))(a1: qword_10D3510E0);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D3510C0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v70 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v70 = qword_10D4D3600;
+  }
+  v71 = (*(__int64 (__fastcall **)(__int64, const __int16 *, _QWORD, const __int16 *, _QWORD))(*(_QWORD *)v70 + 8LL))(
+          a1: v70,
+          a2: L"t.UnsteadyFPS",
+          a3: 0,
+          a4: L"Causes FPS to bounce around randomly in the 8-32 range.",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D3510F0, a2: v71);
+  qword_10D3510F0 = (__int64)off_10CD5CFF0;
+  qword_10D351100 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D3510F8 + 104LL))(a1: qword_10D3510F8);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D3510F0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  qword_10D350F50 = 0;
+  qword_10D350F58 = 0;
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_1047A58EC,
+    obj: &qword_10D350F50,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v72 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v72 = qword_10D4D3600;
+  }
+  v73 = (*(__int64 (__fastcall **)(__int64, const char *, _QWORD, const char *, _QWORD))(*(_QWORD *)v72 + 8LL))(
+          a1: v72,
+          a2: "D",
+          a3: 0,
+          a4: "D",
+          a5: 0);
+  sub_100F6B5C4(a1: &qword_10D351108, a2: v73);
+  qword_10D351108 = (__int64)off_10CD5CFF0;
+  qword_10D351118 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351110 + 104LL))(a1: qword_10D351110);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351108,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v74 = (__int64 (__fastcall ***)(_QWORD, const __int16 *, __int64, const char *, __int64))qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v74 = (__int64 (__fastcall ***)(_QWORD, const __int16 *, __int64, const char *, __int64))qword_10D4D3600;
+  }
+  v75 = (**v74)(a1: v74, a2: L"cpfuo.AuditAggressiveReferenceReplacment", a3: 1, a4: "W", a5: 1);
+  sub_100F6B5C4(a1: &qword_10D57B788, a2: v75);
+  qword_10D57B788 = (__int64)off_10B608F08;
+  qword_10D57B798 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D57B790 + 96LL))(a1: qword_10D57B790);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100FFD480,
+    obj: &qword_10D57B788,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v76 = (__int64 (__fastcall ***)(_QWORD, const __int16 *, _QWORD, const char *, _QWORD))qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v76 = (__int64 (__fastcall ***)(_QWORD, const __int16 *, _QWORD, const char *, _QWORD))qword_10D4D3600;
+  }
+  v77 = (**v76)(a1: v76, a2: L"cpfuo.UseAggressiveReferenceReplacment", a3: 0, a4: "W", a5: 0);
+  sub_100F6B5C4(a1: &qword_10D57B7A0, a2: v77);
+  qword_10D57B7A0 = (__int64)off_10B608F08;
+  qword_10D57B7B0 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D57B7A8 + 96LL))(a1: qword_10D57B7A8);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100FFD480,
+    obj: &qword_10D57B7A0,
+    lpdso_handle: (void *)&_mh_execute_header);
+  __p = nullptr;
+  LODWORD(v92) = 0;
+  sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 2u, a4: 16);
+  LODWORD(v92) = 2;
+  v78 = __p;
+  *(_QWORD *)__p = off_10B602498;
+  v79 = sub_100F8F154();
+  *v78 = &off_10B602418;
+  v78[2] = v79;
+  v78[3] = sub_1047B1874;
+  v80 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v80 = qword_10D4D3600;
+  }
+  v81 = (*(__int64 (__fastcall **)(__int64, const __int16 *, const char *, void **, _QWORD))(*(_QWORD *)v80 + 112LL))(
+          a1: v80,
+          a2: L"r.SetNearClipPlane",
+          a3: "S",
+          a4: &__p,
+          a5: 0);
+  *sub_100F6B5C4(a1: qword_10D57B7B8, a2: v81) = off_10B601F28;
+  if ( (_DWORD)v92 != 0 )
+  {
+    if ( __p == nullptr )
+      goto LABEL_82;
+    (**(void (__fastcall ***)(void *))__p)(a1: __p);
+    sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 0, a4: 16);
+    LODWORD(v92) = 0;
+  }
+  if ( __p != nullptr )
+    operator delete(__p);
+LABEL_82:
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F651E4,
+    obj: qword_10D57B7B8,
+    lpdso_handle: (void *)&_mh_execute_header);
+  v82 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v82 = qword_10D4D3600;
+  }
+  v83 = (*(__int64 (__fastcall **)(__int64, const char *, __int64, const __int16 *, __int64))(*(_QWORD *)v82 + 8LL))(
+          a1: v82,
+          a2: "r",
+          a3: 1,
+          a4: L"If set to 1, allow high quality lightmaps which don't bake in direct lighting of stationary lights",
+          a5: 36);
+  sub_100F6B5C4(a1: &qword_10D351120, a2: v83);
+  qword_10D351120 = (__int64)off_10CD5CFF0;
+  qword_10D351130 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_10D351128 + 104LL))(a1: qword_10D351128);
+  __cxa_atexit(
+    lpfunc: (void (__fastcall *)(void *))sub_100F5BE84,
+    obj: &qword_10D351120,
+    lpdso_handle: (void *)&_mh_execute_header);
+  dword_10D350F78 = 0;
+  qword_10D350F70 = -1;
+  dword_10D350F88 = 0;
+  qword_10D350F80 = -1;
+  dword_10D350F98 = 0;
+  qword_10D350F90 = -1;
+  dword_10D350FA8 = 0;
+  qword_10D350FA0 = -1;
+  dword_10D350FB8 = 0;
+  qword_10D350FB0 = -1;
+  __p = nullptr;
+  LODWORD(v92) = 0;
+  sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 2u, a4: 16);
+  LODWORD(v92) = 2;
+  v84 = __p;
+  *(_QWORD *)__p = off_10B602498;
+  v85 = sub_100F8F154();
+  *v84 = &off_10B602418;
+  v84[2] = v85;
+  v84[3] = sub_1047B2198;
+  v86 = qword_10D4D3600;
+  if ( qword_10D4D3600 == 0 )
+  {
+    sub_100FBF708();
+    v86 = qword_10D4D3600;
+  }
+  v87 = (*(__int64 (__fastcall **)(__int64, const char *, const __int16 *, void **, _QWORD))(*(_QWORD *)v86 + 112LL))(
+          a1: v86,
+          a2: "S",
+          a3: L"Sets a thread Priority and/or Affinity. A single arg of default resets all the thread Priorities and Affinitie"
+           "s, otherwise [GT|RT|RHI|Task|TaskBP] both/either [TPri_type] [0x|CPU#|Core#|All] sets the Priority and/or Aff"
+           "inity. Task workers are restarted only when Task/TaskBP/default is specified.",
+          a4: &__p,
+          a5: 0);
+  *sub_100F6B5C4(a1: qword_10D350FC0, a2: v87) = off_10B601F28;
+  if ( (_DWORD)v92 != 0 )
+  {
+    if ( __p == nullptr )
+      return __cxa_atexit(
+               lpfunc: (void (__fastcall *)(void *))sub_100F651E4,
+               obj: qword_10D350FC0,
+               lpdso_handle: (void *)&_mh_execute_header);
+    (**(void (__fastcall ***)(void *))__p)(a1: __p);
+    sub_100F832A0(a1: (__int64 *)&__p, a2: 0, a3: 0, a4: 16);
+    LODWORD(v92) = 0;
+  }
+  if ( __p != nullptr )
+    operator delete(__p);
+  return __cxa_atexit(
+           lpfunc: (void (__fastcall *)(void *))sub_100F651E4,
+           obj: qword_10D350FC0,
+           lpdso_handle: (void *)&_mh_execute_header);
+}
+\`\`\`
+
+## Analysis
+
+### Confirmed by this decompilation
+
+1. **\`t.MaxFPS\` is a float CVar registration.** It is passed to the console-variable registration interface with the description:
+   \`Caps FPS to the given value. Set to <= 0 to be uncapped.\`
+   The supplied default value is exactly \`0.0\`.
+2. **This function does not set the cap to 60.** In the shown registration call, the default is 0.0, not 60. No write assigning 60 to this CVar appears in this excerpt.
+3. The returned object is stored through \`qword_10D3510A8\`; a value/handle returned through the object at \`qword_10D3510B0\` is then stored in \`qword_10D3510B8\`. The precise class layout and meaning of that accessor result still need confirmation from the registration helper and xrefs.
+4. **\`t.FramePacing.SleepForFrameRemainder\`** is also registered here with default argument 0. The excerpt does not establish its complete runtime semantics or whether it participates in the 60 FPS selection.
+5. The CVar whose description says \`Whether to allow the rendering thread to lag one frame behind the game thread\` is registered with default 1. This is a render-pipeline setting, not proof of a 60 FPS cap.
+6. \`t.UnsteadyFPS\` is registered with default 0; its description says it deliberately varies FPS in the 8–32 range. It is not an unlock mechanism.
+7. The \`stat fps\`-related registration describes output framerate after frame generation when available. It is diagnostic display behavior, not a frame-rate limit.
+8. Dynamic-resolution operation mode is registered with default 0 and its description says mode 0 is disabled. Dynamic resolution is separate from the FPS cap.
+
+### What this means for the 120 FPS investigation
+
+- The engine CVar contract explicitly supports an uncapped state: \`t.MaxFPS <= 0\`.
+- Since this function registers it with \`0.0\`, changing this registration's default to 0 would do nothing; that is already the value shown here.
+- The observed 60 FPS ceiling must therefore be traced to a later setter/override, another independent frame-pacing/present limit, or the platform frame-pacing path. This excerpt alone does not distinguish those possibilities.
+- Do not patch this initialization function blindly and do not infer that the runtime CVar still equals 0 after game settings have loaded.
+
+### Next reverse-engineering targets
+
+1. Find code references to \`qword_10D3510A8\` and \`qword_10D3510B8\`; identify the CVar read/set methods and all callers.
+2. Find the game-settings code that maps the 30/45/60 menu choices to runtime values. Check whether it writes \`t.MaxFPS\`, a separate frame-rate-limit variable, or a platform-specific frame-pacing object.
+3. Inspect the consumers of \`t.FramePacing.SleepForFrameRemainder\` and the iOS frame-pacer / present path, but do not assume that this switch itself imposes 60.
+4. Only after the setter or limiting branch is confirmed, select a guarded runtime patch in the existing V4.4 dylib, following the texture-pool method: exact target, expected original bytes, surrounding-control-flow validation, patch, readback, and runtime log.
+
+## Evidence boundary
+
+- Confirmed: the CVar name, description, default argument \`0.0\`, and the other registrations listed above are visible in the user-supplied decompilation.
+- Not yet confirmed: the function's preferred VA, exact machine bytes, runtime value of \`t.MaxFPS\`, the code path that changes it to 60, or whether the iOS present/frame-pacing layer independently clamps output.
+- This report is analysis of the decompiled excerpt only. It is not a binary patch, a runtime test, or proof that 120 FPS output is currently possible through this CVar alone.

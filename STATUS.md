@@ -544,3 +544,11 @@ Evidence:
 - `tools/send_ida_report.sh` now accepts both the existing texture-pool report and the FPS string/xref report. Its prior exact-file staging, checker, commit/push, report-hash readback, local/remote SHA equality, and clean-tree protections remain.
 - Purpose: identify the actual compiled FPS cap/options path before making a guarded V4.4 runtime patch. String presence alone is not proof of the active cap; the xrefs and disassembly must identify the consumer and the branch/value that enforces it.
 - Static script/source review only. IDA 9.4 execution and report transfer remain pending; no FPS patch has been made to V4.4 yet.
+
+## IDA — FPS / frame-pacing CVar registration evidence (30.12.2026)
+
+- User-provided decompilation of `InitFunc_10321` is preserved verbatim in `reports/IDA_FPS_FramePacing_InitFunc_10321_20261230.md`. The submitted excerpt did not include the function VA, target Mach-O version, or original bytes; these remain unknown.
+- Confirmed CVar registration: `t.MaxFPS` with description `Caps FPS to the given value. Set to <= 0 to be uncapped.` and default argument exactly `0.0`. The registration object is stored through `qword_10D3510A8`; the subsequent accessor result is stored at `qword_10D3510B8`.
+- This function does not assign 60 to `t.MaxFPS`. The 60-FPS menu setting therefore still needs to be traced to a setter, another CVar, or the platform frame-pacing/present path. Do not patch this registration's default: it is already zero in the supplied decompile.
+- Other frame-related registrations: `t.FramePacing.SleepForFrameRemainder` default argument 0; render-thread-one-frame-lag option default 1; `t.UnsteadyFPS` default 0 (described as deliberately varying 8–32 FPS); stat-FPS output-after-frame-generation option. Their exact impact on the game's 60-FPS limit has not been established.
+- Next static step: trace xrefs/callers for `qword_10D3510A8` / `qword_10D3510B8`, then find the game-settings write for 30/45/60 and any independent iOS present cap. No FPS patch has been applied yet.
