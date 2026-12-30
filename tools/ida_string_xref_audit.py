@@ -39,10 +39,10 @@ SEARCH_PATTERN_TEXT = (
     r"CADisableMinimumFrameDurationOnPhone|IOSRuntimeSettings|"
     r"FPlatformRHIFramePacer|FIOSPlatformRHIFramePacer|"
     r"FramePacing|FramePacer|FrameRateManager|"
-    r"sp\\.PlayerStateOptimization|PlayerStateOptimization|"
+    r"sp\.PlayerStateOptimization|PlayerStateOptimization|"
     r"Enable player state driven CVar optimization|LogPlayerStateOptimization|"
-    r"r\\.Streaming\\.(MipBias|PoolSize|UsePerTextureBias|FullyLoadUsedTextures)|"
-    r"r\\.MipMapLODBias|r\\.HighQualityLightMaps|"
+    r"r\.Streaming\.(MipBias|PoolSize|UsePerTextureBias|FullyLoadUsedTextures)|"
+    r"r\.MipMapLODBias|r\.HighQualityLightMaps|"
     r"30.?fps|45.?fps|60.?fps|120.?fps)"
 )
 
@@ -66,15 +66,15 @@ DATA_TARGET_SYMBOLS = (
     ("off_10B601F28", "r.SetFramePace command-object vtable pointer", 8),
     ("dword_10D0BEFF8", "claimed sp.PlayerStateOptimization enable flag; verify all xrefs", 4),
     ("qword_10D57ACA8", "claimed r.Streaming.PoolSize object/reference", 8),
-    ("qword_10D57ACB0", "claimed r.Streaming.PoolSize value storage; width/role unverified", 8),
+    ("qword_10D57ACB0", "claimed r.Streaming.PoolSize scalar value candidate; role unverified", 4),
     ("qword_10D57AE58", "claimed r.Streaming.MipBias object/reference", 8),
-    ("qword_10D57AE60", "claimed r.Streaming.MipBias value storage; width/role unverified", 8),
+    ("qword_10D57AE60", "claimed r.Streaming.MipBias float value candidate; role unverified", 4),
     ("qword_10D57AE70", "claimed r.Streaming.UsePerTextureBias object/reference", 8),
-    ("qword_10D57AE78", "claimed r.Streaming.UsePerTextureBias value storage; width/role unverified", 8),
+    ("qword_10D57AE78", "claimed r.Streaming.UsePerTextureBias scalar value candidate; role unverified", 4),
     ("qword_10D57AE88", "claimed r.Streaming.FullyLoadUsedTextures object/reference", 8),
-    ("qword_10D57AE90", "claimed r.Streaming.FullyLoadUsedTextures value storage; width/role unverified", 8),
+    ("qword_10D57AE90", "claimed r.Streaming.FullyLoadUsedTextures scalar value candidate; role unverified", 4),
     ("qword_10D350288", "claimed r.HighQualityLightMaps object/reference", 8),
-    ("qword_10D350290", "claimed r.HighQualityLightMaps value storage; width/role unverified", 8),
+    ("qword_10D350290", "claimed r.HighQualityLightMaps scalar value candidate; role unverified", 4),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -254,7 +254,15 @@ def scan_strings():
         if pattern.search(value):
             matches.append((ea, value))
 
-    matches.sort(key=lambda item: item[0])
+    # Keep the new optimization toggle and texture CVar names inside the report's
+    # bounded string sample even when the general FPS/rhi filter finds many matches.
+    quality_priority = re.compile(
+        r"(?:PlayerStateOptimization|Enable player state driven CVar optimization|"
+        r"LogPlayerStateOptimization|r\\.Streaming\\.|r\\.MipMapLODBias|"
+        r"r\\.HighQualityLightMaps)",
+        re.IGNORECASE,
+    )
+    matches.sort(key=lambda item: (0 if quality_priority.search(item[1]) else 1, item[0]))
     add("ALL_IDA_STRINGS=%d" % len(strings))
     add("MATCHED_STRINGS=%d" % len(matches))
     add("SEARCH_PATTERN=" + SEARCH_PATTERN_TEXT)
@@ -822,7 +830,7 @@ def dump_player_state_optimization_trace():
     add("")
 
 def main():
-    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER AUTOTRACE")
+    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER / PLAYER-STATE QUALITY AUTOTRACE")
     add("=" * 96)
     add("DATABASE=" + clean(idc.get_root_filename(), 600))
     add("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 1200))
@@ -866,6 +874,7 @@ def main():
     add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
     add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
     add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
+    add("QUALITY_OPTIMIZATION_GLOBALS_CONFIGURED=%d" % 11)
     add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
