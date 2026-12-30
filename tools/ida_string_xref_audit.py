@@ -48,15 +48,17 @@ DATA_TARGET_SYMBOLS = (
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
 MAX_DATA_BACKREFS = 64
+MAX_XREFS_PER_DATA_FUNCTION = 512
 MAX_MATCHED_STRINGS = 400
 MAX_XREFS_PER_STRING = 100
 MAX_CONTEXT_INSTRUCTIONS = 10
-MAX_DECOMPILE_FUNCTIONS = 16
+MAX_DECOMPILE_FUNCTIONS = 32
 MAX_PSEUDOCODE_CHARS = 14000
 
 lines = []
 discovered_functions = []
 priority_functions = []
+data_xref_functions = []
 
 
 def add(value=""):
@@ -101,6 +103,14 @@ def remember_function(func, priority=False):
         discovered_functions.append(func)
     if priority and all(existing[0] != func[0] for existing in priority_functions):
         priority_functions.append(func)
+
+
+def remember_data_xref_function(func):
+    if not func:
+        return
+    remember_function(func, priority=True)
+    if all(existing[0] != func[0] for existing in data_xref_functions):
+        data_xref_functions.append(func)
 
 
 def dump_instruction_window(func, xref_ea, marker_label="XREF"):
@@ -273,7 +283,7 @@ def scan_data_symbol_xrefs():
                 index, source_ea, target_ea, type_name, type_code, is_code
             ))
             if func:
-                remember_function(func, priority=True)
+                remember_data_xref_function(func)
                 add("    SOURCE_FUNCTION=0x%X-0x%X %s" % (
                     func[0], func[1], clean(func[2], 320)
                 ))
@@ -303,7 +313,7 @@ def scan_data_symbol_xrefs():
                         bool(getattr(backref, "iscode", False))
                     ))
                     if back_func:
-                        remember_function(back_func, priority=True)
+                        remember_data_xref_function(back_func)
                         add("      BACKREF_FUNCTION=0x%X-0x%X %s" % (
                             back_func[0], back_func[1], clean(back_func[2], 320)
                         ))
@@ -331,6 +341,73 @@ def scan_data_symbol_xrefs():
     add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % total_xrefs)
     return resolved_symbols, total_xrefs
 
+
+def scan_data_function_callers():
+    add("=" * 96)
+    add("INCOMING XREFS TO FUNCTIONS THAT REFERENCE FPS GLOBAL DATA")
+    add("XREF_API=idautils.XrefsTo(function_start, 0)")
+    add("PURPOSE=Find callers of the t.MaxFPS getter/setter candidates and registration owner.")
+    add("")
+
+    total_xrefs = 0
+    unique_callers = set()
+    for target in sorted(data_xref_functions, key=lambda item: item[0]):
+        target_start, target_end, target_name = target
+        add("-" * 88)
+        add("FUNCTION_TARGET start=0x%X end=0x%X name=%s" % (
+            target_start, target_end, clean(target_name, 320)
+        ))
+        try:
+            refs = list(idautils.XrefsTo(int(target_start), 0))
+            refs.sort(key=lambda x: (
+                int(getattr(x, "frm", 0)),
+                int(getattr(x, "type", -1)),
+                int(getattr(x, "to", target_start)),
+            ))
+        except Exception as exc:
+            add("  FUNCTION_XREF_ENUMERATION_ERROR=%s: %s" % (
+                type(exc).__name__, clean(exc, 500)
+            ))
+            continue
+
+        total_xrefs += len(refs)
+        add("  INCOMING_XREF_COUNT=%d" % len(refs))
+        for index, xref in enumerate(refs[:MAX_XREFS_PER_DATA_FUNCTION], 1):
+            source_ea = int(xref.frm)
+            xref_type = xref_type_name(xref)
+            type_code = int(getattr(xref, "type", -1))
+            is_code = bool(getattr(xref, "iscode", False))
+            caller = owner(source_ea)
+            add("  CALLER_XREF[%03d] FROM=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                index, source_ea, xref_type, type_code, is_code
+            ))
+            add("    SOURCE_DISASM=" + disasm(source_ea))
+            if caller:
+                add("    CALLER_FUNCTION=0x%X-0x%X %s" % (
+                    caller[0], caller[1], clean(caller[2], 320)
+                ))
+                if caller[0] != target_start:
+                    unique_callers.add(caller[0])
+                    remember_function(caller, priority=True)
+                dump_instruction_window(caller, source_ea, "FUNCTION INCOMING XREF")
+            else:
+                add("    CALLER_FUNCTION=<none>")
+                add("    SOURCE_SEGMENT=" + segment_info(source_ea))
+            add("")
+
+        if len(refs) > MAX_XREFS_PER_DATA_FUNCTION:
+            add("  FUNCTION_XREFS_TRUNCATED=%d" % (
+                len(refs) - MAX_XREFS_PER_DATA_FUNCTION
+            ))
+        if not refs:
+            add("  NO_INCOMING_FUNCTION_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % len(data_xref_functions))
+    add("DATA_FUNCTION_INCOMING_XREFS_TOTAL=%d" % total_xrefs)
+    add("UNIQUE_CALLER_FUNCTIONS=%d" % len(unique_callers))
+    return len(data_xref_functions), total_xrefs, len(unique_callers)
+
 def dump_pseudocode():
     add("=" * 96)
     add("PSEUDOCODE FOR FUNCTIONS REFERENCING MATCHED STRINGS OR FPS GLOBALS")
@@ -354,6 +431,7 @@ def dump_pseudocode():
     selected = ordered[:MAX_DECOMPILE_FUNCTIONS]
     add("DISCOVERED_FUNCTIONS=%d" % len(discovered_functions))
     add("PRIORITY_DATA_XREF_FUNCTIONS=%d" % len(priority_functions))
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % len(data_xref_functions))
     add("DECOMPILED_FUNCTIONS=%d" % len(selected))
     add("PSEUDOCODE_FUNCTIONS_OMITTED=%d" % max(0, len(ordered) - len(selected)))
     for func in selected:
@@ -397,6 +475,7 @@ def main():
     else:
         total_strings, matched_strings = scan_strings()
         resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
+        data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
         dump_pseudocode()
 
     add("")
@@ -408,8 +487,11 @@ def main():
     add("DATA_SYMBOLS_CONFIGURED=%d" % len(DATA_TARGET_SYMBOLS))
     add("DATA_SYMBOLS_RESOLVED=%d" % (resolved_data_symbols if OUTPUT_DIR.is_dir() else 0))
     add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % (data_symbol_xrefs if OUTPUT_DIR.is_dir() else 0))
-    add("FUNCTIONS_WITH_STRING_OR_DATA_XREFS=%d" % len(discovered_functions))
-    add("STRING_AND_DATA_XREF_AUDIT_COMPLETE=YES")
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % (data_function_targets if OUTPUT_DIR.is_dir() else 0))
+    add("DATA_FUNCTION_INCOMING_XREFS_TOTAL=%d" % (data_function_xrefs if OUTPUT_DIR.is_dir() else 0))
+    add("UNIQUE_CALLER_FUNCTIONS=%d" % (data_caller_functions if OUTPUT_DIR.is_dir() else 0))
+    add("FUNCTIONS_WITH_STRING_DATA_OR_CALLER_XREFS=%d" % len(discovered_functions))
+    add("STRING_DATA_AND_FUNCTION_CALLER_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
 
