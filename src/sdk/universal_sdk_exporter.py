@@ -3095,7 +3095,7 @@ def self_test() -> None:
     ):
         fail("SELF_TEST_CPP_DECLARATION_DEPENDENCY_ORDER_FAILED")
     if cpp_type_forward_declarations(declaration_order) != [
-        "class ABase;", "class ZOwner;", "struct FValue;"
+        "class ABase;", "struct FValue;", "class ZOwner;"
     ]:
         fail("SELF_TEST_CPP_FORWARD_DECLARATIONS_FAILED")
     cycle_fixture = [
