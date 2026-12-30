@@ -34,7 +34,7 @@ OUTPUT = OUTPUT_DIR / ("IDA_FramePacer_AutoTrace_" + STAMP + ".txt")
 SEARCH_PATTERN_TEXT = (
     r"(FPS|frame.?rate|frame.?pace|framepacer|maxfps|"
     r"FrameRateLock|bEnableDynamicMaxFPS|MaxRefreshRate|"
-    r"r\.setframepace|t\.MaxFPS|FrameRateLimit|"
+    r"r\.setframepace|rhi\.|SyncInterval|VSync|FrameRateLock=|t\.MaxFPS|FrameRateLimit|"
     r"PreferredFrameRate|MaximumFramesPerSecond|"
     r"CADisableMinimumFrameDurationOnPhone|IOSRuntimeSettings|"
     r"FPlatformRHIFramePacer|FIOSPlatformRHIFramePacer|"
@@ -49,6 +49,10 @@ DATA_TARGET_SYMBOLS = (
     ("qword_10D3510B0", "t.MaxFPS value/interface object"),
     ("qword_10D3510B8", "t.MaxFPS accessor result"),
     ("qword_10D21E050", "iOS frame-pacer target object storage slot"),
+    ("qword_10D21E0B8", "r.SetFramePace command object", 8),
+    ("unk_10D242EA8", "rhi.EnableConsole120Fps registration object", 8),
+    ("dword_10D53E540", "conditional one-shot 60-FPS reset state", 4),
+    ("dword_10D53E544", "rhi.EnableConsole120Fps CVar storage", 4),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -70,8 +74,24 @@ FRAME_PACER_FUNCTION_SYMBOLS = (
     ("sub_109E74C14", "guarded initializer for qword_10D21E050"),
     ("sub_107C079A8", "helper receiving &qword_10D21E050"),
     ("sub_100FB7490", "UTF-16 numeric-text conversion helper"),
+    ("sub_10149D2C0", "implementation behind the guarded object-storage thunk"),
+    ("sub_10149D244", "initializer dependency behind sub_107C07988"),
+    ("sub_10149D27C", "initializer dependency behind sub_107C07994"),
+    ("sub_107C0797C", "guarded-initializer request thunk"),
+    ("sub_107C07988", "initializer dependency thunk"),
+    ("sub_107C07994", "initializer dependency thunk"),
+    ("sub_107C079AC", "guarded-initializer completion thunk"),
+    ("sub_107C079A0", "guarded-initializer fast-path thunk"),
+    ("InitFunc_528", "r.SetFramePace command registration"),
+    ("InitFunc_1012", "rhi.EnableConsole120Fps registration and callback setup"),
+    ("-[FIOSFramePacer run:]", "Objective-C FIOSFramePacer run method"),
+    ("-[FIOSFramePacer signal:]", "Objective-C FIOSFramePacer signal method"),
+    ("sub_101492034", "adjacent iOS frame-rate configuration helper"),
+    ("sub_10149233C", "adjacent iOS frame-pacer settings helper"),
 )
-TRACE_DIRECT_HELPER_PARENT_SYMBOLS = ("sub_109E74C14", "sub_107C079A8")
+TRACE_DIRECT_HELPER_PARENT_SYMBOLS = (
+    "sub_109E74C14", "sub_107C079A8", "sub_107C07988", "sub_107C07994",
+)
 MAX_FRAME_TRACE_CALLERS = 160
 MAX_FRAME_TRACE_INSTRUCTIONS = 1800
 MAX_FRAME_TRACE_PSEUDOCODE_CHARS = 36000
@@ -261,7 +281,9 @@ def scan_data_symbol_xrefs():
 
     resolved_symbols = 0
     total_xrefs = 0
-    for symbol_name, purpose in DATA_TARGET_SYMBOLS:
+    for target in DATA_TARGET_SYMBOLS:
+        symbol_name, purpose = target[0], target[1]
+        byte_count = int(target[2]) if len(target) > 2 else 8
         symbol_ea = resolve_symbol_ea(symbol_name)
         add("-" * 88)
         if symbol_ea is None:
@@ -276,13 +298,15 @@ def scan_data_symbol_xrefs():
             symbol_name, symbol_ea, clean(actual_name, 240), purpose
         ))
         try:
-            raw = ida_bytes.get_bytes(symbol_ea, 8)
+            raw = ida_bytes.get_bytes(symbol_ea, byte_count)
         except Exception:
             raw = None
-        if raw is not None and len(raw) == 8:
-            add("  IDB_STATIC_BYTES=%s IDB_STATIC_QWORD=0x%016X" % (
-                raw.hex(), int.from_bytes(raw, "little")
-            ))
+        if raw is not None and len(raw) == byte_count:
+            value = int.from_bytes(raw, "little")
+            if byte_count == 8:
+                add("  IDB_STATIC_BYTES=%s IDB_STATIC_QWORD=0x%016X" % (raw.hex(), value))
+            else:
+                add("  IDB_STATIC_BYTES=%s IDB_STATIC_VALUE=0x%X SIZE=%d" % (raw.hex(), value, byte_count))
         else:
             add("  IDB_STATIC_BYTES=<unavailable>")
 
@@ -542,6 +566,7 @@ def dump_frame_pacer_function(function_ea, label):
         ))
 
     direct_callees = {}
+    tail_branch_targets = {}
     indirect_sites = []
     data_names = set()
     add("DISASSEMBLY")
@@ -564,6 +589,19 @@ def dump_frame_pacer_function(function_ea, label):
                         target_ea, disasm(target_ea)
                     ))
 
+        if mnemonic == "B":
+            try:
+                branch_targets = list(idautils.CodeRefsFrom(insn_ea, False))
+            except Exception:
+                branch_targets = []
+            for target_ea in branch_targets:
+                target_ea = int(target_ea)
+                target_func = owner(target_ea)
+                if target_func and target_func[0] != start:
+                    tail_branch_targets[target_func[0]] = target_func
+                elif not target_func:
+                    add("    TAIL_BRANCH_TARGET=0x%X | %s" % (target_ea, disasm(target_ea)))
+
         if mnemonic in INDIRECT_CALL_MNEMONICS:
             indirect_sites.append((index, insn_ea, mnemonic))
 
@@ -583,6 +621,11 @@ def dump_frame_pacer_function(function_ea, label):
     add("DIRECT_CALL_TARGET_FUNCTIONS=%d" % len(direct_callees))
     for target_start, target_func in sorted(direct_callees.items()):
         add("  CALLEE 0x%X-0x%X %s" % (
+            target_func[0], target_func[1], clean(target_func[2], 320)
+        ))
+    add("TAIL_BRANCH_TARGET_FUNCTIONS=%d" % len(tail_branch_targets))
+    for target_start, target_func in sorted(tail_branch_targets.items()):
+        add("  TAIL_BRANCH 0x%X-0x%X %s" % (
             target_func[0], target_func[1], clean(target_func[2], 320)
         ))
     add("REFERENCED_DATA_SYMBOLS=%d" % len(data_names))
@@ -632,8 +675,8 @@ def dump_frame_pacer_function(function_ea, label):
             add("  DECOMPILE_ERROR")
             add(traceback.format_exc())
 
-    trace_direct_callees[start] = set(direct_callees)
-    return set(direct_callees)
+    trace_direct_callees[start] = set(direct_callees) | set(tail_branch_targets)
+    return set(trace_direct_callees[start])
 
 
 def dump_frame_pacer_trace():
