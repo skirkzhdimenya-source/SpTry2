@@ -1191,3 +1191,76 @@ Open and decompile `sub_100FB7490` to identify what it does with the UTF-16 inpu
 
 Confirmed here: the user-supplied caller pseudocode; the call to `sub_1014921E4`; the selected UTF-16 pointer source; the call to `sub_100FB7490`; and the cast/forwarding of its return value as `v9`.  
 Not confirmed here: the helper's conversion behavior, the semantic meaning of the text, actual runtime input values, or any relation to a specific CVar. No binary patch or runtime test is represented by this caller excerpt.
+
+## IDA — numeric text conversion helper (sub_100FB7490)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt supplied by the user in chat.  
+Function VA: 0x100FB7490 (from IDA symbol label).  
+Known caller in this investigation: sub_1014993B4.  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following pseudocode is preserved from the user's submission, with only whitespace and Markdown formatting normalized. It is decompiler output, not original source code.
+
+~~~cpp
+double __fastcall sub_100FB7490(unsigned __int16 *a1)
+{
+  __int64 v1; // x2
+  unsigned __int16 *v2; // x8
+  int v3; // t1
+  void *v4; // x19
+  double result; // d0
+  double v6; // d8
+  _BYTE v7[128]; // [xsp+8h] [xbp-B8h] BYREF
+  void *v8; // [xsp+88h] [xbp-38h]
+  const char *v9; // [xsp+90h] [xbp-30h]
+
+  v8 = nullptr;
+  if ( a1 == nullptr )
+    return j__atof(a1: nullptr);
+  LODWORD(v1) = -1;
+  v2 = a1;
+  do
+  {
+    v1 = (unsigned int)(v1 + 1);
+    v3 = *v2++;
+  }
+  while ( v3 != 0 );
+  sub_100FD1824(a1: v7, a2: a1, a3: v1, a4: 1);
+  v4 = v8;
+  result = j__atof(a1: v9);
+  if ( v4 != nullptr )
+  {
+    v6 = result;
+    operator delete(__p: v4);
+    return v6;
+  }
+  return result;
+}
+~~~
+
+### Facts directly visible in this helper
+
+1. The input type is `unsigned __int16 *`, i.e. a pointer to 16-bit code units; the known caller supplies the selected UTF-16 pointer `v2`.
+2. For a non-null input, the function scans code units until the zero terminator and computes the input length.
+3. It calls `sub_100FD1824` with a 128-byte local buffer, the input pointer, the computed length, and final argument `1`. The output is subsequently consumed through `v9`; the decompilation shows a temporary-buffer ownership path through `v8`.
+4. The function calls `j__atof(v9)` and returns the resulting `double`. If `v8` is non-null, it saves the result, frees that temporary allocation with `operator delete`, and returns the saved value.
+5. For a null input, it directly calls `j__atof(nullptr)`. The behavior of that null call is not inferred here.
+
+### What this establishes for the frame-pacer caller
+
+- In `sub_1014993B4`, the result of `sub_100FB7490(v2)` is explicitly converted to `int`, then to an unsigned 32-bit value stored in `v9`, before being passed to `sub_1014921E4(v9)`.
+- Therefore, on this caller path, the frame-pacer's `a1` is derived from parsing a numeric value from the selected UTF-16 text, then applying the caller's integer conversion. It is not passed directly from the `t.MaxFPS` CVar in the shown code.
+- This identifies the conversion helper, but it does not identify who produced the input text, what exact values it contains at runtime, or whether the text represents a menu choice, a platform setting, or another source.
+- The implementation and encoding behavior of `sub_100FD1824` have not been independently inspected; do not assume a particular character encoding from this excerpt alone.
+
+### Next single IDA target
+
+Open and decompile the second known caller, `sub_101499460` (call site `sub_101499460+0x70`), and inspect the argument expression passed to `sub_1014921E4`. Do not skip ahead to the third caller or the object initializer yet.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied pseudocode; UTF-16 input scanning; call to `sub_100FD1824`; call to `atof`; temporary allocation cleanup; and the known caller's int/uint32 conversion before forwarding the value.  
+Not confirmed here: the exact conversion performed by `sub_100FD1824`, the runtime text/value, the origin/meaning of that text, null-input behavior, or any direct connection to a CVar. No binary patch or runtime test is represented by this helper excerpt.
