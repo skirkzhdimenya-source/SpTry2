@@ -16,7 +16,7 @@
 ### 2. Core SDK Explorer
 - Журнал: `archive/docs/SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md`
 - U7 принят на .31 и .41. Stage 5 (SDK Export) не разрешён.
-- Коллизии имён и проверка заголовка компилятором не закрыты.
+- Причина единственной `.41` Preview type-name collision установлена по исходным U5 Reflection Catalog records; исправление политики C++-имён ещё не внесено. Проверка заголовка компилятором не выполнена.
 - CP-документы (CP32–CP101) — подзадачи и история этого направления.
 
 #### Рабочая копия U6 / Stage 5 renderer
@@ -29,10 +29,10 @@
 - На Mac после исправления Registry path повторно выполнены syntax checks всех пяти `.py` файлов и U6 self-test: все проверки PASS; `tools/check.py` до Preview запусков выдал 192 файла и 0 отсутствующих ссылок. Сам путь Registry теперь разрешается относительно `~/neznay`; проверки канонического пути, размера и SHA256 сохранены.
 - Оба U6 Preview запуска завершились `U6_RUN_STATUS=PASS`; проверка повторного чтения выходных файлов и JSON schema/population также PASS. Оба запуска используют 5 class roots и 5 struct roots, то есть это Preview с ограниченной выборкой и зависимостями, не полный экспорт всех типов игры.
 - Build 1.0.0.31: 815 типов, 6 575 полей, 0 unresolved dependencies; type/field/function/enum C++ identifier collisions — 0. Все 322 обязательных enum имени разрешены. JSON: 109 478 431 байт; SHA256 `950b1ac8e9036e863d54d6f8352f6e8ed32217a4305cc962258f812806d38bf5`; header: 4 812 801 байт; SHA256 `21912246f9944a757a2ec39c0cbc28ed3840971ba1c36d5229f833abfbf53e78`.
-- Build 1.0.0.41: 816 типов, 6 583 поля, 0 unresolved dependencies; field/function/enum collisions — 0, но обнаружена 1 type collision: `AnimBlueprintGeneratedConstantData` у двух USCRIPTSTRUCT по адресам `0x99D7C2E70` и `0x9A16C3AB0`. Все 321 обязательное enum имя разрешено. JSON: 109 752 313 байт; SHA256 `05938f2cb400a112a198c70a9d119873ca309287599f31ffde9ab62da66614bf`; header: 4 819 375 байт; SHA256 `4cd43d9f6be0eca21b22daf3167d5ed0f340f6d95100a9d4714738136cffaa61`.
+- Build 1.0.0.41: 816 типов, 6 583 поля, 0 unresolved dependencies; field/function/enum collisions — 0, одна type collision остаётся в Preview: `AnimBlueprintGeneratedConstantData` (`0x99D7C2E70` и `0x9A16C3AB0`). Причина установлена по исходному U5 Catalog: две самостоятельные `USCRIPTSTRUCT` с одним FName Entry ID `7334169` и Number `0`, но разными UObject registry entries, Outer Blueprint-классами и полными `object_path`. Все 321 обязательное enum имя разрешено. JSON: 109 752 313 байт; SHA256 `05938f2cb400a112a198c70a9d119873ca309287599f31ffde9ab62da66614bf`; header: 4 819 375 байт; SHA256 `4cd43d9f6be0eca21b22daf3167d5ed0f340f6d95100a9d4714738136cffaa61`.
 - Оба JSON перемещены на Mac из `reports/sdk/` в `big/sdk/`. После перемещения SHA256 обоих файлов проверены и совпали с записями в `BIG_FILES.md`; содержимое `big/` исключено из Git. Заголовки `.hpp` и текстовые отчёты `.txt` остаются в `reports/sdk/` и сохраняются в Git.
 - Числа `ADDRESS_UNRESOLVED_TYPE_REFERENCES` около 545 тыс. отражают не связанные по адресу ссылки вне выбранного Preview набора; это не то же самое, что `UNRESOLVED_TYPE_DEPENDENCIES=0`.
-- `.41` collision требует отдельного разбора FName Number и outer/object path; политика суффиксов или namespace пока не выбрана. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется.
+- Разбор `.41` collision сохранён: `reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md`. Первый объект: registry/internal index `306166`, Outer `ABP_ALI_N_CynthiaCatLocomotion_C`, 63/63 child-field owner matches, `PropertiesSize` candidate `0x7E8`. Второй: index `284477`, Outer `ABP_Horse_SkeletalConrtol_C`, 68/68 owner matches, candidate `0x838`. У обоих `ClassPrivate=0x9B7B70C10`, `SuperStruct=0x9B525DDD0`. `outer_path_status=ROOT` означает, что полная цепочка Outer дошла до терминального root; это не означает null immediate Outer. Следующий шаг — детерминированная C++-квалификация по подтверждённому owner/object path с сохранением address-based reference binding; реализация ещё не внесена. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется.
 
 ### 3. Карта / HUD
 
