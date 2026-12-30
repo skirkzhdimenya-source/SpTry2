@@ -189,6 +189,7 @@
 - reports/IDA_StringXrefAudit_20261230_194716_261771.txt
 - reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
 - reports/ida/README.md
+- reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_001141_367296.txt
 - reports/sdk/README.md
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
