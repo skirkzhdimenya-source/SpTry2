@@ -4,6 +4,7 @@
 - .gitignore
 - BIG_FILES.md
 - FOLDERS.md
+- INDEX.md
 - RULES.md
 - STATUS.md
 - archive/docs/ASSISTANT_WORKFLOW.md
@@ -185,6 +186,7 @@
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.txt
+- reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md
 - src/sdk/1.0.0.31.json
 - src/sdk/1.0.0.41.json
 - src/sdk/README.md
