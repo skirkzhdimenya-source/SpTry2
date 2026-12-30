@@ -1,0 +1,79 @@
+Silver Palace / SpTry2 — local repository synchronization and validation
+Date: 2026-12-30
+Terminal session marker: Wed Dec 30 16:10:20, ttys000
+Repository: ~/SpTry2
+Branch: stage5-fname-number-fix
+Game build: not applicable / not stated
+Tool version or commit: not stated
+
+PURPOSE
+Record the complete terminal output supplied by the user after resolving the local INDEX.md-only unstaged edit. This is a user-supplied terminal transcript, not a run performed by the assistant.
+
+COMMAND
+cd "$HOME/SpTry2" &&
+git restore -- INDEX.md &&
+git pull --rebase &&
+python3 tools/check.py &&
+git status --short --branch
+
+RAW TERMINAL OUTPUT
+Last login: Wed Dec 30 16:10:20 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % cd "$HOME/SpTry2" &&
+
+git restore -- INDEX.md &&
+
+git pull --rebase &&
+
+python3 tools/check.py &&
+
+git status --short --branch
+
+remote: Enumerating objects: 25, done.
+
+remote: Counting objects: 100% (25/25), done.
+
+remote: Compressing objects: 100% (17/17), done.
+
+remote: Total 19 (delta 11), reused 0 (delta 0), pack-reused 0 (from 0)
+
+Unpacking objects: 100% (19/19), 3.82 KiB | 260.00 KiB/s, done.
+
+From [https://github.com/skirkzhdimenya-source/SpTry2](https://github.com/skirkzhdimenya-source/SpTry2)
+
+   04268bb..6655d17  stage5-fname-number-fix -> origin/stage5-fname-number-fix
+
+Updating 04268bb..6655d17
+
+Fast-forward
+
+ INDEX.md                                             |  2 +-
+
+ STATUS.md                                            |  1 +
+
+ reports/sdk/README.md                                |  4 ++
+
+ ...ry2_Local_Pull_and_ToolsCheck_20261230_1551.txt  | 54 ++++++++++++++++++++++
+
+ 4 files changed, 60 insertions(+), 1 deletion(-)
+
+ create mode 100644 reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt
+
+Файлов: 198. Отсутствующих ссылок: 0
+
+## stage5-fname-number-fix...origin/stage5-fname-number-fix
+
+denisrazuvaev@MacBook-Pro SpTry2 %
+
+RESULTS
+- git restore -- INDEX.md completed; no error was printed.
+- git pull --rebase completed as a fast-forward from 04268bb to 6655d17.
+- python3 tools/check.py completed and reported: 198 files; 0 missing references.
+- git status --short --branch showed only "## stage5-fname-number-fix...origin/stage5-fname-number-fix". No changed-file lines were present, so the displayed working tree was clean and the local branch was aligned with its tracking branch at the time of this command.
+
+INTERPRETATION AND LIMITATIONS
+The local synchronization and repository link check passed for the tree at commit 6655d17. The transcript contains abbreviated commit identifiers only; it does not provide the full SHA. It does not show compiler validation, SDK exporter tests, or Stage 5 authorization checks. This transcript was produced before this report and its documentation references were added to the branch; after pulling those additions, tools/check.py should be run once more so the generated INDEX.md reflects the new report. The assistant cannot run tools/check.py inside the user's Mac clone.
+
+PROVENANCE
+Source: complete terminal output pasted by the user in the conversation.
+No additional output, paths, build details, hashes, or tool versions have been inferred.
