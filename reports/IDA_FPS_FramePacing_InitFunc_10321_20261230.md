@@ -1428,3 +1428,39 @@ Inspect the data xrefs to `qword_10D21E050`: press `X` on that global and identi
 
 Confirmed here: the user-supplied caller pseudocode; unconditional clearing of `dword_10D53E544`; conditional clearing of `dword_10D53E540`; literal call `sub_1014921E4(60)`; and the conditional verbosity-5 logging.  
 Not confirmed here: the semantic name of either state dword, the event that invokes this function, whether this reset path executes during normal gameplay, the identity of `qword_10D21E050`, or the runtime effect of the 60 request. No binary patch or runtime test is represented by this caller excerpt.
+
+## IDA — data xrefs to frame-pacer target global (qword_10D21E050)
+
+Date: 2026-12-30  
+Evidence source: complete Xrefs listing supplied by the user from IDA.  
+Target global: qword_10D21E050.  
+Binary version / Mach-O identity for this exact Xrefs listing: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided Xrefs
+
+The following entries are preserved exactly in substance and order; only the table formatting has been normalized.
+
+| Direction | Type | Address | Instruction |
+|---|---|---|---|
+| Up | o | sub_1014921E4+28 | `ADRP X21, #qword_10D21E050@PAGE` |
+| Up | r | sub_1014921E4+2C | `LDR X8, [X21,#qword_10D21E050@PAGEOFF]` |
+| Up | r | sub_1014921E4:loc_1014922A0 | `LDR X19, [X21,#qword_10D21E050@PAGEOFF]` |
+| Up | o | sub_1014921E4+134 | `ADRP X21, #qword_10D21E050@PAGE` |
+| Up | r | sub_1014921E4+138 | `LDR X8, [X21,#qword_10D21E050@PAGEOFF]` |
+| Up | o | sub_109E74C14+30 | `ADRL X8, qword_10D21E050` |
+
+### Facts directly visible in this Xrefs list
+
+1. Five listed references are inside `sub_1014921E4` itself: two page-address materializations and three loads of the global pointer.
+2. The only listed reference outside the target function is at `sub_109E74C14+0x30`, where the instruction materializes the address of `qword_10D21E050` into `X8`.
+3. The external instruction is `ADRL X8, qword_10D21E050`; this instruction obtains the global's address. The Xrefs excerpt alone does not show a store into the global and does not prove that `sub_109E74C14` is a constructor or initializer.
+4. The list therefore narrows the next static inspection target to `sub_109E74C14`, specifically the use of `X8` after the `ADRL` and any called helper that may receive this address.
+
+### Next single IDA target
+
+Open and decompile `sub_109E74C14` (start at `0x109E74C14`, press `F5`). Inspect the instructions/decompiler output immediately after the `ADRL X8, qword_10D21E050` reference and determine whether the address is passed to another function, dereferenced, or written through. Send the full pseudocode of this function. Do not rename the global, identify its class, or patch it yet.
+
+### Evidence boundary
+
+Confirmed here: the six Xrefs entries and their directions/types/locations/instructions exactly as supplied by the user; five are internal to `sub_1014921E4`, and one external address reference occurs in `sub_109E74C14+0x30`.  
+Not confirmed here: a write to `qword_10D21E050`, the identity or role of `sub_109E74C14`, whether it initializes the global, the global's object class, or the meaning of the vtable method at offset `0x90`.
