@@ -1264,3 +1264,99 @@ Open and decompile the second known caller, `sub_101499460` (call site `sub_1014
 
 Confirmed here: the user-supplied pseudocode; UTF-16 input scanning; call to `sub_100FD1824`; call to `atof`; temporary allocation cleanup; and the known caller's int/uint32 conversion before forwarding the value.  
 Not confirmed here: the exact conversion performed by `sub_100FD1824`, the runtime text/value, the origin/meaning of that text, null-input behavior, or any direct connection to a CVar. No binary patch or runtime test is represented by this helper excerpt.
+
+## IDA — second caller of iOS frame-pacer rate selection (sub_101499460)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt supplied by the user in chat.  
+Caller VA: 0x101499460 (from IDA symbol label).  
+Call site: sub_101499460+0x70, BL sub_1014921E4.  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following pseudocode is preserved from the user's submission, with only whitespace and Markdown formatting normalized. It is decompiler output, not original source code.
+
+~~~cpp
+__int64 __fastcall sub_101499460(__int64 a1, __int64 a2)
+{
+  unsigned __int16 *v2; // x0
+  __int64 v3; // x2
+  __int64 v4; // x3
+  __int64 v5; // x4
+  __int64 v6; // x5
+  __int64 v7; // x6
+  __int64 v8; // x7
+  int v9; // w19
+  __int64 v10; // x2
+  __int64 v11; // x3
+  __int64 v12; // x4
+  __int64 v13; // x5
+  __int64 v14; // x6
+  __int64 v15; // x7
+  char v17; // [xsp+0h] [xbp-20h]
+
+  if ( *(int *)(a2 + 8) < 1 )
+  {
+    if ( (unsigned __int8)byte_10D21E08C[0] >= 4u )
+    {
+      v17 = sub_10149233C();
+      sub_10106FB24(
+        a1: (__int64)byte_10D21E08C,
+        a2: off_10B64DC48,
+        a3: v3,
+        a4: v4,
+        a5: v5,
+        a6: v6,
+        a7: v7,
+        a8: v8,
+        a9: v17);
+    }
+  }
+  else
+  {
+    if ( *(_DWORD *)(*(_QWORD *)a2 + 8LL) != 0 )
+      v2 = **(unsigned __int16 ***)a2;
+    else
+      v2 = (unsigned __int16 *)&word_10A89FC26;
+    v9 = (int)sub_100FB7490(a1: v2);
+    sub_1014921E4(a1: v9);
+    if ( (unsigned __int8)byte_10D21E08C[0] >= 4u )
+      sub_10106FB24(
+        a1: (__int64)byte_10D21E08C,
+        a2: &off_10B64DC28,
+        a3: v10,
+        a4: v11,
+        a5: v12,
+        a6: v13,
+        a7: v14,
+        a8: v15,
+        a9: v9);
+  }
+  return 1;
+}
+~~~
+
+### Facts directly visible in this caller
+
+1. The call to `sub_1014921E4` occurs only in the `else` branch where `*(int *)(a2 + 8) >= 1`.
+2. The caller chooses a UTF-16 pointer (`unsigned __int16 *v2`): if `*(_DWORD *)(*(_QWORD *)a2 + 8LL) != 0`, it uses `**(unsigned __int16 ***)a2`; otherwise it uses the address of `word_10A89FC26` cast to an unsigned 16-bit pointer.
+3. It passes the selected text pointer to `sub_100FB7490`, casts the returned `double` directly to `int` in `v9`, and passes `v9` as `a1` to `sub_1014921E4`.
+4. At log verbosity 4 or higher, the caller logs `v9` after the frame-pacer call.
+5. The function returns integer `1` on the shown path after either branch.
+6. The branch where `*(int *)(a2 + 8) < 1` does not call `sub_1014921E4`; it takes a separate diagnostic path when logging is enabled.
+
+### Comparison with the first caller
+
+- This repeats the same visible text-to-rate path as `sub_1014993B4`: select a UTF-16 pointer, call `sub_100FB7490`, convert its `double` result to an integer, and pass that integer to `sub_1014921E4`.
+- Unlike the first caller's explicit `(unsigned int)(int)` assignment, this caller stores the conversion directly in an `int` local. Both callers therefore feed an integer-converted parser result to the frame-pacer, but their surrounding return/dispatch semantics differ.
+- The supplied excerpt does not establish the semantic identity of the input text, its runtime contents, or why the caller is invoked.
+
+### Next single IDA target
+
+Open and decompile the remaining known caller, `sub_1019AFBE8`, at call site `sub_1019AFBE8+0x2C`. Inspect the argument expression passed to `sub_1014921E4`. Do not skip ahead to the object initializer or qword xrefs yet.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied pseudocode; the call to `sub_1014921E4`; the selected UTF-16 pointer source; the call to `sub_100FB7490`; direct conversion of its `double` result to `int`; logging of that integer at verbosity 4 or higher; and the function's return value `1`.  
+Not confirmed here: the runtime text/value, the origin/meaning of that text, the semantics of the surrounding dispatch, or any direct connection to a CVar. No binary patch or runtime test is represented by this caller excerpt.
