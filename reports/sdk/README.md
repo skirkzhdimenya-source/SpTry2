@@ -18,3 +18,7 @@ These are Preview artifacts, not a compiler-ready SDK. Their existence does not 
 
 Do not keep collision audits, focused UObject dumps, terminal JSON/log output, or other diagnostic results only in chat. Preserve the complete available evidence and a separate interpretation report in this directory automatically, without waiting for a separate user request. Keep the raw records, source input identity (path/size/SHA256), counts, tool provenance when known, validation state, and unresolved questions. For this investigation, see `SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md`.
 
+
+## Repository validation records
+
+Preserve the complete user-supplied terminal output for repository synchronization and `tools/check.py` runs here, not only the summarized count in chat. The latest recorded local run is `SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt`: fast-forward from `3db7c4b` to `04268bb`, then 197 files and zero missing references. That local run preceded the creation of the verification transcript itself; rerun `tools/check.py` after pulling the latest report additions to verify the final tree.
