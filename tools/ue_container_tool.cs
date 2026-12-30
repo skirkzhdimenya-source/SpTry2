@@ -757,7 +757,7 @@ static ToolOptions ParseOptions(string[] arguments)
         value.Equals("extract", StringComparison.OrdinalIgnoreCase));
 
     if (commandIndex < 0)
-        throw new ArgumentException("Specify one command: containers, files, or extract. Use --help for usage.");
+        throw new ArgumentException("Specify one command: containers, files, search, or extract. Use --help for usage.");
 
     options.Command = arguments[commandIndex].ToLowerInvariant();
 
