@@ -77,3 +77,11 @@ U7 dual-core regression остаётся принятой. Этот перено
 - 2026-12-30 dual-build Preview: .31 and .41 `U6_RUN_STATUS=PASS`; JSON readback and target owner assertions PASS; exported-scope identifier collisions = 0 for both builds.
 - .41 target records `0x99D7C2E70` and `0x9A16C3AB0` are distinguished by verified immediate Outer paths. Full-catalog owner-path groups with missing Outer catalog rows remain outside the selected Preview scope and are not represented as globally resolved.
 - Five Python syntax checks; U6, Stage 5, and Build Detector self-tests: PASS. Compiler validation: `NOT_RUN`; Stage 5 authorization: `NO`.
+
+## C++ declaration ordering and conservative member types
+
+The exporter now prepares standalone declaration syntax as follows: include UE Core/FieldPath/delegate/interface headers; forward-declare every selected reflected type; then topologically emit full definitions so base classes and by-value ScriptStruct targets precede their owners. A by-value ScriptStruct target that cannot be resolved by exact UObject address, or a by-value dependency cycle, stops export with a specific error instead of emitting a knowingly invalid declaration order.
+
+UEnum identity remains preserved in JSON and diagnostic comments. ByteProperty uses `uint8_t` storage; EnumProperty uses an explicitly documented `uint8_t` syntax-only placeholder while its underlying numeric property type is unknown. This is not a storage ABI claim. InterfaceProperty uses the UE type-erased `FScriptInterface` storage class while retaining the target interface candidate; sparse multicast delegate storage uses UE `FSparseDelegate`.
+
+The self-tests cover inheritance/by-value ordering, forward declarations, dependency-cycle rejection, exact-address bound nested references, and the conservative enum/interface/delegate C++ type mappings. These tests are code changes only until run on the user's Mac.

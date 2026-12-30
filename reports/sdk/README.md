@@ -60,3 +60,11 @@ Reports:
 ## Owner-path name normalization regression
 
 The first local dual-build run passed syntax and all self-tests, generated both headers with distinct verified Outer-qualified names, then failed JSON readback in both builds. Root cause: the expected identifier used `__` delimiters, but `stage5.cpp_ident()` collapses repeated underscores to `_`; the HPP therefore had a normalized identifier while the readback expected the unnormalized candidate. The renderer now creates the candidate with single `_Outer_` and `_Path_` delimiters and the self-test checks `cpp_ident(candidate) == candidate`. The follow-up dual-build Preview readback on 2026-12-30 passed for both .31 and .41; see “Latest dual-build owner-path regression” above.
+
+## C++ declaration and include preflight — implementation update
+
+The exporter now emits UE Core and required CoreUObject includes, forward declarations for all selected reflected types, and topologically ordered complete definitions. The ordering graph covers inheritance and direct/nested by-value ScriptStruct members; unresolved by-value targets and dependency cycles fail the export instead of producing a misleading header.
+
+Enum declarations remain comment-only. ByteProperty with UEnum remains `uint8_t`; EnumProperty uses a clearly marked `uint8_t` syntax placeholder because the underlying numeric property class is not captured. The placeholder is not an ABI/layout claim. InterfaceProperty uses type-erased UE `FScriptInterface`; sparse delegate storage maps to UE `FSparseDelegate`. Exact UEnum/interface targets remain preserved in field evidence and comments.
+
+These are source changes awaiting local syntax/self-tests and a fresh dual-build Preview. They do not mean compiler validation passed. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.

@@ -968,11 +968,20 @@ def nested_pointer_records(nested: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
+    expected_status = {
+        "Class": "U5_TYPE_FNAME_CANDIDATE",
+        "ScriptStruct": "U5_TYPE_FNAME_CANDIDATE",
+        "Enum": "U6_UENUM_FNAME_CANDIDATE",
+        "UserDefinedEnum": "U6_UENUM_FNAME_CANDIDATE",
+    }
     matches = {
-        (str(record.get("va") or ""), str(record.get("cpp_name_candidate") or record.get("name") or ""))
+        (str(record.get("va") or ""), str(record.get("cpp_name_candidate") or ""))
         for record in nested_pointer_records(nested)
-        if record.get("offset") == offset and record.get("kind") in kinds
-        and (record.get("cpp_name_candidate") or record.get("name"))
+        if record.get("offset") == offset
+        and record.get("kind") in kinds
+        and record.get("va")
+        and record.get("cpp_name_candidate")
+        and record.get("cpp_name_status") == expected_status.get(record.get("kind"))
     }
     return next(iter(matches))[1] if len(matches) == 1 else None
 
@@ -1007,8 +1016,15 @@ def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, 
         enum_slot = "+0x70" if field_class == "ByteProperty" else "+0x78"
         target = nested_type_target(nested, enum_slot, {"Enum", "UserDefinedEnum"})
         if target:
-            return cpp_ident(target, "UNKNOWN_ENUM"), f"nested enum reference candidate at {enum_slot}={target}"
-        return "uint8_t", f"nested enum type not resolved at candidate slot {enum_slot}"
+            note = (
+                f"nested UEnum reference={target}; emitted uint8_t is a syntax-only storage placeholder; "
+                "enum underlying type remains UNKNOWN and this is not an ABI/layout claim"
+            )
+            return "uint8_t", note
+        return "uint8_t", (
+            f"nested enum target not resolved at candidate slot {enum_slot}; uint8_t is a syntax-only "
+            "placeholder, not a reconstructed enum storage type"
+        )
 
     if field_class == "StructProperty":
         target = nested_type_target(nested, "+0x70", {"ScriptStruct"})
@@ -1040,9 +1056,12 @@ def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, 
 
     if field_class == "InterfaceProperty":
         target = nested_type_target(nested, "+0x70", {"Class"})
-        if target:
-            return f"TScriptInterface<I{cpp_ident(target, 'UNKNOWN_INTERFACE')}>", f"nested interface reference={target}"
-        return "TScriptInterface<IUNKNOWN>", "nested interface reference not resolved"
+        note = (
+            f"nested interface reference candidate={target}; type-erased FScriptInterface emitted"
+            if target else
+            "nested interface reference not resolved; type-erased FScriptInterface emitted"
+        )
+        return "FScriptInterface", note
 
     nested_children = nested.get("nested_children", [])
     nested_by_slot = {
@@ -1074,7 +1093,7 @@ def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, 
     if field_class == "MulticastInlineDelegateProperty":
         return "FMulticastScriptDelegate", ""
     if field_class == "MulticastSparseDelegateProperty":
-        return "FMulticastSparseDelegate", ""
+        return "FSparseDelegate", "UE sparse-delegate storage type"
     if field_class == "DelegateProperty":
         return "FScriptDelegate", ""
     if field_class == "FieldPathProperty":
@@ -1099,15 +1118,20 @@ def iter_nested_tree(nested_rows: list[dict[str, Any]], seen: set[str] | None = 
 def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
     field_class = str(row.get("field_class") or "UNKNOWN_FIELD_CLASS")
     refs = row.get("references", [])
+    expected_reference_status = {
+        "UCLASS": "U5_TYPE_FNAME_CANDIDATE",
+        "USCRIPTSTRUCT": "U5_TYPE_FNAME_CANDIDATE",
+        "UENUM": "U6_UENUM_FNAME_CANDIDATE",
+    }
     valid_refs = [
         ref for ref in refs
-        if ref.get("target_name")
-        and ref.get("target_kind") in {"UCLASS", "USCRIPTSTRUCT", "UENUM"}
+        if ref.get("target_kind") in expected_reference_status
+        and ref.get("target_address")
+        and ref.get("target_cpp_name")
+        and ref.get("target_cpp_name_status") == expected_reference_status[ref.get("target_kind")]
     ]
-    valid_refs = [ref for ref in valid_refs if not (
-        ref.get("target_address") and ref.get("target_cpp_name_status") == "TARGET_ADDRESS_NOT_IN_SYMBOL_INVENTORY")]
     target_ref = valid_refs[0] if valid_refs else None
-    target = (target_ref.get("target_cpp_name") or target_ref.get("target_name")) if target_ref else None
+    target = target_ref.get("target_cpp_name") if target_ref else None
     target_kind = target_ref.get("target_kind") if target_ref else None
 
     native = {
@@ -1128,7 +1152,7 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
     }
     if field_class in native:
         if field_class == "ByteProperty" and target_kind == "UENUM":
-            return cpp_ident(target, "uint8_t"), f"enum reference={target} ({target_ref.get('target_export_status')})"
+            return "uint8_t", f"byte property enum reference={target}; byte storage retained; UEnum declaration remains a comment-only candidate"
         return native[field_class], ""
 
     if field_class == "ObjectProperty":
@@ -1136,11 +1160,13 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
                 f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target class not resolved")
     if field_class == "ClassProperty":
         meta_targets = {
-            str(ref.get("target_cpp_name") or ref.get("target_name"))
+            str(ref.get("target_cpp_name"))
             for ref in refs
-            if ref.get("slot_offset") == "+0x78" and ref.get("target_kind") == "UCLASS"
-            and (ref.get("target_cpp_name") or
-                 (ref.get("target_name") and ref.get("target_cpp_name_status") != "TARGET_ADDRESS_NOT_IN_SYMBOL_INVENTORY"))
+            if ref.get("slot_offset") == "+0x78"
+            and ref.get("target_kind") == "UCLASS"
+            and ref.get("target_address")
+            and ref.get("target_cpp_name")
+            and ref.get("target_cpp_name_status") == "U5_TYPE_FNAME_CANDIDATE"
         }
         if len(meta_targets) == 1:
             meta_target = next(iter(meta_targets))
@@ -1153,8 +1179,14 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
         return (cpp_ident(target, "UNKNOWN_STRUCT") if target and target_kind == "USCRIPTSTRUCT" else "UNKNOWN_STRUCT",
                 f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target struct not resolved")
     if field_class == "EnumProperty":
-        return (cpp_ident(target, "uint8_t") if target and target_kind == "UENUM" else "uint8_t",
-                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target enum not resolved")
+        note = (
+            f"UEnum reference candidate={target}; underlying numeric property type is UNKNOWN; "
+            "uint8_t is a syntax-only placeholder and not an ABI/layout claim"
+            if target and target_kind == "UENUM" else
+            "UEnum reference not resolved; underlying numeric property type is UNKNOWN; "
+            "uint8_t is a syntax-only placeholder and not an ABI/layout claim"
+        )
+        return "uint8_t", note
     if field_class in {"SoftObjectProperty", "SoftClassProperty", "WeakObjectProperty", "LazyObjectProperty"}:
         target_name = cpp_ident(target, "UObject") if target and target_kind == "UCLASS" else "UObject"
         wrappers = {
@@ -1168,8 +1200,12 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
             if target_ref else "target class not resolved"
         )
     if field_class == "InterfaceProperty":
-        return (f"TScriptInterface<I{cpp_ident(target, 'UNKNOWN_INTERFACE')}>" if target else "TScriptInterface<IUNKNOWN>",
-                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target interface not resolved")
+        note = (
+            f"interface target candidate={target}; type-erased FScriptInterface emitted"
+            if target and target_kind == "UCLASS" else
+            "interface target not resolved; type-erased FScriptInterface emitted"
+        )
+        return "FScriptInterface", note
 
     nested_by_slot = {
         str(child.get("slot_offset")): child
@@ -1200,7 +1236,7 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
     if field_class == "MulticastInlineDelegateProperty":
         return "FMulticastScriptDelegate", ""
     if field_class == "MulticastSparseDelegateProperty":
-        return "FMulticastSparseDelegate", ""
+        return "FSparseDelegate", "UE sparse-delegate storage type"
     if field_class == "DelegateProperty":
         return "FScriptDelegate", ""
     if field_class == "FieldPathProperty":
@@ -1560,6 +1596,7 @@ def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "cpp_name_status": row.get("cpp_name_status"),
         "field_class": field_class,
         "cpp_type_candidate": field_type,
+        "cpp_type_note_candidate": type_note or None,
         "owner_type_ref": row.get("owner_type_ref"),
         "offset_internal_candidate": offset,
         "element_size_candidate": element_size,
@@ -2215,7 +2252,13 @@ def main() -> None:
                     "child_metadata": {
                         "pointer_slots_raw": [{
                             "offset": "+0x70",
-                            "uobject": {"class_type": "ScriptStruct", "name": "SPTestRow", "va": "0x2"},
+                            "uobject": {
+                                "class_type": "ScriptStruct",
+                                "name": "SPTestRow",
+                                "va": "0x2",
+                                "cpp_name_candidate": "SPTestRow",
+                                "cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+                            },
                         }]
                     },
                     "nested_children": [],
@@ -2234,13 +2277,19 @@ def main() -> None:
                 "child_metadata": {
                     "pointer_slots_raw": [{
                         "offset": "+0x78",
-                        "uobject": {"class_type": "Enum", "name": "ESPTest"},
+                        "uobject": {
+                            "class_type": "Enum",
+                            "name": "ESPTest",
+                            "va": "0x3",
+                            "cpp_name_candidate": "ESPTest",
+                            "cpp_name_status": "U6_UENUM_FNAME_CANDIDATE",
+                        },
                     }]
                 },
                 "nested_children": [],
             }],
         }
-        if field_cpp_type(set_fixture)[0] != "TSet<ESPTest>":
+        if field_cpp_type(set_fixture)[0] != "TSet<uint8_t>" or "underlying type remains UNKNOWN" not in field_cpp_type(set_fixture)[1]:
             fail("SELF_TEST_NESTED_SET_ENUM_TYPE_FAILED")
 
         direct_enum_fixture = {
@@ -2248,21 +2297,42 @@ def main() -> None:
             "references": [{
                 "target_kind": "UENUM",
                 "target_name": "ESPTest",
-                "target_export_status": "UOBJECT_REGISTRY_STUB_ONLY",
+                "target_address": "0x3",
+                "target_cpp_name": "ESPTest",
+                "target_cpp_name_status": "U6_UENUM_FNAME_CANDIDATE",
+                "target_export_status": "UOBJECT_REGISTRY_MATCH_CANDIDATE_NOT_PROMOTED",
             }],
         }
-        if field_cpp_type(direct_enum_fixture)[0] != "ESPTest":
+        if field_cpp_type(direct_enum_fixture)[0] != "uint8_t" or "underlying numeric property type is UNKNOWN" not in field_cpp_type(direct_enum_fixture)[1]:
             fail("SELF_TEST_DIRECT_ENUM_TYPE_FAILED")
 
         class_property_fixture = {
             "field_class": "ClassProperty",
             "references": [
-                {"slot_offset": "+0x70", "target_kind": "UCLASS", "target_name": "Class"},
-                {"slot_offset": "+0x78", "target_kind": "UCLASS", "target_name": "Controller"},
+                {
+                    "slot_offset": "+0x70", "target_kind": "UCLASS", "target_name": "Class",
+                    "target_address": "0x10", "target_cpp_name": "Class",
+                    "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+                },
+                {
+                    "slot_offset": "+0x78", "target_kind": "UCLASS", "target_name": "Controller",
+                    "target_address": "0x20", "target_cpp_name": "Controller",
+                    "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+                },
             ],
         }
         if field_cpp_type(class_property_fixture)[0] != "TSubclassOf<Controller>":
             fail("SELF_TEST_CLASS_PROPERTY_METACLASS_FAILED")
+        if field_cpp_type({"field_class": "InterfaceProperty", "references": [{
+            "target_kind": "UCLASS",
+            "target_name": "CameraLensEffectInterface",
+            "target_address": "0x40",
+            "target_cpp_name": "CameraLensEffectInterface",
+            "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+        }]})[0] != "FScriptInterface":
+            fail("SELF_TEST_INTERFACE_PROPERTY_TYPE_ERASURE_FAILED")
+        if field_cpp_type({"field_class": "MulticastSparseDelegateProperty"})[0] != "FSparseDelegate":
+            fail("SELF_TEST_SPARSE_DELEGATE_TYPE_FAILED")
 
         native_bool_descriptor = decode_bool_property_descriptor({
             "candidate_pointer_values": {"+0x70": "0xFF010001"}

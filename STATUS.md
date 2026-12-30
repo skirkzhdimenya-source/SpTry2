@@ -48,9 +48,9 @@
 - Проверка метаданных `BIG_FILES.md`: оба Preview JSON имеют полные описания, `BIG_FILES_METADATA=PASS`.
 - `git push`: Everything up-to-date; LOCAL_SHA = REMOTE_SHA = `da20ebfa4b768636b986a6181d015fb0aad6a2b0`; рабочая копия чистая.
 
-#### Compiler preflight — статические блокеры (30.12.2026)
+#### Compiler preflight — статические блокеры и план исправления (30.12.2026)
 
-- В обоих generated Preview `.hpp` нет ни одного `#include`. Первая декларация — `class Actor : public Object` на строке 9; полное определение `class Object` находится на строке 4085. Заголовок в текущем порядке не может быть самостоятельной корректной C++ единицей трансляции.
+- В обоих generated Preview `.hpp` отсутствовали необходимые UE includes и forward declarations. Первая декларация — `class Actor : public Object` на строке 9; полное определение `class Object` находится на строке 4085.
 - U6 exporter сначала строит parent-first цепочки через `stage5.add_parent_chain()`, но затем сортирует `selected_types` по категории и имени; эта сортировка уничтожает порядок базовых классов перед наследниками.
 - `StructProperty` экспортируется как член по значению, поэтому полные определения целевых ScriptStruct также должны предшествовать владельцу; одного forward declaration недостаточно.
 - Preview содержит 191 (.31) и 194 (.41) поля, типизированных именами UEnum, при том что UEnum declarations оставлены только в комментариях. Эти имена не имеют активных C++ объявлений в header.
@@ -494,3 +494,12 @@ pakchunk0_scriptrelease-iosclient.pak
 - `pakchunk0-uijson-iosclient.pak` — кандидат на UI-описания; назначение отдельных файлов ещё не установлено.
 
 Это фактический результат одного запуска инвентаризации, а не утверждение, что каждый смонтированный контейнер используется игрой во время работы. Поиск конкретных файлов костюмов/гардероба и извлечение ещё не выполнялись.
+
+#### Подготовленное исправление C++-генерации (после синхронизации и локальных тестов)
+
+- U6 exporter изменён: выбранные полные определения сортируются topologically по inheritance и by-value ScriptStruct dependencies; forward declarations генерируются перед определениями.
+- Добавлены стандартные UE includes для CoreMinimal, FieldPath, ScriptDelegates, ScriptInterface и SparseDelegate.
+- ByteProperty с UEnum сохраняет точную ссылку, но использует byte storage; EnumProperty при неизвестном underlying numeric type использует явно помеченный `uint8_t` compile-only placeholder, не ABI claim.
+- InterfaceProperty использует type-erased `FScriptInterface` и сохраняет target interface candidate в комментарии/evidence. MulticastSparseDelegateProperty отображается как UE `FSparseDelegate`.
+- Добавлены self-tests dependency order, forward declarations и by-value cycle gate; локальный прогон этих изменений пока NOT RUN.
+- Настоящая UE compiler validation остаётся NOT RUN до локального Preview, подтверждения UE include environment и фактического запуска компилятора. Stage 5 authorization остаётся NO.

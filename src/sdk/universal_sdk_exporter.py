@@ -2251,6 +2251,155 @@ def collect_selected_source_field_addresses(
     return selected_fields
 
 
+def cpp_type_declaration_sort_key(type_row: dict[str, Any]) -> tuple[int, str, str]:
+    return (
+        0 if type_row.get("source_category") == "UCLASS" else 1,
+        str(type_row.get("name") or "").casefold(),
+        normalize_address(type_row.get("address")) or "",
+    )
+
+
+def order_cpp_type_declarations(
+    type_rows: list[dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Topologically order complete definitions by inheritance and by-value ScriptStruct dependencies."""
+    by_address = {
+        normalize_address(row.get("address")): row
+        for row in type_rows
+        if normalize_address(row.get("address"))
+    }
+    dependencies: dict[str, set[str]] = {address: set() for address in by_address}
+    dependency_reasons: dict[tuple[str, str], set[str]] = collections.defaultdict(set)
+    inheritance_edges = 0
+    by_value_struct_edges = 0
+
+    def add_dependency(owner: str, target: str, reason: str) -> None:
+        nonlocal inheritance_edges, by_value_struct_edges
+        if target not in by_address:
+            owner_name = by_address[owner].get("name")
+            fail(f"SDK_CPP_TYPE_DEPENDENCY_NOT_SELECTED={owner_name}@{owner}:{reason}:{target}")
+        if target not in dependencies[owner]:
+            dependencies[owner].add(target)
+        dependency_reasons[(owner, target)].add(reason)
+        if reason == "INHERITANCE":
+            inheritance_edges += 1
+        else:
+            by_value_struct_edges += 1
+
+    for owner_address, type_row in by_address.items():
+        parent_address = normalize_address(type_row.get("super_struct_ref"))
+        if parent_address and parent_address in by_address:
+            add_dependency(owner_address, parent_address, "INHERITANCE")
+
+        for field in fields_by_owner.get(owner_address, []):
+            if field.get("field_class") == "StructProperty":
+                bound_targets = [
+                    ref for ref in field.get("references", [])
+                    if ref.get("target_kind") == "USCRIPTSTRUCT"
+                    and ref.get("target_cpp_name")
+                    and ref.get("target_cpp_name_status") == "U5_TYPE_FNAME_CANDIDATE"
+                ]
+                if not bound_targets:
+                    fail(
+                        "SDK_CPP_BY_VALUE_STRUCT_TARGET_UNRESOLVED="
+                        f"{type_row.get('name')}::{field.get('field_name')}@{field.get('address')}"
+                    )
+                for ref in bound_targets:
+                    target_address = normalize_address(ref.get("target_address"))
+                    if not target_address:
+                        fail(
+                            "SDK_CPP_BY_VALUE_STRUCT_ADDRESS_MISSING="
+                            f"{type_row.get('name')}::{field.get('field_name')}"
+                        )
+                    add_dependency(owner_address, target_address, "BY_VALUE_STRUCT")
+
+            for nested in stage5.iter_nested_tree(field.get("nested", [])):
+                if nested.get("nested_field_class") != "StructProperty":
+                    continue
+                bound_targets = [
+                    pointer for pointer in stage5.nested_pointer_records(nested)
+                    if pointer.get("offset") == "+0x70"
+                    and pointer.get("kind") == "ScriptStruct"
+                    and pointer.get("cpp_name_candidate")
+                    and pointer.get("cpp_name_status") == "U5_TYPE_FNAME_CANDIDATE"
+                ]
+                if not bound_targets:
+                    fail(
+                        "SDK_CPP_NESTED_BY_VALUE_STRUCT_TARGET_UNRESOLVED="
+                        f"{type_row.get('name')}::{nested.get('nested_field_name')}@{nested.get('address')}"
+                    )
+                for pointer in bound_targets:
+                    target_address = normalize_address(pointer.get("va"))
+                    if not target_address:
+                        fail(
+                            "SDK_CPP_NESTED_BY_VALUE_STRUCT_ADDRESS_MISSING="
+                            f"{type_row.get('name')}::{nested.get('nested_field_name')}"
+                        )
+                    add_dependency(owner_address, target_address, "BY_VALUE_STRUCT")
+
+    dependents: dict[str, set[str]] = collections.defaultdict(set)
+    remaining = {address: set(values) for address, values in dependencies.items()}
+    for owner, required in dependencies.items():
+        for target in required:
+            dependents[target].add(owner)
+
+    ready = sorted(
+        (address for address, required in remaining.items() if not required),
+        key=lambda address: cpp_type_declaration_sort_key(by_address[address]),
+    )
+    ordered_addresses: list[str] = []
+    while ready:
+        address = ready.pop(0)
+        ordered_addresses.append(address)
+        for dependent in sorted(
+            dependents.get(address, set()),
+            key=lambda item: cpp_type_declaration_sort_key(by_address[item]),
+        ):
+            remaining[dependent].discard(address)
+            if not remaining[dependent] and dependent not in ordered_addresses and dependent not in ready:
+                ready.append(dependent)
+        ready.sort(key=lambda item: cpp_type_declaration_sort_key(by_address[item]))
+
+    if len(ordered_addresses) != len(by_address):
+        cycle_rows = {
+            address: {
+                "name": by_address[address].get("name"),
+                "depends_on": sorted(remaining[address]),
+                "reasons": {
+                    target: sorted(dependency_reasons.get((address, target), set()))
+                    for target in sorted(remaining[address])
+                },
+            }
+            for address in sorted(remaining)
+            if remaining[address]
+        }
+        fail("SDK_CPP_TYPE_DECLARATION_DEPENDENCY_CYCLE=" + json.dumps(cycle_rows, sort_keys=True))
+
+    ordered = [by_address[address] for address in ordered_addresses]
+    summary = {
+        "policy": "BASE_AND_BY_VALUE_SCRIPTSTRUCT_DEPENDENCIES_BEFORE_OWNER",
+        "selected_type_count": len(ordered),
+        "inheritance_dependency_edges": inheritance_edges,
+        "by_value_scriptstruct_dependency_edges": by_value_struct_edges,
+    }
+    return ordered, summary
+
+
+def cpp_type_forward_declarations(type_rows: list[dict[str, Any]]) -> list[str]:
+    declarations: dict[str, str] = {}
+    for row in sorted(type_rows, key=cpp_type_declaration_sort_key):
+        name = row.get("cpp_name_candidate")
+        if not isinstance(name, str) or not name:
+            fail(f"SDK_CPP_FORWARD_DECLARATION_NAME_MISSING={row.get('address')}")
+        keyword = "struct" if row.get("source_category") == "USCRIPTSTRUCT" else "class"
+        previous = declarations.get(name)
+        if previous is not None and previous != keyword:
+            fail(f"SDK_CPP_FORWARD_DECLARATION_KEYWORD_CONFLICT={name}:{previous}/{keyword}")
+        declarations[name] = keyword
+    return [f"{keyword} {name};" for name, keyword in sorted(declarations.items())]
+
+
 def export_sdk(
     build_version: str,
     catalog_path: Path,
@@ -2443,6 +2592,9 @@ def export_sdk(
         required_enum_names,
     )
     symbol_binding_summary = bind_target_cpp_symbols(reflected_types, fields_by_owner, fields_by_address, selected_enums)
+    selected_types, type_declaration_order_summary = order_cpp_type_declarations(
+        list(selected_type_map.values()), fields_by_owner
+    )
 
     selected_source_field_addresses = collect_selected_source_field_addresses(
         selected_addresses,
@@ -2473,9 +2625,21 @@ def export_sdk(
         f"// Profile: {profile.get('profile_id')}",
         f"// Mode: {mode}; output is a reconstruction artifact, not a compiler-validated Unreal SDK.",
         "// Unknown member semantics, offsets, UFunction ABI and enum underlying types remain candidates or unknown.",
+        "// EnumProperty uint8_t members are syntax-only placeholders; no enum storage ABI is established.",
+        "// InterfaceProperty uses UE FScriptInterface storage; target interface names remain in field evidence.",
         "// UEnum declarations below are comment-only candidates; no underlying type is established.",
+        "// Complete definitions are ordered by inheritance and by-value ScriptStruct dependencies.",
         "#pragma once",
+        '#include "CoreMinimal.h"',
+        '#include "UObject/FieldPath.h"',
+        '#include "UObject/ScriptDelegates.h"',
+        '#include "UObject/ScriptInterface.h"',
+        '#include "UObject/SparseDelegate.h"',
+        "",
+        "// Forward declarations for all reflected types in this export scope.",
     ]
+    header_lines.extend(cpp_type_forward_declarations(selected_types))
+    header_lines.append("")
     type_records = []
     for type_row in selected_types:
         fields = fields_by_owner.get(type_row["address"], [])
@@ -2556,6 +2720,7 @@ def export_sdk(
         "target_build": build_version,
         "profile_id": profile.get("profile_id"),
         "export_mode": mode,
+        "type_declaration_order": type_declaration_order_summary,
         "input_identity": {
             "reflection_catalog": catalog_summary,
             "uenum_inventory": enum_summary,
@@ -2680,6 +2845,11 @@ def export_sdk(
         f"// Target build: {build_version}" not in header_readback
         or f"// Profile: {profile.get('profile_id')}" not in header_readback
         or "#pragma once" not in header_readback
+        or '#include "CoreMinimal.h"' not in header_readback
+        or '#include "UObject/FieldPath.h"' not in header_readback
+        or '#include "UObject/ScriptDelegates.h"' not in header_readback
+        or '#include "UObject/ScriptInterface.h"' not in header_readback
+        or '#include "UObject/SparseDelegate.h"' not in header_readback
         or "UEnum declarations below are comment-only candidates" not in header_readback
         or any(line not in header_readback for line in expected_header_audit)
     ):
@@ -2764,6 +2934,7 @@ def export_sdk(
         f"SELECTED_CLASS_ROOTS={len(class_roots)}",
         f"SELECTED_STRUCT_ROOTS={len(struct_roots)}",
         f"SELECTED_TYPES={len(type_records)}",
+        f"TYPE_DECLARATION_ORDER={type_declaration_order_summary}",
         f"TYPE_CPP_NAME_RESOLUTION={type_name_resolution_summary}",
         f"DEPENDENCY_TYPES={len(dependency_rows)}",
         f"UNRESOLVED_TYPE_DEPENDENCIES={len(unresolved_dependencies)}",
@@ -2900,6 +3071,63 @@ def self_test() -> None:
         fail("SELF_TEST_FNAME_DISPLAY_ZERO_FAILED")
     if expected_fname_display_name_candidate("Alpha", 1) != "Alpha_0":
         fail("SELF_TEST_FNAME_DISPLAY_SUFFIX_FAILED")
+
+    declaration_fixture = [
+        {"address": "0x20", "name": "ZOwner", "source_category": "UCLASS", "super_struct_ref": "0x10", "cpp_name_candidate": "ZOwner"},
+        {"address": "0x10", "name": "ABase", "source_category": "UCLASS", "super_struct_ref": None, "cpp_name_candidate": "ABase"},
+        {"address": "0x30", "name": "FValue", "source_category": "USCRIPTSTRUCT", "super_struct_ref": None, "cpp_name_candidate": "FValue"},
+    ]
+    declaration_fields = {
+        "0x20": [{
+            "field_name": "Value", "field_class": "StructProperty", "address": "0x201",
+            "references": [{
+                "target_kind": "USCRIPTSTRUCT", "target_address": "0x30",
+                "target_cpp_name": "FValue", "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+            }],
+            "nested": [],
+        }]
+    }
+    declaration_order, declaration_summary = order_cpp_type_declarations(declaration_fixture, declaration_fields)
+    if (
+        [row["address"] for row in declaration_order] != ["0x10", "0x30", "0x20"]
+        or declaration_summary["inheritance_dependency_edges"] != 1
+        or declaration_summary["by_value_scriptstruct_dependency_edges"] != 1
+    ):
+        fail("SELF_TEST_CPP_DECLARATION_DEPENDENCY_ORDER_FAILED")
+    if cpp_type_forward_declarations(declaration_order) != [
+        "class ABase;", "class ZOwner;", "struct FValue;"
+    ]:
+        fail("SELF_TEST_CPP_FORWARD_DECLARATIONS_FAILED")
+    cycle_fixture = [
+        {"address": "0x41", "name": "A", "source_category": "USCRIPTSTRUCT", "cpp_name_candidate": "A"},
+        {"address": "0x42", "name": "B", "source_category": "USCRIPTSTRUCT", "cpp_name_candidate": "B"},
+    ]
+    cycle_fields = {
+        "0x41": [{
+            "field_name": "BValue", "field_class": "StructProperty", "address": "0x411", "nested": [],
+            "references": [{
+                "target_kind": "USCRIPTSTRUCT", "target_address": "0x42",
+                "target_cpp_name": "B", "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+            }],
+        }],
+        "0x42": [{
+            "field_name": "AValue", "field_class": "StructProperty", "address": "0x421", "nested": [],
+            "references": [{
+                "target_kind": "USCRIPTSTRUCT", "target_address": "0x41",
+                "target_cpp_name": "A", "target_cpp_name_status": "U5_TYPE_FNAME_CANDIDATE",
+            }],
+        }],
+    }
+    try:
+        order_cpp_type_declarations(cycle_fixture, cycle_fields)
+    except ExportError as exc:
+        if "SDK_CPP_TYPE_DECLARATION_DEPENDENCY_CYCLE=" not in str(exc):
+            raise
+    else:
+        fail("SELF_TEST_CPP_DECLARATION_CYCLE_NOT_REJECTED")
+    print("U6_SELF_TEST_CPP_DECLARATION_DEPENDENCY_ORDER=PASS")
+    print("U6_SELF_TEST_CPP_FORWARD_DECLARATIONS=PASS")
+    print("U6_SELF_TEST_CPP_DECLARATION_CYCLE_GATE=PASS")
 
     ffield_header = bytearray(0x30)
     struct.pack_into("<II", ffield_header, 0x20, 0x1234, 2)
