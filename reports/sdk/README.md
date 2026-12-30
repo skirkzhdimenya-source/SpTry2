@@ -4,10 +4,12 @@ This directory is the approved output location for U6 SDK Preview runs.
 
 For each run, `src/sdk/universal_sdk_exporter.py` writes three timestamped artifacts here:
 
-- `.hpp` — generated C++ Preview header.
-- `.json` — structured Preview model, including type and field identity data.
-- `.txt` — run summary, validation gates, and identifier-collision audit.
+- `.hpp` — generated C++ Preview header; keep it in this directory.
+- `.txt` — run summary, validation gates, and identifier-collision audit; keep it in this directory.
+- `.json` — structured Preview model, including type and field identity data. These files can exceed the 50 MB repository limit.
 
-The exporter reads the selected U5 Reflection Catalog and matching U6 UEnum Inventory from `~/neznay/archive/data/` as read-only inputs. Generated output stays inside `~/SpTry2/reports/sdk/`.
+The exporter writes to the explicit existing `--output-dir` inside `~/SpTry2/`. For Preview runs, use `~/SpTry2/reports/sdk/`. After the run, move only the generated `.json` file(s) larger than 50 MB into `~/SpTry2/big/sdk/`; do not commit them. The local-only directory is registered in `FOLDERS.md`, and its files are described in `BIG_FILES.md`. The `.hpp` and `.txt` artifacts remain in `reports/sdk/` and are eligible for Git when the run is ready to preserve.
+
+The exporter reads the selected U5 Reflection Catalog and matching U6 UEnum Inventory from `~/neznay/archive/data/` as read-only inputs.
 
 These are Preview artifacts, not a compiler-ready SDK. Their existence does not authorize Stage 5 export. Review remaining identifier collisions and unresolved UE semantics, then validate the generated header with the compiler before changing the Stage 5 authorization gate.
