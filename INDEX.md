@@ -210,6 +210,7 @@
 - src/sdk/stage5_target_config.py
 - src/sdk/universal_sdk_exporter.py
 - tools/check.py
+- tools/ida_string_xref_audit.py
 - tools/ida_texture_pool_confirm.py
 - tools/send_ida_report.sh
 - tools/ue_container_tool.cs

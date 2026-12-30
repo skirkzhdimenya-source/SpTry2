@@ -534,3 +534,13 @@ Evidence:
 - No new folders were added: the report uses the already registered `reports/` directory. The old `SilverPalaceMapInventory/ida_map_recon/` path is no longer an input or output for this verifier/sender pair.
 - The script is read-only against the IDB and game binary. Actual execution in the user's IDA 9.4 database and report transfer remain pending.
 - Current analysis boundary: the decompiler evidence shows an earlier `TextureStreaming/PoolSizeVRAMPercentage` branch that computes a percentage-of-VRAM value and bypasses the fallback block. Therefore replacing the fallback `LDRSW` with a fixed immediate would affect only the fallback path; it would not override the earlier percentage branch when that branch is active.
+
+## IDA — FPS / frame-pacing static locator (30.12.2026)
+
+- Reusable read-only scanner: `tools/ida_string_xref_audit.py`. It adapts the string-enumeration and xref-reporting approach from the existing `neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_source_trace.py`; that source is unchanged. The IoStore-specific address assumptions and rename/comment operations were not carried over.
+- The default search covers FPS, frame-rate, frame-pacing, Unreal iOS frame-pacer, maximum-frame-rate, and common config identifiers. For each matching IDA string the report records xrefs, containing functions, instruction windows, and up to 16 optional Hex-Rays pseudocode bodies.
+- IDAPython script is read-only: no binary byte patches, IDB renames/comments, process attach, live-memory read, or core scan. Hex-Rays is optional.
+- Report is saved directly to the existing `~/SpTry2/reports/` as `IDA_StringXrefAudit_<timestamp>.txt`. No new output directory or intermediate copy.
+- `tools/send_ida_report.sh` now accepts both the existing texture-pool report and the FPS string/xref report. Its prior exact-file staging, checker, commit/push, report-hash readback, local/remote SHA equality, and clean-tree protections remain.
+- Purpose: identify the actual compiled FPS cap/options path before making a guarded V4.4 runtime patch. String presence alone is not proof of the active cap; the xrefs and disassembly must identify the consumer and the branch/value that enforces it.
+- Static script/source review only. IDA 9.4 execution and report transfer remain pending; no FPS patch has been made to V4.4 yet.
