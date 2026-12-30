@@ -3326,12 +3326,18 @@ def self_test() -> None:
                     "class_type": "UserDefinedEnum",
                     "name": "EByteMode",
                     "va": "0x700",
+                    "cpp_name_candidate": "EByteMode",
+                    "cpp_name_status": "U6_UENUM_FNAME_CANDIDATE",
                 },
             }],
         },
     }
     nested_byte_type, nested_byte_note = stage5.nested_field_cpp_type(nested_byte_enum)
-    if nested_byte_type != "EByteMode" or "+0x70" not in nested_byte_note:
+    if (
+        nested_byte_type != "uint8_t"
+        or "nested UEnum reference=EByteMode" not in nested_byte_note
+        or "underlying type remains UNKNOWN" not in nested_byte_note
+    ):
         fail("SELF_TEST_NESTED_BYTE_ENUM_SLOT_FAILED")
     alias_type_rows = {
         "0x400": {
