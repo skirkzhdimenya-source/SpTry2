@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "profile_id": "silverpalace-content-1.0.0.41",
+  "application_id": "com.elementagames.silverpalace.apple",
+  "content_build_version": "1.0.0.41",
+  "version_marker_policy": "EXTERNAL_MARKER_REQUIRED",
+  "binary_identity": {
+    "executable_basename": "SilverPalaceClient",
+    "uuid": "149022eb5fdb350f8818f8ab7ae9daa0",
+    "cpu_type": 16777228,
+    "file_type": 2,
+    "preferred_text_base": 4294967296,
+    "path_suffix": "/com.elementagames.silverpalace.apple.app/SilverPalaceClient"
+  },
+  "registry_dataset": {
+    "content_build_version": "1.0.0.41",
+    "schema": "uobject_registry_entry/v1",
+    "path": "archive/data/SilverPalace_UObject_Registry_1.0.0.41_20261224_164430.jsonl.gz",
+    "bytes": 59368776,
+    "sha256": "95418040d2582bf6aeed4e301f30648a2c7741d8e1e27c4de71168ebf4ad8872",
+    "records": 385051,
+    "objects": 372254,
+    "null_items": 12797
+  },
+  "evidence": [
+    {
+      "kind": "archived_build_identity_probe",
+      "path": "archive/reports/probes/SilverPalace_Build_Identity_1.0.0.41_20261224_155935.txt",
+      "detail": "The captured environment recorded the Normal-1.0.0.41-001 content directory; this is external content-build evidence, not a value embedded in the Mach-O core."
+    },
+    {
+      "kind": "core_reader_regression",
+      "path": "archive/reports/probes/SilverPalace_Core_Reader_U1_20261224_174702.txt",
+      "detail": "Embedded SilverPalaceClient UUID, ARM64 identity and preferred text base validated from the 1.0.0.41 reference core."
+    }
+  ],
+  "limitations": [
+    "The embedded executable identity is shared with the 1.0.0.31 reference core.",
+    "The content build version cannot be inferred from this Mach-O core identity alone; an external build-version marker is mandatory."
+  ],
+  "scanner_hints": {
+    "uobject_array": {
+      "runtime_va": 4526251704,
+      "chunk_size": 65536,
+      "item_stride": 24,
+      "pointer_offset": 0,
+      "control_anchors": []
+    },
+    "fname_pool": {
+      "registry_runtime_va": 4522810880,
+      "allocator_offset": 192,
+      "blocks_offset": 208,
+      "block_size": 131072
+    }
+  }
+}
