@@ -39,3 +39,8 @@ Implementation: `src/sdk/universal_sdk_exporter.py`, commit `e2ea4ee952a8ad7509d
 ## Owner-path name normalization regression
 
 The first local dual-build run passed syntax and all self-tests, generated both headers with distinct verified Outer-qualified names, then failed JSON readback in both builds. Root cause: the expected identifier used `__` delimiters, but `stage5.cpp_ident()` collapses repeated underscores to `_`; the HPP therefore had a normalized identifier while the readback expected the unnormalized candidate. The renderer now creates the candidate with single `_Outer_` and `_Path_` delimiters and the self-test checks `cpp_ident(candidate) == candidate`. The `.31` / `.41` preview readback remains pending.
+
+
+## Latest owner-path regression
+
+- Последняя owner-path regression (2026-12-30T17:15:00+01:00): syntax/self-tests, оба Preview JSON readbacks и адресные owner assertions PASS. .31 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.txt; .41 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.txt. Compiler validation remains NOT_RUN; STAGE5_SDK_EXPORT_AUTHORIZED=NO.

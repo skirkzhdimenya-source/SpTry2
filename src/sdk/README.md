@@ -60,3 +60,8 @@ U7 dual-core regression остаётся принятой. Этот перено
 
 
 Первый dual-build regression 30.12.2026: пять syntax checks и все self-tests PASS, но оба Preview readback завершились `SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH`. Причина найдена в нормализации разделителей: `stage5.cpp_ident()` схлопывает `__` в `_`, поэтому первоначальный expected identifier не совпадал с emitted header name. Код исправлен на одиночные разделители и в self-test добавлена проверка идемпотентности; повторный Preview ещё не выполнен.
+
+
+## Latest owner-path regression
+
+- Последняя owner-path regression (2026-12-30T17:15:00+01:00): syntax/self-tests, оба Preview JSON readbacks и адресные owner assertions PASS. .31 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.txt; .41 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.txt. Compiler validation remains NOT_RUN; STAGE5_SDK_EXPORT_AUTHORIZED=NO.

@@ -38,6 +38,8 @@
 - Последующая локальная проверка, предоставленная пользователем 30.12.2026 (сессия 16:11:50): `git pull --rebase` выполнил fast-forward с `6655d17` до `f9f2b3a`; `python3 tools/check.py` сообщил 199 файлов и 0 отсутствующих ссылок. Итоговый `git status --short --branch` показал только `M INDEX.md`. Это ожидаемо: `tools/check.py` генерирует `INDEX.md`, а committed INDEX на `f9f2b3a` ещё не содержал уже добавленный отчёт `SpTry2_Local_Pull_and_ToolsCheck_20261230_161020.txt`. Полный вывод сохранён в `reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161150.txt`. Проверка выполнена до сохранения этого нового отчёта и обновления документации/индекса; после их pull требуется повторный запуск для проверки итогового дерева.
 
 
+- Последняя owner-path regression (2026-12-30T17:15:00+01:00): syntax/self-tests, оба Preview JSON readbacks и адресные owner assertions PASS. .31 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.txt; .41 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.txt. Compiler validation remains NOT_RUN; STAGE5_SDK_EXPORT_AUTHORIZED=NO.
+
 ### 3. Карта / HUD
 
 #### Разделение проектов
