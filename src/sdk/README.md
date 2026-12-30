@@ -51,6 +51,17 @@ PYTHONDONTWRITEBYTECODE=1 python3 src/sdk/build_detector.py --self-test
 
 U6 self-test читает эталонный U5 fixture из `~/neznay/archive/data/` без записи туда. До получения вывода команд статус проверок — **NOT RUN**.
 
+## Compiler validation preflight
+
+The latest .31/.41 Preview headers pass the exporter JSON readback and owner-path assertions, but are not yet valid standalone C++ translation units:
+
+- The renderer sorts all selected declarations alphabetically after building parent chains, so `Actor` is emitted at line 9 while its complete base `Object` is not emitted until line 4085.
+- `StructProperty` members are rendered by value; their ScriptStruct definitions must be ordered before the owning type.
+- 191 (.31) / 194 (.41) active field declarations refer to UEnum names even though UEnum declarations are comments-only because underlying types are not established.
+- The headers contain no UE Core include despite using `FName`, `FString`, `FText`, container templates, delegates, and object pointer wrappers.
+
+Do not run a plain `clang++ -fsyntax-only` command against these files and interpret its predictable missing-base/type errors as meaningful compiler validation. First correct the declaration dependency ordering, preserve unknown UEnum semantics, and establish the actual UE header/include environment. Until then `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN` and `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+
 ## Допуск Stage 5
 
 U7 dual-core regression остаётся принятой. Этот перенос восстанавливает FName Number в U6 model и готовит новый collision audit, но не закрывает остаточные collisions, compiler validation или неизвестные UE semantics. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` остаётся в силе; Preview не является compiler-ready SDK.
