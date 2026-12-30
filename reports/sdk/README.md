@@ -21,4 +21,8 @@ Do not keep collision audits, focused UObject dumps, terminal JSON/log output, o
 
 ## Repository validation records
 
-Preserve the complete user-supplied terminal output for repository synchronization and `tools/check.py` runs here, not only the summarized count in chat. The latest recorded local run is `SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt`: fast-forward from `3db7c4b` to `04268bb`, then 197 files and zero missing references. That local run preceded the creation of the verification transcript itself; rerun `tools/check.py` after pulling the latest report additions to verify the final tree.
+Preserve the complete user-supplied terminal output for repository synchronization and `tools/check.py` runs here, not only the summarized count in chat.
+
+The latest recorded local run is `SpTry2_Local_Pull_and_ToolsCheck_20261230_161020.txt`: `git pull --rebase` fast-forwarded from `04268bb` to `6655d17`, then `tools/check.py` reported 198 files and zero missing references. The final `git status --short --branch` showed only `## stage5-fname-number-fix...origin/stage5-fname-number-fix`, with no changed-file lines. The transcript was saved after that run, so pull the report and documentation updates and rerun `tools/check.py` to regenerate `INDEX.md` and validate the final tree.
+
+The earlier run `SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt` remains as historical evidence: fast-forward from `3db7c4b` to `04268bb`, then 197 files and zero missing references.
