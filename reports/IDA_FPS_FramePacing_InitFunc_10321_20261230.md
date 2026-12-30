@@ -1464,3 +1464,62 @@ Open and decompile `sub_109E74C14` (start at `0x109E74C14`, press `F5`). Inspect
 
 Confirmed here: the six Xrefs entries and their directions/types/locations/instructions exactly as supplied by the user; five are internal to `sub_1014921E4`, and one external address reference occurs in `sub_109E74C14+0x30`.  
 Not confirmed here: a write to `qword_10D21E050`, the identity or role of `sub_109E74C14`, whether it initializes the global, the global's object class, or the meaning of the vtable method at offset `0x90`.
+
+## IDA — guarded initialization path for qword_10D21E050 (sub_109E74C14)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt supplied by the user in chat.  
+Function VA: 0x109E74C14 (from IDA symbol label).  
+This is the only external Xref to `qword_10D21E050` in the user's preceding Xrefs list.  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following pseudocode is preserved from the user's submission, with only whitespace and Markdown formatting normalized. It is decompiler output, not original source code.
+
+~~~cpp
+__int64 sub_109E74C14()
+{
+  __int64 *v0; // x19
+  __int64 v1; // x0
+  __int64 v2; // x0
+  _QWORD *v3; // x0
+
+  if ( __cxa_guard_acquire(a1: (__guard *)&byte_10D21E058) == 0 )
+    return sub_107C079A0();
+  v1 = sub_107C07994();
+  if ( v1 == 0 )
+  {
+    sub_107C05510();
+    v1 = *v0;
+  }
+  v2 = sub_107C07988(a1: v1);
+  v3 = sub_107C079A8(a1: &qword_10D21E050, a2: v2);
+  return sub_107C079AC(a1: v3);
+}
+~~~
+
+### Facts directly visible in this function
+
+1. The function calls `__cxa_guard_acquire(&byte_10D21E058)`. If it returns zero, this path does not repeat the initialization sequence and instead returns `sub_107C079A0()`.
+2. If the guard is acquired, it calls `sub_107C07994()`.
+3. If that helper returns zero, the function calls `sub_107C05510()` and then loads `v1 = *v0`. The decompiler shows `v0` as a local pointer but does not show where it was initialized; its provenance must be resolved from assembly/register data or the helper's effects rather than guessed.
+4. The resulting `v1` is passed to `sub_107C07988`.
+5. The result `v2` is then passed as the second argument to `sub_107C079A8`, whose first argument is explicitly `&qword_10D21E050`. This is the first confirmed code path in the examined chain that passes the address of the target global to a helper that may initialize/store through it.
+6. The pointer returned by `sub_107C079A8` is passed to `sub_107C079AC`, and that helper's result is returned. The role of this final helper is not established by this excerpt.
+
+### Bounded interpretation
+
+- This is a guarded, one-time initialization path for state associated with `byte_10D21E058`. The guard is the same byte checked by `sub_1014921E4` before it reads `qword_10D21E050`.
+- `sub_107C079A8(&qword_10D21E050, v2)` is the most direct next target because it receives both the address of the global storage slot and the value produced by `sub_107C07988`. It may perform the actual storage or wrap/decorate the object before storage; the exact behavior is not visible yet.
+- Do not yet label `sub_109E74C14` a constructor in the C++ object-model sense, name the object class, or claim that `qword_10D21E050` is a CVar. The helper sequence and the fast path `sub_107C079A0()` remain unidentified.
+- The decompiler's `v0` recovery is incomplete in the supplied text. Do not treat `*v0` as a verified pointer source until the relevant assembly or called helper establishes it.
+
+### Next single IDA target
+
+Open and decompile `sub_107C079A8` (jump to `0x107C079A8` with `G`, then `F5`). Focus on how its first parameter (the address `&qword_10D21E050`) and second parameter (`v2`) are used. Send the full pseudocode. Do not proceed to the other helper functions until this one is understood.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied decompilation; use of `__cxa_guard_acquire` with `byte_10D21E058`; the conditional initialization path; the helper-call order; and the explicit passing of `&qword_10D21E050` to `sub_107C079A8`.  
+Not confirmed here: the meaning of `sub_107C07994`, `sub_107C05510`, `sub_107C07988`, `sub_107C079A8`, or `sub_107C079AC`; the source of `v0`; the exact object class; whether the helper stores the pointer directly; or the meaning of the vtable method at offset `0x90`. No binary patch or runtime test is represented by this decompilation.
