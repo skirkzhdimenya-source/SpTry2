@@ -10,3 +10,6 @@
 - `game-data/puzzles-safes/` : головоломки, сейфы и связанные объекты
 - `game-data/logic-scripts/` : игровые скрипты и bytecode
 - `game-data/localization/` : игровые таблицы и ресурсы локализации
+
+- `src/` : рабочие исходники исследовательских инструментов
+- `src/sdk/` : рабочая копия U6 / Stage 5 Core SDK exporter и его локальные зависимости
