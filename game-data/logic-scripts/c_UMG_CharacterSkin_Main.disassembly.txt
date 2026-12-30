@@ -1,0 +1,2108 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  3
+; #Constants:      35
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleControllerBase"
+;   K5 = "OnInitialize"
+;   K6 = "OnUnInitialize"
+;   K7 = "OnShow"
+;   K8 = "OnHidden"
+;   K9 = "GetSkinIDList"
+;   K10 = "GetSelectedIndexBySkinID"
+;   K11 = "OnWheelViewEntryInitialized"
+;   K12 = "UpdateSelectAndMask"
+;   K13 = "UpdateMask"
+;   K14 = "OnWheelViewEntryReleased"
+;   K15 = "OnWheelViewEntryInitFinished"
+;   K16 = "OnItemAttached"
+;   K17 = "OnWheelViewEntryClicked"
+;   K18 = "LoadEntryIcon"
+;   K19 = "UpdateSkinChange"
+;   K20 = "OnCharacterSkinChanged"
+;   K21 = "UpdateSkinChangeContext"
+;   K22 = "BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked"
+;   K23 = "UpdateFightModel"
+;   K24 = "BindEvent_Btn_Hide_Btn_ClickArea_OnClicked"
+;   K25 = "BindEvent_Btn_Show_Btn_ClickArea_OnClicked"
+;   K26 = "UpdateHiddenState"
+;   K27 = "BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked"
+;   K28 = "BindEvent_Btn_Left_ButtonClickedEvent"
+;   K29 = "BindEvent_Btn_Right_ButtonClickedEvent"
+;   K30 = "BindEvent_Btn_Replace_ButtonClickedEvent"
+;   K31 = "OnExitKeyExecute"
+;   K32 = "OnDrag"
+;   K33 = "OnTouchTwoFingerDrag"
+;   K34 = "OnMouseWheel"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleControllerBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: CLOSURE    1 0          ; R1 := closure(Function #0_0)
+    9 [-]: SETFIELD   0 5 1        ; R0["OnInitialize"] := R1
+   10 [-]: CLOSURE    1 1          ; R1 := closure(Function #0_1)
+   11 [-]: SETFIELD   0 6 1        ; R0["OnUnInitialize"] := R1
+   12 [-]: CLOSURE    1 2          ; R1 := closure(Function #0_2)
+   13 [-]: SETFIELD   0 7 1        ; R0["OnShow"] := R1
+   14 [-]: CLOSURE    1 3          ; R1 := closure(Function #0_3)
+   15 [-]: SETFIELD   0 8 1        ; R0["OnHidden"] := R1
+   16 [-]: CLOSURE    1 4          ; R1 := closure(Function #0_4)
+   17 [-]: SETFIELD   0 9 1        ; R0["GetSkinIDList"] := R1
+   18 [-]: CLOSURE    1 5          ; R1 := closure(Function #0_5)
+   19 [-]: SETFIELD   0 10 1       ; R0["GetSelectedIndexBySkinID"] := R1
+   20 [-]: CLOSURE    1 6          ; R1 := closure(Function #0_6)
+   21 [-]: SETFIELD   0 11 1       ; R0["OnWheelViewEntryInitialized"] := R1
+   22 [-]: CLOSURE    1 7          ; R1 := closure(Function #0_7)
+   23 [-]: SETFIELD   0 12 1       ; R0["UpdateSelectAndMask"] := R1
+   24 [-]: CLOSURE    1 8          ; R1 := closure(Function #0_8)
+   25 [-]: SETFIELD   0 13 1       ; R0["UpdateMask"] := R1
+   26 [-]: CLOSURE    1 9          ; R1 := closure(Function #0_9)
+   27 [-]: SETFIELD   0 14 1       ; R0["OnWheelViewEntryReleased"] := R1
+   28 [-]: CLOSURE    1 10         ; R1 := closure(Function #0_10)
+   29 [-]: SETFIELD   0 15 1       ; R0["OnWheelViewEntryInitFinished"] := R1
+   30 [-]: CLOSURE    1 11         ; R1 := closure(Function #0_11)
+   31 [-]: SETFIELD   0 16 1       ; R0["OnItemAttached"] := R1
+   32 [-]: CLOSURE    1 12         ; R1 := closure(Function #0_12)
+   33 [-]: SETFIELD   0 17 1       ; R0["OnWheelViewEntryClicked"] := R1
+   34 [-]: CLOSURE    1 13         ; R1 := closure(Function #0_13)
+   35 [-]: SETFIELD   0 18 1       ; R0["LoadEntryIcon"] := R1
+   36 [-]: CLOSURE    1 14         ; R1 := closure(Function #0_14)
+   37 [-]: SETFIELD   0 19 1       ; R0["UpdateSkinChange"] := R1
+   38 [-]: CLOSURE    1 15         ; R1 := closure(Function #0_15)
+   39 [-]: SETFIELD   0 20 1       ; R0["OnCharacterSkinChanged"] := R1
+   40 [-]: CLOSURE    1 16         ; R1 := closure(Function #0_16)
+   41 [-]: SETFIELD   0 21 1       ; R0["UpdateSkinChangeContext"] := R1
+   42 [-]: LOADK      1 22         ; R1 := "BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked"
+   43 [-]: CLOSURE    2 17         ; R2 := closure(Function #0_17)
+   44 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   45 [-]: CLOSURE    1 18         ; R1 := closure(Function #0_18)
+   46 [-]: SETFIELD   0 23 1       ; R0["UpdateFightModel"] := R1
+   47 [-]: LOADK      1 24         ; R1 := "BindEvent_Btn_Hide_Btn_ClickArea_OnClicked"
+   48 [-]: CLOSURE    2 19         ; R2 := closure(Function #0_19)
+   49 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   50 [-]: LOADK      1 25         ; R1 := "BindEvent_Btn_Show_Btn_ClickArea_OnClicked"
+   51 [-]: CLOSURE    2 20         ; R2 := closure(Function #0_20)
+   52 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   53 [-]: CLOSURE    1 21         ; R1 := closure(Function #0_21)
+   54 [-]: SETFIELD   0 26 1       ; R0["UpdateHiddenState"] := R1
+   55 [-]: LOADK      1 27         ; R1 := "BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked"
+   56 [-]: CLOSURE    2 22         ; R2 := closure(Function #0_22)
+   57 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   58 [-]: CLOSURE    1 23         ; R1 := closure(Function #0_23)
+   59 [-]: SETFIELD   0 28 1       ; R0["BindEvent_Btn_Left_ButtonClickedEvent"] := R1
+   60 [-]: CLOSURE    1 24         ; R1 := closure(Function #0_24)
+   61 [-]: SETFIELD   0 29 1       ; R0["BindEvent_Btn_Right_ButtonClickedEvent"] := R1
+   62 [-]: CLOSURE    1 25         ; R1 := closure(Function #0_25)
+   63 [-]: SETFIELD   0 30 1       ; R0["BindEvent_Btn_Replace_ButtonClickedEvent"] := R1
+   64 [-]: CLOSURE    1 26         ; R1 := closure(Function #0_26)
+   65 [-]: SETFIELD   0 31 1       ; R0["OnExitKeyExecute"] := R1
+   66 [-]: CLOSURE    1 27         ; R1 := closure(Function #0_27)
+   67 [-]: SETFIELD   0 32 1       ; R0["OnDrag"] := R1
+   68 [-]: CLOSURE    1 28         ; R1 := closure(Function #0_28)
+   69 [-]: SETFIELD   0 33 1       ; R0["OnTouchTwoFingerDrag"] := R1
+   70 [-]: CLOSURE    1 29         ; R1 := closure(Function #0_29)
+   71 [-]: SETFIELD   0 34 1       ; R0["OnMouseWheel"] := R1
+   72 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   73 [-]: RETURN     1 1 1        ; return R1 (0 values)
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      93
+;   K0 = "GeneratedVMBindInfo_ReadOnly"
+;   K1 = "Btn_Left_Visibility"
+;   K2 = "_SP"
+;   K3 = "CommonDefine"
+;   K4 = "WidgetLuaBindingType"
+;   K5 = "uint8"
+;   K6 = "Btn_Right_Visibility"
+;   K7 = "Text_Name_Text"
+;   K8 = "FText"
+;   K9 = "Text_Scope_Text"
+;   K10 = "WidgetSwitcher_Sate_ActiveWidgetIndex"
+;   K11 = "int32"
+;   K12 = "Btn_Use_Text_Info_Text"
+;   K13 = "Btn_Replace_Text_Info_Text"
+;   K14 = "WidgetSwitcher_Hide_ActiveWidgetIndex"
+;   K15 = "Text_Information_Text"
+;   K16 = "Btn_SkinSwitch_Text_SkinSwitch_Text"
+;   K17 = "Key_Hide_Txt_Key_Text"
+;   K18 = "Key_ViewPortrait_Txt_Key_Text"
+;   K19 = "UMG_Common_Top_Visibility"
+;   K20 = "Overlay_List_Visibility"
+;   K21 = "Btn_NotOwned_Key_SingleCheck_Txt_Key_Text"
+;   K22 = "Btn_NotOwned_Key_MultipleCheck_Txt_Key_Text"
+;   K23 = "Overlay_124_Visibility"
+;   K24 = "Btn_Replace_Key_Console_Txt_Key_Text"
+;   K25 = "Btn_Right_Key_Console_Txt_Key_Text"
+;   K26 = "HorizontalBox_ViewPortrait_Visibility"
+;   K27 = "Btn_Left_Key_Console_Txt_Key_Text"
+;   K28 = "Overlay_SkinInformation_Visibility"
+;   K29 = "Btn_SkinSwitch_Visibility"
+;   K30 = "WidgetSwitcher_Sate_Visibility"
+;   K31 = "IconLoader"
+;   K32 = "UIManager"
+;   K33 = "CreateIconLoader"
+;   K34 = "WidgetName"
+;   K35 = "PlayerDetailDataModule"
+;   K36 = "GetOtherSubModule"
+;   K37 = "DataSystem"
+;   K38 = "GetSubModuleSystem"
+;   K39 = "Data"
+;   K40 = "SequenceSystem"
+;   K41 = "Sequence"
+;   K42 = "RedDotUI"
+;   K43 = "CharacterSkinChangeID"
+;   K44 = "RegisterCharacterSkinChangedDelegate"
+;   K45 = "OnCharacterSkinChanged"
+;   K46 = "WheelViewRedDotRegisterIDMap"
+;   K47 = "WheelViewBtnBindIDList"
+;   K48 = "WheelViewBindIDList"
+;   K49 = "DelegateEntry"
+;   K50 = "RegisterEntryInitializedDelegate"
+;   K51 = "WidgetBP"
+;   K52 = "WheelView_List"
+;   K53 = "BP_OnEntryInitialized"
+;   K54 = "OnWheelViewEntryInitialized"
+;   K55 = "BP_OnEntryReleased"
+;   K56 = "OnWheelViewEntryReleased"
+;   K57 = "RegisterMulticastCPPDelegate"
+;   K58 = "BP_OnListInitFinished"
+;   K59 = "OnWheelViewEntryInitFinished"
+;   K60 = "BP_OnItemAttached"
+;   K61 = "OnItemAttached"
+;   K62 = "Btn_Use"
+;   K63 = "WBPSetDisableNotHit"
+;   K64 = "SetWidgetLuaBindingLocalizedText"
+;   K65 = 1630000003
+;   K66 = 1630000004
+;   K67 = "LimitedTextController"
+;   K68 = "ViewModel"
+;   K69 = "GetWidgetLuaObjectByUserWidget"
+;   K70 = "Btn_NotOwned"
+;   K71 = "UMG_Common_Top"
+;   K72 = "BindCloseBtnClick"
+;   K73 = "OnExitKeyExecute"
+;   K74 = "SetCommonTitle"
+;   K75 = 1630000001
+;   K76 = "SetWidgetLuaBindingValue"
+;   K77 = "UE"
+;   K78 = "ESlateVisibility"
+;   K79 = "Collapsed"
+;   K80 = "DragSurface"
+;   K81 = "SetEnableMouseWheelInput"
+;   K82 = "SetEnableTouchPinchScale"
+;   K83 = "DragEventID"
+;   K84 = "RegisterCPPDelegate_DragSurface"
+;   K85 = "OnDrag"
+;   K86 = "TwoFingerDragEventID"
+;   K87 = "RegisterCPPDelegate_Vector2D"
+;   K88 = "OnTouchTwoFingerDrag"
+;   K89 = "MouseWheelEventID"
+;   K90 = "RegisterCPPDelegate_MouseWheel"
+;   K91 = "OnMouseWheelEvent"
+;   K92 = "OnMouseWheel"
+
+    0 [-]: NEWTABLE   1 6 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ; 
+    2 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    3 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+    4 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+    5 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+    6 [-]: SETFIELD   1 1 2        ; R1["Btn_Left_Visibility"] := R2
+    7 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    8 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+    9 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   10 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   11 [-]: SETFIELD   1 6 2        ; R1["Btn_Right_Visibility"] := R2
+   12 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   13 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   14 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   15 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   16 [-]: SETFIELD   1 7 2        ; R1["Text_Name_Text"] := R2
+   17 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   18 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   19 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   20 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   21 [-]: SETFIELD   1 9 2        ; R1["Text_Scope_Text"] := R2
+   22 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   23 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   24 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   25 [-]: GETFIELD   2 2 11       ; R2 := R2["int32"]
+   26 [-]: SETFIELD   1 10 2       ; R1["WidgetSwitcher_Sate_ActiveWidgetIndex"] := R2
+   27 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   28 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   29 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   30 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   31 [-]: SETFIELD   1 12 2       ; R1["Btn_Use_Text_Info_Text"] := R2
+   32 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   33 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   34 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   35 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   36 [-]: SETFIELD   1 13 2       ; R1["Btn_Replace_Text_Info_Text"] := R2
+   37 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   38 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   39 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   40 [-]: GETFIELD   2 2 11       ; R2 := R2["int32"]
+   41 [-]: SETFIELD   1 14 2       ; R1["WidgetSwitcher_Hide_ActiveWidgetIndex"] := R2
+   42 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   43 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   44 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   45 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   46 [-]: SETFIELD   1 15 2       ; R1["Text_Information_Text"] := R2
+   47 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   48 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   49 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   50 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   51 [-]: SETFIELD   1 16 2       ; R1["Btn_SkinSwitch_Text_SkinSwitch_Text"] := R2
+   52 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   53 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   54 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   55 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   56 [-]: SETFIELD   1 17 2       ; R1["Key_Hide_Txt_Key_Text"] := R2
+   57 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   58 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   59 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   60 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   61 [-]: SETFIELD   1 18 2       ; R1["Key_ViewPortrait_Txt_Key_Text"] := R2
+   62 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   63 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   64 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   65 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   66 [-]: SETFIELD   1 19 2       ; R1["UMG_Common_Top_Visibility"] := R2
+   67 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   68 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   69 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   70 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   71 [-]: SETFIELD   1 20 2       ; R1["Overlay_List_Visibility"] := R2
+   72 [-]: LOADK      2 21         ; R2 := "Btn_NotOwned_Key_SingleCheck_Txt_Key_Text"
+   73 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+   74 [-]: GETFIELD   3 3 3        ; R3 := R3["CommonDefine"]
+   75 [-]: GETFIELD   3 3 4        ; R3 := R3["WidgetLuaBindingType"]
+   76 [-]: GETFIELD   3 3 8        ; R3 := R3["FText"]
+   77 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+   78 [-]: LOADK      2 22         ; R2 := "Btn_NotOwned_Key_MultipleCheck_Txt_Key_Text"
+   79 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+   80 [-]: GETFIELD   3 3 3        ; R3 := R3["CommonDefine"]
+   81 [-]: GETFIELD   3 3 4        ; R3 := R3["WidgetLuaBindingType"]
+   82 [-]: GETFIELD   3 3 8        ; R3 := R3["FText"]
+   83 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+   84 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   85 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   86 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   87 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   88 [-]: SETFIELD   1 23 2       ; R1["Overlay_124_Visibility"] := R2
+   89 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   90 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   91 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   92 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   93 [-]: SETFIELD   1 24 2       ; R1["Btn_Replace_Key_Console_Txt_Key_Text"] := R2
+   94 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   95 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   96 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   97 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   98 [-]: SETFIELD   1 25 2       ; R1["Btn_Right_Key_Console_Txt_Key_Text"] := R2
+   99 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  100 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  101 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  102 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  103 [-]: SETFIELD   1 26 2       ; R1["HorizontalBox_ViewPortrait_Visibility"] := R2
+  104 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  105 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  106 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  107 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+  108 [-]: SETFIELD   1 27 2       ; R1["Btn_Left_Key_Console_Txt_Key_Text"] := R2
+  109 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  110 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  111 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  112 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  113 [-]: SETFIELD   1 28 2       ; R1["Overlay_SkinInformation_Visibility"] := R2
+  114 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  115 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  116 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  117 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  118 [-]: SETFIELD   1 29 2       ; R1["Btn_SkinSwitch_Visibility"] := R2
+  119 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  120 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  121 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  122 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  123 [-]: SETFIELD   1 30 2       ; R1["WidgetSwitcher_Sate_Visibility"] := R2
+  124 [-]: SETFIELD   0 0 1        ; R0["GeneratedVMBindInfo_ReadOnly"] := R1
+  125 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+  126 [-]: GETFIELD   1 1 32       ; R1 := R1["UIManager"]
+  127 [-]: SELF       1 1 33k      ; R2 := R1; R1 := R1["CreateIconLoader"]
+  128 [-]: GETFIELD   3 0 34       ; R3 := R0["WidgetName"]
+  129 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  130 [-]: SETFIELD   0 31 1       ; R0["IconLoader"] := R1
+  131 [-]: SELF       1 0 36k      ; R2 := R0; R1 := R0["GetOtherSubModule"]
+  132 [-]: LOADK      3 35         ; R3 := "PlayerDetailDataModule"
+  133 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  134 [-]: SETFIELD   0 35 1       ; R0["PlayerDetailDataModule"] := R1
+  135 [-]: SELF       1 0 38k      ; R2 := R0; R1 := R0["GetSubModuleSystem"]
+  136 [-]: LOADK      3 39         ; R3 := "Data"
+  137 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  138 [-]: SETFIELD   0 37 1       ; R0["DataSystem"] := R1
+  139 [-]: SELF       1 0 38k      ; R2 := R0; R1 := R0["GetSubModuleSystem"]
+  140 [-]: LOADK      3 41         ; R3 := "Sequence"
+  141 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  142 [-]: SETFIELD   0 40 1       ; R0["SequenceSystem"] := R1
+  143 [-]: SELF       1 0 36k      ; R2 := R0; R1 := R0["GetOtherSubModule"]
+  144 [-]: LOADK      3 42         ; R3 := "RedDotUI"
+  145 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  146 [-]: SETFIELD   0 42 1       ; R0["RedDotUI"] := R1
+  147 [-]: GETFIELD   1 0 35       ; R1 := R0["PlayerDetailDataModule"]
+  148 [-]: SELF       1 1 44k      ; R2 := R1; R1 := R1["RegisterCharacterSkinChangedDelegate"]
+  149 [-]: MOVE       3 0          ; R3 := R0
+  150 [-]: GETFIELD   4 0 45       ; R4 := R0["OnCharacterSkinChanged"]
+  151 [-]: CALL       1 4 2        ; R1(3 args, 1 results)
+  152 [-]: SETFIELD   0 43 1       ; R0["CharacterSkinChangeID"] := R1
+  153 [-]: NEWTABLE   1 0 0        ; R1 := {}
+  154 [-]: EXTRAARG   0            ; 
+  155 [-]: SETFIELD   0 46 1       ; R0["WheelViewRedDotRegisterIDMap"] := R1
+  156 [-]: NEWTABLE   1 0 0        ; R1 := {}
+  157 [-]: EXTRAARG   0            ; 
+  158 [-]: SETFIELD   0 47 1       ; R0["WheelViewBtnBindIDList"] := R1
+  159 [-]: NEWTABLE   1 0 0        ; R1 := {}
+  160 [-]: EXTRAARG   0            ; 
+  161 [-]: SETFIELD   0 48 1       ; R0["WheelViewBindIDList"] := R1
+  162 [-]: GETFIELD   1 0 48       ; R1 := R0["WheelViewBindIDList"]
+  163 [-]: GETFIELD   2 0 48       ; R2 := R0["WheelViewBindIDList"]
+  164 [-]: LEN        2 2          ; R2 := #R2
+  165 [-]: ADDI       2 2 1        ; R2 := R2 + 1
+  166 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+  167 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+  168 [-]: GETFIELD   3 3 49       ; R3 := R3["DelegateEntry"]
+  169 [-]: SELF       3 3 50k      ; R4 := R3; R3 := R3["RegisterEntryInitializedDelegate"]
+  170 [-]: GETFIELD   5 0 51       ; R5 := R0["WidgetBP"]
+  171 [-]: GETFIELD   5 5 52       ; R5 := R5["WheelView_List"]
+  172 [-]: GETFIELD   5 5 53       ; R5 := R5["BP_OnEntryInitialized"]
+  173 [-]: MOVE       6 0          ; R6 := R0
+  174 [-]: GETFIELD   7 0 54       ; R7 := R0["OnWheelViewEntryInitialized"]
+  175 [-]: CALL       3 5 2        ; R3(4 args, 1 results)
+  176 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+  177 [-]: GETFIELD   1 0 48       ; R1 := R0["WheelViewBindIDList"]
+  178 [-]: GETFIELD   2 0 48       ; R2 := R0["WheelViewBindIDList"]
+  179 [-]: LEN        2 2          ; R2 := #R2
+  180 [-]: ADDI       2 2 1        ; R2 := R2 + 1
+  181 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+  182 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+  183 [-]: GETFIELD   3 3 49       ; R3 := R3["DelegateEntry"]
+  184 [-]: SELF       3 3 50k      ; R4 := R3; R3 := R3["RegisterEntryInitializedDelegate"]
+  185 [-]: GETFIELD   5 0 51       ; R5 := R0["WidgetBP"]
+  186 [-]: GETFIELD   5 5 52       ; R5 := R5["WheelView_List"]
+  187 [-]: GETFIELD   5 5 55       ; R5 := R5["BP_OnEntryReleased"]
+  188 [-]: MOVE       6 0          ; R6 := R0
+  189 [-]: GETFIELD   7 0 56       ; R7 := R0["OnWheelViewEntryReleased"]
+  190 [-]: CALL       3 5 2        ; R3(4 args, 1 results)
+  191 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+  192 [-]: GETFIELD   1 0 48       ; R1 := R0["WheelViewBindIDList"]
+  193 [-]: GETFIELD   2 0 48       ; R2 := R0["WheelViewBindIDList"]
+  194 [-]: LEN        2 2          ; R2 := #R2
+  195 [-]: ADDI       2 2 1        ; R2 := R2 + 1
+  196 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+  197 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+  198 [-]: GETFIELD   3 3 49       ; R3 := R3["DelegateEntry"]
+  199 [-]: SELF       3 3 57k      ; R4 := R3; R3 := R3["RegisterMulticastCPPDelegate"]
+  200 [-]: GETFIELD   5 0 51       ; R5 := R0["WidgetBP"]
+  201 [-]: GETFIELD   5 5 52       ; R5 := R5["WheelView_List"]
+  202 [-]: GETFIELD   5 5 58       ; R5 := R5["BP_OnListInitFinished"]
+  203 [-]: MOVE       6 0          ; R6 := R0
+  204 [-]: GETFIELD   7 0 59       ; R7 := R0["OnWheelViewEntryInitFinished"]
+  205 [-]: CALL       3 5 2        ; R3(4 args, 1 results)
+  206 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+  207 [-]: GETFIELD   1 0 48       ; R1 := R0["WheelViewBindIDList"]
+  208 [-]: GETFIELD   2 0 48       ; R2 := R0["WheelViewBindIDList"]
+  209 [-]: LEN        2 2          ; R2 := #R2
+  210 [-]: ADDI       2 2 1        ; R2 := R2 + 1
+  211 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+  212 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+  213 [-]: GETFIELD   3 3 49       ; R3 := R3["DelegateEntry"]
+  214 [-]: SELF       3 3 50k      ; R4 := R3; R3 := R3["RegisterEntryInitializedDelegate"]
+  215 [-]: GETFIELD   5 0 51       ; R5 := R0["WidgetBP"]
+  216 [-]: GETFIELD   5 5 52       ; R5 := R5["WheelView_List"]
+  217 [-]: GETFIELD   5 5 60       ; R5 := R5["BP_OnItemAttached"]
+  218 [-]: MOVE       6 0          ; R6 := R0
+  219 [-]: GETFIELD   7 0 61       ; R7 := R0["OnItemAttached"]
+  220 [-]: CALL       3 5 2        ; R3(4 args, 1 results)
+  221 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+  222 [-]: GETFIELD   1 0 51       ; R1 := R0["WidgetBP"]
+  223 [-]: GETFIELD   1 1 62       ; R1 := R1["Btn_Use"]
+  224 [-]: SELF       1 1 63k      ; R2 := R1; R1 := R1["WBPSetDisableNotHit"]
+  225 [-]: LOADTRUE   3            ; R3 := true
+  226 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+  227 [-]: SELF       1 0 64k      ; R2 := R0; R1 := R0["SetWidgetLuaBindingLocalizedText"]
+  228 [-]: LOADK      3 12         ; R3 := "Btn_Use_Text_Info_Text"
+  229 [-]: LOADK      4 65         ; R4 := 1630000003
+  230 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+  231 [-]: SELF       1 0 64k      ; R2 := R0; R1 := R0["SetWidgetLuaBindingLocalizedText"]
+  232 [-]: LOADK      3 13         ; R3 := "Btn_Replace_Text_Info_Text"
+  233 [-]: LOADK      4 66         ; R4 := 1630000004
+  234 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+  235 [-]: GETFIELD   1 0 68       ; R1 := R0["ViewModel"]
+  236 [-]: SELF       1 1 69k      ; R2 := R1; R1 := R1["GetWidgetLuaObjectByUserWidget"]
+  237 [-]: GETFIELD   3 0 51       ; R3 := R0["WidgetBP"]
+  238 [-]: GETFIELD   3 3 70       ; R3 := R3["Btn_NotOwned"]
+  239 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  240 [-]: SETFIELD   0 67 1       ; R0["LimitedTextController"] := R1
+  241 [-]: GETFIELD   1 0 68       ; R1 := R0["ViewModel"]
+  242 [-]: SELF       1 1 69k      ; R2 := R1; R1 := R1["GetWidgetLuaObjectByUserWidget"]
+  243 [-]: GETFIELD   3 0 51       ; R3 := R0["WidgetBP"]
+  244 [-]: GETFIELD   3 3 71       ; R3 := R3["UMG_Common_Top"]
+  245 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+  246 [-]: SETFIELD   0 71 1       ; R0["UMG_Common_Top"] := R1
+  247 [-]: GETFIELD   1 0 71       ; R1 := R0["UMG_Common_Top"]
+  248 [-]: TEST       1 0          ; if not R1 == false then goto 250
+  249 [-]: JMP        10           ; goto 260
+  250 [-]: GETFIELD   1 0 71       ; R1 := R0["UMG_Common_Top"]
+  251 [-]: SELF       1 1 72k      ; R2 := R1; R1 := R1["BindCloseBtnClick"]
+  252 [-]: MOVE       3 0          ; R3 := R0
+  253 [-]: GETFIELD   4 0 73       ; R4 := R0["OnExitKeyExecute"]
+  254 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+  255 [-]: GETFIELD   1 0 71       ; R1 := R0["UMG_Common_Top"]
+  256 [-]: SELF       1 1 74k      ; R2 := R1; R1 := R1["SetCommonTitle"]
+  257 [-]: LOADNIL    3 1          ; R3 to R4 := nil
+  258 [-]: LOADK      5 75         ; R5 := 1630000001
+  259 [-]: CALL       1 5 1        ; R1(4 args, 0 results)
+  260 [-]: SELF       1 0 76k      ; R2 := R0; R1 := R0["SetWidgetLuaBindingValue"]
+  261 [-]: LOADK      3 29         ; R3 := "Btn_SkinSwitch_Visibility"
+  262 [-]: GETTABUP   4 0 77       ; R4 := U0["UE"]
+  263 [-]: GETFIELD   4 4 78       ; R4 := R4["ESlateVisibility"]
+  264 [-]: GETFIELD   4 4 79       ; R4 := R4["Collapsed"]
+  265 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+  266 [-]: GETFIELD   1 0 51       ; R1 := R0["WidgetBP"]
+  267 [-]: GETFIELD   1 1 80       ; R1 := R1["DragSurface"]
+  268 [-]: SELF       1 1 81k      ; R2 := R1; R1 := R1["SetEnableMouseWheelInput"]
+  269 [-]: LOADTRUE   3            ; R3 := true
+  270 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+  271 [-]: GETFIELD   1 0 51       ; R1 := R0["WidgetBP"]
+  272 [-]: GETFIELD   1 1 80       ; R1 := R1["DragSurface"]
+  273 [-]: SELF       1 1 82k      ; R2 := R1; R1 := R1["SetEnableTouchPinchScale"]
+  274 [-]: LOADTRUE   3            ; R3 := true
+  275 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+  276 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+  277 [-]: GETFIELD   1 1 49       ; R1 := R1["DelegateEntry"]
+  278 [-]: SELF       1 1 84k      ; R2 := R1; R1 := R1["RegisterCPPDelegate_DragSurface"]
+  279 [-]: GETFIELD   3 0 51       ; R3 := R0["WidgetBP"]
+  280 [-]: GETFIELD   3 3 80       ; R3 := R3["DragSurface"]
+  281 [-]: GETFIELD   3 3 85       ; R3 := R3["OnDrag"]
+  282 [-]: MOVE       4 0          ; R4 := R0
+  283 [-]: GETFIELD   5 0 85       ; R5 := R0["OnDrag"]
+  284 [-]: CALL       1 5 2        ; R1(4 args, 1 results)
+  285 [-]: SETFIELD   0 83 1       ; R0["DragEventID"] := R1
+  286 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+  287 [-]: GETFIELD   1 1 49       ; R1 := R1["DelegateEntry"]
+  288 [-]: SELF       1 1 87k      ; R2 := R1; R1 := R1["RegisterCPPDelegate_Vector2D"]
+  289 [-]: GETFIELD   3 0 51       ; R3 := R0["WidgetBP"]
+  290 [-]: GETFIELD   3 3 80       ; R3 := R3["DragSurface"]
+  291 [-]: GETFIELD   3 3 88       ; R3 := R3["OnTouchTwoFingerDrag"]
+  292 [-]: MOVE       4 0          ; R4 := R0
+  293 [-]: GETFIELD   5 0 88       ; R5 := R0["OnTouchTwoFingerDrag"]
+  294 [-]: CALL       1 5 2        ; R1(4 args, 1 results)
+  295 [-]: SETFIELD   0 86 1       ; R0["TwoFingerDragEventID"] := R1
+  296 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+  297 [-]: GETFIELD   1 1 49       ; R1 := R1["DelegateEntry"]
+  298 [-]: SELF       1 1 90k      ; R2 := R1; R1 := R1["RegisterCPPDelegate_MouseWheel"]
+  299 [-]: GETFIELD   3 0 51       ; R3 := R0["WidgetBP"]
+  300 [-]: GETFIELD   3 3 80       ; R3 := R3["DragSurface"]
+  301 [-]: GETFIELD   3 3 91       ; R3 := R3["OnMouseWheelEvent"]
+  302 [-]: MOVE       4 0          ; R4 := R0
+  303 [-]: GETFIELD   5 0 92       ; R5 := R0["OnMouseWheel"]
+  304 [-]: CALL       1 5 2        ; R1(4 args, 1 results)
+  305 [-]: SETFIELD   0 89 1       ; R0["MouseWheelEventID"] := R1
+  306 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 72
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      20
+;   K0 = "pairs"
+;   K1 = "WheelViewBindIDList"
+;   K2 = nil
+;   K3 = "_SP"
+;   K4 = "DelegateEntry"
+;   K5 = "UnRegisterCppMulticastDelegate"
+;   K6 = "WheelViewBtnBindIDList"
+;   K7 = "IconLoader"
+;   K8 = "UnInitializeIconLoader"
+;   K9 = "CharacterSkinChangeID"
+;   K10 = "PlayerDetailDataModule"
+;   K11 = "UnRegisterCharacterSkinChangedDelegate"
+;   K12 = "DragEventID"
+;   K13 = "TwoFingerDragEventID"
+;   K14 = "MouseWheelEventID"
+;   K15 = "RedDotUI"
+;   K16 = "WheelViewRedDotRegisterIDMap"
+;   K17 = "UnRegisterRedDotWidgetByRegisterID"
+;   K18 = "SPUtil"
+;   K19 = "ResetTable"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["WheelViewBindIDList"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 7          ; goto 11
+    4 [-]: EQK        6 2 1        ; if (R6 == nil) ~= true then goto 6
+    5 [-]: JMP        5            ; goto 11
+    6 [-]: GETTABUP   7 0 3        ; R7 := U0["_SP"]
+    7 [-]: GETFIELD   7 7 4        ; R7 := R7["DelegateEntry"]
+    8 [-]: SELF       7 7 5k       ; R8 := R7; R7 := R7["UnRegisterCppMulticastDelegate"]
+    9 [-]: MOVE       9 6          ; R9 := R6
+   10 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   11 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   12 [-]: TFORLOOP   1 9          ; if R5 ~= nil then R3 := R5; goto 4
+   13 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   14 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+   15 [-]: GETFIELD   2 0 6        ; R2 := R0["WheelViewBtnBindIDList"]
+   16 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+   17 [-]: TFORPREP   1 7          ; goto 25
+   18 [-]: EQK        6 2 1        ; if (R6 == nil) ~= true then goto 20
+   19 [-]: JMP        5            ; goto 25
+   20 [-]: GETTABUP   7 0 3        ; R7 := U0["_SP"]
+   21 [-]: GETFIELD   7 7 4        ; R7 := R7["DelegateEntry"]
+   22 [-]: SELF       7 7 5k       ; R8 := R7; R7 := R7["UnRegisterCppMulticastDelegate"]
+   23 [-]: MOVE       9 6          ; R9 := R6
+   24 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   25 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   26 [-]: TFORLOOP   1 9          ; if R5 ~= nil then R3 := R5; goto 18
+   27 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   28 [-]: GETFIELD   1 0 7        ; R1 := R0["IconLoader"]
+   29 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 31
+   30 [-]: JMP        4            ; goto 35
+   31 [-]: GETFIELD   1 0 7        ; R1 := R0["IconLoader"]
+   32 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["UnInitializeIconLoader"]
+   33 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   34 [-]: SETFIELD   0 7 2k       ; R0["IconLoader"] := nil
+   35 [-]: GETFIELD   1 0 9        ; R1 := R0["CharacterSkinChangeID"]
+   36 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 38
+   37 [-]: JMP        5            ; goto 43
+   38 [-]: GETFIELD   1 0 10       ; R1 := R0["PlayerDetailDataModule"]
+   39 [-]: SELF       1 1 11k      ; R2 := R1; R1 := R1["UnRegisterCharacterSkinChangedDelegate"]
+   40 [-]: GETFIELD   3 0 9        ; R3 := R0["CharacterSkinChangeID"]
+   41 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   42 [-]: SETFIELD   0 9 2k       ; R0["CharacterSkinChangeID"] := nil
+   43 [-]: GETFIELD   1 0 12       ; R1 := R0["DragEventID"]
+   44 [-]: TEST       1 0          ; if not R1 == false then goto 46
+   45 [-]: JMP        6            ; goto 52
+   46 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+   47 [-]: GETFIELD   1 1 4        ; R1 := R1["DelegateEntry"]
+   48 [-]: SELF       1 1 5k       ; R2 := R1; R1 := R1["UnRegisterCppMulticastDelegate"]
+   49 [-]: GETFIELD   3 0 12       ; R3 := R0["DragEventID"]
+   50 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   51 [-]: SETFIELD   0 12 2k      ; R0["DragEventID"] := nil
+   52 [-]: GETFIELD   1 0 13       ; R1 := R0["TwoFingerDragEventID"]
+   53 [-]: TEST       1 0          ; if not R1 == false then goto 55
+   54 [-]: JMP        6            ; goto 61
+   55 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+   56 [-]: GETFIELD   1 1 4        ; R1 := R1["DelegateEntry"]
+   57 [-]: SELF       1 1 5k       ; R2 := R1; R1 := R1["UnRegisterCppMulticastDelegate"]
+   58 [-]: GETFIELD   3 0 13       ; R3 := R0["TwoFingerDragEventID"]
+   59 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   60 [-]: SETFIELD   0 13 2k      ; R0["TwoFingerDragEventID"] := nil
+   61 [-]: GETFIELD   1 0 14       ; R1 := R0["MouseWheelEventID"]
+   62 [-]: TEST       1 0          ; if not R1 == false then goto 64
+   63 [-]: JMP        6            ; goto 70
+   64 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+   65 [-]: GETFIELD   1 1 4        ; R1 := R1["DelegateEntry"]
+   66 [-]: SELF       1 1 5k       ; R2 := R1; R1 := R1["UnRegisterCppMulticastDelegate"]
+   67 [-]: GETFIELD   3 0 14       ; R3 := R0["MouseWheelEventID"]
+   68 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   69 [-]: SETFIELD   0 14 2k      ; R0["MouseWheelEventID"] := nil
+   70 [-]: GETFIELD   1 0 15       ; R1 := R0["RedDotUI"]
+   71 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 73
+   72 [-]: JMP        16           ; goto 89
+   73 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+   74 [-]: GETFIELD   2 0 16       ; R2 := R0["WheelViewRedDotRegisterIDMap"]
+   75 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+   76 [-]: TFORPREP   1 4          ; goto 81
+   77 [-]: GETFIELD   7 0 15       ; R7 := R0["RedDotUI"]
+   78 [-]: SELF       7 7 17k      ; R8 := R7; R7 := R7["UnRegisterRedDotWidgetByRegisterID"]
+   79 [-]: MOVE       9 6          ; R9 := R6
+   80 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   81 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   82 [-]: TFORLOOP   1 6          ; if R5 ~= nil then R3 := R5; goto 77
+   83 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   84 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+   85 [-]: GETFIELD   1 1 18       ; R1 := R1["SPUtil"]
+   86 [-]: GETFIELD   1 1 19       ; R1 := R1["ResetTable"]
+   87 [-]: GETFIELD   2 0 16       ; R2 := R0["WheelViewRedDotRegisterIDMap"]
+   88 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   89 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_2
+; Defined at line: 113
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      25
+;   K0 = "CurCharacterID"
+;   K1 = "DataSystem"
+;   K2 = "GetCharacterID"
+;   K3 = "CurCharacterInstID"
+;   K4 = "GetCharacterInstID"
+;   K5 = "IsPreViewMode"
+;   K6 = "PlayerDetailDataModule"
+;   K7 = nil
+;   K8 = "IsCharacterUnlock"
+;   K9 = true
+;   K10 = "GetShowSkinID"
+;   K11 = "SkinIDList"
+;   K12 = "GetSkinIDList"
+;   K13 = "CurCharacterSkinIndex"
+;   K14 = "GetSelectedIndexBySkinID"
+;   K15 = "CurSelectedIndex"
+;   K16 = "WidgetBP"
+;   K17 = "WheelView_List"
+;   K18 = "BP_SetListItems"
+;   K19 = "FightModelState"
+;   K20 = false
+;   K21 = "UpdateFightModel"
+;   K22 = "IsHiddenState"
+;   K23 = "UpdateHiddenState"
+;   K24 = "UpdateSkinChange"
+
+    0 [-]: GETFIELD   1 0 1        ; R1 := R0["DataSystem"]
+    1 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetCharacterID"]
+    2 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    3 [-]: SETFIELD   0 0 1        ; R0["CurCharacterID"] := R1
+    4 [-]: GETFIELD   1 0 1        ; R1 := R0["DataSystem"]
+    5 [-]: SELF       1 1 4k       ; R2 := R1; R1 := R1["GetCharacterInstID"]
+    6 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    7 [-]: SETFIELD   0 3 1        ; R0["CurCharacterInstID"] := R1
+    8 [-]: GETFIELD   1 0 3        ; R1 := R0["CurCharacterInstID"]
+    9 [-]: TEST       1 0          ; if not R1 == false then goto 11
+   10 [-]: JMP        4            ; goto 15
+   11 [-]: GETFIELD   1 0 3        ; R1 := R0["CurCharacterInstID"]
+   12 [-]: EQI        1 127 1      ; if (R1 == 0) ~= true then goto 14
+   13 [-]: JMP        1            ; goto 15
+   14 [-]: LFALSESKIP 1            ; R1 := false; goto 16
+   15 [-]: LOADTRUE   1            ; R1 := true
+   16 [-]: SETFIELD   0 5 1        ; R0["IsPreViewMode"] := R1
+   17 [-]: GETFIELD   1 0 5        ; R1 := R0["IsPreViewMode"]
+   18 [-]: TEST       1 1          ; if not R1 == true then goto 20
+   19 [-]: JMP        10           ; goto 30
+   20 [-]: GETFIELD   1 0 6        ; R1 := R0["PlayerDetailDataModule"]
+   21 [-]: EQK        1 7 1        ; if (R1 == nil) ~= true then goto 23
+   22 [-]: JMP        7            ; goto 30
+   23 [-]: GETFIELD   1 0 6        ; R1 := R0["PlayerDetailDataModule"]
+   24 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["IsCharacterUnlock"]
+   25 [-]: GETFIELD   3 0 3        ; R3 := R0["CurCharacterInstID"]
+   26 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   27 [-]: TEST       1 1          ; if not R1 == true then goto 29
+   28 [-]: JMP        1            ; goto 30
+   29 [-]: SETFIELD   0 5 9k       ; R0["IsPreViewMode"] := true
+   30 [-]: GETFIELD   1 0 1        ; R1 := R0["DataSystem"]
+   31 [-]: SELF       1 1 10k      ; R2 := R1; R1 := R1["GetShowSkinID"]
+   32 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   33 [-]: SELF       2 0 12k      ; R3 := R0; R2 := R0["GetSkinIDList"]
+   34 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   35 [-]: SETFIELD   0 11 2       ; R0["SkinIDList"] := R2
+   36 [-]: SELF       2 0 14k      ; R3 := R0; R2 := R0["GetSelectedIndexBySkinID"]
+   37 [-]: MOVE       4 1          ; R4 := R1
+   38 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   39 [-]: SETFIELD   0 13 2       ; R0["CurCharacterSkinIndex"] := R2
+   40 [-]: GETFIELD   2 0 13       ; R2 := R0["CurCharacterSkinIndex"]
+   41 [-]: SETFIELD   0 15 2       ; R0["CurSelectedIndex"] := R2
+   42 [-]: GETFIELD   2 0 16       ; R2 := R0["WidgetBP"]
+   43 [-]: GETFIELD   2 2 17       ; R2 := R2["WheelView_List"]
+   44 [-]: SELF       2 2 18k      ; R3 := R2; R2 := R2["BP_SetListItems"]
+   45 [-]: GETFIELD   4 0 11       ; R4 := R0["SkinIDList"]
+   46 [-]: LEN        4 4          ; R4 := #R4
+   47 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   48 [-]: SETFIELD   0 19 20k     ; R0["FightModelState"] := false
+   49 [-]: SELF       2 0 21k      ; R3 := R0; R2 := R0["UpdateFightModel"]
+   50 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   51 [-]: SETFIELD   0 22 20k     ; R0["IsHiddenState"] := false
+   52 [-]: SELF       2 0 23k      ; R3 := R0; R2 := R0["UpdateHiddenState"]
+   53 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   54 [-]: SELF       2 0 24k      ; R3 := R0; R2 := R0["UpdateSkinChange"]
+   55 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   56 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 137
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 143
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      5
+;   K0 = "CurCharacterInstID"
+;   K1 = "PlayerDetailDataModule"
+;   K2 = "GetCharacterSkinIDList"
+;   K3 = "GetCharacterSkinIDListFromTable"
+;   K4 = "CurCharacterID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CurCharacterInstID"]
+    1 [-]: TEST       1 0          ; if not R1 == false then goto 3
+    2 [-]: JMP        8            ; goto 11
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["CurCharacterInstID"]
+    4 [-]: EQI        1 127 1      ; if (R1 == 0) ~= true then goto 6
+    5 [-]: JMP        5            ; goto 11
+    6 [-]: GETFIELD   1 0 1        ; R1 := R0["PlayerDetailDataModule"]
+    7 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetCharacterSkinIDList"]
+    8 [-]: GETFIELD   3 0 0        ; R3 := R0["CurCharacterInstID"]
+    9 [-]: TAILCALL   1 3 0        ; return R1(2 args, all results)
+   10 [-]: RETURN     1 0 0        ; return R1 (... values)
+   11 [-]: GETFIELD   1 0 1        ; R1 := R0["PlayerDetailDataModule"]
+   12 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["GetCharacterSkinIDListFromTable"]
+   13 [-]: GETFIELD   3 0 4        ; R3 := R0["CurCharacterID"]
+   14 [-]: TAILCALL   1 3 0        ; return R1(2 args, all results)
+   15 [-]: RETURN     1 0 0        ; return R1 (... values)
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 150
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      1
+;   K0 = "SkinIDList"
+
+    0 [-]: LOADI      2 1          ; R2 := 1
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["SkinIDList"]
+    2 [-]: LEN        3 3          ; R3 := #R3
+    3 [-]: LOADI      4 1          ; R4 := 1
+    4 [-]: FORPREP    2 5          ; prepare R2..R5; if no iterations then goto 11
+    5 [-]: GETFIELD   6 0 0        ; R6 := R0["SkinIDList"]
+    6 [-]: GETTABLE   6 6 5        ; R6 := R6[R5]
+    7 [-]: EQ         6 1 0        ; if (R6 == R1) ~= false then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: RETURN1    5            ; return R5
+   10 [-]: FORLOOP    2 6          ; R2 += R4; if loop continues then R5 := R2; goto 5
+   11 [-]: LOADI      2 -1         ; R2 := -1
+   12 [-]: RETURN1    2            ; return R2
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 161
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  14
+; #Constants:      27
+;   K0 = "SkinIDList"
+;   K1 = nil
+;   K2 = "UpdateSelectAndMask"
+;   K3 = "PlayerDetailDataModule"
+;   K4 = "GetCharacterSkinDisplayIconFromTable"
+;   K5 = "CurCharacterID"
+;   K6 = "IconLoader"
+;   K7 = "LoadIcon"
+;   K8 = "LoadEntryIcon"
+;   K9 = "Img_Item"
+;   K10 = "WheelViewBtnBindIDList"
+;   K11 = "_SP"
+;   K12 = "DelegateEntry"
+;   K13 = "UnRegisterCppMulticastDelegate"
+;   K14 = "RegisterMulticastCPPDelegate"
+;   K15 = "Btn_ClickArea"
+;   K16 = "OnClicked"
+;   K17 = "OnWheelViewEntryClicked"
+;   K18 = "RedDotUI"
+;   K19 = "IsPreViewMode"
+;   K20 = "WheelViewRedDotRegisterIDMap"
+;   K21 = "RegisterRedDotWidget"
+;   K22 = "DataManager"
+;   K23 = "DataEnumTypeConfig"
+;   K24 = "RedDotClientConfigType"
+;   K25 = "Character_Identity_SkinUnlock"
+;   K26 = "UMG_Common_RedDot"
+
+    0 [-]: ADDI       4 2 1        ; R4 := R2 + 1
+    1 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+    2 [-]: GETFIELD   5 0 0        ; R5 := R0["SkinIDList"]
+    3 [-]: GETTABLE   5 5 4        ; R5 := R5[R4]
+    4 [-]: EQK        5 1 0        ; if (R5 == nil) ~= false then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: RETURN0                 ; return
+    7 [-]: SELF       6 0 2k       ; R7 := R0; R6 := R0["UpdateSelectAndMask"]
+    8 [-]: MOVE       8 3          ; R8 := R3
+    9 [-]: MOVE       9 4          ; R9 := R4
+   10 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   11 [-]: GETFIELD   6 0 3        ; R6 := R0["PlayerDetailDataModule"]
+   12 [-]: SELF       6 6 4k       ; R7 := R6; R6 := R6["GetCharacterSkinDisplayIconFromTable"]
+   13 [-]: GETFIELD   8 0 5        ; R8 := R0["CurCharacterID"]
+   14 [-]: MOVE       9 5          ; R9 := R5
+   15 [-]: CALL       6 4 2        ; R6(3 args, 1 results)
+   16 [-]: TEST       6 0          ; if not R6 == false then goto 18
+   17 [-]: JMP        8            ; goto 26
+   18 [-]: GETFIELD   7 0 6        ; R7 := R0["IconLoader"]
+   19 [-]: SELF       7 7 7k       ; R8 := R7; R7 := R7["LoadIcon"]
+   20 [-]: MOVE       9 6          ; R9 := R6
+   21 [-]: MOVE       10 0         ; R10 := R0
+   22 [-]: GETFIELD   11 0 8       ; R11 := R0["LoadEntryIcon"]
+   23 [-]: MOVE       12 4         ; R12 := R4
+   24 [-]: LOADK      13 9         ; R13 := "Img_Item"
+   25 [-]: CALL       7 7 1        ; R7(6 args, 0 results)
+   26 [-]: GETFIELD   7 0 10       ; R7 := R0["WheelViewBtnBindIDList"]
+   27 [-]: GETTABLE   7 7 4        ; R7 := R7[R4]
+   28 [-]: TEST       7 0          ; if not R7 == false then goto 30
+   29 [-]: JMP        6            ; goto 36
+   30 [-]: GETTABUP   7 0 11       ; R7 := U0["_SP"]
+   31 [-]: GETFIELD   7 7 12       ; R7 := R7["DelegateEntry"]
+   32 [-]: SELF       7 7 13k      ; R8 := R7; R7 := R7["UnRegisterCppMulticastDelegate"]
+   33 [-]: GETFIELD   9 0 10       ; R9 := R0["WheelViewBtnBindIDList"]
+   34 [-]: GETTABLE   9 9 4        ; R9 := R9[R4]
+   35 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   36 [-]: GETFIELD   7 0 10       ; R7 := R0["WheelViewBtnBindIDList"]
+   37 [-]: GETTABUP   8 0 11       ; R8 := U0["_SP"]
+   38 [-]: GETFIELD   8 8 12       ; R8 := R8["DelegateEntry"]
+   39 [-]: SELF       8 8 14k      ; R9 := R8; R8 := R8["RegisterMulticastCPPDelegate"]
+   40 [-]: GETFIELD   10 3 15      ; R10 := R3["Btn_ClickArea"]
+   41 [-]: GETFIELD   10 10 16     ; R10 := R10["OnClicked"]
+   42 [-]: MOVE       11 0         ; R11 := R0
+   43 [-]: GETFIELD   12 0 17      ; R12 := R0["OnWheelViewEntryClicked"]
+   44 [-]: MOVE       13 4         ; R13 := R4
+   45 [-]: CALL       8 6 2        ; R8(5 args, 1 results)
+   46 [-]: SETTABLE   7 4 8        ; R7[R4] := R8
+   47 [-]: GETFIELD   7 0 18       ; R7 := R0["RedDotUI"]
+   48 [-]: EQK        7 1 1        ; if (R7 == nil) ~= true then goto 50
+   49 [-]: JMP        19           ; goto 69
+   50 [-]: GETFIELD   7 0 19       ; R7 := R0["IsPreViewMode"]
+   51 [-]: TEST       7 1          ; if not R7 == true then goto 53
+   52 [-]: JMP        16           ; goto 69
+   53 [-]: GETFIELD   7 0 20       ; R7 := R0["WheelViewRedDotRegisterIDMap"]
+   54 [-]: GETTABLE   7 7 5        ; R7 := R7[R5]
+   55 [-]: EQK        7 1 0        ; if (R7 == nil) ~= false then goto 57
+   56 [-]: JMP        12           ; goto 69
+   57 [-]: GETFIELD   7 0 20       ; R7 := R0["WheelViewRedDotRegisterIDMap"]
+   58 [-]: GETFIELD   8 0 18       ; R8 := R0["RedDotUI"]
+   59 [-]: SELF       8 8 21k      ; R9 := R8; R8 := R8["RegisterRedDotWidget"]
+   60 [-]: GETTABUP   10 0 11      ; R10 := U0["_SP"]
+   61 [-]: GETFIELD   10 10 22     ; R10 := R10["DataManager"]
+   62 [-]: GETFIELD   10 10 23     ; R10 := R10["DataEnumTypeConfig"]
+   63 [-]: GETFIELD   10 10 24     ; R10 := R10["RedDotClientConfigType"]
+   64 [-]: GETFIELD   10 10 25     ; R10 := R10["Character_Identity_SkinUnlock"]
+   65 [-]: GETFIELD   11 3 26      ; R11 := R3["UMG_Common_RedDot"]
+   66 [-]: MOVE       12 5         ; R12 := R5
+   67 [-]: CALL       8 5 2        ; R8(4 args, 1 results)
+   68 [-]: SETTABLE   7 5 8        ; R7[R5] := R8
+   69 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 185
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      20
+;   K0 = "SkinIDList"
+;   K1 = "IsPreViewMode"
+;   K2 = "PlayerDetailDataModule"
+;   K3 = "IsCharacterSkinUnlocked"
+;   K4 = "CurCharacterSkinIndex"
+;   K5 = "CurSelectedIndex"
+;   K6 = "UpdateMask"
+;   K7 = "CanvasPanel_Select"
+;   K8 = "SetVisibility"
+;   K9 = "UE"
+;   K10 = "ESlateVisibility"
+;   K11 = "SelfHitTestInvisible"
+;   K12 = "CanvasPanel_Normal"
+;   K13 = "Collapsed"
+;   K14 = "Img_SelectMask"
+;   K15 = "Overlay_Locked"
+;   K16 = "Overlay_Current"
+;   K17 = "Img_CurrentMask"
+;   K18 = "Img_LockedMask"
+;   K19 = "Img_NormalMask"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SkinIDList"]
+    1 [-]: GETTABLE   3 3 2        ; R3 := R3[R2]
+    2 [-]: TEST       3 1          ; if not R3 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   4 0 1        ; R4 := R0["IsPreViewMode"]
+    6 [-]: TEST       4 0          ; if not R4 == false then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: LOADTRUE   4            ; R4 := true
+    9 [-]: TEST       4 1          ; if not R4 == true then goto 11
+   10 [-]: JMP        4            ; goto 15
+   11 [-]: GETFIELD   4 0 2        ; R4 := R0["PlayerDetailDataModule"]
+   12 [-]: SELF       4 4 3k       ; R5 := R4; R4 := R4["IsCharacterSkinUnlocked"]
+   13 [-]: MOVE       6 3          ; R6 := R3
+   14 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   15 [-]: GETFIELD   5 0 1        ; R5 := R0["IsPreViewMode"]
+   16 [-]: TEST       5 1          ; if not R5 == true then goto 18
+   17 [-]: JMP        3            ; goto 21
+   18 [-]: GETFIELD   5 0 4        ; R5 := R0["CurCharacterSkinIndex"]
+   19 [-]: EQ         5 2 1        ; if (R5 == R2) ~= true then goto 21
+   20 [-]: JMP        1            ; goto 22
+   21 [-]: LFALSESKIP 5            ; R5 := false; goto 23
+   22 [-]: LOADTRUE   5            ; R5 := true
+   23 [-]: GETFIELD   6 0 5        ; R6 := R0["CurSelectedIndex"]
+   24 [-]: EQ         6 2 1        ; if (R6 == R2) ~= true then goto 26
+   25 [-]: JMP        1            ; goto 27
+   26 [-]: LFALSESKIP 6            ; R6 := false; goto 28
+   27 [-]: LOADTRUE   6            ; R6 := true
+   28 [-]: TEST       6 0          ; if not R6 == false then goto 30
+   29 [-]: JMP        82           ; goto 112
+   30 [-]: SELF       7 0 6k       ; R8 := R0; R7 := R0["UpdateMask"]
+   31 [-]: MOVE       9 2          ; R9 := R2
+   32 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   33 [-]: GETFIELD   7 1 7        ; R7 := R1["CanvasPanel_Select"]
+   34 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   35 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   36 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   37 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+   38 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   39 [-]: GETFIELD   7 1 12       ; R7 := R1["CanvasPanel_Normal"]
+   40 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   41 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   42 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   43 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   44 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   45 [-]: TEST       4 0          ; if not R4 == false then goto 47
+   46 [-]: JMP        34           ; goto 81
+   47 [-]: GETFIELD   7 1 14       ; R7 := R1["Img_SelectMask"]
+   48 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   49 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   50 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   51 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   52 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   53 [-]: GETFIELD   7 1 15       ; R7 := R1["Overlay_Locked"]
+   54 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   55 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   56 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   57 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   58 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   59 [-]: TEST       5 0          ; if not R5 == false then goto 61
+   60 [-]: JMP        13           ; goto 74
+   61 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+   62 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   63 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   64 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   65 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+   66 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   67 [-]: GETFIELD   7 1 17       ; R7 := R1["Img_CurrentMask"]
+   68 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   69 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   70 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   71 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   72 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   73 [-]: JMP        31           ; goto 105
+   74 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+   75 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   76 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   77 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   78 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   79 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   80 [-]: JMP        24           ; goto 105
+   81 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+   82 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   83 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   84 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   85 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   86 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   87 [-]: GETFIELD   7 1 15       ; R7 := R1["Overlay_Locked"]
+   88 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   89 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   90 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   91 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+   92 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   93 [-]: GETFIELD   7 1 18       ; R7 := R1["Img_LockedMask"]
+   94 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+   95 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+   96 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+   97 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+   98 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   99 [-]: GETFIELD   7 1 14       ; R7 := R1["Img_SelectMask"]
+  100 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  101 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  102 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  103 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  104 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  105 [-]: GETFIELD   7 1 19       ; R7 := R1["Img_NormalMask"]
+  106 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  107 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  108 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  109 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  110 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  111 [-]: JMP        72           ; goto 184
+  112 [-]: GETFIELD   7 1 7        ; R7 := R1["CanvasPanel_Select"]
+  113 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  114 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  115 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  116 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  117 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  118 [-]: GETFIELD   7 1 12       ; R7 := R1["CanvasPanel_Normal"]
+  119 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  120 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  121 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  122 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  123 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  124 [-]: GETFIELD   7 1 14       ; R7 := R1["Img_SelectMask"]
+  125 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  126 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  127 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  128 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  129 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  130 [-]: GETFIELD   7 1 19       ; R7 := R1["Img_NormalMask"]
+  131 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  132 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  133 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  134 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  135 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  136 [-]: TEST       4 0          ; if not R4 == false then goto 138
+  137 [-]: JMP        28           ; goto 166
+  138 [-]: GETFIELD   7 1 15       ; R7 := R1["Overlay_Locked"]
+  139 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  140 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  141 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  142 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  143 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  144 [-]: TEST       5 0          ; if not R5 == false then goto 146
+  145 [-]: JMP        13           ; goto 159
+  146 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+  147 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  148 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  149 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  150 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  151 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  152 [-]: GETFIELD   7 1 17       ; R7 := R1["Img_CurrentMask"]
+  153 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  154 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  155 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  156 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  157 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  158 [-]: JMP        25           ; goto 184
+  159 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+  160 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  161 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  162 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  163 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  164 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  165 [-]: JMP        18           ; goto 184
+  166 [-]: GETFIELD   7 1 16       ; R7 := R1["Overlay_Current"]
+  167 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  168 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  169 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  170 [-]: GETFIELD   9 9 13       ; R9 := R9["Collapsed"]
+  171 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  172 [-]: GETFIELD   7 1 15       ; R7 := R1["Overlay_Locked"]
+  173 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  174 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  175 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  176 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  177 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  178 [-]: GETFIELD   7 1 18       ; R7 := R1["Img_LockedMask"]
+  179 [-]: SELF       7 7 8k       ; R8 := R7; R7 := R7["SetVisibility"]
+  180 [-]: GETTABUP   9 0 9        ; R9 := U0["UE"]
+  181 [-]: GETFIELD   9 9 10       ; R9 := R9["ESlateVisibility"]
+  182 [-]: GETFIELD   9 9 11       ; R9 := R9["SelfHitTestInvisible"]
+  183 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+  184 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 236
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      11
+;   K0 = "SkinIDList"
+;   K1 = "WidgetBP"
+;   K2 = "WheelView_List"
+;   K3 = "GetEntryWidgetFromItem"
+;   K4 = "Img_MaskL"
+;   K5 = "SetVisibility"
+;   K6 = "UE"
+;   K7 = "ESlateVisibility"
+;   K8 = "Collapsed"
+;   K9 = "Img_MaskR"
+;   K10 = "SelfHitTestInvisible"
+
+    0 [-]: TEST       1 1          ; if not R1 == true then goto 2
+    1 [-]: JMP        1            ; goto 3
+    2 [-]: RETURN0                 ; return
+    3 [-]: ADDI       2 1 -1       ; R2 := R1 + -1
+    4 [-]: MMBINI     1 1 7        ; metamethod 7 of R1, 1
+    5 [-]: ADDI       3 1 1        ; R3 := R1 + 1
+    6 [-]: MMBINI     1 1 6        ; metamethod 6 of R1, 1
+    7 [-]: GETFIELD   4 0 0        ; R4 := R0["SkinIDList"]
+    8 [-]: LEN        4 4          ; R4 := #R4
+    9 [-]: LOADI      5 1          ; R5 := 1
+   10 [-]: MOVE       6 4          ; R6 := R4
+   11 [-]: LOADI      7 1          ; R7 := 1
+   12 [-]: FORPREP    5 52         ; prepare R5..R8; if no iterations then goto 66
+   13 [-]: GETFIELD   9 0 1        ; R9 := R0["WidgetBP"]
+   14 [-]: GETFIELD   9 9 2        ; R9 := R9["WheelView_List"]
+   15 [-]: SELF       9 9 3k       ; R10 := R9; R9 := R9["GetEntryWidgetFromItem"]
+   16 [-]: ADDI       11 8 -1      ; R11 := R8 + -1
+   17 [-]: MMBINI     8 1 7        ; metamethod 7 of R8, 1
+   18 [-]: CALL       9 3 2        ; R9(2 args, 1 results)
+   19 [-]: TEST       9 0          ; if not R9 == false then goto 21
+   20 [-]: JMP        44           ; goto 65
+   21 [-]: GETFIELD   10 9 4       ; R10 := R9["Img_MaskL"]
+   22 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   23 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   24 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   25 [-]: GETFIELD   12 12 8      ; R12 := R12["Collapsed"]
+   26 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   27 [-]: GETFIELD   10 9 9       ; R10 := R9["Img_MaskR"]
+   28 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   29 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   30 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   31 [-]: GETFIELD   12 12 8      ; R12 := R12["Collapsed"]
+   32 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   33 [-]: GTI        2 127 0      ; if (R2 > 0) ~= false then goto 35
+   34 [-]: JMP        14           ; goto 49
+   35 [-]: EQ         2 8 0        ; if (R2 == R8) ~= false then goto 37
+   36 [-]: JMP        12           ; goto 49
+   37 [-]: GETFIELD   10 9 4       ; R10 := R9["Img_MaskL"]
+   38 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   39 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   40 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   41 [-]: GETFIELD   12 12 8      ; R12 := R12["Collapsed"]
+   42 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   43 [-]: GETFIELD   10 9 9       ; R10 := R9["Img_MaskR"]
+   44 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   45 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   46 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   47 [-]: GETFIELD   12 12 10     ; R12 := R12["SelfHitTestInvisible"]
+   48 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   49 [-]: LE         3 4 0        ; if (R3 <= R4) ~= false then goto 51
+   50 [-]: JMP        14           ; goto 65
+   51 [-]: EQ         3 8 0        ; if (R3 == R8) ~= false then goto 53
+   52 [-]: JMP        12           ; goto 65
+   53 [-]: GETFIELD   10 9 4       ; R10 := R9["Img_MaskL"]
+   54 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   55 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   56 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   57 [-]: GETFIELD   12 12 10     ; R12 := R12["SelfHitTestInvisible"]
+   58 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   59 [-]: GETFIELD   10 9 9       ; R10 := R9["Img_MaskR"]
+   60 [-]: SELF       10 10 5k     ; R11 := R10; R10 := R10["SetVisibility"]
+   61 [-]: GETTABUP   12 0 6       ; R12 := U0["UE"]
+   62 [-]: GETFIELD   12 12 7      ; R12 := R12["ESlateVisibility"]
+   63 [-]: GETFIELD   12 12 8      ; R12 := R12["Collapsed"]
+   64 [-]: CALL       10 3 1       ; R10(2 args, 0 results)
+   65 [-]: FORLOOP    5 53         ; R5 += R7; if loop continues then R8 := R5; goto 13
+   66 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 260
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      10
+;   K0 = "WheelViewBtnBindIDList"
+;   K1 = "_SP"
+;   K2 = "DelegateEntry"
+;   K3 = "UnRegisterCppMulticastDelegate"
+;   K4 = nil
+;   K5 = "SkinIDList"
+;   K6 = "RedDotUI"
+;   K7 = "IsPreViewMode"
+;   K8 = "WheelViewRedDotRegisterIDMap"
+;   K9 = "UnRegisterRedDotWidgetByRegisterID"
+
+    0 [-]: ADDI       4 2 1        ; R4 := R2 + 1
+    1 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+    2 [-]: GETFIELD   5 0 0        ; R5 := R0["WheelViewBtnBindIDList"]
+    3 [-]: GETTABLE   5 5 4        ; R5 := R5[R4]
+    4 [-]: TEST       5 0          ; if not R5 == false then goto 6
+    5 [-]: JMP        8            ; goto 14
+    6 [-]: GETTABUP   5 0 1        ; R5 := U0["_SP"]
+    7 [-]: GETFIELD   5 5 2        ; R5 := R5["DelegateEntry"]
+    8 [-]: SELF       5 5 3k       ; R6 := R5; R5 := R5["UnRegisterCppMulticastDelegate"]
+    9 [-]: GETFIELD   7 0 0        ; R7 := R0["WheelViewBtnBindIDList"]
+   10 [-]: GETTABLE   7 7 4        ; R7 := R7[R4]
+   11 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   12 [-]: GETFIELD   5 0 0        ; R5 := R0["WheelViewBtnBindIDList"]
+   13 [-]: SETTABLE   5 4 4k       ; R5[R4] := nil
+   14 [-]: GETFIELD   5 0 5        ; R5 := R0["SkinIDList"]
+   15 [-]: GETTABLE   5 5 4        ; R5 := R5[R4]
+   16 [-]: EQK        5 4 1        ; if (R5 == nil) ~= true then goto 18
+   17 [-]: JMP        17           ; goto 35
+   18 [-]: GETFIELD   6 0 6        ; R6 := R0["RedDotUI"]
+   19 [-]: EQK        6 4 1        ; if (R6 == nil) ~= true then goto 21
+   20 [-]: JMP        14           ; goto 35
+   21 [-]: GETFIELD   6 0 7        ; R6 := R0["IsPreViewMode"]
+   22 [-]: TEST       6 1          ; if not R6 == true then goto 24
+   23 [-]: JMP        11           ; goto 35
+   24 [-]: GETFIELD   6 0 8        ; R6 := R0["WheelViewRedDotRegisterIDMap"]
+   25 [-]: GETTABLE   6 6 5        ; R6 := R6[R5]
+   26 [-]: EQK        6 4 1        ; if (R6 == nil) ~= true then goto 28
+   27 [-]: JMP        7            ; goto 35
+   28 [-]: GETFIELD   6 0 6        ; R6 := R0["RedDotUI"]
+   29 [-]: SELF       6 6 9k       ; R7 := R6; R6 := R6["UnRegisterRedDotWidgetByRegisterID"]
+   30 [-]: GETFIELD   8 0 8        ; R8 := R0["WheelViewRedDotRegisterIDMap"]
+   31 [-]: GETTABLE   8 8 5        ; R8 := R8[R5]
+   32 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+   33 [-]: GETFIELD   6 0 8        ; R6 := R0["WheelViewRedDotRegisterIDMap"]
+   34 [-]: SETTABLE   6 5 4k       ; R6[R5] := nil
+   35 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 273
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      4
+;   K0 = "WidgetBP"
+;   K1 = "WheelView_List"
+;   K2 = "SetAttacheditemByIndex"
+;   K3 = "CurSelectedIndex"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["WidgetBP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["WheelView_List"]
+    2 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["SetAttacheditemByIndex"]
+    3 [-]: GETFIELD   3 0 3        ; R3 := R0["CurSelectedIndex"]
+    4 [-]: ADDI       3 3 -1       ; R3 := R3 + -1
+    5 [-]: MMBINI     3 1 7        ; metamethod 7 of R3, 1
+    6 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 277
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      22
+;   K0 = "CurSelectedIndex"
+;   K1 = "SkinIDList"
+;   K2 = nil
+;   K3 = "PlayAnimation"
+;   K4 = "Switch_In"
+;   K5 = "WidgetBP"
+;   K6 = "WheelView_List"
+;   K7 = "GetEntryWidgetFromItem"
+;   K8 = "Select_Out"
+;   K9 = "Select_In"
+;   K10 = "RedDotUI"
+;   K11 = "IsPreViewMode"
+;   K12 = "IsRedDotActive"
+;   K13 = "_SP"
+;   K14 = "DataManager"
+;   K15 = "DataEnumTypeConfig"
+;   K16 = "RedDotClientConfigType"
+;   K17 = "Character_Identity_SkinUnlock"
+;   K18 = "MarkDynamicRedDotRead"
+;   K19 = "DataSystem"
+;   K20 = "SetShowSkinID"
+;   K21 = "UpdateSkinChangeContext"
+
+    0 [-]: ADDI       4 2 1        ; R4 := R2 + 1
+    1 [-]: MMBINI     2 1 6        ; metamethod 6 of R2, 1
+    2 [-]: GETFIELD   5 0 0        ; R5 := R0["CurSelectedIndex"]
+    3 [-]: EQ         5 4 0        ; if (R5 == R4) ~= false then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   5 0 1        ; R5 := R0["SkinIDList"]
+    7 [-]: GETTABLE   5 5 4        ; R5 := R5[R4]
+    8 [-]: EQK        5 2 0        ; if (R5 == nil) ~= false then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN0                 ; return
+   11 [-]: SELF       6 0 3k       ; R7 := R0; R6 := R0["PlayAnimation"]
+   12 [-]: LOADK      8 4          ; R8 := "Switch_In"
+   13 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+   14 [-]: GETFIELD   6 0 5        ; R6 := R0["WidgetBP"]
+   15 [-]: GETFIELD   6 6 6        ; R6 := R6["WheelView_List"]
+   16 [-]: SELF       6 6 7k       ; R7 := R6; R6 := R6["GetEntryWidgetFromItem"]
+   17 [-]: GETFIELD   8 0 0        ; R8 := R0["CurSelectedIndex"]
+   18 [-]: ADDI       8 8 -1       ; R8 := R8 + -1
+   19 [-]: MMBINI     8 1 7        ; metamethod 7 of R8, 1
+   20 [-]: CALL       6 3 2        ; R6(2 args, 1 results)
+   21 [-]: TEST       6 0          ; if not R6 == false then goto 23
+   22 [-]: JMP        3            ; goto 26
+   23 [-]: SELF       7 6 3k       ; R8 := R6; R7 := R6["PlayAnimation"]
+   24 [-]: LOADK      9 8          ; R9 := "Select_Out"
+   25 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   26 [-]: GETFIELD   7 0 5        ; R7 := R0["WidgetBP"]
+   27 [-]: GETFIELD   7 7 6        ; R7 := R7["WheelView_List"]
+   28 [-]: SELF       7 7 7k       ; R8 := R7; R7 := R7["GetEntryWidgetFromItem"]
+   29 [-]: ADDI       9 4 -1       ; R9 := R4 + -1
+   30 [-]: MMBINI     4 1 7        ; metamethod 7 of R4, 1
+   31 [-]: CALL       7 3 2        ; R7(2 args, 1 results)
+   32 [-]: TEST       7 0          ; if not R7 == false then goto 34
+   33 [-]: JMP        3            ; goto 37
+   34 [-]: SELF       8 7 3k       ; R9 := R7; R8 := R7["PlayAnimation"]
+   35 [-]: LOADK      10 9         ; R10 := "Select_In"
+   36 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   37 [-]: GETFIELD   8 0 10       ; R8 := R0["RedDotUI"]
+   38 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 40
+   39 [-]: JMP        26           ; goto 66
+   40 [-]: GETFIELD   8 0 11       ; R8 := R0["IsPreViewMode"]
+   41 [-]: TEST       8 1          ; if not R8 == true then goto 43
+   42 [-]: JMP        23           ; goto 66
+   43 [-]: GETFIELD   8 0 10       ; R8 := R0["RedDotUI"]
+   44 [-]: SELF       8 8 12k      ; R9 := R8; R8 := R8["IsRedDotActive"]
+   45 [-]: GETTABUP   10 0 13      ; R10 := U0["_SP"]
+   46 [-]: GETFIELD   10 10 14     ; R10 := R10["DataManager"]
+   47 [-]: GETFIELD   10 10 15     ; R10 := R10["DataEnumTypeConfig"]
+   48 [-]: GETFIELD   10 10 16     ; R10 := R10["RedDotClientConfigType"]
+   49 [-]: GETFIELD   10 10 17     ; R10 := R10["Character_Identity_SkinUnlock"]
+   50 [-]: MOVE       11 5         ; R11 := R5
+   51 [-]: CALL       8 4 2        ; R8(3 args, 1 results)
+   52 [-]: TEST       8 0          ; if not R8 == false then goto 54
+   53 [-]: JMP        12           ; goto 66
+   54 [-]: GETFIELD   8 0 10       ; R8 := R0["RedDotUI"]
+   55 [-]: SELF       8 8 18k      ; R9 := R8; R8 := R8["MarkDynamicRedDotRead"]
+   56 [-]: GETTABUP   10 0 13      ; R10 := U0["_SP"]
+   57 [-]: GETFIELD   10 10 14     ; R10 := R10["DataManager"]
+   58 [-]: GETFIELD   10 10 15     ; R10 := R10["DataEnumTypeConfig"]
+   59 [-]: GETFIELD   10 10 16     ; R10 := R10["RedDotClientConfigType"]
+   60 [-]: GETFIELD   10 10 17     ; R10 := R10["Character_Identity_SkinUnlock"]
+   61 [-]: NEWTABLE   11 0 1       ; R11 := {}
+   62 [-]: EXTRAARG   0            ; 
+   63 [-]: MOVE       12 5         ; R12 := R5
+   64 [-]: SETLIST    11 1 0       ; R11[0 + i] := R11 + i, 1 <= i <= 1
+   65 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   66 [-]: SETFIELD   0 0 4        ; R0["CurSelectedIndex"] := R4
+   67 [-]: GETFIELD   8 0 19       ; R8 := R0["DataSystem"]
+   68 [-]: SELF       8 8 20k      ; R9 := R8; R8 := R8["SetShowSkinID"]
+   69 [-]: MOVE       10 5         ; R10 := R5
+   70 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   71 [-]: SELF       8 0 21k      ; R9 := R0; R8 := R0["UpdateSkinChangeContext"]
+   72 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   73 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 306
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "CurSelectedIndex"
+;   K1 = "WidgetBP"
+;   K2 = "WheelView_List"
+;   K3 = "SetAttacheditemByIndex"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["CurSelectedIndex"]
+    1 [-]: EQ         3 2 0        ; if (R3 == R2) ~= false then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETFIELD   3 0 1        ; R3 := R0["WidgetBP"]
+    5 [-]: GETFIELD   3 3 2        ; R3 := R3["WheelView_List"]
+    6 [-]: SELF       3 3 3k       ; R4 := R3; R3 := R3["SetAttacheditemByIndex"]
+    7 [-]: ADDI       5 2 -1       ; R5 := R2 + -1
+    8 [-]: MMBINI     2 1 7        ; metamethod 7 of R2, 1
+    9 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 313
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      4
+;   K0 = "WidgetBP"
+;   K1 = "WheelView_List"
+;   K2 = "GetEntryWidgetFromItem"
+;   K3 = "SetBrushFromTexture"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["WidgetBP"]
+    1 [-]: GETFIELD   4 4 1        ; R4 := R4["WheelView_List"]
+    2 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetEntryWidgetFromItem"]
+    3 [-]: ADDI       6 2 -1       ; R6 := R2 + -1
+    4 [-]: MMBINI     2 1 7        ; metamethod 7 of R2, 1
+    5 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    6 [-]: TEST       4 0          ; if not R4 == false then goto 8
+    7 [-]: JMP        2            ; goto 10
+    8 [-]: TEST       1 1          ; if not R1 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN0                 ; return
+   11 [-]: GETTABLE   5 4 3        ; R5 := R4[R3]
+   12 [-]: TEST       5 0          ; if not R5 == false then goto 14
+   13 [-]: JMP        4            ; goto 18
+   14 [-]: GETTABLE   5 4 3        ; R5 := R4[R3]
+   15 [-]: SELF       5 5 3k       ; R6 := R5; R5 := R5["SetBrushFromTexture"]
+   16 [-]: MOVE       7 1          ; R7 := R1
+   17 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 324
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      38
+;   K0 = "SkinIDList"
+;   K1 = "CurSelectedIndex"
+;   K2 = nil
+;   K3 = "SetWidgetLuaBindingValue"
+;   K4 = "Btn_Left_Visibility"
+;   K5 = "UE"
+;   K6 = "ESlateVisibility"
+;   K7 = "Collapsed"
+;   K8 = "Btn_Right_Visibility"
+;   K9 = "SelfHitTestInvisible"
+;   K10 = "Text_Name_Text"
+;   K11 = "_SP"
+;   K12 = "MultiLanguageManager"
+;   K13 = "GetLanguageTransData"
+;   K14 = "PlayerDetailDataModule"
+;   K15 = "GetCharacterSkinName"
+;   K16 = "CurCharacterID"
+;   K17 = "Text_Scope_Text"
+;   K18 = "DataSystem"
+;   K19 = "GetCharacterSkinType"
+;   K20 = "DataManager"
+;   K21 = "DataEnumTypeConfig"
+;   K22 = "CharacterSkinType"
+;   K23 = "Normal"
+;   K24 = 1630000002
+;   K25 = ""
+;   K26 = "Text_Information_Text"
+;   K27 = "GetCharacterSkinDesc"
+;   K28 = "IsPreViewMode"
+;   K29 = "IsHiddenState"
+;   K30 = "WidgetSwitcher_Sate_Visibility"
+;   K31 = "CurCharacterSkinIndex"
+;   K32 = "WidgetSwitcher_Sate_ActiveWidgetIndex"
+;   K33 = "IsCharacterSkinUnlocked"
+;   K34 = "LimitedTextController"
+;   K35 = "UnLockItemID"
+;   K36 = "GetCharacterSkinUnlockItemID"
+;   K37 = "SetLimitedParams"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SkinIDList"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["CurSelectedIndex"]
+    2 [-]: GETTABLE   1 1 2        ; R1 := R1[R2]
+    3 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["SkinIDList"]
+    7 [-]: LEN        2 2          ; R2 := #R2
+    8 [-]: LEI        2 128 0      ; if (R2 <= 1) ~= false then goto 10
+    9 [-]: JMP        13           ; goto 23
+   10 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   11 [-]: LOADK      4 4          ; R4 := "Btn_Left_Visibility"
+   12 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   13 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   14 [-]: GETFIELD   5 5 7        ; R5 := R5["Collapsed"]
+   15 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   16 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   17 [-]: LOADK      4 8          ; R4 := "Btn_Right_Visibility"
+   18 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   19 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   20 [-]: GETFIELD   5 5 7        ; R5 := R5["Collapsed"]
+   21 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   22 [-]: JMP        46           ; goto 69
+   23 [-]: GETFIELD   2 0 1        ; R2 := R0["CurSelectedIndex"]
+   24 [-]: EQI        2 128 0      ; if (R2 == 1) ~= false then goto 26
+   25 [-]: JMP        13           ; goto 39
+   26 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   27 [-]: LOADK      4 4          ; R4 := "Btn_Left_Visibility"
+   28 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   29 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   30 [-]: GETFIELD   5 5 7        ; R5 := R5["Collapsed"]
+   31 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   32 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   33 [-]: LOADK      4 8          ; R4 := "Btn_Right_Visibility"
+   34 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   35 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   36 [-]: GETFIELD   5 5 9        ; R5 := R5["SelfHitTestInvisible"]
+   37 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   38 [-]: JMP        30           ; goto 69
+   39 [-]: GETFIELD   2 0 1        ; R2 := R0["CurSelectedIndex"]
+   40 [-]: GETFIELD   3 0 0        ; R3 := R0["SkinIDList"]
+   41 [-]: LEN        3 3          ; R3 := #R3
+   42 [-]: EQ         2 3 0        ; if (R2 == R3) ~= false then goto 44
+   43 [-]: JMP        13           ; goto 57
+   44 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   45 [-]: LOADK      4 4          ; R4 := "Btn_Left_Visibility"
+   46 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   47 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   48 [-]: GETFIELD   5 5 9        ; R5 := R5["SelfHitTestInvisible"]
+   49 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   50 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   51 [-]: LOADK      4 8          ; R4 := "Btn_Right_Visibility"
+   52 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   53 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   54 [-]: GETFIELD   5 5 7        ; R5 := R5["Collapsed"]
+   55 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   56 [-]: JMP        12           ; goto 69
+   57 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   58 [-]: LOADK      4 4          ; R4 := "Btn_Left_Visibility"
+   59 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   60 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   61 [-]: GETFIELD   5 5 9        ; R5 := R5["SelfHitTestInvisible"]
+   62 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   63 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   64 [-]: LOADK      4 8          ; R4 := "Btn_Right_Visibility"
+   65 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+   66 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+   67 [-]: GETFIELD   5 5 9        ; R5 := R5["SelfHitTestInvisible"]
+   68 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   69 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   70 [-]: LOADK      4 10         ; R4 := "Text_Name_Text"
+   71 [-]: GETTABUP   5 0 11       ; R5 := U0["_SP"]
+   72 [-]: GETFIELD   5 5 12       ; R5 := R5["MultiLanguageManager"]
+   73 [-]: SELF       5 5 13k      ; R6 := R5; R5 := R5["GetLanguageTransData"]
+   74 [-]: GETFIELD   7 0 14       ; R7 := R0["PlayerDetailDataModule"]
+   75 [-]: SELF       7 7 15k      ; R8 := R7; R7 := R7["GetCharacterSkinName"]
+   76 [-]: GETFIELD   9 0 16       ; R9 := R0["CurCharacterID"]
+   77 [-]: MOVE       10 1         ; R10 := R1
+   78 [-]: CALL       7 4 0        ; R7(3 args, all results)
+   79 [-]: CALL       5 0 0        ; R5(... args, all results)
+   80 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   81 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   82 [-]: LOADK      4 17         ; R4 := "Text_Scope_Text"
+   83 [-]: GETFIELD   5 0 18       ; R5 := R0["DataSystem"]
+   84 [-]: SELF       5 5 19k      ; R6 := R5; R5 := R5["GetCharacterSkinType"]
+   85 [-]: MOVE       7 1          ; R7 := R1
+   86 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   87 [-]: GETTABUP   6 0 11       ; R6 := U0["_SP"]
+   88 [-]: GETFIELD   6 6 20       ; R6 := R6["DataManager"]
+   89 [-]: GETFIELD   6 6 21       ; R6 := R6["DataEnumTypeConfig"]
+   90 [-]: GETFIELD   6 6 22       ; R6 := R6["CharacterSkinType"]
+   91 [-]: GETFIELD   6 6 23       ; R6 := R6["Normal"]
+   92 [-]: EQ         5 6 0        ; if (R5 == R6) ~= false then goto 94
+   93 [-]: JMP        7            ; goto 101
+   94 [-]: GETTABUP   5 0 11       ; R5 := U0["_SP"]
+   95 [-]: GETFIELD   5 5 12       ; R5 := R5["MultiLanguageManager"]
+   96 [-]: SELF       5 5 13k      ; R6 := R5; R5 := R5["GetLanguageTransData"]
+   97 [-]: LOADK      7 24         ; R7 := 1630000002
+   98 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   99 [-]: TEST       5 1          ; if not R5 == true then goto 101
+  100 [-]: JMP        1            ; goto 102
+  101 [-]: LOADK      5 25         ; R5 := ""
+  102 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+  103 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+  104 [-]: LOADK      4 26         ; R4 := "Text_Information_Text"
+  105 [-]: GETTABUP   5 0 11       ; R5 := U0["_SP"]
+  106 [-]: GETFIELD   5 5 12       ; R5 := R5["MultiLanguageManager"]
+  107 [-]: SELF       5 5 13k      ; R6 := R5; R5 := R5["GetLanguageTransData"]
+  108 [-]: GETFIELD   7 0 14       ; R7 := R0["PlayerDetailDataModule"]
+  109 [-]: SELF       7 7 27k      ; R8 := R7; R7 := R7["GetCharacterSkinDesc"]
+  110 [-]: GETFIELD   9 0 16       ; R9 := R0["CurCharacterID"]
+  111 [-]: MOVE       10 1         ; R10 := R1
+  112 [-]: CALL       7 4 0        ; R7(3 args, all results)
+  113 [-]: CALL       5 0 0        ; R5(... args, all results)
+  114 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+  115 [-]: GETFIELD   2 0 28       ; R2 := R0["IsPreViewMode"]
+  116 [-]: TEST       2 1          ; if not R2 == true then goto 118
+  117 [-]: JMP        3            ; goto 121
+  118 [-]: GETFIELD   2 0 29       ; R2 := R0["IsHiddenState"]
+  119 [-]: TEST       2 0          ; if not R2 == false then goto 121
+  120 [-]: JMP        7            ; goto 128
+  121 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+  122 [-]: LOADK      4 30         ; R4 := "WidgetSwitcher_Sate_Visibility"
+  123 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+  124 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+  125 [-]: GETFIELD   5 5 7        ; R5 := R5["Collapsed"]
+  126 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+  127 [-]: JMP        46           ; goto 174
+  128 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+  129 [-]: LOADK      4 30         ; R4 := "WidgetSwitcher_Sate_Visibility"
+  130 [-]: GETTABUP   5 0 5        ; R5 := U0["UE"]
+  131 [-]: GETFIELD   5 5 6        ; R5 := R5["ESlateVisibility"]
+  132 [-]: GETFIELD   5 5 9        ; R5 := R5["SelfHitTestInvisible"]
+  133 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+  134 [-]: GETFIELD   2 0 31       ; R2 := R0["CurCharacterSkinIndex"]
+  135 [-]: GETFIELD   3 0 1        ; R3 := R0["CurSelectedIndex"]
+  136 [-]: EQ         2 3 0        ; if (R2 == R3) ~= false then goto 138
+  137 [-]: JMP        5            ; goto 143
+  138 [-]: SELF       2 0 3k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+  139 [-]: LOADK      4 32         ; R4 := "WidgetSwitcher_Sate_ActiveWidgetIndex"
+  140 [-]: LOADI      5 0          ; R5 := 0
+  141 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+  142 [-]: JMP        31           ; goto 174
+  143 [-]: GETFIELD   2 0 14       ; R2 := R0["PlayerDetailDataModule"]
+  144 [-]: SELF       2 2 33k      ; R3 := R2; R2 := R2["IsCharacterSkinUnlocked"]
+  145 [-]: MOVE       4 1          ; R4 := R1
+  146 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+  147 [-]: TEST       2 0          ; if not R2 == false then goto 149
+  148 [-]: JMP        5            ; goto 154
+  149 [-]: SELF       3 0 3k       ; R4 := R0; R3 := R0["SetWidgetLuaBindingValue"]
+  150 [-]: LOADK      5 32         ; R5 := "WidgetSwitcher_Sate_ActiveWidgetIndex"
+  151 [-]: LOADI      6 1          ; R6 := 1
+  152 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+  153 [-]: JMP        20           ; goto 174
+  154 [-]: SELF       3 0 3k       ; R4 := R0; R3 := R0["SetWidgetLuaBindingValue"]
+  155 [-]: LOADK      5 32         ; R5 := "WidgetSwitcher_Sate_ActiveWidgetIndex"
+  156 [-]: LOADI      6 2          ; R6 := 2
+  157 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+  158 [-]: GETFIELD   3 0 34       ; R3 := R0["LimitedTextController"]
+  159 [-]: TEST       3 0          ; if not R3 == false then goto 161
+  160 [-]: JMP        13           ; goto 174
+  161 [-]: NEWTABLE   3 1 0        ; R3 := {}
+  162 [-]: EXTRAARG   0            ; 
+  163 [-]: GETFIELD   4 0 14       ; R4 := R0["PlayerDetailDataModule"]
+  164 [-]: SELF       4 4 36k      ; R5 := R4; R4 := R4["GetCharacterSkinUnlockItemID"]
+  165 [-]: MOVE       6 1          ; R6 := R1
+  166 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+  167 [-]: SETFIELD   3 35 4       ; R3["UnLockItemID"] := R4
+  168 [-]: GETFIELD   4 0 34       ; R4 := R0["LimitedTextController"]
+  169 [-]: SELF       4 4 37k      ; R5 := R4; R4 := R4["SetLimitedParams"]
+  170 [-]: LOADI      6 0          ; R6 := 0
+  171 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+  172 [-]: MOVE       8 3          ; R8 := R3
+  173 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+  174 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 371
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "CurCharacterSkinIndex"
+;   K1 = "GetSelectedIndexBySkinID"
+;   K2 = "UpdateSkinChangeContext"
+
+    0 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["GetSelectedIndexBySkinID"]
+    1 [-]: MOVE       6 3          ; R6 := R3
+    2 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    3 [-]: SETFIELD   0 0 4        ; R0["CurCharacterSkinIndex"] := R4
+    4 [-]: SELF       4 0 2k       ; R5 := R0; R4 := R0["UpdateSkinChangeContext"]
+    5 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 376
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      8
+;   K0 = "SkinIDList"
+;   K1 = "WidgetBP"
+;   K2 = "WheelView_List"
+;   K3 = "GetEntryWidgetFromItem"
+;   K4 = nil
+;   K5 = "UpdateSelectAndMask"
+;   K6 = "UpdateSkinChange"
+;   K7 = "InvalidateLayoutAndVolatility"
+
+    0 [-]: LOADI      1 1          ; R1 := 1
+    1 [-]: GETFIELD   2 0 0        ; R2 := R0["SkinIDList"]
+    2 [-]: LEN        2 2          ; R2 := #R2
+    3 [-]: LOADI      3 1          ; R3 := 1
+    4 [-]: FORPREP    1 12         ; prepare R1..R4; if no iterations then goto 18
+    5 [-]: GETFIELD   5 0 1        ; R5 := R0["WidgetBP"]
+    6 [-]: GETFIELD   5 5 2        ; R5 := R5["WheelView_List"]
+    7 [-]: SELF       5 5 3k       ; R6 := R5; R5 := R5["GetEntryWidgetFromItem"]
+    8 [-]: ADDI       7 4 -1       ; R7 := R4 + -1
+    9 [-]: MMBINI     4 1 7        ; metamethod 7 of R4, 1
+   10 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   11 [-]: EQK        5 4 1        ; if (R5 == nil) ~= true then goto 13
+   12 [-]: JMP        4            ; goto 17
+   13 [-]: SELF       6 0 5k       ; R7 := R0; R6 := R0["UpdateSelectAndMask"]
+   14 [-]: MOVE       8 5          ; R8 := R5
+   15 [-]: MOVE       9 4          ; R9 := R4
+   16 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   17 [-]: FORLOOP    1 13         ; R1 += R3; if loop continues then R4 := R1; goto 5
+   18 [-]: SELF       1 0 6k       ; R2 := R0; R1 := R0["UpdateSkinChange"]
+   19 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   20 [-]: GETFIELD   1 0 1        ; R1 := R0["WidgetBP"]
+   21 [-]: GETFIELD   1 1 2        ; R1 := R1["WheelView_List"]
+   22 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["InvalidateLayoutAndVolatility"]
+   23 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   24 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 395
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FightModelState"
+;   K1 = "UpdateFightModel"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FightModelState"]
+    1 [-]: NOT        1 1          ; R1 := not R1
+    2 [-]: SETFIELD   0 0 1        ; R0["FightModelState"] := R1
+    3 [-]: SELF       1 0 1k       ; R2 := R0; R1 := R0["UpdateFightModel"]
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 400
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      5
+;   K0 = "SetWidgetLuaBindingValue"
+;   K1 = "Btn_SkinSwitch_Text_SkinSwitch_Text"
+;   K2 = "FightModelState"
+;   K3 = "\xE6\x88\x98\xE6\x96\x97\xE6\xA8\xA1\xE5\xBC\x8F"
+;   K4 = "\xE9\x9D\x9E\xE6\x88\x98\xE6\x96\x97\xE6\xA8\xA1\xE5\xBC\x8F"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["SetWidgetLuaBindingValue"]
+    1 [-]: LOADK      3 1          ; R3 := "Btn_SkinSwitch_Text_SkinSwitch_Text"
+    2 [-]: GETFIELD   4 0 2        ; R4 := R0["FightModelState"]
+    3 [-]: TEST       4 0          ; if not R4 == false then goto 5
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: LOADK      4 3          ; R4 := "\xE6\x88\x98\xE6\x96\x97\xE6\xA8\xA1\xE5\xBC\x8F"
+    6 [-]: TEST       4 1          ; if not R4 == true then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LOADK      4 4          ; R4 := "\xE9\x9D\x9E\xE6\x88\x98\xE6\x96\x97\xE6\xA8\xA1\xE5\xBC\x8F"
+    9 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 406
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "IsHiddenState"
+;   K1 = true
+;   K2 = "UpdateHiddenState"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["IsHiddenState"] := true
+    1 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["UpdateHiddenState"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 412
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "IsHiddenState"
+;   K1 = false
+;   K2 = "UpdateHiddenState"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["IsHiddenState"] := false
+    1 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["UpdateHiddenState"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_21
+; Defined at line: 417
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      13
+;   K0 = "SetWidgetLuaBindingValue"
+;   K1 = "WidgetSwitcher_Hide_ActiveWidgetIndex"
+;   K2 = "IsHiddenState"
+;   K3 = "UE"
+;   K4 = "ESlateVisibility"
+;   K5 = "Collapsed"
+;   K6 = "SelfHitTestInvisible"
+;   K7 = "Overlay_List_Visibility"
+;   K8 = "Overlay_124_Visibility"
+;   K9 = "HorizontalBox_ViewPortrait_Visibility"
+;   K10 = "Overlay_SkinInformation_Visibility"
+;   K11 = "UMG_Common_Top_Visibility"
+;   K12 = "WidgetSwitcher_Sate_Visibility"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["SetWidgetLuaBindingValue"]
+    1 [-]: LOADK      3 1          ; R3 := "WidgetSwitcher_Hide_ActiveWidgetIndex"
+    2 [-]: GETFIELD   4 0 2        ; R4 := R0["IsHiddenState"]
+    3 [-]: TEST       4 0          ; if not R4 == false then goto 5
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: LOADI      4 1          ; R4 := 1
+    6 [-]: TEST       4 1          ; if not R4 == true then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LOADI      4 0          ; R4 := 0
+    9 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   10 [-]: GETFIELD   1 0 2        ; R1 := R0["IsHiddenState"]
+   11 [-]: TEST       1 0          ; if not R1 == false then goto 13
+   12 [-]: JMP        5            ; goto 18
+   13 [-]: GETTABUP   1 0 3        ; R1 := U0["UE"]
+   14 [-]: GETFIELD   1 1 4        ; R1 := R1["ESlateVisibility"]
+   15 [-]: GETFIELD   1 1 5        ; R1 := R1["Collapsed"]
+   16 [-]: TEST       1 1          ; if not R1 == true then goto 18
+   17 [-]: JMP        3            ; goto 21
+   18 [-]: GETTABUP   1 0 3        ; R1 := U0["UE"]
+   19 [-]: GETFIELD   1 1 4        ; R1 := R1["ESlateVisibility"]
+   20 [-]: GETFIELD   1 1 6        ; R1 := R1["SelfHitTestInvisible"]
+   21 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   22 [-]: LOADK      4 7          ; R4 := "Overlay_List_Visibility"
+   23 [-]: MOVE       5 1          ; R5 := R1
+   24 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   25 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   26 [-]: LOADK      4 8          ; R4 := "Overlay_124_Visibility"
+   27 [-]: MOVE       5 1          ; R5 := R1
+   28 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   29 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   30 [-]: LOADK      4 9          ; R4 := "HorizontalBox_ViewPortrait_Visibility"
+   31 [-]: MOVE       5 1          ; R5 := R1
+   32 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   33 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   34 [-]: LOADK      4 10         ; R4 := "Overlay_SkinInformation_Visibility"
+   35 [-]: MOVE       5 1          ; R5 := R1
+   36 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   37 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   38 [-]: LOADK      4 11         ; R4 := "UMG_Common_Top_Visibility"
+   39 [-]: MOVE       5 1          ; R5 := R1
+   40 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   41 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["SetWidgetLuaBindingValue"]
+   42 [-]: LOADK      4 12         ; R4 := "WidgetSwitcher_Sate_Visibility"
+   43 [-]: MOVE       5 1          ; R5 := R1
+   44 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   45 [-]: RETURN0                 ; return
+
+; Function:        0_22
+; Defined at line: 433
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      5
+;   K0 = "SkinIDList"
+;   K1 = "CurSelectedIndex"
+;   K2 = "ParentSubModule"
+;   K3 = "OpenCharacterViewPortrait"
+;   K4 = "CurCharacterID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SkinIDList"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["CurSelectedIndex"]
+    2 [-]: GETTABLE   1 1 2        ; R1 := R1[R2]
+    3 [-]: GETFIELD   2 0 2        ; R2 := R0["ParentSubModule"]
+    4 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["OpenCharacterViewPortrait"]
+    5 [-]: GETFIELD   4 0 4        ; R4 := R0["CurCharacterID"]
+    6 [-]: GETFIELD   5 0 0        ; R5 := R0["SkinIDList"]
+    7 [-]: MOVE       6 1          ; R6 := R1
+    8 [-]: CALL       2 5 1        ; R2(4 args, 0 results)
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_23
+; Defined at line: 439
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "CurSelectedIndex"
+;   K1 = "OnWheelViewEntryClicked"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CurSelectedIndex"]
+    1 [-]: EQI        1 128 0      ; if (R1 == 1) ~= false then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: SELF       1 0 1k       ; R2 := R0; R1 := R0["OnWheelViewEntryClicked"]
+    5 [-]: LOADI      3 -1         ; R3 := -1
+    6 [-]: GETFIELD   4 0 0        ; R4 := R0["CurSelectedIndex"]
+    7 [-]: ADDI       4 4 -1       ; R4 := R4 + -1
+    8 [-]: MMBINI     4 1 7        ; metamethod 7 of R4, 1
+    9 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_24
+; Defined at line: 447
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "CurSelectedIndex"
+;   K1 = "SkinIDList"
+;   K2 = "OnWheelViewEntryClicked"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CurSelectedIndex"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["SkinIDList"]
+    2 [-]: LEN        2 2          ; R2 := #R2
+    3 [-]: EQ         1 2 0        ; if (R1 == R2) ~= false then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: SELF       1 0 2k       ; R2 := R0; R1 := R0["OnWheelViewEntryClicked"]
+    7 [-]: LOADI      3 -1         ; R3 := -1
+    8 [-]: GETFIELD   4 0 0        ; R4 := R0["CurSelectedIndex"]
+    9 [-]: ADDI       4 4 1        ; R4 := R4 + 1
+   10 [-]: MMBINI     4 1 6        ; metamethod 6 of R4, 1
+   11 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_25
+; Defined at line: 455
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      9
+;   K0 = "SkinIDList"
+;   K1 = "CurSelectedIndex"
+;   K2 = "PlayerDetailDataModule"
+;   K3 = "Request_CharacterChangeSkin"
+;   K4 = "CurCharacterInstID"
+;   K5 = "ParentSubModule"
+;   K6 = "HandleProxy"
+;   K7 = nil
+;   K8 = "GetTrackActionID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SkinIDList"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["CurSelectedIndex"]
+    2 [-]: GETTABLE   1 1 2        ; R1 := R1[R2]
+    3 [-]: GETFIELD   2 0 2        ; R2 := R0["PlayerDetailDataModule"]
+    4 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["Request_CharacterChangeSkin"]
+    5 [-]: GETFIELD   4 0 4        ; R4 := R0["CurCharacterInstID"]
+    6 [-]: MOVE       5 1          ; R5 := R1
+    7 [-]: GETFIELD   6 0 5        ; R6 := R0["ParentSubModule"]
+    8 [-]: GETFIELD   6 6 6        ; R6 := R6["HandleProxy"]
+    9 [-]: EQK        6 7 1        ; if (R6 == nil) ~= true then goto 11
+   10 [-]: JMP        6            ; goto 17
+   11 [-]: GETFIELD   6 0 5        ; R6 := R0["ParentSubModule"]
+   12 [-]: GETFIELD   6 6 6        ; R6 := R6["HandleProxy"]
+   13 [-]: SELF       6 6 8k       ; R7 := R6; R6 := R6["GetTrackActionID"]
+   14 [-]: CALL       6 2 2        ; R6(1 args, 1 results)
+   15 [-]: TEST       6 1          ; if not R6 == true then goto 17
+   16 [-]: JMP        1            ; goto 18
+   17 [-]: LOADI      6 0          ; R6 := 0
+   18 [-]: CALL       2 5 1        ; R2(4 args, 0 results)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 461
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "bExitFromKey"
+;   K1 = true
+;   K2 = "ParentSubModule"
+;   K3 = "TryExitSystem"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["bExitFromKey"] := true
+    1 [-]: GETFIELD   1 0 2        ; R1 := R0["ParentSubModule"]
+    2 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["TryExitSystem"]
+    3 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 476
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      8
+;   K0 = "UE"
+;   K1 = "EHardwareDevicePrimaryType"
+;   K2 = "SequenceSystem"
+;   K3 = "AddCameraHeight"
+;   K4 = "KeyboardAndMouse"
+;   K5 = "Touch"
+;   K6 = "Gamepad"
+;   K7 = "RotateCharacter"
+
+    0 [-]: GETTABUP   5 0 0        ; R5 := U0["UE"]
+    1 [-]: GETFIELD   5 5 1        ; R5 := R5["EHardwareDevicePrimaryType"]
+    2 [-]: EQI        4 135 0      ; if (R4 == 8) ~= false then goto 4
+    3 [-]: JMP        5            ; goto 9
+    4 [-]: GETFIELD   6 0 2        ; R6 := R0["SequenceSystem"]
+    5 [-]: SELF       6 6 3k       ; R7 := R6; R6 := R6["AddCameraHeight"]
+    6 [-]: MOVE       8 3          ; R8 := R3
+    7 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+    8 [-]: JMP        19           ; goto 28
+    9 [-]: LOADNIL    6 0          ; R6 to R6 := nil
+   10 [-]: EQI        4 127 0      ; if (R4 == 0) ~= false then goto 12
+   11 [-]: JMP        2            ; goto 14
+   12 [-]: GETFIELD   6 5 4        ; R6 := R5["KeyboardAndMouse"]
+   13 [-]: JMP        7            ; goto 21
+   14 [-]: EQI        4 129 0      ; if (R4 == 2) ~= false then goto 16
+   15 [-]: JMP        2            ; goto 18
+   16 [-]: GETFIELD   6 5 5        ; R6 := R5["Touch"]
+   17 [-]: JMP        3            ; goto 21
+   18 [-]: EQI        4 130 0      ; if (R4 == 3) ~= false then goto 20
+   19 [-]: JMP        1            ; goto 21
+   20 [-]: GETFIELD   6 5 6        ; R6 := R5["Gamepad"]
+   21 [-]: TEST       6 0          ; if not R6 == false then goto 23
+   22 [-]: JMP        5            ; goto 28
+   23 [-]: GETFIELD   7 0 2        ; R7 := R0["SequenceSystem"]
+   24 [-]: SELF       7 7 7k       ; R8 := R7; R7 := R7["RotateCharacter"]
+   25 [-]: MOVE       9 2          ; R9 := R2
+   26 [-]: MOVE       10 6         ; R10 := R6
+   27 [-]: CALL       7 4 1        ; R7(3 args, 0 results)
+   28 [-]: RETURN0                 ; return
+
+; Function:        0_28
+; Defined at line: 499
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      6
+;   K0 = "Y"
+;   K1 = "SequenceSystem"
+;   K2 = "AddCameraHeight"
+;   K3 = "UE"
+;   K4 = "EHardwareDevicePrimaryType"
+;   K5 = "Touch"
+
+    0 [-]: TEST       2 0          ; if not R2 == false then goto 2
+    1 [-]: JMP        3            ; goto 5
+    2 [-]: GETFIELD   3 2 0        ; R3 := R2["Y"]
+    3 [-]: TEST       3 1          ; if not R3 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   3 0 1        ; R3 := R0["SequenceSystem"]
+    7 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["AddCameraHeight"]
+    8 [-]: GETFIELD   5 2 0        ; R5 := R2["Y"]
+    9 [-]: GETTABUP   6 0 3        ; R6 := U0["UE"]
+   10 [-]: GETFIELD   6 6 4        ; R6 := R6["EHardwareDevicePrimaryType"]
+   11 [-]: GETFIELD   6 6 5        ; R6 := R6["Touch"]
+   12 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_29
+; Defined at line: 510
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      9
+;   K0 = "_SP"
+;   K1 = "GameSettingSystem"
+;   K2 = "GetCurrentInputDevice"
+;   K3 = "Gesture_Pinch"
+;   K4 = "UE"
+;   K5 = "EHardwareDevicePrimaryType"
+;   K6 = "Touch"
+;   K7 = "SequenceSystem"
+;   K8 = "ScaleCharacter"
+
+    0 [-]: GETTABUP   5 0 0        ; R5 := U0["_SP"]
+    1 [-]: GETFIELD   5 5 1        ; R5 := R5["GameSettingSystem"]
+    2 [-]: SELF       5 5 2k       ; R6 := R5; R5 := R5["GetCurrentInputDevice"]
+    3 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+    4 [-]: EQK        2 3 0        ; if (R2 == "Gesture_Pinch") ~= false then goto 6
+    5 [-]: JMP        5            ; goto 11
+    6 [-]: GETTABUP   6 0 4        ; R6 := U0["UE"]
+    7 [-]: GETFIELD   6 6 5        ; R6 := R6["EHardwareDevicePrimaryType"]
+    8 [-]: GETFIELD   5 6 6        ; R5 := R6["Touch"]
+    9 [-]: ADDI       3 3 -1       ; R3 := R3 + -1
+   10 [-]: MMBINI     3 1 7        ; metamethod 7 of R3, 1
+   11 [-]: GETFIELD   6 0 7        ; R6 := R0["SequenceSystem"]
+   12 [-]: SELF       6 6 8k       ; R7 := R6; R6 := R6["ScaleCharacter"]
+   13 [-]: MOVE       8 3          ; R8 := R3
+   14 [-]: MOVE       9 5          ; R9 := R5
+   15 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   16 [-]: RETURN0                 ; return
+

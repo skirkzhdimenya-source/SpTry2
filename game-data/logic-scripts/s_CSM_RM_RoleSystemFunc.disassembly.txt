@@ -1,0 +1,790 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  2
+; #Constants:      26
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "OnConstruct"
+;   K6 = "OnInitialize"
+;   K7 = "BindCharacterOperatorEvents"
+;   K8 = "RegisterSystemFunctionHandles"
+;   K9 = "RegisterSystemHandle"
+;   K10 = "OnUnInitialize"
+;   K11 = "ResetFunctionState"
+;   K12 = "OnCharacterChangeToHandleSystemFunction"
+;   K13 = "OnIndoorCameraFunctionEnable"
+;   K14 = "OnIndoorCameraFunctionDisable"
+;   K15 = "OnSwitchCharacterEnable"
+;   K16 = "OnSwitchCharacterDisable"
+;   K17 = "OnMoveCharacterEnable"
+;   K18 = "OnMoveCharacterDisable"
+;   K19 = "OnJumpEnable"
+;   K20 = "OnJumpDisable"
+;   K21 = "OnLedgeLockEnable"
+;   K22 = "OnLedgeLockDisable"
+;   K23 = "IsAutomaticWalkDisabled"
+;   K24 = "OnSwitchToWalkEnable"
+;   K25 = "OnSwitchToWalkDisable"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: CLOSURE    1 0          ; R1 := closure(Function #0_0)
+    9 [-]: SETFIELD   0 5 1        ; R0["OnConstruct"] := R1
+   10 [-]: CLOSURE    1 1          ; R1 := closure(Function #0_1)
+   11 [-]: SETFIELD   0 6 1        ; R0["OnInitialize"] := R1
+   12 [-]: CLOSURE    1 2          ; R1 := closure(Function #0_2)
+   13 [-]: SETFIELD   0 7 1        ; R0["BindCharacterOperatorEvents"] := R1
+   14 [-]: CLOSURE    1 3          ; R1 := closure(Function #0_3)
+   15 [-]: SETFIELD   0 8 1        ; R0["RegisterSystemFunctionHandles"] := R1
+   16 [-]: CLOSURE    1 4          ; R1 := closure(Function #0_4)
+   17 [-]: SETFIELD   0 9 1        ; R0["RegisterSystemHandle"] := R1
+   18 [-]: CLOSURE    1 5          ; R1 := closure(Function #0_5)
+   19 [-]: SETFIELD   0 10 1       ; R0["OnUnInitialize"] := R1
+   20 [-]: CLOSURE    1 6          ; R1 := closure(Function #0_6)
+   21 [-]: SETFIELD   0 11 1       ; R0["ResetFunctionState"] := R1
+   22 [-]: CLOSURE    1 7          ; R1 := closure(Function #0_7)
+   23 [-]: SETFIELD   0 12 1       ; R0["OnCharacterChangeToHandleSystemFunction"] := R1
+   24 [-]: CLOSURE    1 8          ; R1 := closure(Function #0_8)
+   25 [-]: SETFIELD   0 13 1       ; R0["OnIndoorCameraFunctionEnable"] := R1
+   26 [-]: CLOSURE    1 9          ; R1 := closure(Function #0_9)
+   27 [-]: SETFIELD   0 14 1       ; R0["OnIndoorCameraFunctionDisable"] := R1
+   28 [-]: CLOSURE    1 10         ; R1 := closure(Function #0_10)
+   29 [-]: SETFIELD   0 15 1       ; R0["OnSwitchCharacterEnable"] := R1
+   30 [-]: CLOSURE    1 11         ; R1 := closure(Function #0_11)
+   31 [-]: SETFIELD   0 16 1       ; R0["OnSwitchCharacterDisable"] := R1
+   32 [-]: CLOSURE    1 12         ; R1 := closure(Function #0_12)
+   33 [-]: SETFIELD   0 17 1       ; R0["OnMoveCharacterEnable"] := R1
+   34 [-]: CLOSURE    1 13         ; R1 := closure(Function #0_13)
+   35 [-]: SETFIELD   0 18 1       ; R0["OnMoveCharacterDisable"] := R1
+   36 [-]: CLOSURE    1 14         ; R1 := closure(Function #0_14)
+   37 [-]: SETFIELD   0 19 1       ; R0["OnJumpEnable"] := R1
+   38 [-]: CLOSURE    1 15         ; R1 := closure(Function #0_15)
+   39 [-]: SETFIELD   0 20 1       ; R0["OnJumpDisable"] := R1
+   40 [-]: CLOSURE    1 16         ; R1 := closure(Function #0_16)
+   41 [-]: SETFIELD   0 21 1       ; R0["OnLedgeLockEnable"] := R1
+   42 [-]: CLOSURE    1 17         ; R1 := closure(Function #0_17)
+   43 [-]: SETFIELD   0 22 1       ; R0["OnLedgeLockDisable"] := R1
+   44 [-]: CLOSURE    1 18         ; R1 := closure(Function #0_18)
+   45 [-]: SETFIELD   0 23 1       ; R0["IsAutomaticWalkDisabled"] := R1
+   46 [-]: CLOSURE    1 19         ; R1 := closure(Function #0_19)
+   47 [-]: SETFIELD   0 24 1       ; R0["OnSwitchToWalkEnable"] := R1
+   48 [-]: CLOSURE    1 20         ; R1 := closure(Function #0_20)
+   49 [-]: SETFIELD   0 25 1       ; R0["OnSwitchToWalkDisable"] := R1
+   50 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   51 [-]: RETURN     1 1 1        ; return R1 (0 values)
+
+; Function:        0_0
+; Defined at line: 4
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "SystemHandleMap"
+
+    0 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ; 
+    2 [-]: SETFIELD   0 0 1        ; R0["SystemHandleMap"] := R1
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 8
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      19
+;   K0 = "CharacterOperatorSystem"
+;   K1 = "ParentSubModule"
+;   K2 = "GetSubModuleSystem"
+;   K3 = nil
+;   K4 = "_SP"
+;   K5 = "Logger"
+;   K6 = "LogError"
+;   K7 = "s_CSM_RM_RoleSystemFunc:OnInitialize CharacterOperatorSystem is nil"
+;   K8 = "RoleManager"
+;   K9 = "UE"
+;   K10 = "USPGameSystemManager"
+;   K11 = "Get"
+;   K12 = "OwningGameInstance"
+;   K13 = "GetGameSystem"
+;   K14 = "USPRoleManagerSystem"
+;   K15 = "StaticClass"
+;   K16 = "s_CSM_RM_RoleSystemFunc:OnInitialize RoleManager is nil"
+;   K17 = "BindCharacterOperatorEvents"
+;   K18 = "RegisterSystemFunctionHandles"
+
+    0 [-]: GETFIELD   1 0 1        ; R1 := R0["ParentSubModule"]
+    1 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetSubModuleSystem"]
+    2 [-]: LOADK      3 0          ; R3 := "CharacterOperatorSystem"
+    3 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    4 [-]: SETFIELD   0 0 1        ; R0["CharacterOperatorSystem"] := R1
+    5 [-]: GETFIELD   1 0 0        ; R1 := R0["CharacterOperatorSystem"]
+    6 [-]: EQK        1 3 0        ; if (R1 == nil) ~= false then goto 8
+    7 [-]: JMP        5            ; goto 13
+    8 [-]: GETTABUP   1 0 4        ; R1 := U0["_SP"]
+    9 [-]: GETFIELD   1 1 5        ; R1 := R1["Logger"]
+   10 [-]: GETFIELD   1 1 6        ; R1 := R1["LogError"]
+   11 [-]: LOADK      2 7          ; R2 := "s_CSM_RM_RoleSystemFunc:OnInitialize CharacterOperatorSystem is nil"
+   12 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   13 [-]: GETTABUP   1 0 9        ; R1 := U0["UE"]
+   14 [-]: GETFIELD   1 1 10       ; R1 := R1["USPGameSystemManager"]
+   15 [-]: GETFIELD   1 1 11       ; R1 := R1["Get"]
+   16 [-]: GETTABUP   2 0 4        ; R2 := U0["_SP"]
+   17 [-]: GETFIELD   2 2 12       ; R2 := R2["OwningGameInstance"]
+   18 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   19 [-]: SELF       1 1 13k      ; R2 := R1; R1 := R1["GetGameSystem"]
+   20 [-]: GETTABUP   3 0 9        ; R3 := U0["UE"]
+   21 [-]: GETFIELD   3 3 14       ; R3 := R3["USPRoleManagerSystem"]
+   22 [-]: GETFIELD   3 3 15       ; R3 := R3["StaticClass"]
+   23 [-]: CALL       3 1 0        ; R3(0 args, all results)
+   24 [-]: CALL       1 0 2        ; R1(... args, 1 results)
+   25 [-]: SETFIELD   0 8 1        ; R0["RoleManager"] := R1
+   26 [-]: GETFIELD   1 0 8        ; R1 := R0["RoleManager"]
+   27 [-]: EQK        1 3 0        ; if (R1 == nil) ~= false then goto 29
+   28 [-]: JMP        5            ; goto 34
+   29 [-]: GETTABUP   1 0 4        ; R1 := U0["_SP"]
+   30 [-]: GETFIELD   1 1 5        ; R1 := R1["Logger"]
+   31 [-]: GETFIELD   1 1 6        ; R1 := R1["LogError"]
+   32 [-]: LOADK      2 16         ; R2 := "s_CSM_RM_RoleSystemFunc:OnInitialize RoleManager is nil"
+   33 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   34 [-]: SELF       1 0 17k      ; R2 := R0; R1 := R0["BindCharacterOperatorEvents"]
+   35 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   36 [-]: SELF       1 0 18k      ; R2 := R0; R1 := R0["RegisterSystemFunctionHandles"]
+   37 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   38 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 23
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      5
+;   K0 = "Bind_CurrentCharacterChanged"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "onCurrentCharacterChangedEvent"
+;   K3 = "Register"
+;   K4 = "OnCharacterChangeToHandleSystemFunction"
+
+    0 [-]: GETFIELD   1 0 1        ; R1 := R0["CharacterOperatorSystem"]
+    1 [-]: GETFIELD   1 1 2        ; R1 := R1["onCurrentCharacterChangedEvent"]
+    2 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["Register"]
+    3 [-]: MOVE       3 0          ; R3 := R0
+    4 [-]: GETFIELD   4 0 4        ; R4 := R0["OnCharacterChangeToHandleSystemFunction"]
+    5 [-]: CALL       1 4 2        ; R1(3 args, 1 results)
+    6 [-]: SETFIELD   0 0 1        ; R0["Bind_CurrentCharacterChanged"] := R1
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 27
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      23
+;   K0 = "_SP"
+;   K1 = "SystemFunctionController"
+;   K2 = "Config"
+;   K3 = "SystemFunctionType"
+;   K4 = "RegisterSystemHandle"
+;   K5 = "IndoorCamera"
+;   K6 = "OnIndoorCameraFunctionEnable"
+;   K7 = "OnIndoorCameraFunctionDisable"
+;   K8 = "SwitchCharacter"
+;   K9 = "OnSwitchCharacterEnable"
+;   K10 = "OnSwitchCharacterDisable"
+;   K11 = "SwitchToWalk"
+;   K12 = "OnSwitchToWalkEnable"
+;   K13 = "OnSwitchToWalkDisable"
+;   K14 = "MoveCharacter"
+;   K15 = "OnMoveCharacterEnable"
+;   K16 = "OnMoveCharacterDisable"
+;   K17 = "Jump"
+;   K18 = "OnJumpEnable"
+;   K19 = "OnJumpDisable"
+;   K20 = "LedgeLock"
+;   K21 = "OnLedgeLockEnable"
+;   K22 = "OnLedgeLockDisable"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["SystemFunctionController"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["Config"]
+    3 [-]: GETFIELD   1 1 3        ; R1 := R1["SystemFunctionType"]
+    4 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+    5 [-]: GETFIELD   4 1 5        ; R4 := R1["IndoorCamera"]
+    6 [-]: MOVE       5 0          ; R5 := R0
+    7 [-]: GETFIELD   6 0 6        ; R6 := R0["OnIndoorCameraFunctionEnable"]
+    8 [-]: GETFIELD   7 0 7        ; R7 := R0["OnIndoorCameraFunctionDisable"]
+    9 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   10 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+   11 [-]: GETFIELD   4 1 8        ; R4 := R1["SwitchCharacter"]
+   12 [-]: MOVE       5 0          ; R5 := R0
+   13 [-]: GETFIELD   6 0 9        ; R6 := R0["OnSwitchCharacterEnable"]
+   14 [-]: GETFIELD   7 0 10       ; R7 := R0["OnSwitchCharacterDisable"]
+   15 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   16 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+   17 [-]: GETFIELD   4 1 11       ; R4 := R1["SwitchToWalk"]
+   18 [-]: MOVE       5 0          ; R5 := R0
+   19 [-]: GETFIELD   6 0 12       ; R6 := R0["OnSwitchToWalkEnable"]
+   20 [-]: GETFIELD   7 0 13       ; R7 := R0["OnSwitchToWalkDisable"]
+   21 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   22 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+   23 [-]: GETFIELD   4 1 14       ; R4 := R1["MoveCharacter"]
+   24 [-]: MOVE       5 0          ; R5 := R0
+   25 [-]: GETFIELD   6 0 15       ; R6 := R0["OnMoveCharacterEnable"]
+   26 [-]: GETFIELD   7 0 16       ; R7 := R0["OnMoveCharacterDisable"]
+   27 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   28 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+   29 [-]: GETFIELD   4 1 17       ; R4 := R1["Jump"]
+   30 [-]: MOVE       5 0          ; R5 := R0
+   31 [-]: GETFIELD   6 0 18       ; R6 := R0["OnJumpEnable"]
+   32 [-]: GETFIELD   7 0 19       ; R7 := R0["OnJumpDisable"]
+   33 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   34 [-]: SELF       2 0 4k       ; R3 := R0; R2 := R0["RegisterSystemHandle"]
+   35 [-]: GETFIELD   4 1 20       ; R4 := R1["LedgeLock"]
+   36 [-]: MOVE       5 0          ; R5 := R0
+   37 [-]: GETFIELD   6 0 21       ; R6 := R0["OnLedgeLockEnable"]
+   38 [-]: GETFIELD   7 0 22       ; R7 := R0["OnLedgeLockDisable"]
+   39 [-]: CALL       2 6 1        ; R2(5 args, 0 results)
+   40 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 45
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      10
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogError"
+;   K3 = "s_CSM_RM_RoleSystemFunc:RegisterSystemHandle EnumType is nil"
+;   K4 = "SystemHandleMap"
+;   K5 = "SystemFunctionController"
+;   K6 = "RequestSystemFunctionHandle"
+;   K7 = nil
+;   K8 = "RegisterOnSystemFunctionEnable"
+;   K9 = "RegisterOnSystemFunctionDisable"
+
+    0 [-]: TEST       1 1          ; if not R1 == true then goto 2
+    1 [-]: JMP        6            ; goto 8
+    2 [-]: GETTABUP   5 0 0        ; R5 := U0["_SP"]
+    3 [-]: GETFIELD   5 5 1        ; R5 := R5["Logger"]
+    4 [-]: GETFIELD   5 5 2        ; R5 := R5["LogError"]
+    5 [-]: LOADK      6 3          ; R6 := "s_CSM_RM_RoleSystemFunc:RegisterSystemHandle EnumType is nil"
+    6 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+    7 [-]: RETURN0                 ; return
+    8 [-]: GETFIELD   5 0 4        ; R5 := R0["SystemHandleMap"]
+    9 [-]: GETTABUP   6 0 0        ; R6 := U0["_SP"]
+   10 [-]: GETFIELD   6 6 5        ; R6 := R6["SystemFunctionController"]
+   11 [-]: SELF       6 6 6k       ; R7 := R6; R6 := R6["RequestSystemFunctionHandle"]
+   12 [-]: MOVE       8 1          ; R8 := R1
+   13 [-]: CALL       6 3 2        ; R6(2 args, 1 results)
+   14 [-]: SETTABLE   5 1 6        ; R5[R1] := R6
+   15 [-]: GETFIELD   5 0 4        ; R5 := R0["SystemHandleMap"]
+   16 [-]: GETTABLE   5 5 1        ; R5 := R5[R1]
+   17 [-]: EQK        5 7 1        ; if (R5 == nil) ~= true then goto 19
+   18 [-]: JMP        8            ; goto 27
+   19 [-]: SELF       6 5 8k       ; R7 := R5; R6 := R5["RegisterOnSystemFunctionEnable"]
+   20 [-]: MOVE       8 2          ; R8 := R2
+   21 [-]: MOVE       9 3          ; R9 := R3
+   22 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   23 [-]: SELF       6 5 9k       ; R7 := R5; R6 := R5["RegisterOnSystemFunctionDisable"]
+   24 [-]: MOVE       8 2          ; R8 := R2
+   25 [-]: MOVE       9 4          ; R9 := R4
+   26 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   27 [-]: RETURN1    5            ; return R5
+   28 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 59
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      10
+;   K0 = "pairs"
+;   K1 = "SystemHandleMap"
+;   K2 = nil
+;   K3 = "UnRegisterOnSystemFunctionEnable"
+;   K4 = "UnRegisterOnSystemFunctionDisable"
+;   K5 = "CharacterOperatorSystem"
+;   K6 = "Bind_CurrentCharacterChanged"
+;   K7 = "onCurrentCharacterChangedEvent"
+;   K8 = "UnRegister"
+;   K9 = "ResetFunctionState"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["SystemHandleMap"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 6          ; goto 10
+    4 [-]: EQK        6 2 1        ; if (R6 == nil) ~= true then goto 6
+    5 [-]: JMP        4            ; goto 10
+    6 [-]: SELF       7 6 3k       ; R8 := R6; R7 := R6["UnRegisterOnSystemFunctionEnable"]
+    7 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+    8 [-]: SELF       7 6 4k       ; R8 := R6; R7 := R6["UnRegisterOnSystemFunctionDisable"]
+    9 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+   10 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+   11 [-]: TFORLOOP   1 8          ; if R5 ~= nil then R3 := R5; goto 4
+   12 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+   13 [-]: GETFIELD   1 0 5        ; R1 := R0["CharacterOperatorSystem"]
+   14 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 16
+   15 [-]: JMP        9            ; goto 25
+   16 [-]: GETFIELD   1 0 6        ; R1 := R0["Bind_CurrentCharacterChanged"]
+   17 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 19
+   18 [-]: JMP        6            ; goto 25
+   19 [-]: GETFIELD   1 0 5        ; R1 := R0["CharacterOperatorSystem"]
+   20 [-]: GETFIELD   1 1 7        ; R1 := R1["onCurrentCharacterChangedEvent"]
+   21 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["UnRegister"]
+   22 [-]: GETFIELD   3 0 6        ; R3 := R0["Bind_CurrentCharacterChanged"]
+   23 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   24 [-]: SETFIELD   0 6 2k       ; R0["Bind_CurrentCharacterChanged"] := nil
+   25 [-]: SELF       1 0 9k       ; R2 := R0; R1 := R0["ResetFunctionState"]
+   26 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   27 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_6
+; Defined at line: 77
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      7
+;   K0 = "CharacterOperatorSystem"
+;   K1 = "SetSwitchCharacterDisabled"
+;   K2 = "RoleManager"
+;   K3 = "DeactivateIndoorCamera"
+;   K4 = "OnJumpEnable"
+;   K5 = "OnLedgeLockEnable"
+;   K6 = "OnSwitchToWalkDisable"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["CharacterOperatorSystem"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["SetSwitchCharacterDisabled"]
+    2 [-]: LOADFALSE  3            ; R3 := false
+    3 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    4 [-]: GETFIELD   1 0 2        ; R1 := R0["RoleManager"]
+    5 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["DeactivateIndoorCamera"]
+    6 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    7 [-]: SELF       1 0 4k       ; R2 := R0; R1 := R0["OnJumpEnable"]
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: SELF       1 0 5k       ; R2 := R0; R1 := R0["OnLedgeLockEnable"]
+   10 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   11 [-]: SELF       1 0 6k       ; R2 := R0; R1 := R0["OnSwitchToWalkDisable"]
+   12 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 85
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      8
+;   K0 = "bLedgeLocked"
+;   K1 = nil
+;   K2 = "RoleManager"
+;   K3 = "SetSuppressLedgeLock"
+;   K4 = "_SP"
+;   K5 = "Logger"
+;   K6 = "LogFormat"
+;   K7 = "s_CSM_RoleManager_CharacterOperator:OnCharacterChangeToHandleSystemFunction bLedgeLocked: %q"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["bLedgeLocked"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        12           ; goto 15
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["RoleManager"]
+    4 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["SetSuppressLedgeLock"]
+    5 [-]: GETFIELD   3 0 0        ; R3 := R0["bLedgeLocked"]
+    6 [-]: NOT        3 3          ; R3 := not R3
+    7 [-]: LOADTRUE   4            ; R4 := true
+    8 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+    9 [-]: GETTABUP   1 0 4        ; R1 := U0["_SP"]
+   10 [-]: GETFIELD   1 1 5        ; R1 := R1["Logger"]
+   11 [-]: GETFIELD   1 1 6        ; R1 := R1["LogFormat"]
+   12 [-]: LOADK      2 7          ; R2 := "s_CSM_RoleManager_CharacterOperator:OnCharacterChangeToHandleSystemFunction bLedgeLocked: %q"
+   13 [-]: GETFIELD   3 0 0        ; R3 := R0["bLedgeLocked"]
+   14 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 92
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      6
+;   K0 = "RoleManager"
+;   K1 = "ActivateIndoorCamera"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "Log"
+;   K5 = "s_CSM_RoleManager_CharacterOperator:OnIndoorCameraFunctionEnable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["ActivateIndoorCamera"]
+    2 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["Log"]
+    6 [-]: LOADK      3 5          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnIndoorCameraFunctionEnable"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 97
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      6
+;   K0 = "RoleManager"
+;   K1 = "DeactivateIndoorCamera"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "Log"
+;   K5 = "s_CSM_RoleManager_CharacterOperator:OnIndoorCameraFunctionDisable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["DeactivateIndoorCamera"]
+    2 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["Log"]
+    6 [-]: LOADK      3 5          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnIndoorCameraFunctionDisable"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 102
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "CharacterOperatorSystem"
+;   K1 = "SetSwitchCharacterDisabled"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "Log"
+;   K5 = "s_CSM_RoleManager_CharacterOperator:OnSwitchCharacterEnable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CharacterOperatorSystem"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetSwitchCharacterDisabled"]
+    2 [-]: LOADFALSE  4            ; R4 := false
+    3 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    4 [-]: TEST       2 1          ; if not R2 == true then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: RETURN0                 ; return
+    7 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+    8 [-]: GETFIELD   3 3 3        ; R3 := R3["Logger"]
+    9 [-]: GETFIELD   3 3 4        ; R3 := R3["Log"]
+   10 [-]: LOADK      4 5          ; R4 := "s_CSM_RoleManager_CharacterOperator:OnSwitchCharacterEnable"
+   11 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 110
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "CharacterOperatorSystem"
+;   K1 = "SetSwitchCharacterDisabled"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "Log"
+;   K5 = "s_CSM_RoleManager_CharacterOperator:OnSwitchCharacterDisable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["CharacterOperatorSystem"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetSwitchCharacterDisabled"]
+    2 [-]: LOADTRUE   4            ; R4 := true
+    3 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    4 [-]: TEST       2 1          ; if not R2 == true then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: RETURN0                 ; return
+    7 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+    8 [-]: GETFIELD   3 3 3        ; R3 := R3["Logger"]
+    9 [-]: GETFIELD   3 3 4        ; R3 := R3["Log"]
+   10 [-]: LOADK      4 5          ; R4 := "s_CSM_RoleManager_CharacterOperator:OnSwitchCharacterDisable"
+   11 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 118
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      8
+;   K0 = "RoleManager"
+;   K1 = "SetCharacterSwitchDisabled"
+;   K2 = "SystemFunctionType.MoveCharacter"
+;   K3 = "SetCharacterInoperable"
+;   K4 = "_SP"
+;   K5 = "Logger"
+;   K6 = "Log"
+;   K7 = "s_CSM_RoleManager_CharacterOperator:OnMoveCharacterEnable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCharacterSwitchDisabled"]
+    2 [-]: LOADFALSE  4            ; R4 := false
+    3 [-]: LOADK      5 2          ; R5 := "SystemFunctionType.MoveCharacter"
+    4 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    6 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["SetCharacterInoperable"]
+    7 [-]: LOADFALSE  4            ; R4 := false
+    8 [-]: LOADK      5 2          ; R5 := "SystemFunctionType.MoveCharacter"
+    9 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   10 [-]: GETTABUP   2 0 4        ; R2 := U0["_SP"]
+   11 [-]: GETFIELD   2 2 5        ; R2 := R2["Logger"]
+   12 [-]: GETFIELD   2 2 6        ; R2 := R2["Log"]
+   13 [-]: LOADK      3 7          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnMoveCharacterEnable"
+   14 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 124
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      8
+;   K0 = "RoleManager"
+;   K1 = "SetCharacterSwitchDisabled"
+;   K2 = "SystemFunctionType.MoveCharacter"
+;   K3 = "SetCharacterInoperable"
+;   K4 = "_SP"
+;   K5 = "Logger"
+;   K6 = "Log"
+;   K7 = "s_CSM_RoleManager_CharacterOperator:OnMoveCharacterDisable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCharacterSwitchDisabled"]
+    2 [-]: LOADTRUE   4            ; R4 := true
+    3 [-]: LOADK      5 2          ; R5 := "SystemFunctionType.MoveCharacter"
+    4 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    6 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["SetCharacterInoperable"]
+    7 [-]: LOADTRUE   4            ; R4 := true
+    8 [-]: LOADK      5 2          ; R5 := "SystemFunctionType.MoveCharacter"
+    9 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   10 [-]: GETTABUP   2 0 4        ; R2 := U0["_SP"]
+   11 [-]: GETFIELD   2 2 5        ; R2 := R2["Logger"]
+   12 [-]: GETFIELD   2 2 6        ; R2 := R2["Log"]
+   13 [-]: LOADK      3 7          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnMoveCharacterDisable"
+   14 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 130
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      9
+;   K0 = "RoleManager"
+;   K1 = "SetSpecialMoveEnable"
+;   K2 = "UE"
+;   K3 = "ESPSpecialMoveFunction"
+;   K4 = "SM_JumpUp"
+;   K5 = "_SP"
+;   K6 = "Logger"
+;   K7 = "Log"
+;   K8 = "s_CSM_RoleManager_CharacterOperator:OnJumpEnable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetSpecialMoveEnable"]
+    2 [-]: GETTABUP   4 0 2        ; R4 := U0["UE"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["ESPSpecialMoveFunction"]
+    4 [-]: GETFIELD   4 4 4        ; R4 := R4["SM_JumpUp"]
+    5 [-]: LOADTRUE   5            ; R5 := true
+    6 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    7 [-]: GETTABUP   2 0 5        ; R2 := U0["_SP"]
+    8 [-]: GETFIELD   2 2 6        ; R2 := R2["Logger"]
+    9 [-]: GETFIELD   2 2 7        ; R2 := R2["Log"]
+   10 [-]: LOADK      3 8          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnJumpEnable"
+   11 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 135
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      9
+;   K0 = "RoleManager"
+;   K1 = "SetSpecialMoveEnable"
+;   K2 = "UE"
+;   K3 = "ESPSpecialMoveFunction"
+;   K4 = "SM_JumpUp"
+;   K5 = "_SP"
+;   K6 = "Logger"
+;   K7 = "Log"
+;   K8 = "s_CSM_RoleManager_CharacterOperator:OnJumpDisable"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManager"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetSpecialMoveEnable"]
+    2 [-]: GETTABUP   4 0 2        ; R4 := U0["UE"]
+    3 [-]: GETFIELD   4 4 3        ; R4 := R4["ESPSpecialMoveFunction"]
+    4 [-]: GETFIELD   4 4 4        ; R4 := R4["SM_JumpUp"]
+    5 [-]: LOADFALSE  5            ; R5 := false
+    6 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    7 [-]: GETTABUP   2 0 5        ; R2 := U0["_SP"]
+    8 [-]: GETFIELD   2 2 6        ; R2 := R2["Logger"]
+    9 [-]: GETFIELD   2 2 7        ; R2 := R2["Log"]
+   10 [-]: LOADK      3 8          ; R3 := "s_CSM_RoleManager_CharacterOperator:OnJumpDisable"
+   11 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 140
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "bLedgeLocked"
+;   K1 = true
+;   K2 = "RoleManager"
+;   K3 = "SetSuppressLedgeLock"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["bLedgeLocked"] := true
+    1 [-]: GETFIELD   2 0 2        ; R2 := R0["RoleManager"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["SetSuppressLedgeLock"]
+    3 [-]: GETFIELD   4 0 0        ; R4 := R0["bLedgeLocked"]
+    4 [-]: NOT        4 4          ; R4 := not R4
+    5 [-]: LOADTRUE   5            ; R5 := true
+    6 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 145
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      4
+;   K0 = "bLedgeLocked"
+;   K1 = false
+;   K2 = "RoleManager"
+;   K3 = "SetSuppressLedgeLock"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["bLedgeLocked"] := false
+    1 [-]: GETFIELD   2 0 2        ; R2 := R0["RoleManager"]
+    2 [-]: SELF       2 2 3k       ; R3 := R2; R2 := R2["SetSuppressLedgeLock"]
+    3 [-]: GETFIELD   4 0 0        ; R4 := R0["bLedgeLocked"]
+    4 [-]: NOT        4 4          ; R4 := not R4
+    5 [-]: LOADTRUE   5            ; R5 := true
+    6 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 150
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "GetOtherSubModule"
+;   K1 = "PlayerControl"
+;   K2 = "GetSubModuleSystem"
+;   K3 = "InputIntentSystem"
+;   K4 = nil
+;   K5 = "bAutomaticWalkDisabled"
+;   K6 = true
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      3 1          ; R3 := "PlayerControl"
+    2 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    3 [-]: TESTSET    2 1 0        ; if not R1 == false then goto 5 else R2 := R1
+    4 [-]: JMP        3            ; goto 8
+    5 [-]: SELF       2 1 2k       ; R3 := R1; R2 := R1["GetSubModuleSystem"]
+    6 [-]: LOADK      4 3          ; R4 := "InputIntentSystem"
+    7 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    8 [-]: EQK        2 4 1        ; if (R2 == nil) ~= true then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: GETFIELD   3 2 5        ; R3 := R2["bAutomaticWalkDisabled"]
+   11 [-]: EQK        3 6 1        ; if (R3 == true) ~= true then goto 13
+   12 [-]: JMP        1            ; goto 14
+   13 [-]: LFALSESKIP 3            ; R3 := false; goto 15
+   14 [-]: LOADTRUE   3            ; R3 := true
+   15 [-]: RETURN1    3            ; return R3
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 156
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      8
+;   K0 = "IsAutomaticWalkDisabled"
+;   K1 = "_SP"
+;   K2 = "GetSPGameSystem"
+;   K3 = "UE"
+;   K4 = "USPPostureInputBehaviorSystem"
+;   K5 = "StaticClass"
+;   K6 = nil
+;   K7 = "SelectWalk"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["IsAutomaticWalkDisabled"]
+    1 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    2 [-]: TEST       2 0          ; if not R2 == false then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    6 [-]: GETFIELD   2 2 2        ; R2 := R2["GetSPGameSystem"]
+    7 [-]: GETTABUP   3 0 3        ; R3 := U0["UE"]
+    8 [-]: GETFIELD   3 3 4        ; R3 := R3["USPPostureInputBehaviorSystem"]
+    9 [-]: GETFIELD   3 3 5        ; R3 := R3["StaticClass"]
+   10 [-]: CALL       3 1 0        ; R3(0 args, all results)
+   11 [-]: CALL       2 0 2        ; R2(... args, 1 results)
+   12 [-]: EQK        2 6 1        ; if (R2 == nil) ~= true then goto 14
+   13 [-]: JMP        2            ; goto 16
+   14 [-]: SELF       3 2 7k       ; R4 := R2; R3 := R2["SelectWalk"]
+   15 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 166
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "_SP"
+;   K1 = "GetSPGameSystem"
+;   K2 = "UE"
+;   K3 = "USPPostureInputBehaviorSystem"
+;   K4 = "StaticClass"
+;   K5 = nil
+;   K6 = "ClearSelectedWalk"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["GetSPGameSystem"]
+    2 [-]: GETTABUP   3 0 2        ; R3 := U0["UE"]
+    3 [-]: GETFIELD   3 3 3        ; R3 := R3["USPPostureInputBehaviorSystem"]
+    4 [-]: GETFIELD   3 3 4        ; R3 := R3["StaticClass"]
+    5 [-]: CALL       3 1 0        ; R3(0 args, all results)
+    6 [-]: CALL       2 0 2        ; R2(... args, 1 results)
+    7 [-]: EQK        2 5 1        ; if (R2 == nil) ~= true then goto 9
+    8 [-]: JMP        2            ; goto 11
+    9 [-]: SELF       3 2 6k       ; R4 := R2; R3 := R2["ClearSelectedWalk"]
+   10 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   11 [-]: RETURN0                 ; return
+

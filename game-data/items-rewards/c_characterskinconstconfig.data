@@ -1,0 +1,19 @@
+
+‘syntax = "proto2";message C_CharacterSkinConstConfig{    /** ID */    optional uint32 ID = 1;    /** Key */    optional bytes Key = 2;    /** Value */    optional bytes Value = 3;}message C_CharacterSkinConstConfig_ARRAY {    repeated C_CharacterSkinConstConfig items = 1;}ú
+CharacterFadeDuration0.5
+CameraDollyMin0
+CameraDollyMax350
+RotateAxisOffset0
+IHeadIconPathBase3/Game/UI/Common/Atlas/Icon/Character/CharacterHead/
+ICardIconPathBase3/Game/UI/Common/Atlas/Icon/Character/CharacterBust/
+ICardLargeIconPathBase./Game/UI/Common/Atlas/Icon/Team/CharacterHead/
+QTeamHeadIconPathBase7/Game/UI/Common/Atlas/Icon/Character/CharacterBust_HUD/
+"	UnlockMoviePathBase	Gacha/Up/
+Z
+UnlockIllustrationPathBase:/Game/UI/Common/Atlas/Icon/Character/GachaResultCharacter/
+TPortraitPathBase>/Game/UI/Common/Atlas/Icon/Character/GachaResultCharacter_New/
+TCharacterImgPathBase:/Game/UI/Common/Atlas/Icon/Character/GachaResultCharacter/
+\CharacterTrialImgPathBase=/Game/UI/Common/Atlas/Icon/Character/TransparentIllustration/
+XCardIllustrationPathBase:/Game/UI/Common/Atlas/Icon/Character/GachaResultCharacter/
+#AcquireMoviePathBase	Gacha/UP/
+RSkinDisplayIconPathBase5/Game/UI/Common/Atlas/Icon/Character/SkinDisplayIcon/

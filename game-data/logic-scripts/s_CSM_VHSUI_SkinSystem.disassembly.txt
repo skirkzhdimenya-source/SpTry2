@@ -1,0 +1,1154 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  2
+; #Constants:      33
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "OnConstruct"
+;   K6 = "OnInitialize"
+;   K7 = "OnUnInitialize"
+;   K8 = "SetSingleItemPreview"
+;   K9 = "IsSingleItemPreview"
+;   K10 = "GetPreviewSkinData"
+;   K11 = "SetCurrentVehicleType"
+;   K12 = "SetCurrentVehicleID"
+;   K13 = "_RefreshVehicleDataMap"
+;   K14 = "LoadAndSortSkinData"
+;   K15 = "IsSkinUnlocked"
+;   K16 = "GetRideState"
+;   K17 = "EquipSelectedSkin"
+;   K18 = "ShowToastWidgetByID"
+;   K19 = "SetEquippedSkinID"
+;   K20 = "GetEquippedSkinID"
+;   K21 = "GetSkinDataCount"
+;   K22 = "GetSkinData"
+;   K23 = "GetIndexByID"
+;   K24 = "GetSkinDataByIndex"
+;   K25 = "SelectSkinByIndex"
+;   K26 = "GetSelectSkinIndex"
+;   K27 = "SetSelectSkinData"
+;   K28 = "GetSelectSkinData"
+;   K29 = "SetReviewMode"
+;   K30 = "GetReviewMode"
+;   K31 = "SetTabIndex"
+;   K32 = "GetTabIndex"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: CLOSURE    1 0          ; R1 := closure(Function #0_0)
+    9 [-]: SETFIELD   0 5 1        ; R0["OnConstruct"] := R1
+   10 [-]: CLOSURE    1 1          ; R1 := closure(Function #0_1)
+   11 [-]: SETFIELD   0 6 1        ; R0["OnInitialize"] := R1
+   12 [-]: CLOSURE    1 2          ; R1 := closure(Function #0_2)
+   13 [-]: SETFIELD   0 7 1        ; R0["OnUnInitialize"] := R1
+   14 [-]: CLOSURE    1 3          ; R1 := closure(Function #0_3)
+   15 [-]: SETFIELD   0 8 1        ; R0["SetSingleItemPreview"] := R1
+   16 [-]: CLOSURE    1 4          ; R1 := closure(Function #0_4)
+   17 [-]: SETFIELD   0 9 1        ; R0["IsSingleItemPreview"] := R1
+   18 [-]: CLOSURE    1 5          ; R1 := closure(Function #0_5)
+   19 [-]: SETFIELD   0 10 1       ; R0["GetPreviewSkinData"] := R1
+   20 [-]: CLOSURE    1 6          ; R1 := closure(Function #0_6)
+   21 [-]: SETFIELD   0 11 1       ; R0["SetCurrentVehicleType"] := R1
+   22 [-]: CLOSURE    1 7          ; R1 := closure(Function #0_7)
+   23 [-]: SETFIELD   0 12 1       ; R0["SetCurrentVehicleID"] := R1
+   24 [-]: CLOSURE    1 8          ; R1 := closure(Function #0_8)
+   25 [-]: SETFIELD   0 13 1       ; R0["_RefreshVehicleDataMap"] := R1
+   26 [-]: CLOSURE    1 9          ; R1 := closure(Function #0_9)
+   27 [-]: SETFIELD   0 14 1       ; R0["LoadAndSortSkinData"] := R1
+   28 [-]: CLOSURE    1 10         ; R1 := closure(Function #0_10)
+   29 [-]: SETFIELD   0 15 1       ; R0["IsSkinUnlocked"] := R1
+   30 [-]: CLOSURE    1 11         ; R1 := closure(Function #0_11)
+   31 [-]: SETFIELD   0 16 1       ; R0["GetRideState"] := R1
+   32 [-]: CLOSURE    1 12         ; R1 := closure(Function #0_12)
+   33 [-]: SETFIELD   0 17 1       ; R0["EquipSelectedSkin"] := R1
+   34 [-]: CLOSURE    1 13         ; R1 := closure(Function #0_13)
+   35 [-]: SETFIELD   0 18 1       ; R0["ShowToastWidgetByID"] := R1
+   36 [-]: CLOSURE    1 14         ; R1 := closure(Function #0_14)
+   37 [-]: SETFIELD   0 19 1       ; R0["SetEquippedSkinID"] := R1
+   38 [-]: CLOSURE    1 15         ; R1 := closure(Function #0_15)
+   39 [-]: SETFIELD   0 20 1       ; R0["GetEquippedSkinID"] := R1
+   40 [-]: CLOSURE    1 16         ; R1 := closure(Function #0_16)
+   41 [-]: SETFIELD   0 21 1       ; R0["GetSkinDataCount"] := R1
+   42 [-]: CLOSURE    1 17         ; R1 := closure(Function #0_17)
+   43 [-]: SETFIELD   0 22 1       ; R0["GetSkinData"] := R1
+   44 [-]: CLOSURE    1 18         ; R1 := closure(Function #0_18)
+   45 [-]: SETFIELD   0 23 1       ; R0["GetIndexByID"] := R1
+   46 [-]: CLOSURE    1 19         ; R1 := closure(Function #0_19)
+   47 [-]: SETFIELD   0 24 1       ; R0["GetSkinDataByIndex"] := R1
+   48 [-]: CLOSURE    1 20         ; R1 := closure(Function #0_20)
+   49 [-]: SETFIELD   0 25 1       ; R0["SelectSkinByIndex"] := R1
+   50 [-]: CLOSURE    1 21         ; R1 := closure(Function #0_21)
+   51 [-]: SETFIELD   0 26 1       ; R0["GetSelectSkinIndex"] := R1
+   52 [-]: CLOSURE    1 22         ; R1 := closure(Function #0_22)
+   53 [-]: SETFIELD   0 27 1       ; R0["SetSelectSkinData"] := R1
+   54 [-]: CLOSURE    1 23         ; R1 := closure(Function #0_23)
+   55 [-]: SETFIELD   0 28 1       ; R0["GetSelectSkinData"] := R1
+   56 [-]: CLOSURE    1 24         ; R1 := closure(Function #0_24)
+   57 [-]: SETFIELD   0 29 1       ; R0["SetReviewMode"] := R1
+   58 [-]: CLOSURE    1 25         ; R1 := closure(Function #0_25)
+   59 [-]: SETFIELD   0 30 1       ; R0["GetReviewMode"] := R1
+   60 [-]: CLOSURE    1 26         ; R1 := closure(Function #0_26)
+   61 [-]: SETFIELD   0 31 1       ; R0["SetTabIndex"] := R1
+   62 [-]: CLOSURE    1 27         ; R1 := closure(Function #0_27)
+   63 [-]: SETFIELD   0 32 1       ; R0["GetTabIndex"] := R1
+   64 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   65 [-]: RETURN     1 1 1        ; return R1 (0 values)
+
+; Function:        0_0
+; Defined at line: 9
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 12
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      17
+;   K0 = "bSingleItemPreview"
+;   K1 = false
+;   K2 = "_PreviewSkinData"
+;   K3 = nil
+;   K4 = "_skin_data_list"
+;   K5 = "_vehicle_data_map"
+;   K6 = "_equipped_skin_id"
+;   K7 = "_selected_index"
+;   K8 = "_current_vehicle_type"
+;   K9 = "_current_vehicle_ID"
+;   K10 = "_selected_data"
+;   K11 = "_breviewmode"
+;   K12 = "TabIndex"
+;   K13 = "VehicleModule"
+;   K14 = "GetOtherSubModule"
+;   K15 = "Vehicle"
+;   K16 = "Popup"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["bSingleItemPreview"] := false
+    1 [-]: SETFIELD   0 2 3k       ; R0["_PreviewSkinData"] := nil
+    2 [-]: SETFIELD   0 4 3k       ; R0["_skin_data_list"] := nil
+    3 [-]: SETFIELD   0 5 3k       ; R0["_vehicle_data_map"] := nil
+    4 [-]: SETFIELD   0 6 3k       ; R0["_equipped_skin_id"] := nil
+    5 [-]: SETFIELD   0 7 3k       ; R0["_selected_index"] := nil
+    6 [-]: SETFIELD   0 8 3k       ; R0["_current_vehicle_type"] := nil
+    7 [-]: SETFIELD   0 9 3k       ; R0["_current_vehicle_ID"] := nil
+    8 [-]: SETFIELD   0 10 3k      ; R0["_selected_data"] := nil
+    9 [-]: SETFIELD   0 11 1k      ; R0["_breviewmode"] := false
+   10 [-]: SETFIELD   0 12 3k      ; R0["TabIndex"] := nil
+   11 [-]: SELF       1 0 14k      ; R2 := R0; R1 := R0["GetOtherSubModule"]
+   12 [-]: LOADK      3 15         ; R3 := "Vehicle"
+   13 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   14 [-]: SETFIELD   0 13 1       ; R0["VehicleModule"] := R1
+   15 [-]: SELF       1 0 14k      ; R2 := R0; R1 := R0["GetOtherSubModule"]
+   16 [-]: LOADK      3 16         ; R3 := "Popup"
+   17 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   18 [-]: SETFIELD   0 16 1       ; R0["Popup"] := R1
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 38
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      13
+;   K0 = "bSingleItemPreview"
+;   K1 = false
+;   K2 = "_PreviewSkinData"
+;   K3 = nil
+;   K4 = "_skin_data_list"
+;   K5 = "_vehicle_data_map"
+;   K6 = "_equipped_skin_id"
+;   K7 = "_selected_index"
+;   K8 = "_current_vehicle_type"
+;   K9 = "_current_vehicle_ID"
+;   K10 = "_selected_data"
+;   K11 = "_breviewmode"
+;   K12 = "TabIndex"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["bSingleItemPreview"] := false
+    1 [-]: SETFIELD   0 2 3k       ; R0["_PreviewSkinData"] := nil
+    2 [-]: SETFIELD   0 4 3k       ; R0["_skin_data_list"] := nil
+    3 [-]: SETFIELD   0 5 3k       ; R0["_vehicle_data_map"] := nil
+    4 [-]: SETFIELD   0 6 3k       ; R0["_equipped_skin_id"] := nil
+    5 [-]: SETFIELD   0 7 3k       ; R0["_selected_index"] := nil
+    6 [-]: SETFIELD   0 8 3k       ; R0["_current_vehicle_type"] := nil
+    7 [-]: SETFIELD   0 9 3k       ; R0["_current_vehicle_ID"] := nil
+    8 [-]: SETFIELD   0 10 3k      ; R0["_selected_data"] := nil
+    9 [-]: SETFIELD   0 11 1k      ; R0["_breviewmode"] := false
+   10 [-]: SETFIELD   0 12 3k      ; R0["TabIndex"] := nil
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 58
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      18
+;   K0 = "bSingleItemPreview"
+;   K1 = true
+;   K2 = "_PreviewSkinData"
+;   K3 = nil
+;   K4 = "_selected_data"
+;   K5 = "_selected_index"
+;   K6 = "_skin_data_list"
+;   K7 = "_vehicle_data_map"
+;   K8 = "_equipped_skin_id"
+;   K9 = "_current_vehicle_ID"
+;   K10 = "_breviewmode"
+;   K11 = false
+;   K12 = "_SP"
+;   K13 = "DataManager"
+;   K14 = "GetTableRowByID"
+;   K15 = "DBConfig"
+;   K16 = "TableType"
+;   K17 = "P_VehicleSkinTable"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["bSingleItemPreview"]
+    1 [-]: TEST       3 1          ; if not R3 == true then goto 3
+    2 [-]: JMP        3            ; goto 6
+    3 [-]: EQK        1 1 1        ; if (R1 == true) ~= true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: EQK        1 1 1        ; if (R1 == true) ~= true then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LFALSESKIP 3            ; R3 := false; goto 10
+    9 [-]: LOADTRUE   3            ; R3 := true
+   10 [-]: SETFIELD   0 0 3        ; R0["bSingleItemPreview"] := R3
+   11 [-]: SETFIELD   0 2 3k       ; R0["_PreviewSkinData"] := nil
+   12 [-]: SETFIELD   0 4 3k       ; R0["_selected_data"] := nil
+   13 [-]: SETFIELD   0 5 3k       ; R0["_selected_index"] := nil
+   14 [-]: SETFIELD   0 6 3k       ; R0["_skin_data_list"] := nil
+   15 [-]: SETFIELD   0 7 3k       ; R0["_vehicle_data_map"] := nil
+   16 [-]: SETFIELD   0 8 3k       ; R0["_equipped_skin_id"] := nil
+   17 [-]: SETFIELD   0 9 3k       ; R0["_current_vehicle_ID"] := nil
+   18 [-]: SETFIELD   0 10 11k     ; R0["_breviewmode"] := false
+   19 [-]: GETFIELD   3 0 0        ; R3 := R0["bSingleItemPreview"]
+   20 [-]: TEST       3 0          ; if not R3 == false then goto 22
+   21 [-]: JMP        11           ; goto 33
+   22 [-]: GETTABUP   3 0 12       ; R3 := U0["_SP"]
+   23 [-]: GETFIELD   3 3 13       ; R3 := R3["DataManager"]
+   24 [-]: SELF       3 3 14k      ; R4 := R3; R3 := R3["GetTableRowByID"]
+   25 [-]: GETTABUP   5 0 12       ; R5 := U0["_SP"]
+   26 [-]: GETFIELD   5 5 13       ; R5 := R5["DataManager"]
+   27 [-]: GETFIELD   5 5 15       ; R5 := R5["DBConfig"]
+   28 [-]: GETFIELD   5 5 16       ; R5 := R5["TableType"]
+   29 [-]: GETFIELD   5 5 17       ; R5 := R5["P_VehicleSkinTable"]
+   30 [-]: MOVE       6 2          ; R6 := R2
+   31 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   32 [-]: SETFIELD   0 2 3        ; R0["_PreviewSkinData"] := R3
+   33 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 80
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = "bSingleItemPreview"
+;   K1 = true
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["bSingleItemPreview"]
+    1 [-]: EQK        1 1 1        ; if (R1 == true) ~= true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: LFALSESKIP 1            ; R1 := false; goto 5
+    4 [-]: LOADTRUE   1            ; R1 := true
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 87
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_PreviewSkinData"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_PreviewSkinData"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 96
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_current_vehicle_type"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_current_vehicle_type"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 103
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_current_vehicle_ID"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_current_vehicle_ID"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 110
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      18
+;   K0 = "_vehicle_data_map"
+;   K1 = "VehicleModule"
+;   K2 = nil
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogWarn"
+;   K6 = "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: VehicleModule is nil"
+;   K7 = "GetAllVehicleList"
+;   K8 = "type"
+;   K9 = "table"
+;   K10 = "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: vehicle list is nil"
+;   K11 = "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: vehicle list is empty"
+;   K12 = "ipairs"
+;   K13 = "id"
+;   K14 = "bUnlocked"
+;   K15 = true
+;   K16 = "uid"
+;   K17 = "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: invalid vehicle info"
+
+    0 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ; 
+    2 [-]: SETFIELD   0 0 1        ; R0["_vehicle_data_map"] := R1
+    3 [-]: GETFIELD   1 0 1        ; R1 := R0["VehicleModule"]
+    4 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 6
+    5 [-]: JMP        7            ; goto 13
+    6 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+    7 [-]: GETFIELD   1 1 4        ; R1 := R1["Logger"]
+    8 [-]: GETFIELD   1 1 5        ; R1 := R1["LogWarn"]
+    9 [-]: LOADK      2 6          ; R2 := "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: VehicleModule is nil"
+   10 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   11 [-]: LOADFALSE  1            ; R1 := false
+   12 [-]: RETURN     1 2 0        ; return R1 (1 values)
+   13 [-]: GETFIELD   1 0 1        ; R1 := R0["VehicleModule"]
+   14 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["GetAllVehicleList"]
+   15 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   16 [-]: GETTABUP   2 0 8        ; R2 := U0["type"]
+   17 [-]: MOVE       3 1          ; R3 := R1
+   18 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   19 [-]: EQK        2 9 1        ; if (R2 == "table") ~= true then goto 21
+   20 [-]: JMP        7            ; goto 28
+   21 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   22 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+   23 [-]: GETFIELD   2 2 5        ; R2 := R2["LogWarn"]
+   24 [-]: LOADK      3 10         ; R3 := "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: vehicle list is nil"
+   25 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   26 [-]: LOADFALSE  2            ; R2 := false
+   27 [-]: RETURN     2 2 0        ; return R2 (1 values)
+   28 [-]: LEN        2 1          ; R2 := #R1
+   29 [-]: LEI        2 127 0      ; if (R2 <= 0) ~= false then goto 31
+   30 [-]: JMP        5            ; goto 36
+   31 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   32 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+   33 [-]: GETFIELD   2 2 5        ; R2 := R2["LogWarn"]
+   34 [-]: LOADK      3 11         ; R3 := "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: vehicle list is empty"
+   35 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   36 [-]: GETTABUP   2 0 12       ; R2 := U0["ipairs"]
+   37 [-]: MOVE       3 1          ; R3 := R1
+   38 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   39 [-]: TFORPREP   2 34         ; goto 74
+   40 [-]: GETTABUP   8 0 8        ; R8 := U0["type"]
+   41 [-]: MOVE       9 7          ; R9 := R7
+   42 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+   43 [-]: EQK        8 9 0        ; if (R8 == "table") ~= false then goto 45
+   44 [-]: JMP        24           ; goto 69
+   45 [-]: GETFIELD   8 7 13       ; R8 := R7["id"]
+   46 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 48
+   47 [-]: JMP        21           ; goto 69
+   48 [-]: GETFIELD   8 0 0        ; R8 := R0["_vehicle_data_map"]
+   49 [-]: GETFIELD   9 7 13       ; R9 := R7["id"]
+   50 [-]: GETTABLE   8 8 9        ; R8 := R8[R9]
+   51 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 53
+   52 [-]: JMP        12           ; goto 65
+   53 [-]: GETFIELD   9 7 14       ; R9 := R7["bUnlocked"]
+   54 [-]: EQK        9 15 0       ; if (R9 == true) ~= false then goto 56
+   55 [-]: JMP        3            ; goto 59
+   56 [-]: GETFIELD   9 8 14       ; R9 := R8["bUnlocked"]
+   57 [-]: EQK        9 15 0       ; if (R9 == true) ~= false then goto 59
+   58 [-]: JMP        6            ; goto 65
+   59 [-]: GETFIELD   9 7 16       ; R9 := R7["uid"]
+   60 [-]: EQK        9 2 1        ; if (R9 == nil) ~= true then goto 62
+   61 [-]: JMP        12           ; goto 74
+   62 [-]: GETFIELD   9 8 16       ; R9 := R8["uid"]
+   63 [-]: EQK        9 2 0        ; if (R9 == nil) ~= false then goto 65
+   64 [-]: JMP        9            ; goto 74
+   65 [-]: GETFIELD   9 0 0        ; R9 := R0["_vehicle_data_map"]
+   66 [-]: GETFIELD   10 7 13      ; R10 := R7["id"]
+   67 [-]: SETTABLE   9 10 7       ; R9[R10] := R7
+   68 [-]: JMP        5            ; goto 74
+   69 [-]: GETTABUP   8 0 3        ; R8 := U0["_SP"]
+   70 [-]: GETFIELD   8 8 4        ; R8 := R8["Logger"]
+   71 [-]: GETFIELD   8 8 5        ; R8 := R8["LogWarn"]
+   72 [-]: LOADK      9 17         ; R9 := "s_CSM_VHSUI_SkinSystem:_RefreshVehicleDataMap: invalid vehicle info"
+   73 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   74 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   75 [-]: TFORLOOP   2 36         ; if R6 ~= nil then R4 := R6; goto 40
+   76 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   77 [-]: LOADTRUE   2            ; R2 := true
+   78 [-]: RETURN     2 2 0        ; return R2 (1 values)
+   79 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_9
+; Defined at line: 146
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  17
+; #Constants:      43
+;   K0 = "IsSingleItemPreview"
+;   K1 = "VehicleModule"
+;   K2 = nil
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogWarn"
+;   K6 = "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: VehicleModule is nil"
+;   K7 = "_skin_data_list"
+;   K8 = "_RefreshVehicleDataMap"
+;   K9 = "GetEquippedVehicle"
+;   K10 = "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: EquippedID is nil"
+;   K11 = "SetEquippedSkinID"
+;   K12 = "id"
+;   K13 = "DataManager"
+;   K14 = "GetTable"
+;   K15 = "DBConfig"
+;   K16 = "TableType"
+;   K17 = "P_VehicleSkinTable"
+;   K18 = "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: P_VehicleSkinTable is nil"
+;   K19 = "_current_vehicle_type"
+;   K20 = "_vehicle_data_map"
+;   K21 = "pairs"
+;   K22 = "ID"
+;   K23 = "VehicleType"
+;   K24 = "CopyTable"
+;   K25 = "Uid"
+;   K26 = "uid"
+;   K27 = "table"
+;   K28 = "insert"
+;   K29 = "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: no skin row matched vehicleType=%s"
+;   K30 = "tostring"
+;   K31 = "sort"
+;   K32 = "_selected_data"
+;   K33 = "ID"
+;   K34 = "_current_vehicle_ID"
+;   K35 = "ipairs"
+;   K36 = "_selected_index"
+;   K37 = "GetOtherSubModule"
+;   K38 = "VehicleUI"
+;   K39 = "SubSystems"
+;   K40 = "VehicleFrame"
+;   K41 = "GetSkinItemIndex"
+;   K42 = "ClearSkinItemIndex"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["IsSingleItemPreview"]
+    1 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    2 [-]: TEST       1 0          ; if not R1 == false then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN     1 1 0        ; return R1 (0 values)
+    5 [-]: GETFIELD   1 0 1        ; R1 := R0["VehicleModule"]
+    6 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 8
+    7 [-]: JMP        9            ; goto 17
+    8 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+    9 [-]: GETFIELD   1 1 4        ; R1 := R1["Logger"]
+   10 [-]: GETFIELD   1 1 5        ; R1 := R1["LogWarn"]
+   11 [-]: LOADK      2 6          ; R2 := "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: VehicleModule is nil"
+   12 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   13 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   14 [-]: EXTRAARG   0            ; 
+   15 [-]: SETFIELD   0 7 1        ; R0["_skin_data_list"] := R1
+   16 [-]: RETURN     1 1 0        ; return R1 (0 values)
+   17 [-]: SELF       1 0 8k       ; R2 := R0; R1 := R0["_RefreshVehicleDataMap"]
+   18 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   19 [-]: GETFIELD   1 0 1        ; R1 := R0["VehicleModule"]
+   20 [-]: SELF       1 1 9k       ; R2 := R1; R1 := R1["GetEquippedVehicle"]
+   21 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   22 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 24
+   23 [-]: JMP        9            ; goto 33
+   24 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   25 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+   26 [-]: GETFIELD   2 2 5        ; R2 := R2["LogWarn"]
+   27 [-]: LOADK      3 10         ; R3 := "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: EquippedID is nil"
+   28 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   29 [-]: NEWTABLE   2 0 0        ; R2 := {}
+   30 [-]: EXTRAARG   0            ; 
+   31 [-]: SETFIELD   0 7 2        ; R0["_skin_data_list"] := R2
+   32 [-]: RETURN     2 1 0        ; return R2 (0 values)
+   33 [-]: SELF       2 0 11k      ; R3 := R0; R2 := R0["SetEquippedSkinID"]
+   34 [-]: GETFIELD   4 1 12       ; R4 := R1["id"]
+   35 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   36 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   37 [-]: GETFIELD   2 2 13       ; R2 := R2["DataManager"]
+   38 [-]: SELF       2 2 14k      ; R3 := R2; R2 := R2["GetTable"]
+   39 [-]: GETTABUP   4 0 3        ; R4 := U0["_SP"]
+   40 [-]: GETFIELD   4 4 13       ; R4 := R4["DataManager"]
+   41 [-]: GETFIELD   4 4 15       ; R4 := R4["DBConfig"]
+   42 [-]: GETFIELD   4 4 16       ; R4 := R4["TableType"]
+   43 [-]: GETFIELD   4 4 17       ; R4 := R4["P_VehicleSkinTable"]
+   44 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   45 [-]: EQK        2 2 0        ; if (R2 == nil) ~= false then goto 47
+   46 [-]: JMP        9            ; goto 56
+   47 [-]: GETTABUP   3 0 3        ; R3 := U0["_SP"]
+   48 [-]: GETFIELD   3 3 4        ; R3 := R3["Logger"]
+   49 [-]: GETFIELD   3 3 5        ; R3 := R3["LogWarn"]
+   50 [-]: LOADK      4 18         ; R4 := "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: P_VehicleSkinTable is nil"
+   51 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   52 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   53 [-]: EXTRAARG   0            ; 
+   54 [-]: SETFIELD   0 7 3        ; R0["_skin_data_list"] := R3
+   55 [-]: RETURN     3 1 0        ; return R3 (0 values)
+   56 [-]: GETFIELD   3 0 19       ; R3 := R0["_current_vehicle_type"]
+   57 [-]: GETFIELD   4 0 20       ; R4 := R0["_vehicle_data_map"]
+   58 [-]: TEST       4 1          ; if not R4 == true then goto 60
+   59 [-]: JMP        2            ; goto 62
+   60 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   61 [-]: EXTRAARG   0            ; 
+   62 [-]: NEWTABLE   5 0 0        ; R5 := {}
+   63 [-]: EXTRAARG   0            ; 
+   64 [-]: GETTABUP   6 0 21       ; R6 := U0["pairs"]
+   65 [-]: MOVE       7 2          ; R7 := R2
+   66 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+   67 [-]: TFORPREP   6 33         ; goto 101
+   68 [-]: TEST       11 0         ; if not R11 == false then goto 70
+   69 [-]: JMP        31           ; goto 101
+   70 [-]: GETFIELD   12 11 22     ; R12 := R11["ID"]
+   71 [-]: EQK        12 2 1       ; if (R12 == nil) ~= true then goto 73
+   72 [-]: JMP        28           ; goto 101
+   73 [-]: GETFIELD   12 11 23     ; R12 := R11["VehicleType"]
+   74 [-]: EQ         12 3 0       ; if (R12 == R3) ~= false then goto 76
+   75 [-]: JMP        25           ; goto 101
+   76 [-]: GETFIELD   12 11 22     ; R12 := R11["ID"]
+   77 [-]: GETTABLE   12 4 12      ; R12 := R4[R12]
+   78 [-]: TEST       12 0         ; if not R12 == false then goto 80
+   79 [-]: JMP        21           ; goto 101
+   80 [-]: NEWTABLE   12 0 0       ; R12 := {}
+   81 [-]: EXTRAARG   0            ; 
+   82 [-]: GETTABUP   13 0 3       ; R13 := U0["_SP"]
+   83 [-]: GETFIELD   13 13 24     ; R13 := R13["CopyTable"]
+   84 [-]: MOVE       14 11        ; R14 := R11
+   85 [-]: MOVE       15 12        ; R15 := R12
+   86 [-]: CALL       13 3 1       ; R13(2 args, 0 results)
+   87 [-]: GETFIELD   13 12 22     ; R13 := R12["ID"]
+   88 [-]: GETTABLE   13 4 13      ; R13 := R4[R13]
+   89 [-]: TEST       13 0         ; if not R13 == false then goto 91
+   90 [-]: JMP        3            ; goto 94
+   91 [-]: GETFIELD   14 13 26     ; R14 := R13["uid"]
+   92 [-]: TEST       14 1         ; if not R14 == true then goto 94
+   93 [-]: JMP        1            ; goto 95
+   94 [-]: LOADNIL    14 0         ; R14 to R14 := nil
+   95 [-]: SETFIELD   12 25 14     ; R12["Uid"] := R14
+   96 [-]: GETTABUP   14 0 27      ; R14 := U0["table"]
+   97 [-]: GETFIELD   14 14 28     ; R14 := R14["insert"]
+   98 [-]: MOVE       15 5         ; R15 := R5
+   99 [-]: MOVE       16 12        ; R16 := R12
+  100 [-]: CALL       14 3 1       ; R14(2 args, 0 results)
+  101 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+  102 [-]: TFORLOOP   6 35         ; if R10 ~= nil then R8 := R10; goto 68
+  103 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+  104 [-]: LEN        6 5          ; R6 := #R5
+  105 [-]: LEI        6 127 0      ; if (R6 <= 0) ~= false then goto 107
+  106 [-]: JMP        12           ; goto 119
+  107 [-]: GETTABUP   6 0 3        ; R6 := U0["_SP"]
+  108 [-]: GETFIELD   6 6 4        ; R6 := R6["Logger"]
+  109 [-]: GETFIELD   6 6 5        ; R6 := R6["LogWarn"]
+  110 [-]: LOADK      7 29         ; R7 := "s_CSM_VHSUI_SkinSystem:LoadAndSortSkinData: no skin row matched vehicleType=%s"
+  111 [-]: GETTABUP   8 0 30       ; R8 := U0["tostring"]
+  112 [-]: MOVE       9 3          ; R9 := R3
+  113 [-]: CALL       8 2 0        ; R8(1 args, all results)
+  114 [-]: CALL       6 0 1        ; R6(... args, 0 results)
+  115 [-]: NEWTABLE   6 0 0        ; R6 := {}
+  116 [-]: EXTRAARG   0            ; 
+  117 [-]: SETFIELD   0 7 6        ; R0["_skin_data_list"] := R6
+  118 [-]: RETURN     6 1 0        ; return R6 (0 values)
+  119 [-]: GETTABUP   6 0 27       ; R6 := U0["table"]
+  120 [-]: GETFIELD   6 6 31       ; R6 := R6["sort"]
+  121 [-]: MOVE       7 5          ; R7 := R5
+  122 [-]: CLOSURE    8 0          ; R8 := closure(Function #0_9_0)
+  123 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+  124 [-]: GETFIELD   6 0 32       ; R6 := R0["_selected_data"]
+  125 [-]: TEST       6 0          ; if not R6 == false then goto 127
+  126 [-]: JMP        4            ; goto 131
+  127 [-]: GETFIELD   6 0 32       ; R6 := R0["_selected_data"]
+  128 [-]: GETFIELD   6 6 33       ; R6 := R6["ID"]
+  129 [-]: TEST       6 1          ; if not R6 == true then goto 131
+  130 [-]: JMP        1            ; goto 132
+  131 [-]: GETFIELD   6 0 34       ; R6 := R0["_current_vehicle_ID"]
+  132 [-]: TEST       6 0          ; if not R6 == false then goto 134
+  133 [-]: JMP        13           ; goto 147
+  134 [-]: GETTABUP   7 0 35       ; R7 := U0["ipairs"]
+  135 [-]: MOVE       8 5          ; R8 := R5
+  136 [-]: CALL       7 2 5        ; R7(1 args, 4 results)
+  137 [-]: TFORPREP   7 5          ; goto 143
+  138 [-]: GETFIELD   13 12 33     ; R13 := R12["ID"]
+  139 [-]: EQ         6 13 0       ; if (R6 == R13) ~= false then goto 141
+  140 [-]: JMP        2            ; goto 143
+  141 [-]: SETFIELD   0 36 11      ; R0["_selected_index"] := R11
+  142 [-]: JMP        2            ; goto 145
+  143 [-]: TFORCALL   7 2          ; R11 to R12 := R7(R8, R9)
+  144 [-]: TFORLOOP   7 7          ; if R11 ~= nil then R9 := R11; goto 138
+  145 [-]: CLOSE      7            ; close upvalues and to-be-closed variables >= R7
+  146 [-]: JMP        21           ; goto 168
+  147 [-]: SELF       7 0 37k      ; R8 := R0; R7 := R0["GetOtherSubModule"]
+  148 [-]: LOADK      9 38         ; R9 := "VehicleUI"
+  149 [-]: CALL       7 3 2        ; R7(2 args, 1 results)
+  150 [-]: TEST       7 0          ; if not R7 == false then goto 152
+  151 [-]: JMP        16           ; goto 168
+  152 [-]: GETFIELD   8 7 39       ; R8 := R7["SubSystems"]
+  153 [-]: TEST       8 0          ; if not R8 == false then goto 155
+  154 [-]: JMP        13           ; goto 168
+  155 [-]: GETFIELD   8 7 39       ; R8 := R7["SubSystems"]
+  156 [-]: GETFIELD   8 8 40       ; R8 := R8["VehicleFrame"]
+  157 [-]: TEST       8 0          ; if not R8 == false then goto 159
+  158 [-]: JMP        9            ; goto 168
+  159 [-]: GETFIELD   8 7 39       ; R8 := R7["SubSystems"]
+  160 [-]: GETFIELD   8 8 40       ; R8 := R8["VehicleFrame"]
+  161 [-]: SELF       8 8 41k      ; R9 := R8; R8 := R8["GetSkinItemIndex"]
+  162 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+  163 [-]: SETFIELD   0 36 8       ; R0["_selected_index"] := R8
+  164 [-]: GETFIELD   8 7 39       ; R8 := R7["SubSystems"]
+  165 [-]: GETFIELD   8 8 40       ; R8 := R8["VehicleFrame"]
+  166 [-]: SELF       8 8 42k      ; R9 := R8; R8 := R8["ClearSkinItemIndex"]
+  167 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+  168 [-]: SETFIELD   0 7 5        ; R0["_skin_data_list"] := R5
+  169 [-]: RETURN     7 1 0        ; return R7 (0 values)
+
+; Function:        0_9_0
+; Defined at line: 199
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "ID"
+;   K1 = "uid"
+;   K2 = "Sort"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["ID"]
+    1 [-]: GETUPVAL   2 0          ; R2 := U0
+    2 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    3 [-]: TEST       2 0          ; if not R2 == false then goto 5
+    4 [-]: JMP        9            ; goto 14
+    5 [-]: GETFIELD   3 0 0        ; R3 := R0["ID"]
+    6 [-]: GETUPVAL   2 0          ; R2 := U0
+    7 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    8 [-]: GETFIELD   2 2 1        ; R2 := R2["uid"]
+    9 [-]: TEST       2 0          ; if not R2 == false then goto 11
+   10 [-]: JMP        3            ; goto 14
+   11 [-]: LOADI      2 1          ; R2 := 1
+   12 [-]: TEST       2 1          ; if not R2 == true then goto 14
+   13 [-]: JMP        1            ; goto 15
+   14 [-]: LOADI      2 0          ; R2 := 0
+   15 [-]: GETFIELD   4 1 0        ; R4 := R1["ID"]
+   16 [-]: GETUPVAL   3 0          ; R3 := U0
+   17 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+   18 [-]: TEST       3 0          ; if not R3 == false then goto 20
+   19 [-]: JMP        9            ; goto 29
+   20 [-]: GETFIELD   4 1 0        ; R4 := R1["ID"]
+   21 [-]: GETUPVAL   3 0          ; R3 := U0
+   22 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+   23 [-]: GETFIELD   3 3 1        ; R3 := R3["uid"]
+   24 [-]: TEST       3 0          ; if not R3 == false then goto 26
+   25 [-]: JMP        3            ; goto 29
+   26 [-]: LOADI      3 1          ; R3 := 1
+   27 [-]: TEST       3 1          ; if not R3 == true then goto 29
+   28 [-]: JMP        1            ; goto 30
+   29 [-]: LOADI      3 0          ; R3 := 0
+   30 [-]: EQ         2 3 1        ; if (R2 == R3) ~= true then goto 32
+   31 [-]: JMP        5            ; goto 37
+   32 [-]: LT         3 2 1        ; if (R3 < R2) ~= true then goto 34
+   33 [-]: JMP        1            ; goto 35
+   34 [-]: LFALSESKIP 4            ; R4 := false; goto 36
+   35 [-]: LOADTRUE   4            ; R4 := true
+   36 [-]: RETURN1    4            ; return R4
+   37 [-]: GETFIELD   4 0 2        ; R4 := R0["Sort"]
+   38 [-]: TEST       4 1          ; if not R4 == true then goto 40
+   39 [-]: JMP        1            ; goto 41
+   40 [-]: LOADI      4 0          ; R4 := 0
+   41 [-]: GETFIELD   5 1 2        ; R5 := R1["Sort"]
+   42 [-]: TEST       5 1          ; if not R5 == true then goto 44
+   43 [-]: JMP        1            ; goto 45
+   44 [-]: LOADI      5 0          ; R5 := 0
+   45 [-]: EQ         4 5 1        ; if (R4 == R5) ~= true then goto 47
+   46 [-]: JMP        5            ; goto 52
+   47 [-]: LT         5 4 1        ; if (R5 < R4) ~= true then goto 49
+   48 [-]: JMP        1            ; goto 50
+   49 [-]: LFALSESKIP 6            ; R6 := false; goto 51
+   50 [-]: LOADTRUE   6            ; R6 := true
+   51 [-]: RETURN1    6            ; return R6
+   52 [-]: LOADFALSE  6            ; R6 := false
+   53 [-]: RETURN1    6            ; return R6
+   54 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 245
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      10
+;   K0 = nil
+;   K1 = "_SP"
+;   K2 = "Logger"
+;   K3 = "LogWarn"
+;   K4 = "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: skinID is nil"
+;   K5 = "_vehicle_data_map"
+;   K6 = "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: vehicle data map is nil, skinID=%s"
+;   K7 = "tostring"
+;   K8 = "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: vehicle data not found, skinID=%s"
+;   K9 = "uid"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        7            ; goto 9
+    2 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    3 [-]: GETFIELD   2 2 2        ; R2 := R2["Logger"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["LogWarn"]
+    5 [-]: LOADK      3 4          ; R3 := "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: skinID is nil"
+    6 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    7 [-]: LOADFALSE  2            ; R2 := false
+    8 [-]: RETURN1    2            ; return R2
+    9 [-]: GETFIELD   2 0 5        ; R2 := R0["_vehicle_data_map"]
+   10 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 12
+   11 [-]: JMP        10           ; goto 22
+   12 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   13 [-]: GETFIELD   2 2 2        ; R2 := R2["Logger"]
+   14 [-]: GETFIELD   2 2 3        ; R2 := R2["LogWarn"]
+   15 [-]: LOADK      3 6          ; R3 := "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: vehicle data map is nil, skinID=%s"
+   16 [-]: GETTABUP   4 0 7        ; R4 := U0["tostring"]
+   17 [-]: MOVE       5 1          ; R5 := R1
+   18 [-]: CALL       4 2 0        ; R4(1 args, all results)
+   19 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   20 [-]: LOADFALSE  2            ; R2 := false
+   21 [-]: RETURN1    2            ; return R2
+   22 [-]: GETFIELD   2 0 5        ; R2 := R0["_vehicle_data_map"]
+   23 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   24 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 26
+   25 [-]: JMP        10           ; goto 36
+   26 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+   27 [-]: GETFIELD   2 2 2        ; R2 := R2["Logger"]
+   28 [-]: GETFIELD   2 2 3        ; R2 := R2["LogWarn"]
+   29 [-]: LOADK      3 8          ; R3 := "s_CSM_VHSUI_SkinSystem:IsSkinUnlocked: vehicle data not found, skinID=%s"
+   30 [-]: GETTABUP   4 0 7        ; R4 := U0["tostring"]
+   31 [-]: MOVE       5 1          ; R5 := R1
+   32 [-]: CALL       4 2 0        ; R4(1 args, all results)
+   33 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   34 [-]: LOADFALSE  2            ; R2 := false
+   35 [-]: RETURN1    2            ; return R2
+   36 [-]: GETFIELD   2 0 5        ; R2 := R0["_vehicle_data_map"]
+   37 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   38 [-]: GETFIELD   2 2 9        ; R2 := R2["uid"]
+   39 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 41
+   40 [-]: JMP        1            ; goto 42
+   41 [-]: LFALSESKIP 2            ; R2 := false; goto 43
+   42 [-]: LOADTRUE   2            ; R2 := true
+   43 [-]: RETURN1    2            ; return R2
+   44 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 265
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      10
+;   K0 = "GetOtherSubModule"
+;   K1 = "SystemStateObserver"
+;   K2 = "_SP"
+;   K3 = "DataManager"
+;   K4 = "DataEnumTypeConfig"
+;   K5 = "SystemDisableSource"
+;   K6 = "Riding"
+;   K7 = nil
+;   K8 = "GetConditionState"
+;   K9 = true
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      3 1          ; R3 := "SystemStateObserver"
+    2 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["DataManager"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["DataEnumTypeConfig"]
+    6 [-]: GETFIELD   2 2 5        ; R2 := R2["SystemDisableSource"]
+    7 [-]: GETFIELD   2 2 6        ; R2 := R2["Riding"]
+    8 [-]: EQK        1 7 1        ; if (R1 == nil) ~= true then goto 10
+    9 [-]: JMP        5            ; goto 15
+   10 [-]: SELF       3 1 8k       ; R4 := R1; R3 := R1["GetConditionState"]
+   11 [-]: MOVE       5 2          ; R5 := R2
+   12 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   13 [-]: EQK        3 9 1        ; if (R3 == true) ~= true then goto 15
+   14 [-]: JMP        1            ; goto 16
+   15 [-]: LFALSESKIP 3            ; R3 := false; goto 17
+   16 [-]: LOADTRUE   3            ; R3 := true
+   17 [-]: RETURN1    3            ; return R3
+   18 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 272
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      17
+;   K0 = "IsSingleItemPreview"
+;   K1 = "GetSelectSkinData"
+;   K2 = nil
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogWarn"
+;   K6 = "s_CSM_VHSUI_SkinSystem:EquipSelectedSkin: selected skin is nil"
+;   K7 = "VehicleModule"
+;   K8 = "LogError"
+;   K9 = "s_CSM_VHSUI_SkinSystem:EquipSelectedSkin: VehicleModule is nil"
+;   K10 = "Uid"
+;   K11 = "s_CSM_VHSUI_SkinSystem: vehicle uid not found, skinID=%s"
+;   K12 = "tostring"
+;   K13 = "ID"
+;   K14 = "Request_ChangeVehicle"
+;   K15 = true
+;   K16 = "s_CSM_VHSUI_SkinSystem: Request_ChangeVehicle failed, uid=%s, skinID=%s"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["IsSingleItemPreview"]
+    1 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    2 [-]: TEST       1 0          ; if not R1 == false then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: SELF       1 0 1k       ; R2 := R0; R1 := R0["GetSelectSkinData"]
+    6 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    7 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 9
+    8 [-]: JMP        6            ; goto 15
+    9 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   10 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+   11 [-]: GETFIELD   2 2 5        ; R2 := R2["LogWarn"]
+   12 [-]: LOADK      3 6          ; R3 := "s_CSM_VHSUI_SkinSystem:EquipSelectedSkin: selected skin is nil"
+   13 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   14 [-]: RETURN0                 ; return
+   15 [-]: GETFIELD   2 0 7        ; R2 := R0["VehicleModule"]
+   16 [-]: EQK        2 2 0        ; if (R2 == nil) ~= false then goto 18
+   17 [-]: JMP        6            ; goto 24
+   18 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+   19 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+   20 [-]: GETFIELD   2 2 8        ; R2 := R2["LogError"]
+   21 [-]: LOADK      3 9          ; R3 := "s_CSM_VHSUI_SkinSystem:EquipSelectedSkin: VehicleModule is nil"
+   22 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   23 [-]: RETURN0                 ; return
+   24 [-]: GETFIELD   2 1 10       ; R2 := R1["Uid"]
+   25 [-]: EQK        2 2 0        ; if (R2 == nil) ~= false then goto 27
+   26 [-]: JMP        9            ; goto 36
+   27 [-]: GETTABUP   3 0 3        ; R3 := U0["_SP"]
+   28 [-]: GETFIELD   3 3 4        ; R3 := R3["Logger"]
+   29 [-]: GETFIELD   3 3 5        ; R3 := R3["LogWarn"]
+   30 [-]: LOADK      4 11         ; R4 := "s_CSM_VHSUI_SkinSystem: vehicle uid not found, skinID=%s"
+   31 [-]: GETTABUP   5 0 12       ; R5 := U0["tostring"]
+   32 [-]: GETFIELD   6 1 13       ; R6 := R1["ID"]
+   33 [-]: CALL       5 2 0        ; R5(1 args, all results)
+   34 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   35 [-]: RETURN0                 ; return
+   36 [-]: GETFIELD   3 0 7        ; R3 := R0["VehicleModule"]
+   37 [-]: SELF       3 3 14k      ; R4 := R3; R3 := R3["Request_ChangeVehicle"]
+   38 [-]: MOVE       5 2          ; R5 := R2
+   39 [-]: GETFIELD   6 1 13       ; R6 := R1["ID"]
+   40 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+   41 [-]: EQK        3 15 1       ; if (R3 == true) ~= true then goto 43
+   42 [-]: JMP        11           ; goto 54
+   43 [-]: GETTABUP   3 0 3        ; R3 := U0["_SP"]
+   44 [-]: GETFIELD   3 3 4        ; R3 := R3["Logger"]
+   45 [-]: GETFIELD   3 3 5        ; R3 := R3["LogWarn"]
+   46 [-]: LOADK      4 16         ; R4 := "s_CSM_VHSUI_SkinSystem: Request_ChangeVehicle failed, uid=%s, skinID=%s"
+   47 [-]: GETTABUP   5 0 12       ; R5 := U0["tostring"]
+   48 [-]: MOVE       6 2          ; R6 := R2
+   49 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   50 [-]: GETTABUP   6 0 12       ; R6 := U0["tostring"]
+   51 [-]: GETFIELD   7 1 13       ; R7 := R1["ID"]
+   52 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   53 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   54 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 304
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       1
+; Max Stack Size:  8
+; #Constants:      7
+;   K0 = "Popup"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogError"
+;   K5 = "s_CSM_VHSUI_SkinSystem:ShowToastWidgetByID: Popup module not found"
+;   K6 = "ShowToastWidgetByID"
+
+    0 [-]: VARARGPREP 3            ; adjust varargs
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["Popup"]
+    2 [-]: EQK        3 1 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+    5 [-]: GETFIELD   3 3 3        ; R3 := R3["Logger"]
+    6 [-]: GETFIELD   3 3 4        ; R3 := R3["LogError"]
+    7 [-]: LOADK      4 5          ; R4 := "s_CSM_VHSUI_SkinSystem:ShowToastWidgetByID: Popup module not found"
+    8 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    9 [-]: RETURN     3 1 4        ; return R3 (0 values)
+   10 [-]: GETFIELD   3 0 0        ; R3 := R0["Popup"]
+   11 [-]: SELF       3 3 6k       ; R4 := R3; R3 := R3["ShowToastWidgetByID"]
+   12 [-]: MOVE       5 1          ; R5 := R1
+   13 [-]: MOVE       6 2          ; R6 := R2
+   14 [-]: VARARG     7 0          ; R7 to R5 := ...
+   15 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   16 [-]: RETURN     3 1 4        ; return R3 (0 values)
+
+; Function:        0_14
+; Defined at line: 315
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_equipped_skin_id"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_equipped_skin_id"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 322
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_equipped_skin_id"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_equipped_skin_id"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 333
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_skin_data_list"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_skin_data_list"]
+    1 [-]: TEST       1 0          ; if not R1 == false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["_skin_data_list"]
+    4 [-]: LEN        1 1          ; R1 := #R1
+    5 [-]: TEST       1 1          ; if not R1 == true then goto 7
+    6 [-]: JMP        1            ; goto 8
+    7 [-]: LOADI      1 0          ; R1 := 0
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 340
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_skin_data_list"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_skin_data_list"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 347
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      3
+;   K0 = "_skin_data_list"
+;   K1 = "ipairs"
+;   K2 = "ID"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["_skin_data_list"]
+    1 [-]: TEST       2 0          ; if not R2 == false then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: GETFIELD   2 0 0        ; R2 := R0["_skin_data_list"]
+    4 [-]: LEN        2 2          ; R2 := #R2
+    5 [-]: LEI        2 127 0      ; if (R2 <= 0) ~= false then goto 7
+    6 [-]: JMP        2            ; goto 9
+    7 [-]: LOADI      2 0          ; R2 := 0
+    8 [-]: RETURN     2 2 0        ; return R2 (1 values)
+    9 [-]: GETTABUP   2 0 1        ; R2 := U0["ipairs"]
+   10 [-]: GETFIELD   3 0 0        ; R3 := R0["_skin_data_list"]
+   11 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   12 [-]: TFORPREP   2 4          ; goto 17
+   13 [-]: GETFIELD   8 7 2        ; R8 := R7["ID"]
+   14 [-]: EQ         1 8 0        ; if (R1 == R8) ~= false then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: RETURN     6 2 0        ; return R6 (1 values)
+   17 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   18 [-]: TFORLOOP   2 6          ; if R6 ~= nil then R4 := R6; goto 13
+   19 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   20 [-]: LOADI      2 0          ; R2 := 0
+   21 [-]: RETURN     2 2 0        ; return R2 (1 values)
+   22 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_19
+; Defined at line: 363
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      1
+;   K0 = "_skin_data_list"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["_skin_data_list"]
+    1 [-]: TEST       2 1          ; if not R2 == true then goto 3
+    2 [-]: JMP        2            ; goto 5
+    3 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+    4 [-]: RETURN1    2            ; return R2
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["_skin_data_list"]
+    6 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    7 [-]: RETURN1    2            ; return R2
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 374
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "_selected_index"
+;   K1 = "GetSkinDataByIndex"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_selected_index"] := R1
+    1 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["GetSkinDataByIndex"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_21
+; Defined at line: 382
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "_selected_index"
+;   K1 = "GetIndexByID"
+;   K2 = "GetEquippedSkinID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_selected_index"]
+    1 [-]: TEST       1 1          ; if not R1 == true then goto 3
+    2 [-]: JMP        7            ; goto 10
+    3 [-]: SELF       1 0 1k       ; R2 := R0; R1 := R0["GetIndexByID"]
+    4 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetEquippedSkinID"]
+    5 [-]: CALL       3 2 0        ; R3(1 args, all results)
+    6 [-]: CALL       1 0 2        ; R1(... args, 1 results)
+    7 [-]: TEST       1 1          ; if not R1 == true then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: LOADI      1 1          ; R1 := 1
+   10 [-]: RETURN1    1            ; return R1
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_22
+; Defined at line: 389
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_selected_data"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_selected_data"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_23
+; Defined at line: 396
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_selected_data"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_selected_data"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_24
+; Defined at line: 403
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_breviewmode"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["_breviewmode"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_25
+; Defined at line: 410
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "_breviewmode"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_breviewmode"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 417
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "TabIndex"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["TabIndex"] := R1
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 424
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      1
+;   K0 = "TabIndex"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["TabIndex"]
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+

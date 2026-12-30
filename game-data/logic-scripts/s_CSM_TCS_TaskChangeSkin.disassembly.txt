@@ -1,0 +1,1261 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  2
+; #Constants:      21
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemBase"
+;   K5 = "OnConstruct"
+;   K6 = "OnInitialize"
+;   K7 = "OnCoreTick"
+;   K8 = "OnUnInitialize"
+;   K9 = "ProcessEventStart"
+;   K10 = "ProcessEventEnd"
+;   K11 = "OnGameSystemActivePrepare"
+;   K12 = "OnGameSystemActiveStart"
+;   K13 = "CPPCallBack_HeroSkinChanged"
+;   K14 = "CPPCallBack_HeroSkinChangeFailed"
+;   K15 = "ChangeSkinTimeoutReset"
+;   K16 = "ExitGameSystemController"
+;   K17 = "OnGameSystemDeActiveStart"
+;   K18 = "OnTempTeamChange"
+;   K19 = "GetPersistentID"
+;   K20 = "ParseParam"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: CLOSURE    1 0          ; R1 := closure(Function #0_0)
+    9 [-]: SETFIELD   0 5 1        ; R0["OnConstruct"] := R1
+   10 [-]: CLOSURE    1 1          ; R1 := closure(Function #0_1)
+   11 [-]: SETFIELD   0 6 1        ; R0["OnInitialize"] := R1
+   12 [-]: CLOSURE    1 2          ; R1 := closure(Function #0_2)
+   13 [-]: SETFIELD   0 7 1        ; R0["OnCoreTick"] := R1
+   14 [-]: CLOSURE    1 3          ; R1 := closure(Function #0_3)
+   15 [-]: SETFIELD   0 8 1        ; R0["OnUnInitialize"] := R1
+   16 [-]: CLOSURE    1 4          ; R1 := closure(Function #0_4)
+   17 [-]: SETFIELD   0 9 1        ; R0["ProcessEventStart"] := R1
+   18 [-]: CLOSURE    1 5          ; R1 := closure(Function #0_5)
+   19 [-]: SETFIELD   0 10 1       ; R0["ProcessEventEnd"] := R1
+   20 [-]: CLOSURE    1 6          ; R1 := closure(Function #0_6)
+   21 [-]: SETFIELD   0 11 1       ; R0["OnGameSystemActivePrepare"] := R1
+   22 [-]: CLOSURE    1 7          ; R1 := closure(Function #0_7)
+   23 [-]: SETFIELD   0 12 1       ; R0["OnGameSystemActiveStart"] := R1
+   24 [-]: CLOSURE    1 8          ; R1 := closure(Function #0_8)
+   25 [-]: SETFIELD   0 13 1       ; R0["CPPCallBack_HeroSkinChanged"] := R1
+   26 [-]: CLOSURE    1 9          ; R1 := closure(Function #0_9)
+   27 [-]: SETFIELD   0 14 1       ; R0["CPPCallBack_HeroSkinChangeFailed"] := R1
+   28 [-]: CLOSURE    1 10         ; R1 := closure(Function #0_10)
+   29 [-]: SETFIELD   0 15 1       ; R0["ChangeSkinTimeoutReset"] := R1
+   30 [-]: CLOSURE    1 11         ; R1 := closure(Function #0_11)
+   31 [-]: SETFIELD   0 16 1       ; R0["ExitGameSystemController"] := R1
+   32 [-]: CLOSURE    1 12         ; R1 := closure(Function #0_12)
+   33 [-]: SETFIELD   0 17 1       ; R0["OnGameSystemDeActiveStart"] := R1
+   34 [-]: CLOSURE    1 13         ; R1 := closure(Function #0_13)
+   35 [-]: SETFIELD   0 18 1       ; R0["OnTempTeamChange"] := R1
+   36 [-]: CLOSURE    1 14         ; R1 := closure(Function #0_14)
+   37 [-]: SETFIELD   0 19 1       ; R0["GetPersistentID"] := R1
+   38 [-]: CLOSURE    1 15         ; R1 := closure(Function #0_15)
+   39 [-]: SETFIELD   0 20 1       ; R0["ParseParam"] := R1
+   40 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   41 [-]: RETURN     1 1 1        ; return R1 (0 values)
+
+; Function:        0_0
+; Defined at line: 4
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      50
+;   K0 = "GetOtherSubModule"
+;   K1 = "GameTaskSystem"
+;   K2 = nil
+;   K3 = "TaskInfoSystem"
+;   K4 = "GetSubModuleSystem"
+;   K5 = "Handler_Create"
+;   K6 = "MultiCastDelegate_OnTaskPersistentCreate"
+;   K7 = "Register"
+;   K8 = "ProcessEventStart"
+;   K9 = "Handler_Destroy"
+;   K10 = "MultiCastDelegate_OnTaskPersistentDestroy"
+;   K11 = "ProcessEventEnd"
+;   K12 = "GameplaySysDisp"
+;   K13 = "GameplaySystemDispatcher"
+;   K14 = "GameplaySysHandle"
+;   K15 = "RequestSystemPipeline"
+;   K16 = "_SP"
+;   K17 = "SystemFunctionController"
+;   K18 = "Config"
+;   K19 = "SystemFunctionType"
+;   K20 = "SFT_TaskChangeSkin"
+;   K21 = "RegistSystemActivePrepare"
+;   K22 = "OnGameSystemActivePrepare"
+;   K23 = "RegistSystemActiveStart"
+;   K24 = "OnGameSystemActiveStart"
+;   K25 = "RegistSystemDeActiveStart"
+;   K26 = "OnGameSystemDeActiveStart"
+;   K27 = "RoleManagerSubModule"
+;   K28 = "RoleManager"
+;   K29 = "PDDModule"
+;   K30 = "PlayerDetailDataModule"
+;   K31 = "Handler_TeamChange"
+;   K32 = "RegisterOnTmpTeamCharacterChange"
+;   K33 = "OnTempTeamChange"
+;   K34 = "SystemType"
+;   K35 = "DataManager"
+;   K36 = "DataEnumTypeConfig"
+;   K37 = "ETaskObjectSystemType"
+;   K38 = "ChangeSkinFlag"
+;   K39 = false
+;   K40 = "Handle_ChangeSkin"
+;   K41 = "CppEventCenter"
+;   K42 = "RegisterCppEvent"
+;   K43 = "UE"
+;   K44 = "ESPGameLuaEvent"
+;   K45 = "OnHeroSkinChanged"
+;   K46 = "CPPCallBack_HeroSkinChanged"
+;   K47 = "Handle_ChangeSkinFailed"
+;   K48 = "OnHeroSkinChangeFailed"
+;   K49 = "CPPCallBack_HeroSkinChangeFailed"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      3 1          ; R3 := "GameTaskSystem"
+    2 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    3 [-]: EQK        1 2 1        ; if (R1 == nil) ~= true then goto 5
+    4 [-]: JMP        22           ; goto 27
+    5 [-]: SELF       2 1 4k       ; R3 := R1; R2 := R1["GetSubModuleSystem"]
+    6 [-]: LOADK      4 3          ; R4 := "TaskInfoSystem"
+    7 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    8 [-]: SETFIELD   0 3 2        ; R0["TaskInfoSystem"] := R2
+    9 [-]: GETFIELD   2 0 3        ; R2 := R0["TaskInfoSystem"]
+   10 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 12
+   11 [-]: JMP        15           ; goto 27
+   12 [-]: GETFIELD   2 0 3        ; R2 := R0["TaskInfoSystem"]
+   13 [-]: GETFIELD   2 2 6        ; R2 := R2["MultiCastDelegate_OnTaskPersistentCreate"]
+   14 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["Register"]
+   15 [-]: MOVE       4 0          ; R4 := R0
+   16 [-]: GETFIELD   5 0 8        ; R5 := R0["ProcessEventStart"]
+   17 [-]: CALL       2 4 2        ; R2(3 args, 1 results)
+   18 [-]: SETFIELD   0 5 2        ; R0["Handler_Create"] := R2
+   19 [-]: GETFIELD   2 0 3        ; R2 := R0["TaskInfoSystem"]
+   20 [-]: LOADK      3 10         ; R3 := "MultiCastDelegate_OnTaskPersistentDestroy"
+   21 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+   22 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["Register"]
+   23 [-]: MOVE       4 0          ; R4 := R0
+   24 [-]: GETFIELD   5 0 11       ; R5 := R0["ProcessEventEnd"]
+   25 [-]: CALL       2 4 2        ; R2(3 args, 1 results)
+   26 [-]: SETFIELD   0 9 2        ; R0["Handler_Destroy"] := R2
+   27 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetOtherSubModule"]
+   28 [-]: LOADK      4 13         ; R4 := "GameplaySystemDispatcher"
+   29 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   30 [-]: SETFIELD   0 12 2       ; R0["GameplaySysDisp"] := R2
+   31 [-]: GETFIELD   2 0 12       ; R2 := R0["GameplaySysDisp"]
+   32 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 34
+   33 [-]: JMP        24           ; goto 58
+   34 [-]: GETFIELD   2 0 12       ; R2 := R0["GameplaySysDisp"]
+   35 [-]: SELF       2 2 15k      ; R3 := R2; R2 := R2["RequestSystemPipeline"]
+   36 [-]: GETTABUP   4 0 16       ; R4 := U0["_SP"]
+   37 [-]: GETFIELD   4 4 17       ; R4 := R4["SystemFunctionController"]
+   38 [-]: GETFIELD   4 4 18       ; R4 := R4["Config"]
+   39 [-]: GETFIELD   4 4 19       ; R4 := R4["SystemFunctionType"]
+   40 [-]: GETFIELD   4 4 20       ; R4 := R4["SFT_TaskChangeSkin"]
+   41 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   42 [-]: SETFIELD   0 14 2       ; R0["GameplaySysHandle"] := R2
+   43 [-]: GETFIELD   2 0 14       ; R2 := R0["GameplaySysHandle"]
+   44 [-]: SELF       2 2 21k      ; R3 := R2; R2 := R2["RegistSystemActivePrepare"]
+   45 [-]: MOVE       4 0          ; R4 := R0
+   46 [-]: GETFIELD   5 0 22       ; R5 := R0["OnGameSystemActivePrepare"]
+   47 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   48 [-]: GETFIELD   2 0 14       ; R2 := R0["GameplaySysHandle"]
+   49 [-]: SELF       2 2 23k      ; R3 := R2; R2 := R2["RegistSystemActiveStart"]
+   50 [-]: MOVE       4 0          ; R4 := R0
+   51 [-]: GETFIELD   5 0 24       ; R5 := R0["OnGameSystemActiveStart"]
+   52 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   53 [-]: GETFIELD   2 0 14       ; R2 := R0["GameplaySysHandle"]
+   54 [-]: SELF       2 2 25k      ; R3 := R2; R2 := R2["RegistSystemDeActiveStart"]
+   55 [-]: MOVE       4 0          ; R4 := R0
+   56 [-]: GETFIELD   5 0 26       ; R5 := R0["OnGameSystemDeActiveStart"]
+   57 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   58 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetOtherSubModule"]
+   59 [-]: LOADK      4 28         ; R4 := "RoleManager"
+   60 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   61 [-]: SETFIELD   0 27 2       ; R0["RoleManagerSubModule"] := R2
+   62 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetOtherSubModule"]
+   63 [-]: LOADK      4 30         ; R4 := "PlayerDetailDataModule"
+   64 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   65 [-]: SETFIELD   0 29 2       ; R0["PDDModule"] := R2
+   66 [-]: GETFIELD   2 0 29       ; R2 := R0["PDDModule"]
+   67 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 69
+   68 [-]: JMP        6            ; goto 75
+   69 [-]: GETFIELD   2 0 29       ; R2 := R0["PDDModule"]
+   70 [-]: SELF       2 2 32k      ; R3 := R2; R2 := R2["RegisterOnTmpTeamCharacterChange"]
+   71 [-]: MOVE       4 0          ; R4 := R0
+   72 [-]: GETFIELD   5 0 33       ; R5 := R0["OnTempTeamChange"]
+   73 [-]: CALL       2 4 2        ; R2(3 args, 1 results)
+   74 [-]: SETFIELD   0 31 2       ; R0["Handler_TeamChange"] := R2
+   75 [-]: GETTABUP   2 0 16       ; R2 := U0["_SP"]
+   76 [-]: GETFIELD   2 2 35       ; R2 := R2["DataManager"]
+   77 [-]: GETFIELD   2 2 36       ; R2 := R2["DataEnumTypeConfig"]
+   78 [-]: GETFIELD   2 2 37       ; R2 := R2["ETaskObjectSystemType"]
+   79 [-]: SETFIELD   0 34 2       ; R0["SystemType"] := R2
+   80 [-]: SETFIELD   0 38 39k     ; R0["ChangeSkinFlag"] := false
+   81 [-]: GETTABUP   2 0 16       ; R2 := U0["_SP"]
+   82 [-]: GETFIELD   2 2 41       ; R2 := R2["CppEventCenter"]
+   83 [-]: SELF       2 2 42k      ; R3 := R2; R2 := R2["RegisterCppEvent"]
+   84 [-]: GETTABUP   4 0 43       ; R4 := U0["UE"]
+   85 [-]: GETFIELD   4 4 44       ; R4 := R4["ESPGameLuaEvent"]
+   86 [-]: GETFIELD   4 4 45       ; R4 := R4["OnHeroSkinChanged"]
+   87 [-]: MOVE       5 0          ; R5 := R0
+   88 [-]: GETFIELD   6 0 46       ; R6 := R0["CPPCallBack_HeroSkinChanged"]
+   89 [-]: CALL       2 5 2        ; R2(4 args, 1 results)
+   90 [-]: SETFIELD   0 40 2       ; R0["Handle_ChangeSkin"] := R2
+   91 [-]: GETTABUP   2 0 16       ; R2 := U0["_SP"]
+   92 [-]: GETFIELD   2 2 41       ; R2 := R2["CppEventCenter"]
+   93 [-]: SELF       2 2 42k      ; R3 := R2; R2 := R2["RegisterCppEvent"]
+   94 [-]: GETTABUP   4 0 43       ; R4 := U0["UE"]
+   95 [-]: GETFIELD   4 4 44       ; R4 := R4["ESPGameLuaEvent"]
+   96 [-]: GETFIELD   4 4 48       ; R4 := R4["OnHeroSkinChangeFailed"]
+   97 [-]: MOVE       5 0          ; R5 := R0
+   98 [-]: GETFIELD   6 0 49       ; R6 := R0["CPPCallBack_HeroSkinChangeFailed"]
+   99 [-]: CALL       2 5 2        ; R2(4 args, 1 results)
+  100 [-]: SETFIELD   0 47 2       ; R0["Handle_ChangeSkinFailed"] := R2
+  101 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 40
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      10
+;   K0 = "TaskChangeSkinRecord"
+;   K1 = nil
+;   K2 = "ChangeSkinTimer"
+;   K3 = 3
+;   K4 = "ChangeSkinTimer_handler"
+;   K5 = "_SP"
+;   K6 = "DeclarationUtil"
+;   K7 = "LuaTimerEvent"
+;   K8 = "Bind"
+;   K9 = "ChangeSkinTimeoutReset"
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["TaskChangeSkinRecord"] := nil
+    1 [-]: SETFIELD   0 2 3k       ; R0["ChangeSkinTimer"] := 3
+    2 [-]: GETTABUP   1 0 5        ; R1 := U0["_SP"]
+    3 [-]: GETFIELD   1 1 6        ; R1 := R1["DeclarationUtil"]
+    4 [-]: GETFIELD   1 1 7        ; R1 := R1["LuaTimerEvent"]
+    5 [-]: CALL       1 1 2        ; R1(0 args, 1 results)
+    6 [-]: SETFIELD   0 4 1        ; R0["ChangeSkinTimer_handler"] := R1
+    7 [-]: GETFIELD   1 0 4        ; R1 := R0["ChangeSkinTimer_handler"]
+    8 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["Bind"]
+    9 [-]: MOVE       3 0          ; R3 := R0
+   10 [-]: GETFIELD   4 0 9        ; R4 := R0["ChangeSkinTimeoutReset"]
+   11 [-]: CALL       1 4 1        ; R1(3 args, 0 results)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 48
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "ChangeSkinTimer_handler"
+;   K1 = "TickEvent"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["ChangeSkinTimer_handler"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["TickEvent"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 52
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      22
+;   K0 = "Handler_TeamChange"
+;   K1 = nil
+;   K2 = "PDDModule"
+;   K3 = "UnRegisterOnTmpTeamCharacterChange"
+;   K4 = "GameplaySysDisp"
+;   K5 = "ReleaseSystemPipeline"
+;   K6 = "_SP"
+;   K7 = "SystemFunctionController"
+;   K8 = "Config"
+;   K9 = "SystemFunctionType"
+;   K10 = "SFT_TaskChangeSkin"
+;   K11 = "GameplaySysHandle"
+;   K12 = "TaskInfoSystem"
+;   K13 = "Handler_Create"
+;   K14 = "MultiCastDelegate_OnTaskPersistentCreate"
+;   K15 = "UnRegister"
+;   K16 = "Handler_Destroy"
+;   K17 = "MultiCastDelegate_OnTaskPersistentDestroy"
+;   K18 = "Handle_ChangeSkin"
+;   K19 = "CppEventCenter"
+;   K20 = "UnRegisterCppEvent"
+;   K21 = "Handle_ChangeSkinFailed"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["Handler_TeamChange"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        9            ; goto 12
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["PDDModule"]
+    4 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 6
+    5 [-]: JMP        5            ; goto 11
+    6 [-]: GETFIELD   1 0 2        ; R1 := R0["PDDModule"]
+    7 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["UnRegisterOnTmpTeamCharacterChange"]
+    8 [-]: GETFIELD   3 0 0        ; R3 := R0["Handler_TeamChange"]
+    9 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   10 [-]: SETFIELD   0 2 1k       ; R0["PDDModule"] := nil
+   11 [-]: SETFIELD   0 0 1k       ; R0["Handler_TeamChange"] := nil
+   12 [-]: GETFIELD   1 0 4        ; R1 := R0["GameplaySysDisp"]
+   13 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 15
+   14 [-]: JMP        10           ; goto 25
+   15 [-]: GETFIELD   1 0 4        ; R1 := R0["GameplaySysDisp"]
+   16 [-]: SELF       1 1 5k       ; R2 := R1; R1 := R1["ReleaseSystemPipeline"]
+   17 [-]: GETTABUP   3 0 6        ; R3 := U0["_SP"]
+   18 [-]: GETFIELD   3 3 7        ; R3 := R3["SystemFunctionController"]
+   19 [-]: GETFIELD   3 3 8        ; R3 := R3["Config"]
+   20 [-]: GETFIELD   3 3 9        ; R3 := R3["SystemFunctionType"]
+   21 [-]: GETFIELD   3 3 10       ; R3 := R3["SFT_TaskChangeSkin"]
+   22 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   23 [-]: SETFIELD   0 11 1k      ; R0["GameplaySysHandle"] := nil
+   24 [-]: SETFIELD   0 4 1k       ; R0["GameplaySysDisp"] := nil
+   25 [-]: GETFIELD   1 0 12       ; R1 := R0["TaskInfoSystem"]
+   26 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 28
+   27 [-]: JMP        9            ; goto 37
+   28 [-]: GETFIELD   1 0 13       ; R1 := R0["Handler_Create"]
+   29 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 31
+   30 [-]: JMP        6            ; goto 37
+   31 [-]: GETFIELD   1 0 12       ; R1 := R0["TaskInfoSystem"]
+   32 [-]: GETFIELD   1 1 14       ; R1 := R1["MultiCastDelegate_OnTaskPersistentCreate"]
+   33 [-]: SELF       1 1 15k      ; R2 := R1; R1 := R1["UnRegister"]
+   34 [-]: GETFIELD   3 0 13       ; R3 := R0["Handler_Create"]
+   35 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   36 [-]: SETFIELD   0 13 1k      ; R0["Handler_Create"] := nil
+   37 [-]: GETFIELD   1 0 12       ; R1 := R0["TaskInfoSystem"]
+   38 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 40
+   39 [-]: JMP        10           ; goto 50
+   40 [-]: GETFIELD   1 0 16       ; R1 := R0["Handler_Destroy"]
+   41 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 43
+   42 [-]: JMP        7            ; goto 50
+   43 [-]: GETFIELD   1 0 12       ; R1 := R0["TaskInfoSystem"]
+   44 [-]: LOADK      2 17         ; R2 := "MultiCastDelegate_OnTaskPersistentDestroy"
+   45 [-]: GETTABLE   1 1 2        ; R1 := R1[R2]
+   46 [-]: SELF       1 1 15k      ; R2 := R1; R1 := R1["UnRegister"]
+   47 [-]: GETFIELD   3 0 16       ; R3 := R0["Handler_Destroy"]
+   48 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   49 [-]: SETFIELD   0 16 1k      ; R0["Handler_Destroy"] := nil
+   50 [-]: GETFIELD   1 0 18       ; R1 := R0["Handle_ChangeSkin"]
+   51 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 53
+   52 [-]: JMP        6            ; goto 59
+   53 [-]: GETTABUP   1 0 6        ; R1 := U0["_SP"]
+   54 [-]: GETFIELD   1 1 19       ; R1 := R1["CppEventCenter"]
+   55 [-]: SELF       1 1 20k      ; R2 := R1; R1 := R1["UnRegisterCppEvent"]
+   56 [-]: GETFIELD   3 0 18       ; R3 := R0["Handle_ChangeSkin"]
+   57 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   58 [-]: SETFIELD   0 18 1k      ; R0["Handle_ChangeSkin"] := nil
+   59 [-]: GETFIELD   1 0 21       ; R1 := R0["Handle_ChangeSkinFailed"]
+   60 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 62
+   61 [-]: JMP        6            ; goto 68
+   62 [-]: GETTABUP   1 0 6        ; R1 := U0["_SP"]
+   63 [-]: GETFIELD   1 1 19       ; R1 := R1["CppEventCenter"]
+   64 [-]: SELF       1 1 20k      ; R2 := R1; R1 := R1["UnRegisterCppEvent"]
+   65 [-]: GETFIELD   3 0 21       ; R3 := R0["Handle_ChangeSkinFailed"]
+   66 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   67 [-]: SETFIELD   0 21 1k      ; R0["Handle_ChangeSkinFailed"] := nil
+   68 [-]: SETFIELD   0 12 1k      ; R0["TaskInfoSystem"] := nil
+   69 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 90
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      31
+;   K0 = "GetOtherSubModule"
+;   K1 = "WorldRegionModule"
+;   K2 = nil
+;   K3 = "GetWorldID"
+;   K4 = "MapID"
+;   K5 = "SystemType"
+;   K6 = "TaskChangeSkin"
+;   K7 = "GetPersistentID"
+;   K8 = "GameplaySysDisp"
+;   K9 = "TaskChangeSkinRecord"
+;   K10 = "tonumber"
+;   K11 = "ObjectParam"
+;   K12 = "_SP"
+;   K13 = "Logger"
+;   K14 = "Log"
+;   K15 = "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventStart Skin Change Begin"
+;   K16 = "tostring"
+;   K17 = "EventType"
+;   K18 = "ParentSubModule"
+;   K19 = "SubModuleConfig"
+;   K20 = "ChangeSkinType"
+;   K21 = "ChangeSkin"
+;   K22 = "EventID"
+;   K23 = "ConfigData"
+;   K24 = "ChangePawnData"
+;   K25 = "PushRequest"
+;   K26 = "SystemFunctionController"
+;   K27 = "Config"
+;   K28 = "SystemFunctionType"
+;   K29 = "SFT_TaskChangeSkin"
+;   K30 = "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventStart Error"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      4 1          ; R4 := "WorldRegionModule"
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: EQK        2 2 1        ; if (R2 == nil) ~= true then goto 5
+    4 [-]: JMP        5            ; goto 10
+    5 [-]: SELF       3 2 3k       ; R4 := R2; R3 := R2["GetWorldID"]
+    6 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+    7 [-]: GETFIELD   4 1 4        ; R4 := R1["MapID"]
+    8 [-]: EQ         3 4 1        ; if (R3 == R4) ~= true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN0                 ; return
+   11 [-]: GETFIELD   3 1 5        ; R3 := R1["SystemType"]
+   12 [-]: GETFIELD   4 0 5        ; R4 := R0["SystemType"]
+   13 [-]: GETFIELD   4 4 6        ; R4 := R4["TaskChangeSkin"]
+   14 [-]: EQ         3 4 0        ; if (R3 == R4) ~= false then goto 16
+   15 [-]: JMP        57           ; goto 73
+   16 [-]: SELF       3 0 7k       ; R4 := R0; R3 := R0["GetPersistentID"]
+   17 [-]: MOVE       5 1          ; R5 := R1
+   18 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   19 [-]: GETFIELD   4 0 8        ; R4 := R0["GameplaySysDisp"]
+   20 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 22
+   21 [-]: JMP        43           ; goto 65
+   22 [-]: EQK        3 2 1        ; if (R3 == nil) ~= true then goto 24
+   23 [-]: JMP        41           ; goto 65
+   24 [-]: GETFIELD   4 0 9        ; R4 := R0["TaskChangeSkinRecord"]
+   25 [-]: EQK        4 2 0        ; if (R4 == nil) ~= false then goto 27
+   26 [-]: JMP        38           ; goto 65
+   27 [-]: GETTABUP   4 0 10       ; R4 := U0["tonumber"]
+   28 [-]: GETFIELD   5 1 11       ; R5 := R1["ObjectParam"]
+   29 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   30 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 32
+   31 [-]: JMP        33           ; goto 65
+   32 [-]: GETTABUP   4 0 12       ; R4 := U0["_SP"]
+   33 [-]: GETFIELD   4 4 13       ; R4 := R4["Logger"]
+   34 [-]: GETFIELD   4 4 14       ; R4 := R4["Log"]
+   35 [-]: LOADK      5 15         ; R5 := "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventStart Skin Change Begin"
+   36 [-]: GETTABUP   6 0 16       ; R6 := U0["tostring"]
+   37 [-]: MOVE       7 3          ; R7 := R3
+   38 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   39 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   40 [-]: NEWTABLE   4 2 0        ; R4 := {}
+   41 [-]: EXTRAARG   0            ; 
+   42 [-]: GETFIELD   5 0 18       ; R5 := R0["ParentSubModule"]
+   43 [-]: GETFIELD   5 5 19       ; R5 := R5["SubModuleConfig"]
+   44 [-]: GETFIELD   5 5 20       ; R5 := R5["ChangeSkinType"]
+   45 [-]: GETFIELD   5 5 21       ; R5 := R5["ChangeSkin"]
+   46 [-]: SETFIELD   4 17 5       ; R4["EventType"] := R5
+   47 [-]: SETFIELD   4 22 3       ; R4["EventID"] := R3
+   48 [-]: NEWTABLE   5 2 0        ; R5 := {}
+   49 [-]: EXTRAARG   0            ; 
+   50 [-]: SETFIELD   5 23 1       ; R5["ConfigData"] := R1
+   51 [-]: NEWTABLE   6 0 0        ; R6 := {}
+   52 [-]: EXTRAARG   0            ; 
+   53 [-]: SETFIELD   5 24 6       ; R5["ChangePawnData"] := R6
+   54 [-]: SETFIELD   0 9 5        ; R0["TaskChangeSkinRecord"] := R5
+   55 [-]: GETFIELD   5 0 8        ; R5 := R0["GameplaySysDisp"]
+   56 [-]: SELF       5 5 25k      ; R6 := R5; R5 := R5["PushRequest"]
+   57 [-]: GETTABUP   7 0 12       ; R7 := U0["_SP"]
+   58 [-]: GETFIELD   7 7 26       ; R7 := R7["SystemFunctionController"]
+   59 [-]: GETFIELD   7 7 27       ; R7 := R7["Config"]
+   60 [-]: GETFIELD   7 7 28       ; R7 := R7["SystemFunctionType"]
+   61 [-]: GETFIELD   7 7 29       ; R7 := R7["SFT_TaskChangeSkin"]
+   62 [-]: MOVE       8 4          ; R8 := R4
+   63 [-]: CALL       5 4 1        ; R5(3 args, 0 results)
+   64 [-]: JMP        8            ; goto 73
+   65 [-]: GETTABUP   4 0 12       ; R4 := U0["_SP"]
+   66 [-]: GETFIELD   4 4 13       ; R4 := R4["Logger"]
+   67 [-]: GETFIELD   4 4 14       ; R4 := R4["Log"]
+   68 [-]: LOADK      5 30         ; R5 := "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventStart Error"
+   69 [-]: GETTABUP   6 0 16       ; R6 := U0["tostring"]
+   70 [-]: MOVE       7 3          ; R7 := R3
+   71 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   72 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   73 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 119
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      23
+;   K0 = "SystemType"
+;   K1 = "TaskChangeSkin"
+;   K2 = "GetPersistentID"
+;   K3 = "GameplaySysDisp"
+;   K4 = nil
+;   K5 = "TaskChangeSkinRecord"
+;   K6 = "_SP"
+;   K7 = "Logger"
+;   K8 = "Log"
+;   K9 = "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventEnd Skin Change Reset"
+;   K10 = "tostring"
+;   K11 = "EventType"
+;   K12 = "ParentSubModule"
+;   K13 = "SubModuleConfig"
+;   K14 = "ChangeSkinType"
+;   K15 = "ChangeSkin_Reset"
+;   K16 = "EventID"
+;   K17 = "PushRequest"
+;   K18 = "SystemFunctionController"
+;   K19 = "Config"
+;   K20 = "SystemFunctionType"
+;   K21 = "SFT_TaskChangeSkin"
+;   K22 = "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventEnd Error"
+
+    0 [-]: GETFIELD   3 1 0        ; R3 := R1["SystemType"]
+    1 [-]: GETFIELD   4 0 0        ; R4 := R0["SystemType"]
+    2 [-]: GETFIELD   4 4 1        ; R4 := R4["TaskChangeSkin"]
+    3 [-]: EQ         3 4 0        ; if (R3 == R4) ~= false then goto 5
+    4 [-]: JMP        45           ; goto 50
+    5 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["GetPersistentID"]
+    6 [-]: MOVE       5 1          ; R5 := R1
+    7 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    8 [-]: GETFIELD   4 0 3        ; R4 := R0["GameplaySysDisp"]
+    9 [-]: EQK        4 4 1        ; if (R4 == nil) ~= true then goto 11
+   10 [-]: JMP        31           ; goto 42
+   11 [-]: EQK        3 4 1        ; if (R3 == nil) ~= true then goto 13
+   12 [-]: JMP        29           ; goto 42
+   13 [-]: GETFIELD   4 0 5        ; R4 := R0["TaskChangeSkinRecord"]
+   14 [-]: EQK        4 4 1        ; if (R4 == nil) ~= true then goto 16
+   15 [-]: JMP        26           ; goto 42
+   16 [-]: GETTABUP   4 0 6        ; R4 := U0["_SP"]
+   17 [-]: GETFIELD   4 4 7        ; R4 := R4["Logger"]
+   18 [-]: GETFIELD   4 4 8        ; R4 := R4["Log"]
+   19 [-]: LOADK      5 9          ; R5 := "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventEnd Skin Change Reset"
+   20 [-]: GETTABUP   6 0 10       ; R6 := U0["tostring"]
+   21 [-]: MOVE       7 3          ; R7 := R3
+   22 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   23 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   24 [-]: NEWTABLE   4 2 0        ; R4 := {}
+   25 [-]: EXTRAARG   0            ; 
+   26 [-]: GETFIELD   5 0 12       ; R5 := R0["ParentSubModule"]
+   27 [-]: GETFIELD   5 5 13       ; R5 := R5["SubModuleConfig"]
+   28 [-]: GETFIELD   5 5 14       ; R5 := R5["ChangeSkinType"]
+   29 [-]: GETFIELD   5 5 15       ; R5 := R5["ChangeSkin_Reset"]
+   30 [-]: SETFIELD   4 11 5       ; R4["EventType"] := R5
+   31 [-]: SETFIELD   4 16 3       ; R4["EventID"] := R3
+   32 [-]: GETFIELD   5 0 3        ; R5 := R0["GameplaySysDisp"]
+   33 [-]: SELF       5 5 17k      ; R6 := R5; R5 := R5["PushRequest"]
+   34 [-]: GETTABUP   7 0 6        ; R7 := U0["_SP"]
+   35 [-]: GETFIELD   7 7 18       ; R7 := R7["SystemFunctionController"]
+   36 [-]: GETFIELD   7 7 19       ; R7 := R7["Config"]
+   37 [-]: GETFIELD   7 7 20       ; R7 := R7["SystemFunctionType"]
+   38 [-]: GETFIELD   7 7 21       ; R7 := R7["SFT_TaskChangeSkin"]
+   39 [-]: MOVE       8 4          ; R8 := R4
+   40 [-]: CALL       5 4 1        ; R5(3 args, 0 results)
+   41 [-]: JMP        8            ; goto 50
+   42 [-]: GETTABUP   4 0 6        ; R4 := U0["_SP"]
+   43 [-]: GETFIELD   4 4 7        ; R4 := R4["Logger"]
+   44 [-]: GETFIELD   4 4 8        ; R4 := R4["Log"]
+   45 [-]: LOADK      5 22         ; R5 := "s_CSM_TCS_TaskChangeSkin [%s] ProcessEventEnd Error"
+   46 [-]: GETTABUP   6 0 10       ; R6 := U0["tostring"]
+   47 [-]: MOVE       7 3          ; R7 := R3
+   48 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   49 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   50 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 136
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "PlayFadeIn"
+;   K1 = true
+
+    0 [-]: SETFIELD   2 0 1k       ; R2["PlayFadeIn"] := true
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 140
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  26
+; #Constants:      43
+;   K0 = "ChangeSkinFlag"
+;   K1 = true
+;   K2 = "RoleManagerSubModule"
+;   K3 = nil
+;   K4 = "TaskChangeSkinRecord"
+;   K5 = "GetOtherSubModule"
+;   K6 = "PlayerDetailDataModule"
+;   K7 = "ChangePawnData"
+;   K8 = "ChangeSkinTimer_handler"
+;   K9 = "Start"
+;   K10 = "ChangeSkinTimer"
+;   K11 = "EventType"
+;   K12 = "ParentSubModule"
+;   K13 = "SubModuleConfig"
+;   K14 = "ChangeSkinType"
+;   K15 = "ChangeSkin"
+;   K16 = "PawnID"
+;   K17 = "math"
+;   K18 = "tointeger"
+;   K19 = "GetCurrentMainRoleIDInTeam"
+;   K20 = "SkinIndex"
+;   K21 = "ConfigData"
+;   K22 = "ObjectParam"
+;   K23 = "ApplyCharacterSkin"
+;   K24 = "_SP"
+;   K25 = "Logger"
+;   K26 = "Log"
+;   K27 = "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemActiveStart Skin Change PawnID =[%s], SkinIdx = [%s]"
+;   K28 = "tostring"
+;   K29 = "EventID"
+;   K30 = "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Character not Find"
+;   K31 = "ChangeSkin_Reset"
+;   K32 = "PDDModule"
+;   K33 = "GetCurrentTeamCharacterCIDsConst"
+;   K34 = "pairs"
+;   K35 = "ipairs"
+;   K36 = "ResetCharacterSkin"
+;   K37 = "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemActiveStart Reset Skin PawnID =[%s], SkinIdx = [%s]"
+;   K38 = "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Reset Character not Find"
+;   K39 = "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Failed TryExit"
+;   K40 = "ExitGameSystemController"
+;   K41 = "LogError"
+;   K42 = "s_CSM_TCS_TaskChangeSkin:OnGameSystemActiveStart Fail."
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["ChangeSkinFlag"] := true
+    1 [-]: GETFIELD   2 0 2        ; R2 := R0["RoleManagerSubModule"]
+    2 [-]: EQK        2 3 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        157          ; goto 161
+    4 [-]: GETI       2 1 1        ; R2 := R1[1]
+    5 [-]: EQK        2 3 1        ; if (R2 == nil) ~= true then goto 7
+    6 [-]: JMP        154          ; goto 161
+    7 [-]: GETI       2 1 1        ; R2 := R1[1]
+    8 [-]: GETFIELD   3 0 4        ; R3 := R0["TaskChangeSkinRecord"]
+    9 [-]: SELF       4 0 5k       ; R5 := R0; R4 := R0["GetOtherSubModule"]
+   10 [-]: LOADK      6 6          ; R6 := "PlayerDetailDataModule"
+   11 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   12 [-]: EQK        4 3 1        ; if (R4 == nil) ~= true then goto 14
+   13 [-]: JMP        144          ; goto 158
+   14 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 16
+   15 [-]: JMP        142          ; goto 158
+   16 [-]: GETFIELD   5 3 7        ; R5 := R3["ChangePawnData"]
+   17 [-]: EQK        5 3 1        ; if (R5 == nil) ~= true then goto 19
+   18 [-]: JMP        139          ; goto 158
+   19 [-]: LOADFALSE  5            ; R5 := false
+   20 [-]: GETFIELD   6 0 8        ; R6 := R0["ChangeSkinTimer_handler"]
+   21 [-]: SELF       6 6 9k       ; R7 := R6; R6 := R6["Start"]
+   22 [-]: LOADFALSE  8            ; R8 := false
+   23 [-]: GETFIELD   9 0 10       ; R9 := R0["ChangeSkinTimer"]
+   24 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   25 [-]: GETFIELD   6 2 11       ; R6 := R2["EventType"]
+   26 [-]: GETFIELD   7 0 12       ; R7 := R0["ParentSubModule"]
+   27 [-]: GETFIELD   7 7 13       ; R7 := R7["SubModuleConfig"]
+   28 [-]: GETFIELD   7 7 14       ; R7 := R7["ChangeSkinType"]
+   29 [-]: GETFIELD   7 7 15       ; R7 := R7["ChangeSkin"]
+   30 [-]: EQ         6 7 0        ; if (R6 == R7) ~= false then goto 32
+   31 [-]: JMP        54           ; goto 86
+   32 [-]: NEWTABLE   6 0 0        ; R6 := {}
+   33 [-]: EXTRAARG   0            ; 
+   34 [-]: GETFIELD   7 0 12       ; R7 := R0["ParentSubModule"]
+   35 [-]: GETFIELD   7 7 13       ; R7 := R7["SubModuleConfig"]
+   36 [-]: GETFIELD   7 7 14       ; R7 := R7["ChangeSkinType"]
+   37 [-]: GETFIELD   7 7 15       ; R7 := R7["ChangeSkin"]
+   38 [-]: SETFIELD   6 11 7       ; R6["EventType"] := R7
+   39 [-]: GETTABUP   7 0 17       ; R7 := U0["math"]
+   40 [-]: GETFIELD   7 7 18       ; R7 := R7["tointeger"]
+   41 [-]: SELF       8 4 19k      ; R9 := R4; R8 := R4["GetCurrentMainRoleIDInTeam"]
+   42 [-]: CALL       8 2 0        ; R8(1 args, all results)
+   43 [-]: CALL       7 0 2        ; R7(... args, 1 results)
+   44 [-]: SETFIELD   6 16 7       ; R6["PawnID"] := R7
+   45 [-]: GETTABUP   7 0 17       ; R7 := U0["math"]
+   46 [-]: GETFIELD   7 7 18       ; R7 := R7["tointeger"]
+   47 [-]: GETFIELD   8 3 21       ; R8 := R3["ConfigData"]
+   48 [-]: GETFIELD   8 8 22       ; R8 := R8["ObjectParam"]
+   49 [-]: CALL       7 2 2        ; R7(1 args, 1 results)
+   50 [-]: SETFIELD   6 20 7       ; R6["SkinIndex"] := R7
+   51 [-]: GETFIELD   7 3 7        ; R7 := R3["ChangePawnData"]
+   52 [-]: GETFIELD   8 6 16       ; R8 := R6["PawnID"]
+   53 [-]: SETTABLE   7 8 6        ; R7[R8] := R6
+   54 [-]: GETFIELD   7 0 2        ; R7 := R0["RoleManagerSubModule"]
+   55 [-]: SELF       7 7 23k      ; R8 := R7; R7 := R7["ApplyCharacterSkin"]
+   56 [-]: GETFIELD   9 6 16       ; R9 := R6["PawnID"]
+   57 [-]: GETFIELD   10 6 20      ; R10 := R6["SkinIndex"]
+   58 [-]: CALL       7 4 2        ; R7(3 args, 1 results)
+   59 [-]: MOVE       5 7          ; R5 := R7
+   60 [-]: TEST       5 0          ; if not R5 == false then goto 62
+   61 [-]: JMP        15           ; goto 77
+   62 [-]: GETTABUP   7 0 24       ; R7 := U0["_SP"]
+   63 [-]: GETFIELD   7 7 25       ; R7 := R7["Logger"]
+   64 [-]: GETFIELD   7 7 26       ; R7 := R7["Log"]
+   65 [-]: LOADK      8 27         ; R8 := "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemActiveStart Skin Change PawnID =[%s], SkinIdx = [%s]"
+   66 [-]: GETTABUP   9 0 28       ; R9 := U0["tostring"]
+   67 [-]: GETFIELD   10 2 29      ; R10 := R2["EventID"]
+   68 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+   69 [-]: GETTABUP   10 0 28      ; R10 := U0["tostring"]
+   70 [-]: GETFIELD   11 6 16      ; R11 := R6["PawnID"]
+   71 [-]: CALL       10 2 2       ; R10(1 args, 1 results)
+   72 [-]: GETTABUP   11 0 28      ; R11 := U0["tostring"]
+   73 [-]: GETFIELD   12 6 20      ; R12 := R6["SkinIndex"]
+   74 [-]: CALL       11 2 0       ; R11(1 args, all results)
+   75 [-]: CALL       7 0 1        ; R7(... args, 0 results)
+   76 [-]: JMP        71           ; goto 148
+   77 [-]: GETTABUP   7 0 24       ; R7 := U0["_SP"]
+   78 [-]: GETFIELD   7 7 25       ; R7 := R7["Logger"]
+   79 [-]: GETFIELD   7 7 26       ; R7 := R7["Log"]
+   80 [-]: LOADK      8 30         ; R8 := "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Character not Find"
+   81 [-]: GETTABUP   9 0 28       ; R9 := U0["tostring"]
+   82 [-]: GETFIELD   10 6 16      ; R10 := R6["PawnID"]
+   83 [-]: CALL       9 2 0        ; R9(1 args, all results)
+   84 [-]: CALL       7 0 1        ; R7(... args, 0 results)
+   85 [-]: JMP        62           ; goto 148
+   86 [-]: GETFIELD   6 2 11       ; R6 := R2["EventType"]
+   87 [-]: GETFIELD   7 0 12       ; R7 := R0["ParentSubModule"]
+   88 [-]: GETFIELD   7 7 13       ; R7 := R7["SubModuleConfig"]
+   89 [-]: GETFIELD   7 7 14       ; R7 := R7["ChangeSkinType"]
+   90 [-]: GETFIELD   7 7 31       ; R7 := R7["ChangeSkin_Reset"]
+   91 [-]: EQ         6 7 0        ; if (R6 == R7) ~= false then goto 93
+   92 [-]: JMP        55           ; goto 148
+   93 [-]: GETFIELD   6 0 32       ; R6 := R0["PDDModule"]
+   94 [-]: SELF       6 6 33k      ; R7 := R6; R6 := R6["GetCurrentTeamCharacterCIDsConst"]
+   95 [-]: CALL       6 2 2        ; R6(1 args, 1 results)
+   96 [-]: GETTABUP   7 0 34       ; R7 := U0["pairs"]
+   97 [-]: GETFIELD   8 3 7        ; R8 := R3["ChangePawnData"]
+   98 [-]: CALL       7 2 5        ; R7(1 args, 4 results)
+   99 [-]: TFORPREP   7 45         ; goto 145
+  100 [-]: GETFIELD   13 0 12      ; R13 := R0["ParentSubModule"]
+  101 [-]: GETFIELD   13 13 13     ; R13 := R13["SubModuleConfig"]
+  102 [-]: GETFIELD   13 13 14     ; R13 := R13["ChangeSkinType"]
+  103 [-]: GETFIELD   13 13 31     ; R13 := R13["ChangeSkin_Reset"]
+  104 [-]: SETFIELD   12 11 13     ; R12["EventType"] := R13
+  105 [-]: GETTABUP   13 0 35      ; R13 := U0["ipairs"]
+  106 [-]: MOVE       14 6         ; R14 := R6
+  107 [-]: CALL       13 2 5       ; R13(1 args, 4 results)
+  108 [-]: TFORPREP   13 33        ; goto 142
+  109 [-]: GETFIELD   19 12 16     ; R19 := R12["PawnID"]
+  110 [-]: EQ         18 19 0      ; if (R18 == R19) ~= false then goto 112
+  111 [-]: JMP        30           ; goto 142
+  112 [-]: GETFIELD   19 0 2       ; R19 := R0["RoleManagerSubModule"]
+  113 [-]: SELF       19 19 36k    ; R20 := R19; R19 := R19["ResetCharacterSkin"]
+  114 [-]: GETFIELD   21 12 16     ; R21 := R12["PawnID"]
+  115 [-]: CALL       19 3 2       ; R19(2 args, 1 results)
+  116 [-]: TEST       19 0         ; if not R19 == false then goto 118
+  117 [-]: JMP        16           ; goto 134
+  118 [-]: MOVE       5 19         ; R5 := R19
+  119 [-]: GETTABUP   20 0 24      ; R20 := U0["_SP"]
+  120 [-]: GETFIELD   20 20 25     ; R20 := R20["Logger"]
+  121 [-]: GETFIELD   20 20 26     ; R20 := R20["Log"]
+  122 [-]: LOADK      21 37        ; R21 := "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemActiveStart Reset Skin PawnID =[%s], SkinIdx = [%s]"
+  123 [-]: GETTABUP   22 0 28      ; R22 := U0["tostring"]
+  124 [-]: GETFIELD   23 2 29      ; R23 := R2["EventID"]
+  125 [-]: CALL       22 2 2       ; R22(1 args, 1 results)
+  126 [-]: GETTABUP   23 0 28      ; R23 := U0["tostring"]
+  127 [-]: GETFIELD   24 12 16     ; R24 := R12["PawnID"]
+  128 [-]: CALL       23 2 2       ; R23(1 args, 1 results)
+  129 [-]: GETTABUP   24 0 28      ; R24 := U0["tostring"]
+  130 [-]: GETFIELD   25 12 20     ; R25 := R12["SkinIndex"]
+  131 [-]: CALL       24 2 0       ; R24(1 args, all results)
+  132 [-]: CALL       20 0 1       ; R20(... args, 0 results)
+  133 [-]: JMP        8            ; goto 142
+  134 [-]: GETTABUP   20 0 24      ; R20 := U0["_SP"]
+  135 [-]: GETFIELD   20 20 25     ; R20 := R20["Logger"]
+  136 [-]: GETFIELD   20 20 26     ; R20 := R20["Log"]
+  137 [-]: LOADK      21 38        ; R21 := "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Reset Character not Find"
+  138 [-]: GETTABUP   22 0 28      ; R22 := U0["tostring"]
+  139 [-]: GETFIELD   23 12 16     ; R23 := R12["PawnID"]
+  140 [-]: CALL       22 2 0       ; R22(1 args, all results)
+  141 [-]: CALL       20 0 1       ; R20(... args, 0 results)
+  142 [-]: TFORCALL   13 2         ; R17 to R18 := R13(R14, R15)
+  143 [-]: TFORLOOP   13 35        ; if R17 ~= nil then R15 := R17; goto 109
+  144 [-]: CLOSE      13           ; close upvalues and to-be-closed variables >= R13
+  145 [-]: TFORCALL   7 2          ; R11 to R12 := R7(R8, R9)
+  146 [-]: TFORLOOP   7 47         ; if R11 ~= nil then R9 := R11; goto 100
+  147 [-]: CLOSE      7            ; close upvalues and to-be-closed variables >= R7
+  148 [-]: TEST       5 1          ; if not R5 == true then goto 150
+  149 [-]: JMP        18           ; goto 168
+  150 [-]: GETTABUP   6 0 24       ; R6 := U0["_SP"]
+  151 [-]: GETFIELD   6 6 25       ; R6 := R6["Logger"]
+  152 [-]: GETFIELD   6 6 26       ; R6 := R6["Log"]
+  153 [-]: LOADK      7 39         ; R7 := "s_CSM_TCS_TaskChangeSkin OnGameSystemActiveStart Failed TryExit"
+  154 [-]: CALL       6 2 1        ; R6(1 args, 0 results)
+  155 [-]: SELF       6 0 40k      ; R7 := R0; R6 := R0["ExitGameSystemController"]
+  156 [-]: CALL       6 2 1        ; R6(1 args, 0 results)
+  157 [-]: JMP        10           ; goto 168
+  158 [-]: SELF       5 0 40k      ; R6 := R0; R5 := R0["ExitGameSystemController"]
+  159 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+  160 [-]: JMP        7            ; goto 168
+  161 [-]: SELF       2 0 40k      ; R3 := R0; R2 := R0["ExitGameSystemController"]
+  162 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+  163 [-]: GETTABUP   2 0 24       ; R2 := U0["_SP"]
+  164 [-]: GETFIELD   2 2 25       ; R2 := R2["Logger"]
+  165 [-]: GETFIELD   2 2 41       ; R2 := R2["LogError"]
+  166 [-]: LOADK      3 42         ; R3 := "s_CSM_TCS_TaskChangeSkin:OnGameSystemActiveStart Fail."
+  167 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+  168 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_8
+; Defined at line: 198
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      25
+;   K0 = "ParseParam"
+;   K1 = "TaskChangeSkinRecord"
+;   K2 = nil
+;   K3 = "ChangePawnData"
+;   K4 = "RoleManagerSubModule"
+;   K5 = "GetCharacterDefaultSkin"
+;   K6 = "PDDModule"
+;   K7 = "SubModuleConfig"
+;   K8 = "SP_CHARACTER_DEFAULT_SKIN_ID"
+;   K9 = "EventType"
+;   K10 = "ParentSubModule"
+;   K11 = "ChangeSkinType"
+;   K12 = "ChangeSkin_Reset"
+;   K13 = "SkinIndex"
+;   K14 = "ChangeSkin"
+;   K15 = "_SP"
+;   K16 = "Logger"
+;   K17 = "Log"
+;   K18 = "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged "
+;   K19 = "tostring"
+;   K20 = true
+;   K21 = "DisableCharacterSpecialAction"
+;   K22 = "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged Begin Exit"
+;   K23 = "ExitGameSystemController"
+;   K24 = "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged Finished"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["ParseParam"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 3        ; R2(2 args, 2 results)
+    3 [-]: GETFIELD   4 0 1        ; R4 := R0["TaskChangeSkinRecord"]
+    4 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 6
+    5 [-]: JMP        73           ; goto 79
+    6 [-]: GETFIELD   4 0 1        ; R4 := R0["TaskChangeSkinRecord"]
+    7 [-]: GETFIELD   4 4 3        ; R4 := R4["ChangePawnData"]
+    8 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 10
+    9 [-]: JMP        69           ; goto 79
+   10 [-]: GETFIELD   4 0 1        ; R4 := R0["TaskChangeSkinRecord"]
+   11 [-]: GETFIELD   4 4 3        ; R4 := R4["ChangePawnData"]
+   12 [-]: GETTABLE   4 4 2        ; R4 := R4[R2]
+   13 [-]: EQK        4 2 1        ; if (R4 == nil) ~= true then goto 15
+   14 [-]: JMP        64           ; goto 79
+   15 [-]: LOADFALSE  4            ; R4 := false
+   16 [-]: LOADFALSE  5            ; R5 := false
+   17 [-]: GETFIELD   6 0 1        ; R6 := R0["TaskChangeSkinRecord"]
+   18 [-]: GETFIELD   6 6 3        ; R6 := R6["ChangePawnData"]
+   19 [-]: GETTABLE   6 6 2        ; R6 := R6[R2]
+   20 [-]: GETFIELD   7 0 4        ; R7 := R0["RoleManagerSubModule"]
+   21 [-]: SELF       7 7 5k       ; R8 := R7; R7 := R7["GetCharacterDefaultSkin"]
+   22 [-]: MOVE       9 2          ; R9 := R2
+   23 [-]: CALL       7 3 2        ; R7(2 args, 1 results)
+   24 [-]: LTI        7 127 0      ; if (R7 < 0) ~= false then goto 26
+   25 [-]: JMP        3            ; goto 29
+   26 [-]: GETFIELD   8 0 6        ; R8 := R0["PDDModule"]
+   27 [-]: GETFIELD   8 8 7        ; R8 := R8["SubModuleConfig"]
+   28 [-]: GETFIELD   7 8 8        ; R7 := R8["SP_CHARACTER_DEFAULT_SKIN_ID"]
+   29 [-]: EQ         3 7 0        ; if (R3 == R7) ~= false then goto 31
+   30 [-]: JMP        9            ; goto 40
+   31 [-]: GETFIELD   8 6 9        ; R8 := R6["EventType"]
+   32 [-]: GETFIELD   9 0 10       ; R9 := R0["ParentSubModule"]
+   33 [-]: GETFIELD   9 9 7        ; R9 := R9["SubModuleConfig"]
+   34 [-]: GETFIELD   9 9 11       ; R9 := R9["ChangeSkinType"]
+   35 [-]: GETFIELD   9 9 12       ; R9 := R9["ChangeSkin_Reset"]
+   36 [-]: EQ         8 9 0        ; if (R8 == R9) ~= false then goto 38
+   37 [-]: JMP        2            ; goto 40
+   38 [-]: LOADTRUE   4            ; R4 := true
+   39 [-]: JMP        12           ; goto 52
+   40 [-]: GETFIELD   8 6 13       ; R8 := R6["SkinIndex"]
+   41 [-]: EQ         8 3 0        ; if (R8 == R3) ~= false then goto 43
+   42 [-]: JMP        9            ; goto 52
+   43 [-]: GETFIELD   8 6 9        ; R8 := R6["EventType"]
+   44 [-]: GETFIELD   9 0 10       ; R9 := R0["ParentSubModule"]
+   45 [-]: GETFIELD   9 9 7        ; R9 := R9["SubModuleConfig"]
+   46 [-]: GETFIELD   9 9 11       ; R9 := R9["ChangeSkinType"]
+   47 [-]: GETFIELD   9 9 14       ; R9 := R9["ChangeSkin"]
+   48 [-]: EQ         8 9 0        ; if (R8 == R9) ~= false then goto 50
+   49 [-]: JMP        2            ; goto 52
+   50 [-]: LOADTRUE   5            ; R5 := true
+   51 [-]: LOADTRUE   4            ; R4 := true
+   52 [-]: GETTABUP   8 0 15       ; R8 := U0["_SP"]
+   53 [-]: GETFIELD   8 8 16       ; R8 := R8["Logger"]
+   54 [-]: GETFIELD   8 8 17       ; R8 := R8["Log"]
+   55 [-]: LOADK      9 18         ; R9 := "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged "
+   56 [-]: GETTABUP   10 0 19      ; R10 := U0["tostring"]
+   57 [-]: MOVE       11 2         ; R11 := R2
+   58 [-]: CALL       10 2 2       ; R10(1 args, 1 results)
+   59 [-]: GETTABUP   11 0 19      ; R11 := U0["tostring"]
+   60 [-]: MOVE       12 3         ; R12 := R3
+   61 [-]: CALL       11 2 0       ; R11(1 args, all results)
+   62 [-]: CALL       8 0 1        ; R8(... args, 0 results)
+   63 [-]: EQK        4 20 0       ; if (R4 == true) ~= false then goto 65
+   64 [-]: JMP        14           ; goto 79
+   65 [-]: GETFIELD   8 0 4        ; R8 := R0["RoleManagerSubModule"]
+   66 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 68
+   67 [-]: JMP        4            ; goto 72
+   68 [-]: GETFIELD   8 0 4        ; R8 := R0["RoleManagerSubModule"]
+   69 [-]: SELF       8 8 21k      ; R9 := R8; R8 := R8["DisableCharacterSpecialAction"]
+   70 [-]: MOVE       10 5         ; R10 := R5
+   71 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   72 [-]: GETTABUP   8 0 15       ; R8 := U0["_SP"]
+   73 [-]: GETFIELD   8 8 16       ; R8 := R8["Logger"]
+   74 [-]: GETFIELD   8 8 17       ; R8 := R8["Log"]
+   75 [-]: LOADK      9 22         ; R9 := "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged Begin Exit"
+   76 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   77 [-]: SELF       8 0 23k      ; R9 := R0; R8 := R0["ExitGameSystemController"]
+   78 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   79 [-]: GETTABUP   4 0 15       ; R4 := U0["_SP"]
+   80 [-]: GETFIELD   4 4 16       ; R4 := R4["Logger"]
+   81 [-]: GETFIELD   4 4 17       ; R4 := R4["Log"]
+   82 [-]: LOADK      5 24         ; R5 := "s_CSM_TCS_TaskChangeSkin:CPPCallBack_HeroSkinChanged Finished"
+   83 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   84 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 231
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      11
+;   K0 = "ParseParam"
+;   K1 = "_SP"
+;   K2 = "Logger"
+;   K3 = "LogError"
+;   K4 = "s_CSM_TCS_TaskChangeSkin:HeroSkinChangeFailed "
+;   K5 = "tostring"
+;   K6 = "RoleManagerSubModule"
+;   K7 = nil
+;   K8 = "DisableCharacterSpecialAction"
+;   K9 = "TaskChangeSkinRecord"
+;   K10 = "ExitGameSystemController"
+
+    0 [-]: SELF       2 0 0k       ; R3 := R0; R2 := R0["ParseParam"]
+    1 [-]: MOVE       4 1          ; R4 := R1
+    2 [-]: CALL       2 3 3        ; R2(2 args, 2 results)
+    3 [-]: GETTABUP   4 0 1        ; R4 := U0["_SP"]
+    4 [-]: GETFIELD   4 4 2        ; R4 := R4["Logger"]
+    5 [-]: GETFIELD   4 4 3        ; R4 := R4["LogError"]
+    6 [-]: LOADK      5 4          ; R5 := "s_CSM_TCS_TaskChangeSkin:HeroSkinChangeFailed "
+    7 [-]: GETTABUP   6 0 5        ; R6 := U0["tostring"]
+    8 [-]: MOVE       7 2          ; R7 := R2
+    9 [-]: CALL       6 2 2        ; R6(1 args, 1 results)
+   10 [-]: GETTABUP   7 0 5        ; R7 := U0["tostring"]
+   11 [-]: MOVE       8 3          ; R8 := R3
+   12 [-]: CALL       7 2 0        ; R7(1 args, all results)
+   13 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   14 [-]: GETFIELD   4 0 6        ; R4 := R0["RoleManagerSubModule"]
+   15 [-]: EQK        4 7 1        ; if (R4 == nil) ~= true then goto 17
+   16 [-]: JMP        4            ; goto 21
+   17 [-]: GETFIELD   4 0 6        ; R4 := R0["RoleManagerSubModule"]
+   18 [-]: SELF       4 4 8k       ; R5 := R4; R4 := R4["DisableCharacterSpecialAction"]
+   19 [-]: LOADFALSE  6            ; R6 := false
+   20 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   21 [-]: SETFIELD   0 9 7k       ; R0["TaskChangeSkinRecord"] := nil
+   22 [-]: SELF       4 0 10k      ; R5 := R0; R4 := R0["ExitGameSystemController"]
+   23 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   24 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 242
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      8
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogError"
+;   K3 = "s_CSM_TCS_TaskChangeSkin:ChangeSkinTimeoutReset"
+;   K4 = "RoleManagerSubModule"
+;   K5 = nil
+;   K6 = "DisableCharacterSpecialAction"
+;   K7 = "ExitGameSystemController"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogError"]
+    3 [-]: LOADK      2 3          ; R2 := "s_CSM_TCS_TaskChangeSkin:ChangeSkinTimeoutReset"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: GETFIELD   1 0 4        ; R1 := R0["RoleManagerSubModule"]
+    6 [-]: EQK        1 5 1        ; if (R1 == nil) ~= true then goto 8
+    7 [-]: JMP        4            ; goto 12
+    8 [-]: GETFIELD   1 0 4        ; R1 := R0["RoleManagerSubModule"]
+    9 [-]: SELF       1 1 6k       ; R2 := R1; R1 := R1["DisableCharacterSpecialAction"]
+   10 [-]: LOADFALSE  3            ; R3 := false
+   11 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   12 [-]: SELF       1 0 7k       ; R2 := R0; R1 := R0["ExitGameSystemController"]
+   13 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   14 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 250
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      7
+;   K0 = "GameplaySysHandle"
+;   K1 = nil
+;   K2 = "ChangeSkinFlag"
+;   K3 = "OnSystemActiveFinished"
+;   K4 = "BlinkBlackOut"
+;   K5 = true
+;   K6 = "TryExit"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["GameplaySysHandle"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        12           ; goto 15
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["ChangeSkinFlag"]
+    4 [-]: TEST       1 0          ; if not R1 == false then goto 6
+    5 [-]: JMP        9            ; goto 15
+    6 [-]: GETFIELD   1 0 0        ; R1 := R0["GameplaySysHandle"]
+    7 [-]: SELF       1 1 3k       ; R2 := R1; R1 := R1["OnSystemActiveFinished"]
+    8 [-]: NEWTABLE   3 1 0        ; R3 := {}
+    9 [-]: EXTRAARG   0            ; 
+   10 [-]: SETFIELD   3 4 5k       ; R3["BlinkBlackOut"] := true
+   11 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+   12 [-]: GETFIELD   1 0 0        ; R1 := R0["GameplaySysHandle"]
+   13 [-]: SELF       1 1 6k       ; R2 := R1; R1 := R1["TryExit"]
+   14 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 257
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      20
+;   K0 = nil
+;   K1 = "EventType"
+;   K2 = "ParentSubModule"
+;   K3 = "SubModuleConfig"
+;   K4 = "ChangeSkinType"
+;   K5 = "ChangeSkin_Reset"
+;   K6 = "_SP"
+;   K7 = "Logger"
+;   K8 = "Log"
+;   K9 = "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemDeActiveStart Data Clear."
+;   K10 = "tostring"
+;   K11 = "EventID"
+;   K12 = "TaskChangeSkinRecord"
+;   K13 = "ChangeSkinTimer_handler"
+;   K14 = "Reset"
+;   K15 = "s_CSM_TCS_TaskChangeSkin:OnGameSystemDeActiveStart"
+;   K16 = "GameplaySysHandle"
+;   K17 = "OnSystemDeActiveFinished"
+;   K18 = "ChangeSkinFlag"
+;   K19 = false
+
+    0 [-]: GETI       2 1 1        ; R2 := R1[1]
+    1 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 3
+    2 [-]: JMP        18           ; goto 21
+    3 [-]: GETI       2 1 1        ; R2 := R1[1]
+    4 [-]: GETFIELD   2 2 1        ; R2 := R2["EventType"]
+    5 [-]: GETFIELD   3 0 2        ; R3 := R0["ParentSubModule"]
+    6 [-]: GETFIELD   3 3 3        ; R3 := R3["SubModuleConfig"]
+    7 [-]: GETFIELD   3 3 4        ; R3 := R3["ChangeSkinType"]
+    8 [-]: GETFIELD   3 3 5        ; R3 := R3["ChangeSkin_Reset"]
+    9 [-]: EQ         2 3 0        ; if (R2 == R3) ~= false then goto 11
+   10 [-]: JMP        10           ; goto 21
+   11 [-]: GETTABUP   2 0 6        ; R2 := U0["_SP"]
+   12 [-]: GETFIELD   2 2 7        ; R2 := R2["Logger"]
+   13 [-]: GETFIELD   2 2 8        ; R2 := R2["Log"]
+   14 [-]: LOADK      3 9          ; R3 := "s_CSM_TCS_TaskChangeSkin [%s] OnGameSystemDeActiveStart Data Clear."
+   15 [-]: GETTABUP   4 0 10       ; R4 := U0["tostring"]
+   16 [-]: GETI       5 1 1        ; R5 := R1[1]
+   17 [-]: GETFIELD   5 5 11       ; R5 := R5["EventID"]
+   18 [-]: CALL       4 2 0        ; R4(1 args, all results)
+   19 [-]: CALL       2 0 1        ; R2(... args, 0 results)
+   20 [-]: SETFIELD   0 12 0k      ; R0["TaskChangeSkinRecord"] := nil
+   21 [-]: GETFIELD   2 0 13       ; R2 := R0["ChangeSkinTimer_handler"]
+   22 [-]: SELF       2 2 14k      ; R3 := R2; R2 := R2["Reset"]
+   23 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   24 [-]: GETTABUP   2 0 6        ; R2 := U0["_SP"]
+   25 [-]: GETFIELD   2 2 7        ; R2 := R2["Logger"]
+   26 [-]: GETFIELD   2 2 8        ; R2 := R2["Log"]
+   27 [-]: LOADK      3 15         ; R3 := "s_CSM_TCS_TaskChangeSkin:OnGameSystemDeActiveStart"
+   28 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   29 [-]: GETFIELD   2 0 16       ; R2 := R0["GameplaySysHandle"]
+   30 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 32
+   31 [-]: JMP        3            ; goto 35
+   32 [-]: GETFIELD   2 0 16       ; R2 := R0["GameplaySysHandle"]
+   33 [-]: SELF       2 2 17k      ; R3 := R2; R2 := R2["OnSystemDeActiveFinished"]
+   34 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   35 [-]: SETFIELD   0 18 19k     ; R0["ChangeSkinFlag"] := false
+   36 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 272
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      15
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "Log"
+;   K3 = "s_CSM_TCS_TaskChangeSkin:OnTempTeamChange"
+;   K4 = "TaskChangeSkinRecord"
+;   K5 = nil
+;   K6 = "ChangePawnData"
+;   K7 = "OldCharacterID"
+;   K8 = "NewCharacterID"
+;   K9 = "PawnID"
+;   K10 = "SkinIndex"
+;   K11 = "RoleManagerSubModule"
+;   K12 = "s_CSM_TCS_TaskChangeSkin:OnTempTeamChange NewCharacter =%s"
+;   K13 = "tostring"
+;   K14 = "ApplyCharacterSkin"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["Logger"]
+    2 [-]: GETFIELD   2 2 2        ; R2 := R2["Log"]
+    3 [-]: LOADK      3 3          ; R3 := "s_CSM_TCS_TaskChangeSkin:OnTempTeamChange"
+    4 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    5 [-]: GETFIELD   2 0 4        ; R2 := R0["TaskChangeSkinRecord"]
+    6 [-]: EQK        2 5 0        ; if (R2 == nil) ~= false then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: RETURN0                 ; return
+    9 [-]: GETFIELD   2 0 4        ; R2 := R0["TaskChangeSkinRecord"]
+   10 [-]: GETFIELD   2 2 6        ; R2 := R2["ChangePawnData"]
+   11 [-]: EQK        2 5 0        ; if (R2 == nil) ~= false then goto 13
+   12 [-]: JMP        1            ; goto 14
+   13 [-]: RETURN0                 ; return
+   14 [-]: GETFIELD   3 1 7        ; R3 := R1["OldCharacterID"]
+   15 [-]: GETTABLE   3 2 3        ; R3 := R2[R3]
+   16 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 18
+   17 [-]: JMP        32           ; goto 50
+   18 [-]: GETFIELD   3 1 8        ; R3 := R1["NewCharacterID"]
+   19 [-]: GETTABLE   3 2 3        ; R3 := R2[R3]
+   20 [-]: EQK        3 5 0        ; if (R3 == nil) ~= false then goto 22
+   21 [-]: JMP        28           ; goto 50
+   22 [-]: GETFIELD   3 1 8        ; R3 := R1["NewCharacterID"]
+   23 [-]: NEWTABLE   4 2 0        ; R4 := {}
+   24 [-]: EXTRAARG   0            ; 
+   25 [-]: GETFIELD   5 1 8        ; R5 := R1["NewCharacterID"]
+   26 [-]: SETFIELD   4 9 5        ; R4["PawnID"] := R5
+   27 [-]: GETFIELD   5 1 7        ; R5 := R1["OldCharacterID"]
+   28 [-]: GETTABLE   5 2 5        ; R5 := R2[R5]
+   29 [-]: GETFIELD   5 5 10       ; R5 := R5["SkinIndex"]
+   30 [-]: SETFIELD   4 10 5       ; R4["SkinIndex"] := R5
+   31 [-]: SETTABLE   2 3 4        ; R2[R3] := R4
+   32 [-]: GETFIELD   3 0 11       ; R3 := R0["RoleManagerSubModule"]
+   33 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 35
+   34 [-]: JMP        15           ; goto 50
+   35 [-]: GETTABUP   3 0 0        ; R3 := U0["_SP"]
+   36 [-]: GETFIELD   3 3 1        ; R3 := R3["Logger"]
+   37 [-]: GETFIELD   3 3 2        ; R3 := R3["Log"]
+   38 [-]: LOADK      4 12         ; R4 := "s_CSM_TCS_TaskChangeSkin:OnTempTeamChange NewCharacter =%s"
+   39 [-]: GETTABUP   5 0 13       ; R5 := U0["tostring"]
+   40 [-]: GETFIELD   6 1 8        ; R6 := R1["NewCharacterID"]
+   41 [-]: CALL       5 2 0        ; R5(1 args, all results)
+   42 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   43 [-]: GETFIELD   3 0 11       ; R3 := R0["RoleManagerSubModule"]
+   44 [-]: SELF       3 3 14k      ; R4 := R3; R3 := R3["ApplyCharacterSkin"]
+   45 [-]: GETFIELD   5 1 8        ; R5 := R1["NewCharacterID"]
+   46 [-]: GETFIELD   6 1 7        ; R6 := R1["OldCharacterID"]
+   47 [-]: GETTABLE   6 2 6        ; R6 := R2[R6]
+   48 [-]: GETFIELD   6 6 10       ; R6 := R6["SkinIndex"]
+   49 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+   50 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 296
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      10
+;   K0 = nil
+;   K1 = "TaskID"
+;   K2 = "Index"
+;   K3 = "TaskType"
+;   K4 = "string"
+;   K5 = "format"
+;   K6 = "%d%02d%02d"
+;   K7 = "math"
+;   K8 = "floor"
+;   K9 = "tonumber"
+
+    0 [-]: EQK        1 0 0        ; if (R1 == nil) ~= false then goto 2
+    1 [-]: JMP        2            ; goto 4
+    2 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+    3 [-]: RETURN1    2            ; return R2
+    4 [-]: GETFIELD   2 1 1        ; R2 := R1["TaskID"]
+    5 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 7
+    6 [-]: JMP        6            ; goto 13
+    7 [-]: GETFIELD   2 1 2        ; R2 := R1["Index"]
+    8 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: GETFIELD   2 1 3        ; R2 := R1["TaskType"]
+   11 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 13
+   12 [-]: JMP        2            ; goto 15
+   13 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+   14 [-]: RETURN1    2            ; return R2
+   15 [-]: GETTABUP   2 0 4        ; R2 := U0["string"]
+   16 [-]: GETFIELD   2 2 5        ; R2 := R2["format"]
+   17 [-]: LOADK      3 6          ; R3 := "%d%02d%02d"
+   18 [-]: GETTABUP   4 0 7        ; R4 := U0["math"]
+   19 [-]: GETFIELD   4 4 8        ; R4 := R4["floor"]
+   20 [-]: GETTABUP   5 0 9        ; R5 := U0["tonumber"]
+   21 [-]: GETFIELD   6 1 1        ; R6 := R1["TaskID"]
+   22 [-]: CALL       5 2 0        ; R5(1 args, all results)
+   23 [-]: CALL       4 0 2        ; R4(... args, 1 results)
+   24 [-]: GETTABUP   5 0 7        ; R5 := U0["math"]
+   25 [-]: GETFIELD   5 5 8        ; R5 := R5["floor"]
+   26 [-]: GETTABUP   6 0 9        ; R6 := U0["tonumber"]
+   27 [-]: GETFIELD   7 1 3        ; R7 := R1["TaskType"]
+   28 [-]: CALL       6 2 0        ; R6(1 args, all results)
+   29 [-]: CALL       5 0 2        ; R5(... args, 1 results)
+   30 [-]: GETTABUP   6 0 7        ; R6 := U0["math"]
+   31 [-]: GETFIELD   6 6 8        ; R6 := R6["floor"]
+   32 [-]: GETTABUP   7 0 9        ; R7 := U0["tonumber"]
+   33 [-]: GETFIELD   8 1 2        ; R8 := R1["Index"]
+   34 [-]: CALL       7 2 0        ; R7(1 args, all results)
+   35 [-]: CALL       6 0 0        ; R6(... args, all results)
+   36 [-]: TAILCALL   2 0 0        ; return R2(... args, all results)
+   37 [-]: RETURN     2 0 0        ; return R2 (... values)
+   38 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 308
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      1
+;   K0 = 4294967295
+
+    0 [-]: SHRI       2 1 32       ; R2 := R1 >> 32
+    1 [-]: MMBINI     1 32 17      ; metamethod 17 of R1, 32
+    2 [-]: BANDK      3 1 0        ; R3 := R1 & 4294967295
+    3 [-]: MMBINK     1 0 13       ; metamethod 13 of R1, 4294967295
+    4 [-]: EQK        3 0 0        ; if (R3 == 4294967295) ~= false then goto 6
+    5 [-]: JMP        1            ; goto 7
+    6 [-]: LOADI      3 -1         ; R3 := -1
+    7 [-]: MOVE       4 2          ; R4 := R2
+    8 [-]: MOVE       5 3          ; R5 := R3
+    9 [-]: RETURN     4 3 0        ; return R4 (2 values)
+   10 [-]: RETURN0                 ; return
+

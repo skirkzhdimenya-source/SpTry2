@@ -1,0 +1,644 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  4
+; #Constants:      25
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleBase_UI"
+;   K5 = "Super"
+;   K6 = "SubModuleConfig"
+;   K7 = "Module/CommonSubModule/SubModule_CharacterSkin/SMC_Common_CharacterSkin"
+;   K8 = "New"
+;   K9 = "SystemListConfig"
+;   K10 = "Module/CommonSubModule/SubModule_CharacterSkin/SL_Common_CharacterSkin"
+;   K11 = "OnConstruct"
+;   K12 = "OnInitialize"
+;   K13 = "OnUnInitialize"
+;   K14 = "NeedAutoTickSystem"
+;   K15 = "NeedAutoTickSubModule"
+;   K16 = "OnCoreTick"
+;   K17 = "OnSystemFunctionLoad"
+;   K18 = "OnSystemFunctionUnLoad"
+;   K19 = "OnSystemFunctionDeActive"
+;   K20 = "OnDeactiveWaitEnd"
+;   K21 = "OnControllerFadeOutAnimationEnd"
+;   K22 = "OnSystemFunctionActive"
+;   K23 = "TryExitSystem"
+;   K24 = "OpenCharacterViewPortrait"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleBase_UI"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: GETFIELD   1 0 5        ; R1 := R0["Super"]
+    9 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+   10 [-]: GETFIELD   2 2 1        ; R2 := R2["MakeClass"]
+   11 [-]: LOADK      3 7          ; R3 := "Module/CommonSubModule/SubModule_CharacterSkin/SMC_Common_CharacterSkin"
+   12 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   13 [-]: SELF       2 2 8k       ; R3 := R2; R2 := R2["New"]
+   14 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   15 [-]: SETFIELD   0 6 2        ; R0["SubModuleConfig"] := R2
+   16 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+   17 [-]: GETFIELD   2 2 1        ; R2 := R2["MakeClass"]
+   18 [-]: LOADK      3 10         ; R3 := "Module/CommonSubModule/SubModule_CharacterSkin/SL_Common_CharacterSkin"
+   19 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   20 [-]: SELF       2 2 8k       ; R3 := R2; R2 := R2["New"]
+   21 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   22 [-]: SETFIELD   0 9 2        ; R0["SystemListConfig"] := R2
+   23 [-]: CLOSURE    2 0          ; R2 := closure(Function #0_0)
+   24 [-]: SETFIELD   0 11 2       ; R0["OnConstruct"] := R2
+   25 [-]: CLOSURE    2 1          ; R2 := closure(Function #0_1)
+   26 [-]: SETFIELD   0 12 2       ; R0["OnInitialize"] := R2
+   27 [-]: CLOSURE    2 2          ; R2 := closure(Function #0_2)
+   28 [-]: SETFIELD   0 13 2       ; R0["OnUnInitialize"] := R2
+   29 [-]: CLOSURE    2 3          ; R2 := closure(Function #0_3)
+   30 [-]: SETFIELD   0 14 2       ; R0["NeedAutoTickSystem"] := R2
+   31 [-]: CLOSURE    2 4          ; R2 := closure(Function #0_4)
+   32 [-]: SETFIELD   0 15 2       ; R0["NeedAutoTickSubModule"] := R2
+   33 [-]: CLOSURE    2 5          ; R2 := closure(Function #0_5)
+   34 [-]: SETFIELD   0 16 2       ; R0["OnCoreTick"] := R2
+   35 [-]: CLOSURE    2 6          ; R2 := closure(Function #0_6)
+   36 [-]: SETFIELD   0 17 2       ; R0["OnSystemFunctionLoad"] := R2
+   37 [-]: CLOSURE    2 7          ; R2 := closure(Function #0_7)
+   38 [-]: SETFIELD   0 18 2       ; R0["OnSystemFunctionUnLoad"] := R2
+   39 [-]: CLOSURE    2 8          ; R2 := closure(Function #0_8)
+   40 [-]: SETFIELD   0 19 2       ; R0["OnSystemFunctionDeActive"] := R2
+   41 [-]: CLOSURE    2 9          ; R2 := closure(Function #0_9)
+   42 [-]: SETFIELD   0 20 2       ; R0["OnDeactiveWaitEnd"] := R2
+   43 [-]: CLOSURE    2 10         ; R2 := closure(Function #0_10)
+   44 [-]: SETFIELD   0 21 2       ; R0["OnControllerFadeOutAnimationEnd"] := R2
+   45 [-]: CLOSURE    2 11         ; R2 := closure(Function #0_11)
+   46 [-]: SETFIELD   0 22 2       ; R0["OnSystemFunctionActive"] := R2
+   47 [-]: CLOSURE    2 12         ; R2 := closure(Function #0_12)
+   48 [-]: SETFIELD   0 23 2       ; R0["TryExitSystem"] := R2
+   49 [-]: CLOSURE    2 13         ; R2 := closure(Function #0_13)
+   50 [-]: SETFIELD   0 24 2       ; R0["OpenCharacterViewPortrait"] := R2
+   51 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   52 [-]: RETURN     2 1 1        ; return R2 (0 values)
+
+; Function:        0_0
+; Defined at line: 19
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      8
+;   K0 = "_deactive_timer"
+;   K1 = "_SP"
+;   K2 = "DeclarationUtil"
+;   K3 = "LuaTimerEvent"
+;   K4 = "Bind"
+;   K5 = "OnDeactiveWaitEnd"
+;   K6 = "_is_deactive_waiting"
+;   K7 = false
+
+    0 [-]: GETTABUP   2 0 1        ; R2 := U0["_SP"]
+    1 [-]: GETFIELD   2 2 2        ; R2 := R2["DeclarationUtil"]
+    2 [-]: GETFIELD   2 2 3        ; R2 := R2["LuaTimerEvent"]
+    3 [-]: CALL       2 1 2        ; R2(0 args, 1 results)
+    4 [-]: SETFIELD   0 0 2        ; R0["_deactive_timer"] := R2
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["_deactive_timer"]
+    6 [-]: SELF       2 2 4k       ; R3 := R2; R2 := R2["Bind"]
+    7 [-]: MOVE       4 0          ; R4 := R0
+    8 [-]: GETFIELD   5 0 5        ; R5 := R0["OnDeactiveWaitEnd"]
+    9 [-]: CALL       2 4 1        ; R2(3 args, 0 results)
+   10 [-]: SETFIELD   0 6 7k       ; R0["_is_deactive_waiting"] := false
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 26
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      14
+;   K0 = "DataSystem"
+;   K1 = "GetSubModuleSystem"
+;   K2 = "Data"
+;   K3 = "SequenceSystem"
+;   K4 = "Sequence"
+;   K5 = "HandleProxy"
+;   K6 = "InitializeSystemFunctionHandle"
+;   K7 = "SystemFunctionType"
+;   K8 = "_SP"
+;   K9 = "SystemFunctionController"
+;   K10 = "Config"
+;   K11 = "CharacterSkin"
+;   K12 = "WidgetName"
+;   K13 = "UMG_CharacterSkin_Main"
+
+    0 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["GetSubModuleSystem"]
+    1 [-]: LOADK      4 2          ; R4 := "Data"
+    2 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    3 [-]: SETFIELD   0 0 2        ; R0["DataSystem"] := R2
+    4 [-]: SELF       2 0 1k       ; R3 := R0; R2 := R0["GetSubModuleSystem"]
+    5 [-]: LOADK      4 4          ; R4 := "Sequence"
+    6 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    7 [-]: SETFIELD   0 3 2        ; R0["SequenceSystem"] := R2
+    8 [-]: SELF       2 0 6k       ; R3 := R0; R2 := R0["InitializeSystemFunctionHandle"]
+    9 [-]: NEWTABLE   4 2 0        ; R4 := {}
+   10 [-]: EXTRAARG   0            ; 
+   11 [-]: GETTABUP   5 0 8        ; R5 := U0["_SP"]
+   12 [-]: GETFIELD   5 5 9        ; R5 := R5["SystemFunctionController"]
+   13 [-]: GETFIELD   5 5 10       ; R5 := R5["Config"]
+   14 [-]: GETFIELD   5 5 7        ; R5 := R5["SystemFunctionType"]
+   15 [-]: GETFIELD   5 5 11       ; R5 := R5["CharacterSkin"]
+   16 [-]: SETFIELD   4 7 5        ; R4["SystemFunctionType"] := R5
+   17 [-]: SETFIELD   4 12 13k     ; R4["WidgetName"] := "UMG_CharacterSkin_Main"
+   18 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   19 [-]: SETFIELD   0 5 2        ; R0["HandleProxy"] := R2
+   20 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 38
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      5
+;   K0 = "_deactive_timer"
+;   K1 = nil
+;   K2 = "Reset"
+;   K3 = "_is_deactive_waiting"
+;   K4 = false
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_deactive_timer"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        3            ; goto 6
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["_deactive_timer"]
+    4 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["Reset"]
+    5 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    6 [-]: SETFIELD   0 3 4k       ; R0["_is_deactive_waiting"] := false
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 48
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: LOADTRUE   1            ; R1 := true
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 55
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: LOADTRUE   1            ; R1 := true
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 61
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "_deactive_timer"
+;   K1 = nil
+;   K2 = "TickEvent"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["_deactive_timer"]
+    1 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: GETFIELD   2 0 0        ; R2 := R0["_deactive_timer"]
+    4 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["TickEvent"]
+    5 [-]: MOVE       4 1          ; R4 := R1
+    6 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 76
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      11
+;   K0 = "DataSystem"
+;   K1 = nil
+;   K2 = "SequenceSystem"
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogWarn"
+;   K6 = "SM_Common_CharacterSkin:OnSystemFunctionLoad system is nil"
+;   K7 = "ParseShowParams"
+;   K8 = "PrepareShow"
+;   K9 = "GetShowPawnID"
+;   K10 = "GetShowPawnSkinID"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["DataSystem"]
+    1 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 3
+    2 [-]: JMP        3            ; goto 6
+    3 [-]: GETFIELD   4 0 2        ; R4 := R0["SequenceSystem"]
+    4 [-]: EQK        4 1 0        ; if (R4 == nil) ~= false then goto 6
+    5 [-]: JMP        6            ; goto 12
+    6 [-]: GETTABUP   4 0 3        ; R4 := U0["_SP"]
+    7 [-]: GETFIELD   4 4 4        ; R4 := R4["Logger"]
+    8 [-]: GETFIELD   4 4 5        ; R4 := R4["LogWarn"]
+    9 [-]: LOADK      5 6          ; R5 := "SM_Common_CharacterSkin:OnSystemFunctionLoad system is nil"
+   10 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   11 [-]: RETURN0                 ; return
+   12 [-]: GETFIELD   4 0 0        ; R4 := R0["DataSystem"]
+   13 [-]: SELF       4 4 7k       ; R5 := R4; R4 := R4["ParseShowParams"]
+   14 [-]: MOVE       6 1          ; R6 := R1
+   15 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   16 [-]: TEST       4 1          ; if not R4 == true then goto 18
+   17 [-]: JMP        1            ; goto 19
+   18 [-]: RETURN0                 ; return
+   19 [-]: GETFIELD   4 0 2        ; R4 := R0["SequenceSystem"]
+   20 [-]: SELF       4 4 8k       ; R5 := R4; R4 := R4["PrepareShow"]
+   21 [-]: MOVE       6 2          ; R6 := R2
+   22 [-]: GETFIELD   7 0 0        ; R7 := R0["DataSystem"]
+   23 [-]: SELF       7 7 9k       ; R8 := R7; R7 := R7["GetShowPawnID"]
+   24 [-]: CALL       7 2 2        ; R7(1 args, 1 results)
+   25 [-]: GETFIELD   8 0 0        ; R8 := R0["DataSystem"]
+   26 [-]: SELF       8 8 10k      ; R9 := R8; R8 := R8["GetShowPawnSkinID"]
+   27 [-]: CALL       8 2 0        ; R8(1 args, all results)
+   28 [-]: CALL       4 0 1        ; R4(... args, 0 results)
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 92
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      12
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWithGFrameNumber"
+;   K3 = "SM_Common_CharacterSkin:OnSystemFunctionUnLoad"
+;   K4 = "_deactive_timer"
+;   K5 = nil
+;   K6 = "Reset"
+;   K7 = "_is_deactive_waiting"
+;   K8 = false
+;   K9 = "SequenceSystem"
+;   K10 = "ReleaseShow"
+;   K11 = "DataSystem"
+
+    0 [-]: GETTABUP   3 0 0        ; R3 := U0["_SP"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["Logger"]
+    2 [-]: GETFIELD   3 3 2        ; R3 := R3["LogWithGFrameNumber"]
+    3 [-]: LOADK      4 3          ; R4 := "SM_Common_CharacterSkin:OnSystemFunctionUnLoad"
+    4 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    5 [-]: GETFIELD   3 0 4        ; R3 := R0["_deactive_timer"]
+    6 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: GETFIELD   3 0 4        ; R3 := R0["_deactive_timer"]
+    9 [-]: SELF       3 3 6k       ; R4 := R3; R3 := R3["Reset"]
+   10 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   11 [-]: SETFIELD   0 7 8k       ; R0["_is_deactive_waiting"] := false
+   12 [-]: GETFIELD   3 0 9        ; R3 := R0["SequenceSystem"]
+   13 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 15
+   14 [-]: JMP        3            ; goto 18
+   15 [-]: GETFIELD   3 0 9        ; R3 := R0["SequenceSystem"]
+   16 [-]: SELF       3 3 10k      ; R4 := R3; R3 := R3["ReleaseShow"]
+   17 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   18 [-]: GETFIELD   3 0 11       ; R3 := R0["DataSystem"]
+   19 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 21
+   20 [-]: JMP        3            ; goto 24
+   21 [-]: GETFIELD   3 0 11       ; R3 := R0["DataSystem"]
+   22 [-]: SELF       3 3 10k      ; R4 := R3; R3 := R3["ReleaseShow"]
+   23 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   24 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 110
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      31
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWithGFrameNumber"
+;   K3 = "SM_Common_CharacterSkin:OnSystemFunctionDeActive"
+;   K4 = "HandleProxy"
+;   K5 = nil
+;   K6 = "FunctionHandleParam"
+;   K7 = "WidgetName"
+;   K8 = "SequenceSystem"
+;   K9 = "LogWarn"
+;   K10 = "SM_Common_CharacterSkin:OnSystemFunctionDeActive invalid SequenceSystem or WidgetName"
+;   K11 = "OnSystemFunctionDeActiveFinish"
+;   K12 = "BeginExit"
+;   K13 = "_is_deactive_waiting"
+;   K14 = true
+;   K15 = "_deactive_timer"
+;   K16 = "ModuleManager"
+;   K17 = "ModuleManagerConfig"
+;   K18 = "BlackBoardFadeInTime"
+;   K19 = 1.5
+;   K20 = "SM_Common_CharacterSkin:OnSystemFunctionDeActive wait black fade in for %s seconds"
+;   K21 = "tostring"
+;   K22 = "Start"
+;   K23 = "LogError"
+;   K24 = "SM_Common_CharacterSkin:OnSystemFunctionDeActive deactive timer is nil, skip black fade wait"
+;   K25 = "OnDeactiveWaitEnd"
+;   K26 = "ViewModel"
+;   K27 = "GetWidgetLuaObject"
+;   K28 = "bIsShow"
+;   K29 = "CloseWidget"
+;   K30 = "NotifyWidgetExitReady"
+
+    0 [-]: GETTABUP   3 0 0        ; R3 := U0["_SP"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["Logger"]
+    2 [-]: GETFIELD   3 3 2        ; R3 := R3["LogWithGFrameNumber"]
+    3 [-]: LOADK      4 3          ; R4 := "SM_Common_CharacterSkin:OnSystemFunctionDeActive"
+    4 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+    5 [-]: GETFIELD   3 0 4        ; R3 := R0["HandleProxy"]
+    6 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 8
+    7 [-]: JMP        9            ; goto 17
+    8 [-]: GETFIELD   3 0 4        ; R3 := R0["HandleProxy"]
+    9 [-]: GETFIELD   3 3 6        ; R3 := R3["FunctionHandleParam"]
+   10 [-]: EQK        3 5 1        ; if (R3 == nil) ~= true then goto 12
+   11 [-]: JMP        5            ; goto 17
+   12 [-]: GETFIELD   3 0 4        ; R3 := R0["HandleProxy"]
+   13 [-]: GETFIELD   3 3 6        ; R3 := R3["FunctionHandleParam"]
+   14 [-]: GETFIELD   3 3 7        ; R3 := R3["WidgetName"]
+   15 [-]: TEST       3 1          ; if not R3 == true then goto 17
+   16 [-]: JMP        1            ; goto 18
+   17 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+   18 [-]: GETFIELD   4 0 8        ; R4 := R0["SequenceSystem"]
+   19 [-]: EQK        4 5 1        ; if (R4 == nil) ~= true then goto 21
+   20 [-]: JMP        2            ; goto 23
+   21 [-]: EQK        3 5 0        ; if (R3 == nil) ~= false then goto 23
+   22 [-]: JMP        12           ; goto 35
+   23 [-]: GETTABUP   4 0 0        ; R4 := U0["_SP"]
+   24 [-]: GETFIELD   4 4 1        ; R4 := R4["Logger"]
+   25 [-]: GETFIELD   4 4 9        ; R4 := R4["LogWarn"]
+   26 [-]: LOADK      5 10         ; R5 := "SM_Common_CharacterSkin:OnSystemFunctionDeActive invalid SequenceSystem or WidgetName"
+   27 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   28 [-]: GETFIELD   4 0 4        ; R4 := R0["HandleProxy"]
+   29 [-]: EQK        4 5 1        ; if (R4 == nil) ~= true then goto 31
+   30 [-]: JMP        3            ; goto 34
+   31 [-]: GETFIELD   4 0 4        ; R4 := R0["HandleProxy"]
+   32 [-]: SELF       4 4 11k      ; R5 := R4; R4 := R4["OnSystemFunctionDeActiveFinish"]
+   33 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   34 [-]: RETURN0                 ; return
+   35 [-]: GETFIELD   4 0 8        ; R4 := R0["SequenceSystem"]
+   36 [-]: SELF       4 4 12k      ; R5 := R4; R4 := R4["BeginExit"]
+   37 [-]: CALL       4 2 2        ; R4(1 args, 1 results)
+   38 [-]: TEST       4 0          ; if not R4 == false then goto 40
+   39 [-]: JMP        31           ; goto 71
+   40 [-]: SETFIELD   0 13 14k     ; R0["_is_deactive_waiting"] := true
+   41 [-]: GETFIELD   4 0 15       ; R4 := R0["_deactive_timer"]
+   42 [-]: EQK        4 5 1        ; if (R4 == nil) ~= true then goto 44
+   43 [-]: JMP        20           ; goto 64
+   44 [-]: GETTABUP   4 0 0        ; R4 := U0["_SP"]
+   45 [-]: GETFIELD   4 4 16       ; R4 := R4["ModuleManager"]
+   46 [-]: GETFIELD   4 4 17       ; R4 := R4["ModuleManagerConfig"]
+   47 [-]: GETFIELD   4 4 18       ; R4 := R4["BlackBoardFadeInTime"]
+   48 [-]: MULK       4 4 19       ; R4 := R4 * 1.5
+   49 [-]: MMBINK     4 19 8       ; metamethod 8 of R4, 1.5
+   50 [-]: GETTABUP   5 0 0        ; R5 := U0["_SP"]
+   51 [-]: GETFIELD   5 5 1        ; R5 := R5["Logger"]
+   52 [-]: GETFIELD   5 5 2        ; R5 := R5["LogWithGFrameNumber"]
+   53 [-]: LOADK      6 20         ; R6 := "SM_Common_CharacterSkin:OnSystemFunctionDeActive wait black fade in for %s seconds"
+   54 [-]: GETTABUP   7 0 21       ; R7 := U0["tostring"]
+   55 [-]: MOVE       8 4          ; R8 := R4
+   56 [-]: CALL       7 2 0        ; R7(1 args, all results)
+   57 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+   58 [-]: GETFIELD   5 0 15       ; R5 := R0["_deactive_timer"]
+   59 [-]: SELF       5 5 22k      ; R6 := R5; R5 := R5["Start"]
+   60 [-]: LOADFALSE  7            ; R7 := false
+   61 [-]: MOVE       8 4          ; R8 := R4
+   62 [-]: CALL       5 4 1        ; R5(3 args, 0 results)
+   63 [-]: JMP        7            ; goto 71
+   64 [-]: GETTABUP   4 0 0        ; R4 := U0["_SP"]
+   65 [-]: GETFIELD   4 4 1        ; R4 := R4["Logger"]
+   66 [-]: GETFIELD   4 4 23       ; R4 := R4["LogError"]
+   67 [-]: LOADK      5 24         ; R5 := "SM_Common_CharacterSkin:OnSystemFunctionDeActive deactive timer is nil, skip black fade wait"
+   68 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   69 [-]: SELF       4 0 25k      ; R5 := R0; R4 := R0["OnDeactiveWaitEnd"]
+   70 [-]: CALL       4 2 1        ; R4(1 args, 0 results)
+   71 [-]: GETFIELD   4 0 26       ; R4 := R0["ViewModel"]
+   72 [-]: EQK        4 5 1        ; if (R4 == nil) ~= true then goto 74
+   73 [-]: JMP        6            ; goto 80
+   74 [-]: GETFIELD   4 0 26       ; R4 := R0["ViewModel"]
+   75 [-]: SELF       4 4 27k      ; R5 := R4; R4 := R4["GetWidgetLuaObject"]
+   76 [-]: MOVE       6 3          ; R6 := R3
+   77 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   78 [-]: TEST       4 1          ; if not R4 == true then goto 80
+   79 [-]: JMP        1            ; goto 81
+   80 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   81 [-]: EQK        4 5 1        ; if (R4 == nil) ~= true then goto 83
+   82 [-]: JMP        7            ; goto 90
+   83 [-]: GETFIELD   5 4 28       ; R5 := R4["bIsShow"]
+   84 [-]: TEST       5 0          ; if not R5 == false then goto 86
+   85 [-]: JMP        4            ; goto 90
+   86 [-]: SELF       5 0 29k      ; R6 := R0; R5 := R0["CloseWidget"]
+   87 [-]: MOVE       7 3          ; R7 := R3
+   88 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   89 [-]: JMP        3            ; goto 93
+   90 [-]: GETFIELD   5 0 8        ; R5 := R0["SequenceSystem"]
+   91 [-]: SELF       5 5 30k      ; R6 := R5; R5 := R5["NotifyWidgetExitReady"]
+   92 [-]: CALL       5 2 1        ; R5(1 args, 0 results)
+   93 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 144
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      12
+;   K0 = "_is_deactive_waiting"
+;   K1 = "_SP"
+;   K2 = "Logger"
+;   K3 = "LogWithGFrameNumber"
+;   K4 = "SM_Common_CharacterSkin:OnDeactiveWaitEnd"
+;   K5 = false
+;   K6 = "_deactive_timer"
+;   K7 = nil
+;   K8 = "Reset"
+;   K9 = "SequenceSystem"
+;   K10 = "PrepareExit"
+;   K11 = "DataSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["_is_deactive_waiting"]
+    1 [-]: TEST       1 1          ; if not R1 == true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETTABUP   1 0 1        ; R1 := U0["_SP"]
+    5 [-]: GETFIELD   1 1 2        ; R1 := R1["Logger"]
+    6 [-]: GETFIELD   1 1 3        ; R1 := R1["LogWithGFrameNumber"]
+    7 [-]: LOADK      2 4          ; R2 := "SM_Common_CharacterSkin:OnDeactiveWaitEnd"
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: SETFIELD   0 0 5k       ; R0["_is_deactive_waiting"] := false
+   10 [-]: GETFIELD   1 0 6        ; R1 := R0["_deactive_timer"]
+   11 [-]: EQK        1 7 1        ; if (R1 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   1 0 6        ; R1 := R0["_deactive_timer"]
+   14 [-]: SELF       1 1 8k       ; R2 := R1; R1 := R1["Reset"]
+   15 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   16 [-]: GETFIELD   1 0 9        ; R1 := R0["SequenceSystem"]
+   17 [-]: EQK        1 7 1        ; if (R1 == nil) ~= true then goto 19
+   18 [-]: JMP        3            ; goto 22
+   19 [-]: GETFIELD   1 0 9        ; R1 := R0["SequenceSystem"]
+   20 [-]: SELF       1 1 10k      ; R2 := R1; R1 := R1["PrepareExit"]
+   21 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   22 [-]: GETFIELD   1 0 11       ; R1 := R0["DataSystem"]
+   23 [-]: EQK        1 7 1        ; if (R1 == nil) ~= true then goto 25
+   24 [-]: JMP        3            ; goto 28
+   25 [-]: GETFIELD   1 0 11       ; R1 := R0["DataSystem"]
+   26 [-]: SELF       1 1 10k      ; R2 := R1; R1 := R1["PrepareExit"]
+   27 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+   28 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 166
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      7
+;   K0 = "HandleProxy"
+;   K1 = nil
+;   K2 = "FunctionHandleParam"
+;   K3 = "SystemFunctionType"
+;   K4 = "SequenceSystem"
+;   K5 = "NotifyWidgetExitReady"
+;   K6 = "OnControllerFadeOutAnimationEnd"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["HandleProxy"]
+    1 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 3
+    2 [-]: JMP        9            ; goto 12
+    3 [-]: GETFIELD   4 0 0        ; R4 := R0["HandleProxy"]
+    4 [-]: GETFIELD   4 4 2        ; R4 := R4["FunctionHandleParam"]
+    5 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 7
+    6 [-]: JMP        5            ; goto 12
+    7 [-]: GETFIELD   4 0 0        ; R4 := R0["HandleProxy"]
+    8 [-]: GETFIELD   4 4 2        ; R4 := R4["FunctionHandleParam"]
+    9 [-]: GETFIELD   4 4 3        ; R4 := R4["SystemFunctionType"]
+   10 [-]: EQ         4 3 1        ; if (R4 == R3) ~= true then goto 12
+   11 [-]: JMP        1            ; goto 13
+   12 [-]: LFALSESKIP 4            ; R4 := false; goto 14
+   13 [-]: LOADTRUE   4            ; R4 := true
+   14 [-]: GETFIELD   5 0 4        ; R5 := R0["SequenceSystem"]
+   15 [-]: EQK        5 1 1        ; if (R5 == nil) ~= true then goto 17
+   16 [-]: JMP        8            ; goto 25
+   17 [-]: TEST       4 0          ; if not R4 == false then goto 19
+   18 [-]: JMP        6            ; goto 25
+   19 [-]: GETFIELD   5 0 4        ; R5 := R0["SequenceSystem"]
+   20 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["NotifyWidgetExitReady"]
+   21 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   22 [-]: TEST       5 0          ; if not R5 == false then goto 24
+   23 [-]: JMP        1            ; goto 25
+   24 [-]: RETURN0                 ; return
+   25 [-]: GETTABUP   5 0 6        ; R5 := U0["OnControllerFadeOutAnimationEnd"]
+   26 [-]: MOVE       6 0          ; R6 := R0
+   27 [-]: MOVE       7 1          ; R7 := R1
+   28 [-]: MOVE       8 2          ; R8 := R2
+   29 [-]: MOVE       9 3          ; R9 := R3
+   30 [-]: CALL       5 5 1        ; R5(4 args, 0 results)
+   31 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 178
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      13
+;   K0 = "DataSystem"
+;   K1 = nil
+;   K2 = "IsShowParamsValid"
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogWarn"
+;   K6 = "SM_Common_CharacterSkin:OnSystemFunctionActive invalid show params"
+;   K7 = "HandleProxy"
+;   K8 = "OnSystemFunctionActiveFinish"
+;   K9 = "TryExitSystem"
+;   K10 = "ViewModel"
+;   K11 = "OpenWidget"
+;   K12 = "UMG_CharacterSkin_Main"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["DataSystem"]
+    1 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 3
+    2 [-]: JMP        5            ; goto 8
+    3 [-]: GETFIELD   3 0 0        ; R3 := R0["DataSystem"]
+    4 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["IsShowParamsValid"]
+    5 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+    6 [-]: TEST       3 1          ; if not R3 == true then goto 8
+    7 [-]: JMP        11           ; goto 19
+    8 [-]: GETTABUP   3 0 3        ; R3 := U0["_SP"]
+    9 [-]: GETFIELD   3 3 4        ; R3 := R3["Logger"]
+   10 [-]: GETFIELD   3 3 5        ; R3 := R3["LogWarn"]
+   11 [-]: LOADK      4 6          ; R4 := "SM_Common_CharacterSkin:OnSystemFunctionActive invalid show params"
+   12 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   13 [-]: GETFIELD   3 0 7        ; R3 := R0["HandleProxy"]
+   14 [-]: SELF       3 3 8k       ; R4 := R3; R3 := R3["OnSystemFunctionActiveFinish"]
+   15 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   16 [-]: SELF       3 0 9k       ; R4 := R0; R3 := R0["TryExitSystem"]
+   17 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   18 [-]: RETURN0                 ; return
+   19 [-]: GETFIELD   3 0 10       ; R3 := R0["ViewModel"]
+   20 [-]: SELF       3 3 11k      ; R4 := R3; R3 := R3["OpenWidget"]
+   21 [-]: LOADK      5 12         ; R5 := "UMG_CharacterSkin_Main"
+   22 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 191
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "HandleProxy"
+;   K1 = "TryExitSystem"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["HandleProxy"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TryExitSystem"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 202
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      5
+;   K0 = "ViewModel"
+;   K1 = "GetWidgetLuaObject"
+;   K2 = "UMG_CharacterIdentity_ViewPortrait_New"
+;   K3 = "PreparePortraitData"
+;   K4 = "OpenWidget"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["ViewModel"]
+    1 [-]: SELF       4 4 1k       ; R5 := R4; R4 := R4["GetWidgetLuaObject"]
+    2 [-]: LOADK      6 2          ; R6 := "UMG_CharacterIdentity_ViewPortrait_New"
+    3 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    4 [-]: SELF       5 4 3k       ; R6 := R4; R5 := R4["PreparePortraitData"]
+    5 [-]: MOVE       7 1          ; R7 := R1
+    6 [-]: MOVE       8 2          ; R8 := R2
+    7 [-]: MOVE       9 3          ; R9 := R3
+    8 [-]: CALL       5 5 1        ; R5(4 args, 0 results)
+    9 [-]: GETFIELD   5 0 0        ; R5 := R0["ViewModel"]
+   10 [-]: SELF       5 5 4k       ; R6 := R5; R5 := R5["OpenWidget"]
+   11 [-]: LOADK      7 2          ; R7 := "UMG_CharacterIdentity_ViewPortrait_New"
+   12 [-]: CALL       5 3 1        ; R5(2 args, 0 results)
+   13 [-]: RETURN0                 ; return
+

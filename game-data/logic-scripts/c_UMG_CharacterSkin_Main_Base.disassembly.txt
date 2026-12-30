@@ -1,0 +1,425 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  3
+; #Constants:      16
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleControllerBase"
+;   K5 = "OnInitialize"
+;   K6 = "OnUnInitialize"
+;   K7 = "OnShow"
+;   K8 = "OnHidden"
+;   K9 = "BindEvent_Btn_Left_ButtonClickedEvent"
+;   K10 = "BindEvent_Btn_Right_ButtonClickedEvent"
+;   K11 = "BindEvent_Btn_Replace_ButtonClickedEvent"
+;   K12 = "BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked"
+;   K13 = "BindEvent_Btn_Hide_Btn_ClickArea_OnClicked"
+;   K14 = "BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked"
+;   K15 = "BindEvent_Btn_Show_Btn_ClickArea_OnClicked"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleControllerBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: CLOSURE    1 0          ; R1 := closure(Function #0_0)
+    9 [-]: SETFIELD   0 5 1        ; R0["OnInitialize"] := R1
+   10 [-]: CLOSURE    1 1          ; R1 := closure(Function #0_1)
+   11 [-]: SETFIELD   0 6 1        ; R0["OnUnInitialize"] := R1
+   12 [-]: CLOSURE    1 2          ; R1 := closure(Function #0_2)
+   13 [-]: SETFIELD   0 7 1        ; R0["OnShow"] := R1
+   14 [-]: CLOSURE    1 3          ; R1 := closure(Function #0_3)
+   15 [-]: SETFIELD   0 8 1        ; R0["OnHidden"] := R1
+   16 [-]: CLOSURE    1 4          ; R1 := closure(Function #0_4)
+   17 [-]: SETFIELD   0 9 1        ; R0["BindEvent_Btn_Left_ButtonClickedEvent"] := R1
+   18 [-]: CLOSURE    1 5          ; R1 := closure(Function #0_5)
+   19 [-]: SETFIELD   0 10 1       ; R0["BindEvent_Btn_Right_ButtonClickedEvent"] := R1
+   20 [-]: CLOSURE    1 6          ; R1 := closure(Function #0_6)
+   21 [-]: SETFIELD   0 11 1       ; R0["BindEvent_Btn_Replace_ButtonClickedEvent"] := R1
+   22 [-]: LOADK      1 12         ; R1 := "BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked"
+   23 [-]: CLOSURE    2 7          ; R2 := closure(Function #0_7)
+   24 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   25 [-]: LOADK      1 13         ; R1 := "BindEvent_Btn_Hide_Btn_ClickArea_OnClicked"
+   26 [-]: CLOSURE    2 8          ; R2 := closure(Function #0_8)
+   27 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   28 [-]: LOADK      1 14         ; R1 := "BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked"
+   29 [-]: CLOSURE    2 9          ; R2 := closure(Function #0_9)
+   30 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   31 [-]: LOADK      1 15         ; R1 := "BindEvent_Btn_Show_Btn_ClickArea_OnClicked"
+   32 [-]: CLOSURE    2 10         ; R2 := closure(Function #0_10)
+   33 [-]: SETTABLE   0 1 2        ; R0[R1] := R2
+   34 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   35 [-]: RETURN     1 1 1        ; return R1 (0 values)
+
+; Function:        0_0
+; Defined at line: 47
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      34
+;   K0 = "GeneratedVMBindInfo_ReadOnly"
+;   K1 = "Btn_Left_Visibility"
+;   K2 = "_SP"
+;   K3 = "CommonDefine"
+;   K4 = "WidgetLuaBindingType"
+;   K5 = "uint8"
+;   K6 = "Btn_Right_Visibility"
+;   K7 = "Text_Name_Text"
+;   K8 = "FText"
+;   K9 = "Text_Scope_Text"
+;   K10 = "WidgetSwitcher_Sate_ActiveWidgetIndex"
+;   K11 = "int32"
+;   K12 = "Btn_Use_Text_Info_Text"
+;   K13 = "Btn_Replace_Text_Info_Text"
+;   K14 = "WidgetSwitcher_Hide_ActiveWidgetIndex"
+;   K15 = "Text_Information_Text"
+;   K16 = "Btn_SkinSwitch_Text_SkinSwitch_Text"
+;   K17 = "Key_Hide_Txt_Key_Text"
+;   K18 = "Key_ViewPortrait_Txt_Key_Text"
+;   K19 = "UMG_Common_Top_Visibility"
+;   K20 = "Overlay_List_Visibility"
+;   K21 = "Btn_NotOwned_Key_SingleCheck_Txt_Key_Text"
+;   K22 = "Btn_NotOwned_Key_MultipleCheck_Txt_Key_Text"
+;   K23 = "Overlay_124_Visibility"
+;   K24 = "Btn_Replace_Key_Console_Txt_Key_Text"
+;   K25 = "Btn_Right_Key_Console_Txt_Key_Text"
+;   K26 = "HorizontalBox_ViewPortrait_Visibility"
+;   K27 = "Btn_Left_Key_Console_Txt_Key_Text"
+;   K28 = "Overlay_SkinInformation_Visibility"
+;   K29 = "Btn_SkinSwitch_Visibility"
+;   K30 = "WidgetSwitcher_Sate_Visibility"
+;   K31 = "Logger"
+;   K32 = "LogWarn"
+;   K33 = "c_UMG_CharacterSkin_Main_Base:OnInitialize Please override this function on Controller"
+
+    0 [-]: NEWTABLE   1 6 0        ; R1 := {}
+    1 [-]: EXTRAARG   0            ; 
+    2 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    3 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+    4 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+    5 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+    6 [-]: SETFIELD   1 1 2        ; R1["Btn_Left_Visibility"] := R2
+    7 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    8 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+    9 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   10 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   11 [-]: SETFIELD   1 6 2        ; R1["Btn_Right_Visibility"] := R2
+   12 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   13 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   14 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   15 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   16 [-]: SETFIELD   1 7 2        ; R1["Text_Name_Text"] := R2
+   17 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   18 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   19 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   20 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   21 [-]: SETFIELD   1 9 2        ; R1["Text_Scope_Text"] := R2
+   22 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   23 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   24 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   25 [-]: GETFIELD   2 2 11       ; R2 := R2["int32"]
+   26 [-]: SETFIELD   1 10 2       ; R1["WidgetSwitcher_Sate_ActiveWidgetIndex"] := R2
+   27 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   28 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   29 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   30 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   31 [-]: SETFIELD   1 12 2       ; R1["Btn_Use_Text_Info_Text"] := R2
+   32 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   33 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   34 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   35 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   36 [-]: SETFIELD   1 13 2       ; R1["Btn_Replace_Text_Info_Text"] := R2
+   37 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   38 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   39 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   40 [-]: GETFIELD   2 2 11       ; R2 := R2["int32"]
+   41 [-]: SETFIELD   1 14 2       ; R1["WidgetSwitcher_Hide_ActiveWidgetIndex"] := R2
+   42 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   43 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   44 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   45 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   46 [-]: SETFIELD   1 15 2       ; R1["Text_Information_Text"] := R2
+   47 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   48 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   49 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   50 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   51 [-]: SETFIELD   1 16 2       ; R1["Btn_SkinSwitch_Text_SkinSwitch_Text"] := R2
+   52 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   53 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   54 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   55 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   56 [-]: SETFIELD   1 17 2       ; R1["Key_Hide_Txt_Key_Text"] := R2
+   57 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   58 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   59 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   60 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   61 [-]: SETFIELD   1 18 2       ; R1["Key_ViewPortrait_Txt_Key_Text"] := R2
+   62 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   63 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   64 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   65 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   66 [-]: SETFIELD   1 19 2       ; R1["UMG_Common_Top_Visibility"] := R2
+   67 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   68 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   69 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   70 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   71 [-]: SETFIELD   1 20 2       ; R1["Overlay_List_Visibility"] := R2
+   72 [-]: LOADK      2 21         ; R2 := "Btn_NotOwned_Key_SingleCheck_Txt_Key_Text"
+   73 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+   74 [-]: GETFIELD   3 3 3        ; R3 := R3["CommonDefine"]
+   75 [-]: GETFIELD   3 3 4        ; R3 := R3["WidgetLuaBindingType"]
+   76 [-]: GETFIELD   3 3 8        ; R3 := R3["FText"]
+   77 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+   78 [-]: LOADK      2 22         ; R2 := "Btn_NotOwned_Key_MultipleCheck_Txt_Key_Text"
+   79 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+   80 [-]: GETFIELD   3 3 3        ; R3 := R3["CommonDefine"]
+   81 [-]: GETFIELD   3 3 4        ; R3 := R3["WidgetLuaBindingType"]
+   82 [-]: GETFIELD   3 3 8        ; R3 := R3["FText"]
+   83 [-]: SETTABLE   1 2 3        ; R1[R2] := R3
+   84 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   85 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   86 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   87 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+   88 [-]: SETFIELD   1 23 2       ; R1["Overlay_124_Visibility"] := R2
+   89 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   90 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   91 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   92 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   93 [-]: SETFIELD   1 24 2       ; R1["Btn_Replace_Key_Console_Txt_Key_Text"] := R2
+   94 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+   95 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+   96 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+   97 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+   98 [-]: SETFIELD   1 25 2       ; R1["Btn_Right_Key_Console_Txt_Key_Text"] := R2
+   99 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  100 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  101 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  102 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  103 [-]: SETFIELD   1 26 2       ; R1["HorizontalBox_ViewPortrait_Visibility"] := R2
+  104 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  105 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  106 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  107 [-]: GETFIELD   2 2 8        ; R2 := R2["FText"]
+  108 [-]: SETFIELD   1 27 2       ; R1["Btn_Left_Key_Console_Txt_Key_Text"] := R2
+  109 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  110 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  111 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  112 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  113 [-]: SETFIELD   1 28 2       ; R1["Overlay_SkinInformation_Visibility"] := R2
+  114 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  115 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  116 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  117 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  118 [-]: SETFIELD   1 29 2       ; R1["Btn_SkinSwitch_Visibility"] := R2
+  119 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+  120 [-]: GETFIELD   2 2 3        ; R2 := R2["CommonDefine"]
+  121 [-]: GETFIELD   2 2 4        ; R2 := R2["WidgetLuaBindingType"]
+  122 [-]: GETFIELD   2 2 5        ; R2 := R2["uint8"]
+  123 [-]: SETFIELD   1 30 2       ; R1["WidgetSwitcher_Sate_Visibility"] := R2
+  124 [-]: SETFIELD   0 0 1        ; R0["GeneratedVMBindInfo_ReadOnly"] := R1
+  125 [-]: GETTABUP   1 0 2        ; R1 := U0["_SP"]
+  126 [-]: GETFIELD   1 1 31       ; R1 := R1["Logger"]
+  127 [-]: GETFIELD   1 1 32       ; R1 := R1["LogWarn"]
+  128 [-]: LOADK      2 33         ; R2 := "c_UMG_CharacterSkin_Main_Base:OnInitialize Please override this function on Controller"
+  129 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+  130 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 84
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:OnUnInitialize Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:OnUnInitialize Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 88
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:OnShow Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:OnShow Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 92
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:OnHidden Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:OnHidden Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 98
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Left_ButtonClickedEvent Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Left_ButtonClickedEvent Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 103
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Right_ButtonClickedEvent Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Right_ButtonClickedEvent Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 108
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Replace_ButtonClickedEvent Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Replace_ButtonClickedEvent Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 113
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_ViewPortrait_Btn_ClickArea_OnClicked Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 118
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Hide_Btn_ClickArea_OnClicked Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Hide_Btn_ClickArea_OnClicked Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 123
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_SkinSwitch_Btn_ClickArea_OnClicked Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 128
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      4
+;   K0 = "_SP"
+;   K1 = "Logger"
+;   K2 = "LogWarn"
+;   K3 = "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Show_Btn_ClickArea_OnClicked Please override this function on Controller"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["Logger"]
+    2 [-]: GETFIELD   1 1 2        ; R1 := R1["LogWarn"]
+    3 [-]: LOADK      2 3          ; R2 := "c_UMG_CharacterSkin_Main_Base:BindEvent_Btn_Show_Btn_ClickArea_OnClicked Please override this function on Controller"
+    4 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    5 [-]: RETURN0                 ; return
+

@@ -1,0 +1,2616 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  3
+; #Constants:      124
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleBase"
+;   K5 = "SubModuleConfig"
+;   K6 = "Module/CommonSubModule/SubModule_RoleManager/SMC_Common_RoleManager"
+;   K7 = "New"
+;   K8 = "SystemListConfig"
+;   K9 = "Module/CommonSubModule/SubModule_RoleManager/SL_Common_RoleManager"
+;   K10 = "new"
+;   K11 = "__index"
+;   K12 = "AppendSubSystem"
+;   K13 = "OnConstruct"
+;   K14 = "OnInitialize"
+;   K15 = "OnUnInitialize"
+;   K16 = "NeedAutoTickSystem"
+;   K17 = "CreateCharacterList"
+;   K18 = "InitSingleCharacterAttribute"
+;   K19 = "UpdateCharacterAttribute"
+;   K20 = "UpdateCharacterAttributes"
+;   K21 = "SetCharacterTransform"
+;   K22 = "RequestObserveGameEffectPreload"
+;   K23 = "GetCurrentCharacterSlot"
+;   K24 = "GetCharacterTransform"
+;   K25 = "UpdateElementInfo"
+;   K26 = "GetAffixIDsFromElementState"
+;   K27 = "GetCurrentCharacterInstIDMap"
+;   K28 = "PlayCommonGameEffect"
+;   K29 = "PlayGameEffect"
+;   K30 = "GetGameEffectDuration"
+;   K31 = "StopGameEffect"
+;   K32 = "StartExpose"
+;   K33 = "ExitExpose"
+;   K34 = "IsGettingUpFromSavePoint"
+;   K35 = "PlayerGetUpFromSavePoint"
+;   K36 = "RequestAutoStandUp"
+;   K37 = "TryExitSitChair"
+;   K38 = "TryPlayerAssassinate"
+;   K39 = "TryPlayerEnterSneak"
+;   K40 = "TryPlayerExitSneak"
+;   K41 = "TrySwitchToProtagonist"
+;   K42 = "TrySwitchToProtagonistWithGE"
+;   K43 = "TrySwitchOutProtagonist"
+;   K44 = "RequestExtraPSMLoad"
+;   K45 = "RequestExtraPSMUnLoad"
+;   K46 = "WasExtraPSMLoadCompleted"
+;   K47 = "GetActivatedExtraPSMName"
+;   K48 = "RequestExtraPSMLoadForCharacter"
+;   K49 = "RequestExtraPSMUnLoadForCharacter"
+;   K50 = "GetRoleOuterState"
+;   K51 = "IsRoleManagerReady"
+;   K52 = "IsRoleManagerFsmActivate"
+;   K53 = "TryTeamDie"
+;   K54 = "EnterInteract"
+;   K55 = "ExitInteract"
+;   K56 = "PlayHealEffect"
+;   K57 = "TeleportCurrentCharacter"
+;   K58 = "DisableAllInputAction"
+;   K59 = "DisableAllInputActionExceptMove"
+;   K60 = "HideCurrentCharacter"
+;   K61 = "ShowCurrentCharacter"
+;   K62 = "ShowFirstMonster"
+;   K63 = "HideFirstMonster"
+;   K64 = "IsRidingState"
+;   K65 = "GetRidingStateDetail"
+;   K66 = "CanVehicleEnterFlyingMode"
+;   K67 = "IsTransitingRidingState"
+;   K68 = "IsVehicleInFloatState"
+;   K69 = "TryExitVehicle"
+;   K70 = "GetOffVehicle"
+;   K71 = "CanInteractVehicle"
+;   K72 = "SetForbidInteractVehicle"
+;   K73 = "GetVehicleAttrValue"
+;   K74 = "ApplyVehicleBuff"
+;   K75 = "CancelVehicleBuff"
+;   K76 = "ClearVehicleBuffs"
+;   K77 = "IsCharacterInNormalLocomotion"
+;   K78 = "SetCharacterInFightOverrideFlag"
+;   K79 = "ResetCharacterInFightOverrideFlag"
+;   K80 = "RequestCapture"
+;   K81 = "RequestCaptureFocus"
+;   K82 = "ExitCaptureFocus"
+;   K83 = "RequestFocus"
+;   K84 = "ExitFocus"
+;   K85 = "ExitActionState"
+;   K86 = "RequestAbsorb"
+;   K87 = "RequestLantern"
+;   K88 = "ExitLantern"
+;   K89 = "PlayNPCBeExposedGameEffect"
+;   K90 = "StopNPCBeExposedGameEffect"
+;   K91 = "SetCurrentCharacterToBattleState"
+;   K92 = "GetCameraLocationRotation"
+;   K93 = "GetCharacterLocation"
+;   K94 = "GetCharacterRotation"
+;   K95 = "GetCharacterDirection"
+;   K96 = "GetCurrentCharacterLocation"
+;   K97 = "GetCurrentCharacterFeetLocation"
+;   K98 = "GetCurrentCharacterInstID"
+;   K99 = "GetCurrentCharacterID"
+;   K100 = "GetSocketLocationAndOffset"
+;   K101 = "NotifyStartAssembleCharactersFromLua"
+;   K102 = "ForceStartAssembleCharactersFromLua"
+;   K103 = "CallRegisteredPlayerBuffEffectList"
+;   K104 = "CallUnRegisteredPlayerBuffEffectList"
+;   K105 = "GetFunctionState"
+;   K106 = "PreloadGameEffects"
+;   K107 = "IsGameEffectReady"
+;   K108 = "UnloadGameEffects"
+;   K109 = "ActiveExtraPosture"
+;   K110 = "DeActiveExtraPosture"
+;   K111 = "SetSimulateMove"
+;   K112 = "StopSimulateMove"
+;   K113 = "TestGemData"
+;   K114 = "GetLockData"
+;   K115 = "DisableCharacterSpecialAction"
+;   K116 = "SetCharacterAssembleSkinID"
+;   K117 = "ApplyCharacterSkin"
+;   K118 = "GetCharacterDefaultSkin"
+;   K119 = "ApplyCharacterSkinWithHandle"
+;   K120 = "ResetCharacterSkin"
+;   K121 = "ResetToDefaultSkinWithHandle"
+;   K122 = "SetActiveSkinIndex"
+;   K123 = "RefreshEnterExitBattleEffect"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleBase"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    9 [-]: GETFIELD   1 1 1        ; R1 := R1["MakeClass"]
+   10 [-]: LOADK      2 6          ; R2 := "Module/CommonSubModule/SubModule_RoleManager/SMC_Common_RoleManager"
+   11 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   12 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["New"]
+   13 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   14 [-]: SETFIELD   0 5 1        ; R0["SubModuleConfig"] := R1
+   15 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+   16 [-]: GETFIELD   1 1 1        ; R1 := R1["MakeClass"]
+   17 [-]: LOADK      2 9          ; R2 := "Module/CommonSubModule/SubModule_RoleManager/SL_Common_RoleManager"
+   18 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   19 [-]: SELF       1 1 7k       ; R2 := R1; R1 := R1["New"]
+   20 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+   21 [-]: SETFIELD   0 8 1        ; R0["SystemListConfig"] := R1
+   22 [-]: NEWTABLE   1 0 0        ; R1 := {}
+   23 [-]: EXTRAARG   0            ; 
+   24 [-]: CLOSURE    2 0          ; R2 := closure(Function #0_0)
+   25 [-]: SETFIELD   1 10 2       ; R1["new"] := R2
+   26 [-]: CLOSURE    2 1          ; R2 := closure(Function #0_1)
+   27 [-]: SETFIELD   1 11 2       ; R1["__index"] := R2
+   28 [-]: CLOSURE    2 2          ; R2 := closure(Function #0_2)
+   29 [-]: SETFIELD   1 12 2       ; R1["AppendSubSystem"] := R2
+   30 [-]: CLOSURE    2 3          ; R2 := closure(Function #0_3)
+   31 [-]: SETFIELD   0 13 2       ; R0["OnConstruct"] := R2
+   32 [-]: CLOSURE    2 4          ; R2 := closure(Function #0_4)
+   33 [-]: SETFIELD   0 14 2       ; R0["OnInitialize"] := R2
+   34 [-]: CLOSURE    2 5          ; R2 := closure(Function #0_5)
+   35 [-]: SETFIELD   0 15 2       ; R0["OnUnInitialize"] := R2
+   36 [-]: CLOSURE    2 6          ; R2 := closure(Function #0_6)
+   37 [-]: SETFIELD   0 16 2       ; R0["NeedAutoTickSystem"] := R2
+   38 [-]: CLOSURE    2 7          ; R2 := closure(Function #0_7)
+   39 [-]: SETFIELD   0 17 2       ; R0["CreateCharacterList"] := R2
+   40 [-]: CLOSURE    2 8          ; R2 := closure(Function #0_8)
+   41 [-]: SETFIELD   0 18 2       ; R0["InitSingleCharacterAttribute"] := R2
+   42 [-]: CLOSURE    2 9          ; R2 := closure(Function #0_9)
+   43 [-]: SETFIELD   0 19 2       ; R0["UpdateCharacterAttribute"] := R2
+   44 [-]: CLOSURE    2 10         ; R2 := closure(Function #0_10)
+   45 [-]: SETFIELD   0 20 2       ; R0["UpdateCharacterAttributes"] := R2
+   46 [-]: CLOSURE    2 11         ; R2 := closure(Function #0_11)
+   47 [-]: SETFIELD   0 21 2       ; R0["SetCharacterTransform"] := R2
+   48 [-]: CLOSURE    2 12         ; R2 := closure(Function #0_12)
+   49 [-]: SETFIELD   0 22 2       ; R0["RequestObserveGameEffectPreload"] := R2
+   50 [-]: CLOSURE    2 13         ; R2 := closure(Function #0_13)
+   51 [-]: SETFIELD   0 23 2       ; R0["GetCurrentCharacterSlot"] := R2
+   52 [-]: CLOSURE    2 14         ; R2 := closure(Function #0_14)
+   53 [-]: SETFIELD   0 24 2       ; R0["GetCharacterTransform"] := R2
+   54 [-]: CLOSURE    2 15         ; R2 := closure(Function #0_15)
+   55 [-]: SETFIELD   0 25 2       ; R0["UpdateElementInfo"] := R2
+   56 [-]: CLOSURE    2 16         ; R2 := closure(Function #0_16)
+   57 [-]: SETFIELD   0 26 2       ; R0["GetAffixIDsFromElementState"] := R2
+   58 [-]: CLOSURE    2 17         ; R2 := closure(Function #0_17)
+   59 [-]: SETFIELD   0 27 2       ; R0["GetCurrentCharacterInstIDMap"] := R2
+   60 [-]: CLOSURE    2 18         ; R2 := closure(Function #0_18)
+   61 [-]: SETFIELD   0 28 2       ; R0["PlayCommonGameEffect"] := R2
+   62 [-]: CLOSURE    2 19         ; R2 := closure(Function #0_19)
+   63 [-]: SETFIELD   0 29 2       ; R0["PlayGameEffect"] := R2
+   64 [-]: CLOSURE    2 20         ; R2 := closure(Function #0_20)
+   65 [-]: SETFIELD   0 30 2       ; R0["GetGameEffectDuration"] := R2
+   66 [-]: CLOSURE    2 21         ; R2 := closure(Function #0_21)
+   67 [-]: SETFIELD   0 31 2       ; R0["StopGameEffect"] := R2
+   68 [-]: CLOSURE    2 22         ; R2 := closure(Function #0_22)
+   69 [-]: SETFIELD   0 32 2       ; R0["StartExpose"] := R2
+   70 [-]: CLOSURE    2 23         ; R2 := closure(Function #0_23)
+   71 [-]: SETFIELD   0 33 2       ; R0["ExitExpose"] := R2
+   72 [-]: CLOSURE    2 24         ; R2 := closure(Function #0_24)
+   73 [-]: SETFIELD   0 34 2       ; R0["IsGettingUpFromSavePoint"] := R2
+   74 [-]: CLOSURE    2 25         ; R2 := closure(Function #0_25)
+   75 [-]: SETFIELD   0 35 2       ; R0["PlayerGetUpFromSavePoint"] := R2
+   76 [-]: CLOSURE    2 26         ; R2 := closure(Function #0_26)
+   77 [-]: SETFIELD   0 36 2       ; R0["RequestAutoStandUp"] := R2
+   78 [-]: CLOSURE    2 27         ; R2 := closure(Function #0_27)
+   79 [-]: SETFIELD   0 37 2       ; R0["TryExitSitChair"] := R2
+   80 [-]: CLOSURE    2 28         ; R2 := closure(Function #0_28)
+   81 [-]: SETFIELD   0 38 2       ; R0["TryPlayerAssassinate"] := R2
+   82 [-]: CLOSURE    2 29         ; R2 := closure(Function #0_29)
+   83 [-]: SETFIELD   0 39 2       ; R0["TryPlayerEnterSneak"] := R2
+   84 [-]: CLOSURE    2 30         ; R2 := closure(Function #0_30)
+   85 [-]: SETFIELD   0 40 2       ; R0["TryPlayerExitSneak"] := R2
+   86 [-]: CLOSURE    2 31         ; R2 := closure(Function #0_31)
+   87 [-]: SETFIELD   0 41 2       ; R0["TrySwitchToProtagonist"] := R2
+   88 [-]: CLOSURE    2 32         ; R2 := closure(Function #0_32)
+   89 [-]: SETFIELD   0 42 2       ; R0["TrySwitchToProtagonistWithGE"] := R2
+   90 [-]: CLOSURE    2 33         ; R2 := closure(Function #0_33)
+   91 [-]: SETFIELD   0 43 2       ; R0["TrySwitchOutProtagonist"] := R2
+   92 [-]: CLOSURE    2 34         ; R2 := closure(Function #0_34)
+   93 [-]: SETFIELD   0 44 2       ; R0["RequestExtraPSMLoad"] := R2
+   94 [-]: CLOSURE    2 35         ; R2 := closure(Function #0_35)
+   95 [-]: SETFIELD   0 45 2       ; R0["RequestExtraPSMUnLoad"] := R2
+   96 [-]: CLOSURE    2 36         ; R2 := closure(Function #0_36)
+   97 [-]: SETFIELD   0 46 2       ; R0["WasExtraPSMLoadCompleted"] := R2
+   98 [-]: CLOSURE    2 37         ; R2 := closure(Function #0_37)
+   99 [-]: SETFIELD   0 47 2       ; R0["GetActivatedExtraPSMName"] := R2
+  100 [-]: CLOSURE    2 38         ; R2 := closure(Function #0_38)
+  101 [-]: SETFIELD   0 48 2       ; R0["RequestExtraPSMLoadForCharacter"] := R2
+  102 [-]: CLOSURE    2 39         ; R2 := closure(Function #0_39)
+  103 [-]: SETFIELD   0 49 2       ; R0["RequestExtraPSMUnLoadForCharacter"] := R2
+  104 [-]: CLOSURE    2 40         ; R2 := closure(Function #0_40)
+  105 [-]: SETFIELD   0 50 2       ; R0["GetRoleOuterState"] := R2
+  106 [-]: CLOSURE    2 41         ; R2 := closure(Function #0_41)
+  107 [-]: SETFIELD   0 51 2       ; R0["IsRoleManagerReady"] := R2
+  108 [-]: CLOSURE    2 42         ; R2 := closure(Function #0_42)
+  109 [-]: SETFIELD   0 52 2       ; R0["IsRoleManagerFsmActivate"] := R2
+  110 [-]: CLOSURE    2 43         ; R2 := closure(Function #0_43)
+  111 [-]: SETFIELD   0 53 2       ; R0["TryTeamDie"] := R2
+  112 [-]: CLOSURE    2 44         ; R2 := closure(Function #0_44)
+  113 [-]: SETFIELD   0 54 2       ; R0["EnterInteract"] := R2
+  114 [-]: CLOSURE    2 45         ; R2 := closure(Function #0_45)
+  115 [-]: SETFIELD   0 55 2       ; R0["ExitInteract"] := R2
+  116 [-]: CLOSURE    2 46         ; R2 := closure(Function #0_46)
+  117 [-]: SETFIELD   0 56 2       ; R0["PlayHealEffect"] := R2
+  118 [-]: CLOSURE    2 47         ; R2 := closure(Function #0_47)
+  119 [-]: SETFIELD   0 57 2       ; R0["TeleportCurrentCharacter"] := R2
+  120 [-]: CLOSURE    2 48         ; R2 := closure(Function #0_48)
+  121 [-]: SETFIELD   0 58 2       ; R0["DisableAllInputAction"] := R2
+  122 [-]: CLOSURE    2 49         ; R2 := closure(Function #0_49)
+  123 [-]: SETFIELD   0 59 2       ; R0["DisableAllInputActionExceptMove"] := R2
+  124 [-]: CLOSURE    2 50         ; R2 := closure(Function #0_50)
+  125 [-]: SETFIELD   0 60 2       ; R0["HideCurrentCharacter"] := R2
+  126 [-]: CLOSURE    2 51         ; R2 := closure(Function #0_51)
+  127 [-]: SETFIELD   0 61 2       ; R0["ShowCurrentCharacter"] := R2
+  128 [-]: CLOSURE    2 52         ; R2 := closure(Function #0_52)
+  129 [-]: SETFIELD   0 62 2       ; R0["ShowFirstMonster"] := R2
+  130 [-]: CLOSURE    2 53         ; R2 := closure(Function #0_53)
+  131 [-]: SETFIELD   0 63 2       ; R0["HideFirstMonster"] := R2
+  132 [-]: CLOSURE    2 54         ; R2 := closure(Function #0_54)
+  133 [-]: SETFIELD   0 64 2       ; R0["IsRidingState"] := R2
+  134 [-]: CLOSURE    2 55         ; R2 := closure(Function #0_55)
+  135 [-]: SETFIELD   0 65 2       ; R0["GetRidingStateDetail"] := R2
+  136 [-]: CLOSURE    2 56         ; R2 := closure(Function #0_56)
+  137 [-]: SETFIELD   0 66 2       ; R0["CanVehicleEnterFlyingMode"] := R2
+  138 [-]: CLOSURE    2 57         ; R2 := closure(Function #0_57)
+  139 [-]: SETFIELD   0 67 2       ; R0["IsTransitingRidingState"] := R2
+  140 [-]: CLOSURE    2 58         ; R2 := closure(Function #0_58)
+  141 [-]: SETFIELD   0 68 2       ; R0["IsVehicleInFloatState"] := R2
+  142 [-]: CLOSURE    2 59         ; R2 := closure(Function #0_59)
+  143 [-]: SETFIELD   0 69 2       ; R0["TryExitVehicle"] := R2
+  144 [-]: CLOSURE    2 60         ; R2 := closure(Function #0_60)
+  145 [-]: SETFIELD   0 70 2       ; R0["GetOffVehicle"] := R2
+  146 [-]: CLOSURE    2 61         ; R2 := closure(Function #0_61)
+  147 [-]: SETFIELD   0 71 2       ; R0["CanInteractVehicle"] := R2
+  148 [-]: CLOSURE    2 62         ; R2 := closure(Function #0_62)
+  149 [-]: SETFIELD   0 72 2       ; R0["SetForbidInteractVehicle"] := R2
+  150 [-]: CLOSURE    2 63         ; R2 := closure(Function #0_63)
+  151 [-]: SETFIELD   0 73 2       ; R0["GetVehicleAttrValue"] := R2
+  152 [-]: CLOSURE    2 64         ; R2 := closure(Function #0_64)
+  153 [-]: SETFIELD   0 74 2       ; R0["ApplyVehicleBuff"] := R2
+  154 [-]: CLOSURE    2 65         ; R2 := closure(Function #0_65)
+  155 [-]: SETFIELD   0 75 2       ; R0["CancelVehicleBuff"] := R2
+  156 [-]: CLOSURE    2 66         ; R2 := closure(Function #0_66)
+  157 [-]: SETFIELD   0 76 2       ; R0["ClearVehicleBuffs"] := R2
+  158 [-]: CLOSURE    2 67         ; R2 := closure(Function #0_67)
+  159 [-]: SETFIELD   0 77 2       ; R0["IsCharacterInNormalLocomotion"] := R2
+  160 [-]: CLOSURE    2 68         ; R2 := closure(Function #0_68)
+  161 [-]: SETFIELD   0 78 2       ; R0["SetCharacterInFightOverrideFlag"] := R2
+  162 [-]: CLOSURE    2 69         ; R2 := closure(Function #0_69)
+  163 [-]: SETFIELD   0 79 2       ; R0["ResetCharacterInFightOverrideFlag"] := R2
+  164 [-]: CLOSURE    2 70         ; R2 := closure(Function #0_70)
+  165 [-]: SETFIELD   0 80 2       ; R0["RequestCapture"] := R2
+  166 [-]: CLOSURE    2 71         ; R2 := closure(Function #0_71)
+  167 [-]: SETFIELD   0 81 2       ; R0["RequestCaptureFocus"] := R2
+  168 [-]: CLOSURE    2 72         ; R2 := closure(Function #0_72)
+  169 [-]: SETFIELD   0 82 2       ; R0["ExitCaptureFocus"] := R2
+  170 [-]: CLOSURE    2 73         ; R2 := closure(Function #0_73)
+  171 [-]: SETFIELD   0 83 2       ; R0["RequestFocus"] := R2
+  172 [-]: CLOSURE    2 74         ; R2 := closure(Function #0_74)
+  173 [-]: SETFIELD   0 84 2       ; R0["ExitFocus"] := R2
+  174 [-]: CLOSURE    2 75         ; R2 := closure(Function #0_75)
+  175 [-]: SETFIELD   0 85 2       ; R0["ExitActionState"] := R2
+  176 [-]: CLOSURE    2 76         ; R2 := closure(Function #0_76)
+  177 [-]: SETFIELD   0 86 2       ; R0["RequestAbsorb"] := R2
+  178 [-]: CLOSURE    2 77         ; R2 := closure(Function #0_77)
+  179 [-]: SETFIELD   0 87 2       ; R0["RequestLantern"] := R2
+  180 [-]: CLOSURE    2 78         ; R2 := closure(Function #0_78)
+  181 [-]: SETFIELD   0 88 2       ; R0["ExitLantern"] := R2
+  182 [-]: CLOSURE    2 79         ; R2 := closure(Function #0_79)
+  183 [-]: SETFIELD   0 89 2       ; R0["PlayNPCBeExposedGameEffect"] := R2
+  184 [-]: CLOSURE    2 80         ; R2 := closure(Function #0_80)
+  185 [-]: SETFIELD   0 90 2       ; R0["StopNPCBeExposedGameEffect"] := R2
+  186 [-]: CLOSURE    2 81         ; R2 := closure(Function #0_81)
+  187 [-]: SETFIELD   0 91 2       ; R0["SetCurrentCharacterToBattleState"] := R2
+  188 [-]: CLOSURE    2 82         ; R2 := closure(Function #0_82)
+  189 [-]: SETFIELD   0 92 2       ; R0["GetCameraLocationRotation"] := R2
+  190 [-]: CLOSURE    2 83         ; R2 := closure(Function #0_83)
+  191 [-]: SETFIELD   0 93 2       ; R0["GetCharacterLocation"] := R2
+  192 [-]: CLOSURE    2 84         ; R2 := closure(Function #0_84)
+  193 [-]: SETFIELD   0 94 2       ; R0["GetCharacterRotation"] := R2
+  194 [-]: CLOSURE    2 85         ; R2 := closure(Function #0_85)
+  195 [-]: SETFIELD   0 95 2       ; R0["GetCharacterDirection"] := R2
+  196 [-]: CLOSURE    2 86         ; R2 := closure(Function #0_86)
+  197 [-]: SETFIELD   0 96 2       ; R0["GetCurrentCharacterLocation"] := R2
+  198 [-]: CLOSURE    2 87         ; R2 := closure(Function #0_87)
+  199 [-]: SETFIELD   0 97 2       ; R0["GetCurrentCharacterFeetLocation"] := R2
+  200 [-]: CLOSURE    2 88         ; R2 := closure(Function #0_88)
+  201 [-]: SETFIELD   0 98 2       ; R0["GetCurrentCharacterInstID"] := R2
+  202 [-]: CLOSURE    2 89         ; R2 := closure(Function #0_89)
+  203 [-]: SETFIELD   0 99 2       ; R0["GetCurrentCharacterID"] := R2
+  204 [-]: CLOSURE    2 90         ; R2 := closure(Function #0_90)
+  205 [-]: SETFIELD   0 100 2      ; R0["GetSocketLocationAndOffset"] := R2
+  206 [-]: CLOSURE    2 91         ; R2 := closure(Function #0_91)
+  207 [-]: SETFIELD   0 101 2      ; R0["NotifyStartAssembleCharactersFromLua"] := R2
+  208 [-]: CLOSURE    2 92         ; R2 := closure(Function #0_92)
+  209 [-]: SETFIELD   0 102 2      ; R0["ForceStartAssembleCharactersFromLua"] := R2
+  210 [-]: CLOSURE    2 93         ; R2 := closure(Function #0_93)
+  211 [-]: SETFIELD   0 103 2      ; R0["CallRegisteredPlayerBuffEffectList"] := R2
+  212 [-]: CLOSURE    2 94         ; R2 := closure(Function #0_94)
+  213 [-]: SETFIELD   0 104 2      ; R0["CallUnRegisteredPlayerBuffEffectList"] := R2
+  214 [-]: CLOSURE    2 95         ; R2 := closure(Function #0_95)
+  215 [-]: SETFIELD   0 105 2      ; R0["GetFunctionState"] := R2
+  216 [-]: CLOSURE    2 96         ; R2 := closure(Function #0_96)
+  217 [-]: SETFIELD   0 106 2      ; R0["PreloadGameEffects"] := R2
+  218 [-]: CLOSURE    2 97         ; R2 := closure(Function #0_97)
+  219 [-]: SETFIELD   0 107 2      ; R0["IsGameEffectReady"] := R2
+  220 [-]: CLOSURE    2 98         ; R2 := closure(Function #0_98)
+  221 [-]: SETFIELD   0 108 2      ; R0["UnloadGameEffects"] := R2
+  222 [-]: CLOSURE    2 99         ; R2 := closure(Function #0_99)
+  223 [-]: SETFIELD   0 109 2      ; R0["ActiveExtraPosture"] := R2
+  224 [-]: CLOSURE    2 100        ; R2 := closure(Function #0_100)
+  225 [-]: SETFIELD   0 110 2      ; R0["DeActiveExtraPosture"] := R2
+  226 [-]: CLOSURE    2 101        ; R2 := closure(Function #0_101)
+  227 [-]: SETFIELD   0 111 2      ; R0["SetSimulateMove"] := R2
+  228 [-]: CLOSURE    2 102        ; R2 := closure(Function #0_102)
+  229 [-]: SETFIELD   0 112 2      ; R0["StopSimulateMove"] := R2
+  230 [-]: CLOSURE    2 103        ; R2 := closure(Function #0_103)
+  231 [-]: SETFIELD   0 113 2      ; R0["TestGemData"] := R2
+  232 [-]: CLOSURE    2 104        ; R2 := closure(Function #0_104)
+  233 [-]: SETFIELD   0 114 2      ; R0["GetLockData"] := R2
+  234 [-]: CLOSURE    2 105        ; R2 := closure(Function #0_105)
+  235 [-]: SETFIELD   0 115 2      ; R0["DisableCharacterSpecialAction"] := R2
+  236 [-]: CLOSURE    2 106        ; R2 := closure(Function #0_106)
+  237 [-]: SETFIELD   0 116 2      ; R0["SetCharacterAssembleSkinID"] := R2
+  238 [-]: CLOSURE    2 107        ; R2 := closure(Function #0_107)
+  239 [-]: SETFIELD   0 117 2      ; R0["ApplyCharacterSkin"] := R2
+  240 [-]: CLOSURE    2 108        ; R2 := closure(Function #0_108)
+  241 [-]: SETFIELD   0 118 2      ; R0["GetCharacterDefaultSkin"] := R2
+  242 [-]: CLOSURE    2 109        ; R2 := closure(Function #0_109)
+  243 [-]: SETFIELD   0 119 2      ; R0["ApplyCharacterSkinWithHandle"] := R2
+  244 [-]: CLOSURE    2 110        ; R2 := closure(Function #0_110)
+  245 [-]: SETFIELD   0 120 2      ; R0["ResetCharacterSkin"] := R2
+  246 [-]: CLOSURE    2 111        ; R2 := closure(Function #0_111)
+  247 [-]: SETFIELD   0 121 2      ; R0["ResetToDefaultSkinWithHandle"] := R2
+  248 [-]: CLOSURE    2 112        ; R2 := closure(Function #0_112)
+  249 [-]: SETFIELD   0 122 2      ; R0["SetActiveSkinIndex"] := R2
+  250 [-]: CLOSURE    2 113        ; R2 := closure(Function #0_113)
+  251 [-]: SETFIELD   0 123 2      ; R0["RefreshEnterExitBattleEffect"] := R2
+  252 [-]: RETURN     0 2 1        ; return R0 (1 values)
+  253 [-]: RETURN     2 1 1        ; return R2 (0 values)
+
+; Function:        0_0
+; Defined at line: 17
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "setmetatable"
+;   K1 = "prioritySystemList"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["setmetatable"]
+    1 [-]: NEWTABLE   2 1 0        ; R2 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: NEWTABLE   3 0 0        ; R3 := {}
+    4 [-]: EXTRAARG   0            ; 
+    5 [-]: SETFIELD   2 1 3        ; R2["prioritySystemList"] := R3
+    6 [-]: GETUPVAL   3 1          ; R3 := U1
+    7 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    8 [-]: RETURN1    1            ; return R1
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 25
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      4
+;   K0 = "ipairs"
+;   K1 = "prioritySystemList"
+;   K2 = nil
+;   K3 = "rawset"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["ipairs"]
+    1 [-]: GETFIELD   3 0 1        ; R3 := R0["prioritySystemList"]
+    2 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    3 [-]: TFORPREP   2 11         ; goto 15
+    4 [-]: GETTABLE   8 7 1        ; R8 := R7[R1]
+    5 [-]: EQK        8 2 1        ; if (R8 == nil) ~= true then goto 7
+    6 [-]: JMP        7            ; goto 14
+    7 [-]: CLOSURE    8 0          ; R8 := closure(Function #0_1_0)
+    8 [-]: GETTABUP   9 0 3        ; R9 := U0["rawset"]
+    9 [-]: MOVE       10 0         ; R10 := R0
+   10 [-]: MOVE       11 1         ; R11 := R1
+   11 [-]: MOVE       12 8         ; R12 := R8
+   12 [-]: CALL       9 4 1        ; R9(3 args, 0 results)
+   13 [-]: RETURN     8 2 0        ; return R8 (1 values)
+   14 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+   15 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   16 [-]: TFORLOOP   2 13         ; if R6 ~= nil then R4 := R6; goto 4
+   17 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   18 [-]: GETUPVAL   2 1          ; R2 := U1
+   19 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+   20 [-]: RETURN     2 2 0        ; return R2 (1 values)
+   21 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_1_0
+; Defined at line: 28
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       1
+; Max Stack Size:  4
+; #Constants:      0
+
+    0 [-]: VARARGPREP 1            ; adjust varargs
+    1 [-]: GETUPVAL   2 1          ; R2 := U1
+    2 [-]: GETUPVAL   1 0          ; R1 := U0
+    3 [-]: GETTABLE   1 1 2        ; R1 := R1[R2]
+    4 [-]: GETUPVAL   2 0          ; R2 := U0
+    5 [-]: VARARG     3 0          ; R3 to R1 := ...
+    6 [-]: TAILCALL   1 0 2        ; return R1(... args, 1 results)
+    7 [-]: RETURN     1 0 2        ; return R1 (... values)
+    8 [-]: RETURN     1 1 2        ; return R1 (0 values)
+
+; Function:        0_2
+; Defined at line: 38
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "table"
+;   K1 = "insert"
+;   K2 = "prioritySystemList"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["table"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["insert"]
+    2 [-]: GETFIELD   3 0 2        ; R3 := R0["prioritySystemList"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 43
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      17
+;   K0 = "FunctionDispatcher"
+;   K1 = "new"
+;   K2 = "RoleManagerSystem"
+;   K3 = "UE"
+;   K4 = "USPGameSystemManager"
+;   K5 = "Get"
+;   K6 = "_SP"
+;   K7 = "OwningGameInstance"
+;   K8 = "GetGameSystem"
+;   K9 = "USPRoleManagerSystem"
+;   K10 = "StaticClass"
+;   K11 = "SubModuleConfig"
+;   K12 = "SubSystemDispatcher"
+;   K13 = "ModuleType"
+;   K14 = "CharacterOperatorSystem"
+;   K15 = "GetSubModuleSystem"
+;   K16 = "AppendSubSystem"
+
+    0 [-]: GETUPVAL   2 0          ; R2 := U0
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["new"]
+    2 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    3 [-]: SETFIELD   0 0 2        ; R0["FunctionDispatcher"] := R2
+    4 [-]: GETTABUP   2 1 3        ; R2 := U1["UE"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["USPGameSystemManager"]
+    6 [-]: GETFIELD   2 2 5        ; R2 := R2["Get"]
+    7 [-]: GETTABUP   3 1 6        ; R3 := U1["_SP"]
+    8 [-]: GETFIELD   3 3 7        ; R3 := R3["OwningGameInstance"]
+    9 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+   10 [-]: SELF       2 2 8k       ; R3 := R2; R2 := R2["GetGameSystem"]
+   11 [-]: GETTABUP   4 1 3        ; R4 := U1["UE"]
+   12 [-]: GETFIELD   4 4 9        ; R4 := R4["USPRoleManagerSystem"]
+   13 [-]: GETFIELD   4 4 10       ; R4 := R4["StaticClass"]
+   14 [-]: CALL       4 1 0        ; R4(0 args, all results)
+   15 [-]: CALL       2 0 2        ; R2(... args, 1 results)
+   16 [-]: SETFIELD   0 2 2        ; R0["RoleManagerSystem"] := R2
+   17 [-]: GETFIELD   2 0 11       ; R2 := R0["SubModuleConfig"]
+   18 [-]: GETFIELD   2 2 12       ; R2 := R2["SubSystemDispatcher"]
+   19 [-]: GETFIELD   3 1 13       ; R3 := R1["ModuleType"]
+   20 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+   21 [-]: TEST       2 0          ; if not R2 == false then goto 23
+   22 [-]: JMP        11           ; goto 34
+   23 [-]: EQK        2 14 1       ; if (R2 == "CharacterOperatorSystem") ~= true then goto 25
+   24 [-]: JMP        9            ; goto 34
+   25 [-]: SELF       3 0 15k      ; R4 := R0; R3 := R0["GetSubModuleSystem"]
+   26 [-]: MOVE       5 2          ; R5 := R2
+   27 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   28 [-]: TEST       3 0          ; if not R3 == false then goto 30
+   29 [-]: JMP        4            ; goto 34
+   30 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+   31 [-]: SELF       4 4 16k      ; R5 := R4; R4 := R4["AppendSubSystem"]
+   32 [-]: MOVE       6 3          ; R6 := R3
+   33 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   34 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+   35 [-]: SELF       3 3 16k      ; R4 := R3; R3 := R3["AppendSubSystem"]
+   36 [-]: SELF       5 0 15k      ; R6 := R0; R5 := R0["GetSubModuleSystem"]
+   37 [-]: LOADK      7 14         ; R7 := "CharacterOperatorSystem"
+   38 [-]: CALL       5 3 0        ; R5(2 args, all results)
+   39 [-]: CALL       3 0 1        ; R3(... args, 0 results)
+   40 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 60
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 63
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      2
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+
+    0 [-]: SETFIELD   0 0 1k       ; R0["RoleManagerSystem"] := nil
+    1 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 67
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      0
+
+    0 [-]: LOADTRUE   1            ; R1 := true
+    1 [-]: RETURN1    1            ; return R1
+    2 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 71
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "CreateCharacterList"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["CreateCharacterList"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 75
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "InitSingleCharacterAttribute"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["InitSingleCharacterAttribute"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 79
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "UpdateCharacterAttribute"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["UpdateCharacterAttribute"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 86
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "UpdateCharacterAttributes"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+    1 [-]: SELF       4 4 1k       ; R5 := R4; R4 := R4["UpdateCharacterAttributes"]
+    2 [-]: MOVE       6 1          ; R6 := R1
+    3 [-]: MOVE       7 2          ; R7 := R2
+    4 [-]: MOVE       8 3          ; R8 := R3
+    5 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 90
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "SetCharacterTransform"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCharacterTransform"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 95
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestObserveGameEffectPreload"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["RequestObserveGameEffectPreload"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 99
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      10
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "GetCurRoleIndex"
+;   K3 = "_SP"
+;   K4 = "ModuleManager"
+;   K5 = "GetSubModule"
+;   K6 = "PlayerDetailDataModule"
+;   K7 = "GetSubModuleSystem"
+;   K8 = "TeamData"
+;   K9 = "GetCurrentCharacterIndexToSlot"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["CharacterOperatorSystem"]
+    2 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetCurRoleIndex"]
+    3 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    4 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["ModuleManager"]
+    6 [-]: SELF       2 2 5k       ; R3 := R2; R2 := R2["GetSubModule"]
+    7 [-]: LOADK      4 6          ; R4 := "PlayerDetailDataModule"
+    8 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    9 [-]: SELF       2 2 7k       ; R3 := R2; R2 := R2["GetSubModuleSystem"]
+   10 [-]: LOADK      4 8          ; R4 := "TeamData"
+   11 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   12 [-]: SELF       3 2 9k       ; R4 := R2; R3 := R2["GetCurrentCharacterIndexToSlot"]
+   13 [-]: MOVE       5 1          ; R5 := R1
+   14 [-]: TAILCALL   3 3 0        ; return R3(2 args, all results)
+   15 [-]: RETURN     3 0 0        ; return R3 (... values)
+   16 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 107
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCharacterTransform"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCharacterTransform"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 111
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "UpdateElementInfo"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["UpdateElementInfo"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_16
+; Defined at line: 115
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetAffixIDsFromElementState"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["GetAffixIDsFromElementState"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 119
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCurrentCharacterInstIDMap"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCurrentCharacterInstIDMap"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 123
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "PlayCommonGameEffect"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["PlayCommonGameEffect"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_19
+; Defined at line: 129
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogWarn"
+;   K5 = "SM_Common_RoleManager:PlayGameEffect RoleManagerSystem is nil"
+;   K6 = "PlayRegisteredGameEffect"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        7            ; goto 10
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["LogWarn"]
+    6 [-]: LOADK      3 5          ; R3 := "SM_Common_RoleManager:PlayGameEffect RoleManagerSystem is nil"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: LOADFALSE  2            ; R2 := false
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+   11 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["PlayRegisteredGameEffect"]
+   12 [-]: MOVE       4 1          ; R4 := R1
+   13 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   14 [-]: RETURN     2 0 0        ; return R2 (... values)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_20
+; Defined at line: 139
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogWarn"
+;   K5 = "SM_Common_RoleManager:GetGameEffectDuration RoleManagerSystem is nil"
+;   K6 = "GetGameEffectDurationByHandle"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        7            ; goto 10
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["LogWarn"]
+    6 [-]: LOADK      3 5          ; R3 := "SM_Common_RoleManager:GetGameEffectDuration RoleManagerSystem is nil"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: LOADI      2 0          ; R2 := 0
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+   11 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["GetGameEffectDurationByHandle"]
+   12 [-]: MOVE       4 1          ; R4 := R1
+   13 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   14 [-]: RETURN     2 0 0        ; return R2 (... values)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_21
+; Defined at line: 148
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogWarn"
+;   K5 = "SM_Common_RoleManager:StopGameEffect RoleManagerSystem is nil"
+;   K6 = "StopGameEffect"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        6            ; goto 9
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["LogWarn"]
+    6 [-]: LOADK      3 5          ; R3 := "SM_Common_RoleManager:StopGameEffect RoleManagerSystem is nil"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: RETURN0                 ; return
+    9 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+   10 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["StopGameEffect"]
+   11 [-]: MOVE       4 1          ; R4 := R1
+   12 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_22
+; Defined at line: 156
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "StartExpose"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["StartExpose"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_23
+; Defined at line: 160
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitExpose"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ExitExpose"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_24
+; Defined at line: 164
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "IsGettingUpFromSavePoint"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["IsGettingUpFromSavePoint"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_25
+; Defined at line: 168
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "PlayerGetUpFromSavePoint"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["PlayerGetUpFromSavePoint"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_26
+; Defined at line: 172
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestAutoStandUp"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["RequestAutoStandUp"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_27
+; Defined at line: 176
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TryExitSitChair"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TryExitSitChair"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_28
+; Defined at line: 180
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TryPlayerAssassinate"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["TryPlayerAssassinate"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_29
+; Defined at line: 184
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TryPlayerEnterSneak"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TryPlayerEnterSneak"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_30
+; Defined at line: 188
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TryPlayerExitSneak"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TryPlayerExitSneak"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_31
+; Defined at line: 192
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TrySwitchToProtagonist"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TrySwitchToProtagonist"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_32
+; Defined at line: 201
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      7
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogWarn"
+;   K5 = "SM_Common_RoleManager:TrySwitchToProtagonistWithGE RoleManagerSystem is nil"
+;   K6 = "TrySwitchToProtagonist"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    1 [-]: EQK        2 1 0        ; if (R2 == nil) ~= false then goto 3
+    2 [-]: JMP        7            ; goto 10
+    3 [-]: GETTABUP   2 0 2        ; R2 := U0["_SP"]
+    4 [-]: GETFIELD   2 2 3        ; R2 := R2["Logger"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["LogWarn"]
+    6 [-]: LOADK      3 5          ; R3 := "SM_Common_RoleManager:TrySwitchToProtagonistWithGE RoleManagerSystem is nil"
+    7 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+    8 [-]: LOADFALSE  2            ; R2 := false
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+   11 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["TrySwitchToProtagonist"]
+   12 [-]: MOVE       4 1          ; R4 := R1
+   13 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   14 [-]: RETURN     2 0 0        ; return R2 (... values)
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_33
+; Defined at line: 209
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TrySwitchOutProtagonist"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["TrySwitchOutProtagonist"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_34
+; Defined at line: 214
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestExtraPSMLoad"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["RequestExtraPSMLoad"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_35
+; Defined at line: 218
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestExtraPSMUnLoad"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["RequestExtraPSMUnLoad"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_36
+; Defined at line: 222
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "WasExtraPSMLoadCompleted"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["WasExtraPSMLoadCompleted"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_37
+; Defined at line: 226
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetActivatedExtraPSMName"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetActivatedExtraPSMName"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_38
+; Defined at line: 230
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestExtraPSMLoadForCharacter"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["RequestExtraPSMLoadForCharacter"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: TAILCALL   3 4 0        ; return R3(3 args, all results)
+    5 [-]: RETURN     3 0 0        ; return R3 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_39
+; Defined at line: 234
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestExtraPSMUnLoadForCharacter"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["RequestExtraPSMUnLoadForCharacter"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: TAILCALL   3 4 0        ; return R3(3 args, all results)
+    5 [-]: RETURN     3 0 0        ; return R3 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_40
+; Defined at line: 238
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetRoleOuterState"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetRoleOuterState"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_41
+; Defined at line: 242
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "IsRoleManagerReady"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["IsRoleManagerReady"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_42
+; Defined at line: 246
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "IsRoleManagerFsmActivate"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["IsRoleManagerFsmActivate"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_43
+; Defined at line: 250
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TryTeamDie"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["TryTeamDie"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    4 [-]: RETURN     2 0 0        ; return R2 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_44
+; Defined at line: 254
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "EnterInteract"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["EnterInteract"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_45
+; Defined at line: 258
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitInteract"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ExitInteract"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_46
+; Defined at line: 263
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "PlayHealEffect"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["PlayHealEffect"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_47
+; Defined at line: 268
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "TeleportCurrentCharacter"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+    1 [-]: SELF       4 4 1k       ; R5 := R4; R4 := R4["TeleportCurrentCharacter"]
+    2 [-]: MOVE       6 1          ; R6 := R1
+    3 [-]: MOVE       7 2          ; R7 := R2
+    4 [-]: MOVE       8 3          ; R8 := R3
+    5 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_48
+; Defined at line: 272
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "DisableAllInputAction"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["DisableAllInputAction"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_49
+; Defined at line: 276
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "DisableAllInputActionExceptMove"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["DisableAllInputActionExceptMove"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_50
+; Defined at line: 280
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ShowHideCurrentCharacter"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ShowHideCurrentCharacter"]
+    2 [-]: LOADFALSE  3            ; R3 := false
+    3 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_51
+; Defined at line: 284
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ShowHideCurrentCharacter"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ShowHideCurrentCharacter"]
+    2 [-]: LOADTRUE   3            ; R3 := true
+    3 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_52
+; Defined at line: 288
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ShowHideFirstMonster"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ShowHideFirstMonster"]
+    2 [-]: LOADTRUE   3            ; R3 := true
+    3 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_53
+; Defined at line: 292
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ShowHideFirstMonster"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ShowHideFirstMonster"]
+    2 [-]: LOADFALSE  3            ; R3 := false
+    3 [-]: CALL       1 3 1        ; R1(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_54
+; Defined at line: 297
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "IsRidingState"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    7 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    8 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["IsRidingState"]
+    9 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   10 [-]: RETURN     1 0 0        ; return R1 (... values)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_55
+; Defined at line: 303
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "GetRidingStateDetail"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: LOADFALSE  2            ; R2 := false
+    6 [-]: LOADFALSE  3            ; R3 := false
+    7 [-]: RETURN     1 4 0        ; return R1 (3 values)
+    8 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    9 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+   10 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetRidingStateDetail"]
+   11 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   12 [-]: RETURN     1 0 0        ; return R1 (... values)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_56
+; Defined at line: 309
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "CanVehicleEnterFlyingMode"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    7 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    8 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["CanVehicleEnterFlyingMode"]
+    9 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   10 [-]: RETURN     1 0 0        ; return R1 (... values)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_57
+; Defined at line: 315
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "IsTransitingRidingState"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    7 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    8 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["IsTransitingRidingState"]
+    9 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   10 [-]: RETURN     1 0 0        ; return R1 (... values)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_58
+; Defined at line: 321
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "IsVehicleInFloatState"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: RETURN1    1            ; return R1
+    6 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    7 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    8 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["IsVehicleInFloatState"]
+    9 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   10 [-]: RETURN     1 0 0        ; return R1 (... values)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_59
+; Defined at line: 327
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "TryExitVehicle"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    6 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    7 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["TryExitVehicle"]
+    8 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    9 [-]: RETURN     1 0 0        ; return R1 (... values)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_60
+; Defined at line: 333
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "GetOffVehicle"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    6 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    7 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetOffVehicle"]
+    8 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    9 [-]: RETURN     1 0 0        ; return R1 (... values)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_61
+; Defined at line: 339
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  4
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "CanInteractVehicle"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: LOADFALSE  1            ; R1 := false
+    5 [-]: LOADFALSE  2            ; R2 := false
+    6 [-]: LOADFALSE  3            ; R3 := false
+    7 [-]: RETURN     1 4 0        ; return R1 (3 values)
+    8 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    9 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+   10 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["CanInteractVehicle"]
+   11 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+   12 [-]: RETURN     1 0 0        ; return R1 (... values)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_62
+; Defined at line: 344
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "SetForbidInteractVehicle"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    6 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    7 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["SetForbidInteractVehicle"]
+    8 [-]: MOVE       4 1          ; R4 := R1
+    9 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_63
+; Defined at line: 353
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "GetVehicleAttrValue"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADI      2 0          ; R2 := 0
+    5 [-]: RETURN1    2            ; return R2
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    7 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    8 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["GetVehicleAttrValue"]
+    9 [-]: MOVE       4 1          ; R4 := R1
+   10 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   11 [-]: RETURN     2 0 0        ; return R2 (... values)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_64
+; Defined at line: 362
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "ApplyVehicleBuff"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  2            ; R2 := false
+    5 [-]: RETURN1    2            ; return R2
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    7 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    8 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["ApplyVehicleBuff"]
+    9 [-]: MOVE       4 1          ; R4 := R1
+   10 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   11 [-]: RETURN     2 0 0        ; return R2 (... values)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_65
+; Defined at line: 371
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "CancelVehicleBuff"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  2            ; R2 := false
+    5 [-]: RETURN1    2            ; return R2
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    7 [-]: GETFIELD   2 2 1        ; R2 := R2["VehicleManager"]
+    8 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["CancelVehicleBuff"]
+    9 [-]: MOVE       4 1          ; R4 := R1
+   10 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   11 [-]: RETURN     2 0 0        ; return R2 (... values)
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_66
+; Defined at line: 378
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "VehicleManager"
+;   K2 = "ClearVehicleBuffs"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    2 [-]: TEST       1 1          ; if not R1 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    6 [-]: GETFIELD   1 1 1        ; R1 := R1["VehicleManager"]
+    7 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["ClearVehicleBuffs"]
+    8 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    9 [-]: RETURN     1 0 0        ; return R1 (... values)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_67
+; Defined at line: 383
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "IsCharacterInNormalLocomotion"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["IsCharacterInNormalLocomotion"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_68
+; Defined at line: 387
+; #Upvalues:       0
+; #Parameters:     6
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "SetCharacterInFightOverrideFlag"
+
+    0 [-]: GETFIELD   6 0 0        ; R6 := R0["FunctionDispatcher"]
+    1 [-]: SELF       6 6 1k       ; R7 := R6; R6 := R6["SetCharacterInFightOverrideFlag"]
+    2 [-]: MOVE       8 1          ; R8 := R1
+    3 [-]: MOVE       9 2          ; R9 := R2
+    4 [-]: MOVE       10 3         ; R10 := R3
+    5 [-]: MOVE       11 4         ; R11 := R4
+    6 [-]: MOVE       12 5         ; R12 := R5
+    7 [-]: CALL       6 7 1        ; R6(6 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_69
+; Defined at line: 391
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ResetCharacterInFightOverrideFlag"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ResetCharacterInFightOverrideFlag"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_70
+; Defined at line: 396
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestCapture"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+    1 [-]: SELF       4 4 1k       ; R5 := R4; R4 := R4["RequestCapture"]
+    2 [-]: MOVE       6 1          ; R6 := R1
+    3 [-]: MOVE       7 2          ; R7 := R2
+    4 [-]: MOVE       8 3          ; R8 := R3
+    5 [-]: CALL       4 5 1        ; R4(4 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_71
+; Defined at line: 400
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestCaptureFocus"
+
+    0 [-]: GETFIELD   5 0 0        ; R5 := R0["FunctionDispatcher"]
+    1 [-]: SELF       5 5 1k       ; R6 := R5; R5 := R5["RequestCaptureFocus"]
+    2 [-]: MOVE       7 1          ; R7 := R1
+    3 [-]: MOVE       8 2          ; R8 := R2
+    4 [-]: MOVE       9 3          ; R9 := R3
+    5 [-]: MOVE       10 4         ; R10 := R4
+    6 [-]: CALL       5 6 1        ; R5(5 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_72
+; Defined at line: 404
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitCaptureFocus"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ExitCaptureFocus"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_73
+; Defined at line: 408
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestFocus"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["RequestFocus"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_74
+; Defined at line: 412
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitFocus"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["ExitFocus"]
+    2 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_75
+; Defined at line: 416
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitActionState"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["ExitActionState"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_76
+; Defined at line: 420
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestAbsorb"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["RequestAbsorb"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: TAILCALL   3 4 0        ; return R3(3 args, all results)
+    5 [-]: RETURN     3 0 0        ; return R3 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_77
+; Defined at line: 424
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "RequestLantern"
+
+    0 [-]: GETFIELD   5 0 0        ; R5 := R0["FunctionDispatcher"]
+    1 [-]: SELF       5 5 1k       ; R6 := R5; R5 := R5["RequestLantern"]
+    2 [-]: MOVE       7 1          ; R7 := R1
+    3 [-]: MOVE       8 2          ; R8 := R2
+    4 [-]: MOVE       9 3          ; R9 := R3
+    5 [-]: MOVE       10 4         ; R10 := R4
+    6 [-]: TAILCALL   5 6 0        ; return R5(5 args, all results)
+    7 [-]: RETURN     5 0 0        ; return R5 (... values)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_78
+; Defined at line: 428
+; #Upvalues:       0
+; #Parameters:     6
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "ExitLantern"
+
+    0 [-]: GETFIELD   6 0 0        ; R6 := R0["FunctionDispatcher"]
+    1 [-]: SELF       6 6 1k       ; R7 := R6; R6 := R6["ExitLantern"]
+    2 [-]: MOVE       8 1          ; R8 := R1
+    3 [-]: MOVE       9 2          ; R9 := R2
+    4 [-]: MOVE       10 3         ; R10 := R3
+    5 [-]: MOVE       11 4         ; R11 := R4
+    6 [-]: MOVE       12 5         ; R12 := R5
+    7 [-]: CALL       6 7 1        ; R6(6 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_79
+; Defined at line: 434
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "PlayNPCBeExposedGameEffect"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: SELF       3 3 1k       ; R4 := R3; R3 := R3["PlayNPCBeExposedGameEffect"]
+    2 [-]: MOVE       5 1          ; R5 := R1
+    3 [-]: MOVE       6 2          ; R6 := R2
+    4 [-]: TAILCALL   3 4 0        ; return R3(3 args, all results)
+    5 [-]: RETURN     3 0 0        ; return R3 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_80
+; Defined at line: 438
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "StopNPCBeExposedGameEffect"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["StopNPCBeExposedGameEffect"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_81
+; Defined at line: 442
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "SetCurrentCharacterToBattleState"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["SetCurrentCharacterToBattleState"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_82
+; Defined at line: 448
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCameraLocationRotation"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCameraLocationRotation"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_83
+; Defined at line: 454
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCharacterLocation"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCharacterLocation"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_84
+; Defined at line: 460
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCharacterRotation"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCharacterRotation"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_85
+; Defined at line: 465
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCharacterDirection"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCharacterDirection"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_86
+; Defined at line: 472
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCurrentCharacterLocation"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCurrentCharacterLocation"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_87
+; Defined at line: 479
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCurrentCharacterFeetLocation"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCurrentCharacterFeetLocation"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_88
+; Defined at line: 484
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCurRoleID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCurRoleID"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_89
+; Defined at line: 489
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetCurrentCharacterID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetCurrentCharacterID"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_90
+; Defined at line: 496
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      2
+;   K0 = "FunctionDispatcher"
+;   K1 = "GetSocketLocationAndOffset"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: SELF       1 1 1k       ; R2 := R1; R1 := R1["GetSocketLocationAndOffset"]
+    2 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    3 [-]: RETURN     1 0 0        ; return R1 (... values)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_91
+; Defined at line: 503
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "NotifyStartAssembleCharactersFromLua"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["SubSystems"]
+    1 [-]: GETFIELD   4 4 1        ; R4 := R4["CharacterOperatorSystem"]
+    2 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["NotifyStartAssembleCharactersFromLua"]
+    3 [-]: MOVE       6 1          ; R6 := R1
+    4 [-]: MOVE       7 2          ; R7 := R2
+    5 [-]: MOVE       8 3          ; R8 := R3
+    6 [-]: TAILCALL   4 5 0        ; return R4(4 args, all results)
+    7 [-]: RETURN     4 0 0        ; return R4 (... values)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_92
+; Defined at line: 510
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "ForceStartAssembleCharactersFromLua"
+
+    0 [-]: GETFIELD   4 0 0        ; R4 := R0["SubSystems"]
+    1 [-]: GETFIELD   4 4 1        ; R4 := R4["CharacterOperatorSystem"]
+    2 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["ForceStartAssembleCharactersFromLua"]
+    3 [-]: MOVE       6 1          ; R6 := R1
+    4 [-]: MOVE       7 2          ; R7 := R2
+    5 [-]: MOVE       8 3          ; R8 := R3
+    6 [-]: TAILCALL   4 5 0        ; return R4(4 args, all results)
+    7 [-]: RETURN     4 0 0        ; return R4 (... values)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_93
+; Defined at line: 514
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "CallRegisteredPlayerBuffEffectList"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["CallRegisteredPlayerBuffEffectList"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    5 [-]: RETURN     2 0 0        ; return R2 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_94
+; Defined at line: 518
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "CallUnRegisteredPlayerBuffEffectList"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["CallUnRegisteredPlayerBuffEffectList"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    5 [-]: RETURN     2 0 0        ; return R2 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_95
+; Defined at line: 524
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "GetFunctionState"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["GetFunctionState"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    5 [-]: RETURN     2 0 0        ; return R2 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_96
+; Defined at line: 531
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "PreloadGameEffects"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["PreloadGameEffects"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+    5 [-]: RETURN     2 0 0        ; return R2 (... values)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_97
+; Defined at line: 537
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "RoleManagerSystem"
+;   K1 = nil
+;   K2 = "IsGameEffectPreloadComplete"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    1 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 3
+    2 [-]: JMP        5            ; goto 8
+    3 [-]: GETFIELD   2 0 0        ; R2 := R0["RoleManagerSystem"]
+    4 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["IsGameEffectPreloadComplete"]
+    5 [-]: MOVE       4 1          ; R4 := R1
+    6 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    7 [-]: JMP        2            ; goto 10
+    8 [-]: LFALSESKIP 2            ; R2 := false; goto 10
+    9 [-]: LOADTRUE   2            ; R2 := true
+   10 [-]: RETURN1    2            ; return R2
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_98
+; Defined at line: 542
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "UnloadGameEffects"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["UnloadGameEffects"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_99
+; Defined at line: 549
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      4
+;   K0 = "SubSystems"
+;   K1 = "ExtraPostureManager"
+;   K2 = "ActiveExtraPosture"
+;   K3 = "ActiveExtraPostureByDispatcher"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SubSystems"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["ExtraPostureManager"]
+    2 [-]: TEST       2 0          ; if not R2 == false then goto 4
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: SELF       4 3 2k       ; R5 := R3; R4 := R3["ActiveExtraPosture"]
+    5 [-]: MOVE       6 1          ; R6 := R1
+    6 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: SELF       4 3 3k       ; R5 := R3; R4 := R3["ActiveExtraPostureByDispatcher"]
+    9 [-]: MOVE       6 1          ; R6 := R1
+   10 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_100
+; Defined at line: 561
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      4
+;   K0 = "SubSystems"
+;   K1 = "ExtraPostureManager"
+;   K2 = "DeActiveExtraPosture"
+;   K3 = "DeActiveExtraPostureByDispatcher"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SubSystems"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["ExtraPostureManager"]
+    2 [-]: TEST       2 0          ; if not R2 == false then goto 4
+    3 [-]: JMP        4            ; goto 8
+    4 [-]: SELF       4 3 2k       ; R5 := R3; R4 := R3["DeActiveExtraPosture"]
+    5 [-]: MOVE       6 1          ; R6 := R1
+    6 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: SELF       4 3 3k       ; R5 := R3; R4 := R3["DeActiveExtraPostureByDispatcher"]
+    9 [-]: MOVE       6 1          ; R6 := R1
+   10 [-]: CALL       4 3 1        ; R4(2 args, 0 results)
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_101
+; Defined at line: 573
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "RoleManager_SimulateOperator"
+;   K2 = "SetSimulateMove"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SubSystems"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["RoleManager_SimulateOperator"]
+    2 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["SetSimulateMove"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: MOVE       6 2          ; R6 := R2
+    5 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_102
+; Defined at line: 578
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "RoleManager_SimulateOperator"
+;   K2 = "StopSimulateMove"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["RoleManager_SimulateOperator"]
+    2 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["StopSimulateMove"]
+    3 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    4 [-]: RETURN0                 ; return
+
+; Function:        0_103
+; Defined at line: 583
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "TestGemData"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["TestGemData"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_104
+; Defined at line: 593
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterLockSystem"
+;   K2 = "GetLockData"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["SubSystems"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["CharacterLockSystem"]
+    2 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["GetLockData"]
+    3 [-]: TAILCALL   1 2 0        ; return R1(1 args, all results)
+    4 [-]: RETURN     1 0 0        ; return R1 (... values)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_105
+; Defined at line: 599
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "DisableCharacterSpecialAction"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    1 [-]: EQK        2 1 1        ; if (R2 == nil) ~= true then goto 3
+    2 [-]: JMP        4            ; goto 7
+    3 [-]: GETFIELD   2 0 0        ; R2 := R0["FunctionDispatcher"]
+    4 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["DisableCharacterSpecialAction"]
+    5 [-]: MOVE       4 1          ; R4 := R1
+    6 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_106
+; Defined at line: 609
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "SetCharacterAssembleSkinID"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SubSystems"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["CharacterOperatorSystem"]
+    2 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["SetCharacterAssembleSkinID"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: MOVE       6 2          ; R6 := R2
+    5 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_107
+; Defined at line: 617
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "ApplyCharacterSkin"
+
+    0 [-]: LOADFALSE  3            ; R3 := false
+    1 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+    2 [-]: EQK        4 1 1        ; if (R4 == nil) ~= true then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 0        ; R4 := R0["FunctionDispatcher"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["ApplyCharacterSkin"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: MOVE       7 2          ; R7 := R2
+    8 [-]: CALL       4 4 2        ; R4(3 args, 1 results)
+    9 [-]: MOVE       3 4          ; R3 := R4
+   10 [-]: RETURN1    3            ; return R3
+   11 [-]: RETURN0                 ; return
+
+; Function:        0_108
+; Defined at line: 625
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "GetCharacterDefaultSkin"
+
+    0 [-]: LOADI      2 -1         ; R2 := -1
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    2 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 4
+    3 [-]: JMP        5            ; goto 9
+    4 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    5 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["GetCharacterDefaultSkin"]
+    6 [-]: MOVE       5 1          ; R5 := R1
+    7 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    8 [-]: MOVE       2 3          ; R2 := R3
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_109
+; Defined at line: 638
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "ApplyCharacterSkinWithHandle"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["SubSystems"]
+    1 [-]: GETFIELD   3 3 1        ; R3 := R3["CharacterOperatorSystem"]
+    2 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["ApplyCharacterSkinWithHandle"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: MOVE       6 2          ; R6 := R2
+    5 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
+; Function:        0_110
+; Defined at line: 644
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "ResetCharacterSkin"
+
+    0 [-]: LOADFALSE  2            ; R2 := false
+    1 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    2 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 4
+    3 [-]: JMP        5            ; goto 9
+    4 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    5 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["ResetCharacterSkin"]
+    6 [-]: MOVE       5 1          ; R5 := R1
+    7 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    8 [-]: MOVE       2 3          ; R2 := R3
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_111
+; Defined at line: 655
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      3
+;   K0 = "SubSystems"
+;   K1 = "CharacterOperatorSystem"
+;   K2 = "ResetToDefaultSkinWithHandle"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["SubSystems"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["CharacterOperatorSystem"]
+    2 [-]: SELF       2 2 2k       ; R3 := R2; R2 := R2["ResetToDefaultSkinWithHandle"]
+    3 [-]: MOVE       4 1          ; R4 := R1
+    4 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_112
+; Defined at line: 662
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "SetActiveSkinIndex"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    1 [-]: EQK        3 1 1        ; if (R3 == nil) ~= true then goto 3
+    2 [-]: JMP        5            ; goto 8
+    3 [-]: GETFIELD   3 0 0        ; R3 := R0["FunctionDispatcher"]
+    4 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["SetActiveSkinIndex"]
+    5 [-]: MOVE       5 1          ; R5 := R1
+    6 [-]: MOVE       6 2          ; R6 := R2
+    7 [-]: CALL       3 4 1        ; R3(3 args, 0 results)
+    8 [-]: RETURN0                 ; return
+
+; Function:        0_113
+; Defined at line: 668
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      3
+;   K0 = "FunctionDispatcher"
+;   K1 = nil
+;   K2 = "RefreshEnterExitBattleEffect"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        3            ; goto 6
+    3 [-]: GETFIELD   1 0 0        ; R1 := R0["FunctionDispatcher"]
+    4 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["RefreshEnterExitBattleEffect"]
+    5 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    6 [-]: RETURN0                 ; return
+
