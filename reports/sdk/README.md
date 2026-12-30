@@ -13,3 +13,8 @@ The exporter writes to the explicit existing `--output-dir` inside `~/SpTry2/`. 
 The exporter reads the selected U5 Reflection Catalog and matching U6 UEnum Inventory from `~/neznay/archive/data/` as read-only inputs.
 
 These are Preview artifacts, not a compiler-ready SDK. Their existence does not authorize Stage 5 export. Review remaining identifier collisions and unresolved UE semantics, then validate the generated header with the compiler before changing the Stage 5 authorization gate.
+
+## Investigation reports
+
+Do not keep collision audits, focused UObject dumps, terminal JSON/log output, or other diagnostic results only in chat. Preserve the complete available evidence and a separate interpretation report in this directory automatically, without waiting for a separate user request. Keep the raw records, source input identity (path/size/SHA256), counts, tool provenance when known, validation state, and unresolved questions. For this investigation, see `SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md`.
+
