@@ -180,6 +180,7 @@
 - game-data/puzzles-safes/c_interactingobjectentrytableqd.data
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
+- reports/sdk/README.md
 - src/sdk/1.0.0.31.json
 - src/sdk/1.0.0.41.json
 - src/sdk/README.md
