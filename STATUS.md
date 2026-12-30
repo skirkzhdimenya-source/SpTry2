@@ -25,7 +25,7 @@
 - В exporter добавлено восстановление FName Number: FField header `+0x20`, UObject / UFunction header `+0x18/+0x1C`; base-name и raw words сохраняются отдельно от display candidate.
 - C++ type / enum references и nested property pointers связываются по адресу UObject; функция проверки коллизий учитывает display candidate.
 - Вывод требует явный существующий `--output-dir` внутри SpTry2; прежние default output paths в `neznay/archive/reports` отключены.
-- Перенос находится в draft PR; `tools/check.py`, Python compilation и self-tests на этой ветке ещё не запускались. Не считать FName исправление подтверждённым до этих проверок.
+- На Mac: syntax checks всех пяти `.py` файлов, U6 self-test, Stage 5 self-test и Build Detector self-test завершились PASS. Первый `tools/check.py` выявил одну ссылку на неперенесённый filename в README; README исправлен, повторный запуск `tools/check.py` ожидается. Не считать Preview/collision audit или compiler validation выполненными.
 - Новый collision audit и compiler validation ещё не выполнены. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется.
 
 ### 3. Карта / HUD
