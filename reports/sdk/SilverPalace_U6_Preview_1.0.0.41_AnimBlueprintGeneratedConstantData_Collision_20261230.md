@@ -288,3 +288,20 @@ Terminal summary:
 ```text
 FOUND_RECORDS=2/2
 ```
+
+
+## Local owner-path regression attempt — NOT PASS
+Captured at: 2026-12-30T17:07:19+01:00
+
+### Complete raw command output
+
+```text
+
+===== U6_PREVIEW_1.0.0.31 (exit 1) =====
+U6_EXPORT_ERROR=ExportError: SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH=0x7B914B730
+===== U6_PREVIEW_1.0.0.41 (exit 1) =====
+U6_EXPORT_ERROR=ExportError: SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH=0x99D7C2E70
+Both Preview runs and JSON outputs are required for the owner-path regression assertion.
+```
+
+Interpretation: this run did not satisfy all regression gates. The .41 collision remains open; Stage 5 authorization remains NO.

@@ -184,8 +184,10 @@
 - reports/sdk/README.md
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_170630_472491.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.txt
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_170658_857859.hpp
 - reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161020.txt

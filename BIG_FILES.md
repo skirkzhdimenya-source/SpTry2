@@ -2,4 +2,6 @@
 
 - `big/sdk/` : локальное хранилище полных JSON-моделей U6 SDK Preview; не коммитить.
 - `big/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.json` (109 МБ) : U6 Preview JSON для игры 1.0.0.31; 109478431 байт; SHA256 `950b1ac8e9036e863d54d6f8352f6e8ed32217a4305cc962258f812806d38bf5`.
+- `big/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_170630_472491.json` (110 МБ) : U6 SDK Preview JSON build 1.0.0.31; 109833352 bytes; SHA256 `5abf5c8e23941c28e89141d2419eef23532ba93c84b6b5270c66a46eb5f8b9dc`.
 - `big/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.json` (110 МБ) : U6 Preview JSON для игры 1.0.0.41; 109752313 байт; SHA256 `05938f2cb400a112a198c70a9d119873ca309287599f31ffde9ab62da66614bf`.
+- `big/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_170658_857859.json` (110 МБ) : U6 SDK Preview JSON build 1.0.0.41; 110110918 bytes; SHA256 `836b5b2705abfc759eb43f84cf07c5885486480c10dc6c640f6f0087ff8f9a62`.
