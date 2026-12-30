@@ -53,6 +53,13 @@ DATA_TARGET_SYMBOLS = (
     ("unk_10D242EA8", "rhi.EnableConsole120Fps registration object", 8),
     ("dword_10D53E540", "conditional one-shot 60-FPS reset state", 4),
     ("dword_10D53E544", "rhi.EnableConsole120Fps CVar storage", 4),
+    ("qword_10D21E030", "r.vsync IConsoleVariable reference", 8),
+    ("qword_10D21E040", "rhi.syncinterval IConsoleVariable reference", 8),
+    ("qword_10D21E060", "iOS frame-pacer rate getter object", 8),
+    ("qword_10D331390", "secondary rhi.syncinterval-related storage", 8),
+    ("dword_10D06B860", "active iOS RHI sync interval", 4),
+    ("dword_10D5387B0", "derived iOS preferred frame rate", 4),
+    ("off_10B601F28", "r.SetFramePace command-object vtable pointer", 8),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -88,9 +95,19 @@ FRAME_PACER_FUNCTION_SYMBOLS = (
     ("-[FIOSFramePacer signal:]", "Objective-C FIOSFramePacer signal method"),
     ("sub_101492034", "adjacent iOS frame-rate configuration helper"),
     ("sub_10149233C", "adjacent iOS frame-pacer settings helper"),
+    ("sub_109E74B64", "guarded lookup for r.vsync"),
+    ("sub_109E74BBC", "guarded lookup for rhi.syncinterval"),
+    ("sub_109F22CE0", "secondary rhi.syncinterval reference path"),
+    ("sub_107C07980", "guarded initializer request for frame-pacer getter"),
+    ("sub_107C079B0", "console-manager wrapper used by CVar lookups"),
+    ("sub_107C079A4", "console-variable lookup by exact name"),
+    ("sub_107C079C0", "console-variable post-lookup helper"),
+    ("sub_107C0799C", "console-variable pointer storage helper"),
+    ("GameUserSettings::execGetFramePace", "GameUserSettings frame-pacer getter"),
 )
 TRACE_DIRECT_HELPER_PARENT_SYMBOLS = (
     "sub_109E74C14", "sub_107C079A8", "sub_107C07988", "sub_107C07994",
+    "sub_109E74B64", "sub_109E74BBC",
 )
 MAX_FRAME_TRACE_CALLERS = 160
 MAX_FRAME_TRACE_INSTRUCTIONS = 1800
@@ -812,14 +829,18 @@ def run_and_save_report():
                 transfer = subprocess.run(
                     ["/bin/bash", str(sender), str(OUTPUT)],
                     text=True,
+                    encoding="utf-8",
+                    errors="replace",
                     capture_output=True,
                     check=False,
                 )
                 if transfer.stdout:
-                    print(transfer.stdout, end="" if transfer.stdout.endswith("\n") else "\n")
+                    safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stdout, end="" if safe_stdout.endswith("\n") else "\n")
                 if transfer.stderr:
                     print("REPORT_TRANSFER_STDERR_BEGIN")
-                    print(transfer.stderr, end="" if transfer.stderr.endswith("\n") else "\n")
+                    safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stderr, end="" if safe_stderr.endswith("\n") else "\n")
                     print("REPORT_TRANSFER_STDERR_END")
                 if transfer.returncode == 0:
                     print("REPORT_TRANSFER_STATUS=PASS")

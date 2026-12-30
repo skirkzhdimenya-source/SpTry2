@@ -1598,3 +1598,46 @@ Extend the existing `tools/ida_string_xref_audit.py` (no new script) to:
 4. Search the exact `rhi.` / `SyncInterval` / `VSync` / `FrameRateLock=` names and recover the RHI interval CVar's registration xref.
 
 No executable patch should be attempted until the actual interval variable, object class/vtable, and the 30/60/120 callback path are confirmed.
+
+## Second IDA autotrace — exact RHI CVar and iOS display-link behavior (30.12.2026)
+
+Evidence: `reports/IDA_FramePacer_AutoTrace_20261230_220147_123980.txt` (879,838 bytes; Git blob `c276e751614d1c87937c7ad48f411a1f262bdd2e`; committed in `fa64cb89f2999f10b231772a221badc23ecd0f7d`). This run resolved all 21 configured frame-pacer symbols and is static IDB evidence only.
+
+### Exact CVar identities
+
+- `sub_109E74BBC` is a guarded initializer that looks up the literal `rhi.syncinterval` via `sub_107C079A4` and stores the returned IConsoleVariable reference in `qword_10D21E040`.
+- `sub_109E74B64` similarly looks up `r.vsync` and stores its reference in `qword_10D21E030`.
+- Therefore the name `rhi.SyncInterval` is no longer just inferred from the VSync help text: the exact runtime CVar key `rhi.syncinterval` is present in the lookup code. The related help text defines 0 as unlocked/present immediately, 1 as every VBlank, 2 as every second VBlank, etc.
+
+### How FIOSFramePacer applies the interval
+
+`-[FIOSFramePacer run:]` creates a `CADisplayLink` targeting `signal:`. If `EnablePresentPacing` is false, its initial preferred rate is computed as:
+
+[
+\text{preferredFPS} = \frac{\text{baseFPS}}{\text{dword\_10D06B860}}
+]
+
+Here `baseFPS` is `UIScreen.mainScreen.maximumFramesPerSecond` when IOSRuntimeSettings key `b` bit 0 is set, or 60 otherwise. If `EnablePresentPacing` is true, the initial preferred rate passed is 0.
+
+In `-[FIOSFramePacer signal:]`:
+
+1. It checks the current `r.vsync` value at `qword_10D21E030 + 4`; values below 1 skip this VSync update path.
+2. It reads the current `rhi.syncinterval` value at `qword_10D21E040 + 4`, falling back to `dword_10D06B860` if the reference is unavailable.
+3. If the interval differs from the cached `dword_10D06B860`, it updates that cache, obtains the same 60-Hz-or-screen-maximum base rate, and calls `CADisplayLink.setPreferredFramesPerSecond(baseFPS / interval)`.
+4. It records the derived preferred rate in `dword_10D5387B0`.
+
+This is a concrete iOS-side frame-rate limiter, separate from `t.MaxFPS`. On a 120-Hz display, an active interval of 2 yields a preferred display-link rate of 60. Static analysis does not prove which value is active in the user's runtime session.
+
+### Keep the two object slots separate
+
+- `qword_10D21E040` is the resolved `rhi.syncinterval` IConsoleVariable reference used by `signal:`.
+- `qword_10D21E030` is the separate `r.vsync` IConsoleVariable reference.
+- `qword_10D21E050` is the object written by `sub_1014921E4` through vtable slot `+0x90`. Its initializer calls the console-manager vtable at `+0xB8` with `("r", 1)`, then stores the returned pointer. The IDA report does not yet prove that this object is the same CVar instance as `qword_10D21E040` or that its setter updates that CVar. This is the next critical link to resolve.
+
+### Frame-pace getter and command
+
+`sub_10149233C` is the getter counterpart: it reads the object in `qword_10D21E060` via vtable slot `+0xA8` and returns base rate divided by the current value. It is called by `GameUserSettings::execGetFramePace`. The setter callers `sub_1014993B4` and `sub_101499460` parse the input and call `sub_1014921E4`; their registration callback linkage remains to be confirmed through the `r.SetFramePace` command object's vtable/delegate data.
+
+### Follow-up
+
+Extend the existing audit to include the new CVar globals and helper functions, trace the second reference path to `rhi.syncinterval` (`sub_109F22CE0`), and compare the object/vtable used by `qword_10D21E050` against the real CVar reference at `qword_10D21E040`. Also inspect how the `r.SetFramePace` registration reaches its setter/getter callbacks. No executable patch or runtime modification was made.
