@@ -181,6 +181,7 @@
 - game-data/puzzles-safes/c_interactingobjectentrytableqd.data
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
+- reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
 - reports/sdk/README.md
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
