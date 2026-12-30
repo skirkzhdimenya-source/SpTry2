@@ -59,9 +59,10 @@ U7 dual-core regression остаётся принятой. Этот перено
 Примечание: `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` — метрика по полному U5 Catalog, а не по выбранной Preview-выборке. Для acceptance конкретного Preview используй выбранный `CPP_IDENTIFIER_AUDIT`: ноль collision groups и проверку адресно ожидаемых type records.
 
 
-Первый dual-build regression 30.12.2026: пять syntax checks и все self-tests PASS, но оба Preview readback завершились `SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH`. Причина найдена в нормализации разделителей: `stage5.cpp_ident()` схлопывает `__` в `_`, поэтому первоначальный expected identifier не совпадал с emitted header name. Код исправлен на одиночные разделители и в self-test добавлена проверка идемпотентности; повторный Preview ещё не выполнен.
-
+Первый dual-build regression 30.12.2026 выявил рассогласование нормализации `__` → `_` между emitted header identifier и JSON readback; исправлено на одиночные `_Outer_` / `_Path_` разделители с self-test на идемпотентность. Повторный запуск 30.12.2026 в 17:14:34 (.31) и 17:14:57 (.41) прошёл: оба JSON readback PASS, адресные assertions для двух .41 ScriptStruct PASS, все экспортированные C++ identifier collision counts равны нулю. Подробные результаты и остающиеся full-catalog owner-path groups описаны в `reports/sdk/README.md` и полных `.txt` run reports.
 
 ## Latest owner-path regression
 
-- Последняя owner-path regression (2026-12-30T17:15:00+01:00): syntax/self-tests, оба Preview JSON readbacks и адресные owner assertions PASS. .31 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.txt; .41 report=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.txt. Compiler validation remains NOT_RUN; STAGE5_SDK_EXPORT_AUTHORIZED=NO.
+- 2026-12-30 dual-build Preview: .31 and .41 `U6_RUN_STATUS=PASS`; JSON readback and target owner assertions PASS; exported-scope identifier collisions = 0 for both builds.
+- .41 target records `0x99D7C2E70` and `0x9A16C3AB0` are distinguished by verified immediate Outer paths. Full-catalog owner-path groups with missing Outer catalog rows remain outside the selected Preview scope and are not represented as globally resolved.
+- Five Python syntax checks; U6, Stage 5, and Build Detector self-tests: PASS. Compiler validation: `NOT_RUN`; Stage 5 authorization: `NO`.
