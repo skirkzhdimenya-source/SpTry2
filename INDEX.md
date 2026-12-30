@@ -187,6 +187,7 @@
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.txt
 - reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md
+- reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt
 - src/sdk/1.0.0.31.json
 - src/sdk/1.0.0.41.json
 - src/sdk/README.md
