@@ -241,11 +241,11 @@ def run_and_save_report():
                 )
                 if transfer.stdout:
                     safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
-                    print(safe_stdout, end="" if safe_stdout.endswith("\\n") else "\\n")
+                    print(safe_stdout, end="" if safe_stdout.endswith("\n") else "\n")
                 if transfer.stderr:
                     print("REPORT_TRANSFER_STDERR_BEGIN")
                     safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
-                    print(safe_stderr, end="" if safe_stderr.endswith("\\n") else "\\n")
+                    print(safe_stderr, end="" if safe_stderr.endswith("\n") else "\n")
                     print("REPORT_TRANSFER_STDERR_END")
                 if transfer.returncode == 0:
                     print("REPORT_TRANSFER_STATUS=PASS")
