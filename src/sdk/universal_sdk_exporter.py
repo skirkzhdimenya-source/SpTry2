@@ -466,7 +466,15 @@ def source_type_record(row: dict[str, Any]) -> dict[str, Any]:
         "fname_entry_id": fname_identity.get("entry_id"),
         "fname_number_raw": fname_identity.get("number"),
         "display_name_candidate": display_name,
+        "cpp_name_base_candidate": cpp_name,
         "cpp_name_candidate": cpp_name,
+        "cpp_name_resolution_status": (
+            "NOT_A_TYPE_DECLARATION"
+            if row.get("source_category") == "UFUNCTION"
+            else "PENDING_COLLISION_ANALYSIS"
+        ),
+        "cpp_name_resolution_reason": None,
+        "cpp_name_qualification_evidence": None,
         "cpp_name_status": fname_identity.get("status"),
         "source_category": row.get("source_category"),
         "object_class": row.get("object_class"),
@@ -492,6 +500,251 @@ def source_type_record(row: dict[str, Any]) -> dict[str, Any]:
             "chain_complete": row.get("chain_complete"),
         },
     }
+
+
+def verified_type_owner_path(
+    type_row: dict[str, Any],
+    reflected_types: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Return a path identity only when Outer is corroborated by raw UObject and catalog rows."""
+    outer = type_row.get("outer")
+    if not isinstance(outer, dict):
+        return None, "OUTER_RECORD_MISSING"
+    outer_address = normalize_address(outer.get("address"))
+    outer_name = outer.get("name")
+    outer_class = outer.get("object_class")
+    if not outer_address or outer_address == "0x0":
+        return None, "OUTER_ADDRESS_MISSING"
+    if not isinstance(outer_name, str) or not outer_name:
+        return None, "OUTER_NAME_MISSING"
+    if not isinstance(outer_class, str) or not outer_class:
+        return None, "OUTER_OBJECT_CLASS_MISSING"
+
+    evidence = type_row.get("u5_source_evidence")
+    raw_header_hex = evidence.get("raw_header_hex") if isinstance(evidence, dict) else None
+    if not isinstance(raw_header_hex, str):
+        return None, "RAW_UOBJECT_HEADER_MISSING"
+    try:
+        raw_header = bytes.fromhex(raw_header_hex)
+    except ValueError:
+        return None, "RAW_UOBJECT_HEADER_INVALID"
+    if len(raw_header) < 0x28:
+        return None, "RAW_UOBJECT_HEADER_TOO_SHORT"
+    outer_pointer = struct.unpack_from("<Q", raw_header, 0x20)[0]
+    if normalize_address(outer_pointer) != outer_address:
+        return None, "RAW_UOBJECT_OUTER_POINTER_MISMATCH"
+
+    owner_row = reflected_types.get(outer_address)
+    if not isinstance(owner_row, dict):
+        return None, "OUTER_NOT_IN_REFLECTION_CATALOG"
+    if normalize_address(owner_row.get("address")) != outer_address:
+        return None, "OUTER_CATALOG_ADDRESS_MISMATCH"
+    if owner_row.get("source_category") != "UCLASS":
+        return None, "OUTER_CATALOG_CATEGORY_NOT_UCLASS"
+    if owner_row.get("name") != outer_name:
+        return None, "OUTER_CATALOG_NAME_MISMATCH"
+    if owner_row.get("object_class") != outer_class:
+        return None, "OUTER_CATALOG_OBJECT_CLASS_MISMATCH"
+
+    object_path = type_row.get("object_path")
+    if not isinstance(object_path, str) or not object_path.startswith("/"):
+        return None, "TYPE_OBJECT_PATH_MISSING_OR_NOT_ABSOLUTE"
+    normalized_path = object_path.replace("\\", "/").rstrip("/")
+    path_parts = normalized_path.split("/")
+    if (
+        len(path_parts) < 4
+        or path_parts[0] != ""
+        or any(not part or part in {".", ".."} for part in path_parts[1:])
+    ):
+        return None, "TYPE_OBJECT_PATH_COMPONENTS_INVALID"
+    type_name = type_row.get("name")
+    if path_parts[-1] != type_name:
+        return None, "TYPE_OBJECT_PATH_LEAF_NAME_MISMATCH"
+    if path_parts[-2] != outer_name:
+        return None, "TYPE_OBJECT_PATH_IMMEDIATE_OUTER_NAME_MISMATCH"
+    owner_path = "/" + "/".join(path_parts[1:-1])
+
+    owner_catalog_path = owner_row.get("object_path")
+    if not isinstance(owner_catalog_path, str):
+        return None, "OUTER_CATALOG_OBJECT_PATH_MISSING"
+    normalized_owner_catalog_path = owner_catalog_path.replace("\\", "/").rstrip("/")
+    if normalized_owner_catalog_path != owner_path:
+        return None, "OUTER_CATALOG_OBJECT_PATH_MISMATCH"
+
+    path_sha256 = hashlib.sha256(owner_path.encode("utf-8")).hexdigest()
+    owner_identifier = stage5.cpp_ident(outer_name, "OUTER")
+    base_identifier = type_row.get("cpp_name_base_candidate")
+    if not isinstance(base_identifier, str) or not base_identifier:
+        return None, "BASE_CPP_IDENTIFIER_MISSING"
+    qualified_identifier = (
+        f"{base_identifier}__Outer_{owner_identifier}__Path_{path_sha256[:12].upper()}"
+    )
+    return {
+        "cpp_name_candidate": qualified_identifier,
+        "owner_address": outer_address,
+        "owner_name": outer_name,
+        "owner_object_class": outer_class,
+        "owner_object_path": owner_path,
+        "owner_path_sha256": path_sha256,
+        "object_path": normalized_path,
+        "raw_header_outer_pointer": f"0x{outer_pointer:X}",
+        "raw_header_outer_pointer_status": "MATCHES_CATALOG_OUTER",
+        "owner_catalog_record_address": normalize_address(owner_row.get("address")),
+        "owner_catalog_record_name": owner_row.get("name"),
+        "owner_catalog_record_object_class": owner_row.get("object_class"),
+        "owner_catalog_record_object_path": normalized_owner_catalog_path,
+    }, None
+
+
+def resolve_duplicate_type_cpp_names(
+    reflected_types: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Qualify duplicate UCLASS/USCRIPTSTRUCT names using verified immediate Outer paths."""
+    groups: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    declaration_rows = [
+        row for row in reflected_types.values()
+        if row.get("source_category") in {"UCLASS", "USCRIPTSTRUCT"}
+    ]
+    for row in declaration_rows:
+        base_identifier = row.get("cpp_name_base_candidate")
+        if not isinstance(base_identifier, str) or not base_identifier:
+            fail(f"TYPE_BASE_CPP_IDENTIFIER_MISSING={row.get('address')}")
+        row["cpp_name_candidate"] = base_identifier
+        row["cpp_name_resolution_status"] = "UNIQUE_BASE_NAME"
+        row["cpp_name_resolution_reason"] = None
+        row["cpp_name_qualification_evidence"] = None
+        groups[base_identifier].append(row)
+
+    base_collision_groups = {
+        identifier: members
+        for identifier, members in groups.items()
+        if len(members) > 1
+    }
+    for identifier, members in sorted(base_collision_groups.items()):
+        identities = [
+            verified_type_owner_path(member, reflected_types)
+            for member in members
+        ]
+        reasons = [
+            reason for _, reason in identities
+            if reason is not None
+        ]
+        owner_paths = [
+            identity["owner_object_path"]
+            for identity, reason in identities
+            if reason is None and identity is not None
+        ]
+        if reasons:
+            reason_text = "OWNER_PATH_VERIFICATION_FAILED:" + ",".join(sorted(set(reasons)))
+            for member in members:
+                member["cpp_name_resolution_status"] = "COLLISION_UNRESOLVED_OWNER_PATH"
+                member["cpp_name_resolution_reason"] = reason_text
+            continue
+        if len(owner_paths) != len(members) or len(owner_paths) != len(set(owner_paths)):
+            for member in members:
+                member["cpp_name_resolution_status"] = "COLLISION_UNRESOLVED_OWNER_PATH"
+                member["cpp_name_resolution_reason"] = "DUPLICATE_OR_MISSING_VERIFIED_OWNER_PATH"
+            continue
+        for member, (identity, reason) in zip(members, identities):
+            if reason is not None or identity is None:
+                fail(f"TYPE_OWNER_PATH_RESOLUTION_INTERNAL_ERROR={member.get('address')}")
+            member["cpp_name_candidate"] = identity["cpp_name_candidate"]
+            member["cpp_name_resolution_status"] = "OWNER_PATH_DISAMBIGUATED"
+            member["cpp_name_resolution_reason"] = None
+            member["cpp_name_qualification_evidence"] = identity
+
+    # A generated identifier must not collide with another base or generated identifier.
+    final_groups: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for row in declaration_rows:
+        final_groups[str(row.get("cpp_name_candidate") or "")].append(row)
+    for identifier, members in final_groups.items():
+        if len(members) <= 1:
+            continue
+        for member in members:
+            if member.get("cpp_name_resolution_status") == "OWNER_PATH_DISAMBIGUATED":
+                member["cpp_name_candidate"] = member["cpp_name_base_candidate"]
+                member["cpp_name_resolution_status"] = "COLLISION_UNRESOLVED_SYMBOL_CONFLICT"
+                member["cpp_name_resolution_reason"] = "QUALIFIED_IDENTIFIER_CONFLICTS_WITH_ANOTHER_TYPE"
+                member["cpp_name_qualification_evidence"] = None
+
+    resolved_groups = []
+    unresolved_groups = []
+    for identifier, members in sorted(base_collision_groups.items()):
+        if all(member.get("cpp_name_resolution_status") == "OWNER_PATH_DISAMBIGUATED"
+               for member in members):
+            resolved_groups.append({
+                "base_cpp_identifier": identifier,
+                "qualified_cpp_identifiers": [
+                    member.get("cpp_name_candidate") for member in members
+                ],
+                "type_addresses": [member.get("address") for member in members],
+            })
+        else:
+            unresolved_groups.append({
+                "base_cpp_identifier": identifier,
+                "type_addresses": [member.get("address") for member in members],
+                "statuses": [member.get("cpp_name_resolution_status") for member in members],
+                "reasons": sorted({
+                    str(member.get("cpp_name_resolution_reason") or "UNSPECIFIED")
+                    for member in members
+                }),
+            })
+    return {
+        "policy": "VERIFIED_OUTER_OBJECT_PATH_OWNER_QUALIFICATION",
+        "path_hash": "SHA256_FIRST_12_HEX_OF_IMMEDIATE_OUTER_OBJECT_PATH",
+        "declaration_type_population": len(declaration_rows),
+        "base_identifier_collision_group_count": len(base_collision_groups),
+        "owner_path_qualified_group_count": len(resolved_groups),
+        "owner_path_qualified_type_count": sum(
+            len(item["type_addresses"]) for item in resolved_groups
+        ),
+        "unresolved_collision_group_count": len(unresolved_groups),
+        "resolved_collision_groups": resolved_groups,
+        "unresolved_collision_groups": unresolved_groups,
+    }
+
+
+def validate_type_cpp_name_record(type_row: dict[str, Any]) -> None:
+    base_identifier = type_row.get("cpp_name_base_candidate")
+    identifier = type_row.get("cpp_name_candidate")
+    status = type_row.get("cpp_name_resolution_status")
+    if not isinstance(base_identifier, str) or not base_identifier:
+        fail(f"SDK_JSON_TYPE_BASE_CPP_IDENTIFIER_MISSING={type_row.get('address')}")
+    if not isinstance(identifier, str) or not identifier:
+        fail(f"SDK_JSON_TYPE_CPP_IDENTIFIER_MISSING={type_row.get('address')}")
+    if status == "OWNER_PATH_DISAMBIGUATED":
+        stored_evidence = type_row.get("cpp_name_qualification_evidence")
+        if not isinstance(stored_evidence, dict):
+            fail(f"SDK_JSON_TYPE_CPP_QUALIFICATION_EVIDENCE_MISSING={type_row.get('address')}")
+        owner_address = normalize_address(stored_evidence.get("owner_catalog_record_address"))
+        owner_stub = {
+            owner_address: {
+                "address": stored_evidence.get("owner_catalog_record_address"),
+                "name": stored_evidence.get("owner_catalog_record_name"),
+                "source_category": "UCLASS",
+                "object_class": stored_evidence.get("owner_catalog_record_object_class"),
+                "object_path": stored_evidence.get("owner_catalog_record_object_path"),
+            }
+        } if owner_address else {}
+        identity, reason = verified_type_owner_path(type_row, owner_stub)
+        if reason is not None or identity is None:
+            fail(
+                "SDK_JSON_TYPE_CPP_QUALIFICATION_EVIDENCE_INVALID="
+                f"{type_row.get('address')}:{reason}"
+            )
+        if identity != stored_evidence or identifier != identity.get("cpp_name_candidate"):
+            fail(f"SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH={type_row.get('address')}")
+    elif status in {
+        "UNIQUE_BASE_NAME",
+        "COLLISION_UNRESOLVED_OWNER_PATH",
+        "COLLISION_UNRESOLVED_SYMBOL_CONFLICT",
+    }:
+        if identifier != base_identifier:
+            fail(f"SDK_JSON_TYPE_CPP_UNQUALIFIED_IDENTIFIER_MISMATCH={type_row.get('address')}")
+        if type_row.get("cpp_name_qualification_evidence") is not None:
+            fail(f"SDK_JSON_TYPE_CPP_UNQUALIFIED_EVIDENCE_UNEXPECTED={type_row.get('address')}")
+    else:
+        fail(f"SDK_JSON_TYPE_CPP_RESOLUTION_STATUS_INVALID={type_row.get('address')}:{status}")
 
 
 def bind_target_cpp_symbols(
@@ -1445,6 +1698,12 @@ def render_type_block(
         ):
             parameter["field_address"] = field_model.get("address")
             parameter["u5_source_evidence"] = field_model.get("u5_source_evidence")
+    record["cpp_name_base_candidate"] = type_row.get("cpp_name_base_candidate")
+    record["cpp_name_resolution_status"] = type_row.get("cpp_name_resolution_status")
+    record["cpp_name_resolution_reason"] = type_row.get("cpp_name_resolution_reason")
+    record["cpp_name_qualification_evidence"] = type_row.get("cpp_name_qualification_evidence")
+    record["outer"] = type_row.get("outer")
+    record["object_path"] = type_row.get("object_path")
     record["u5_source_evidence"] = type_row.get("u5_source_evidence")
     record["known_synthetic_exception"] = (
         {
@@ -1470,10 +1729,17 @@ def audit_cpp_identifier_collisions(
         identifier = type_row.get("cpp_name_candidate") or stage5.cpp_ident(
             type_row.get("name"), "UNKNOWN_TYPE"
         )
+        outer = type_row.get("outer") if isinstance(type_row.get("outer"), dict) else {}
         type_groups[identifier].append({
             "name": type_row.get("name"),
             "address": type_row.get("address"),
             "source_category": type_row.get("source_category"),
+            "base_cpp_identifier": type_row.get("cpp_name_base_candidate"),
+            "cpp_name_resolution_status": type_row.get("cpp_name_resolution_status"),
+            "outer_address": normalize_address(outer.get("address")),
+            "outer_name": outer.get("name"),
+            "outer_object_class": outer.get("object_class"),
+            "object_path": type_row.get("object_path"),
         })
         owner = normalize_address(type_row.get("address")) or ""
         for field in type_row.get("fields", []):
@@ -1657,6 +1923,15 @@ def validate_output_readback(
     type_addresses = [item.get("address") for item in types]
     if len(type_addresses) != len(set(type_addresses)):
         fail("SDK_JSON_DUPLICATE_TYPE_ADDRESS")
+    for type_row in types:
+        validate_type_cpp_name_record(type_row)
+    type_name_resolution_summary = payload.get("type_cpp_name_resolution")
+    if (
+        not isinstance(type_name_resolution_summary, dict)
+        or type_name_resolution_summary.get("policy")
+        != "VERIFIED_OUTER_OBJECT_PATH_OWNER_QUALIFICATION"
+    ):
+        fail("SDK_JSON_TYPE_CPP_NAME_RESOLUTION_SUMMARY_MISSING")
     type_address_set = {
         normalize_address(address)
         for address in type_addresses
@@ -2026,6 +2301,7 @@ def export_sdk(
     for address, type_row in reflected_types.items():
         if not type_row["address"]:
             fail(f"U5_TYPE_ADDRESS_INVALID={address}")
+    type_name_resolution_summary = resolve_duplicate_type_cpp_names(reflected_types)
     fields_by_owner, legacy_fields_by_address, nested_by_parent = build_field_models(
         source_fields, reflected_types, field_relations
     )
@@ -2267,7 +2543,8 @@ def export_sdk(
         f"// Fields: {identifier_audit['field_identifier_collision_count']}",
         f"// Functions: {identifier_audit['function_identifier_collision_count']}",
         f"// Enums: {identifier_audit['enum_identifier_collision_count']}",
-        "// Collisions are reported, not silently renamed; HPP is a reconstruction artifact.",
+        "// Duplicate base type names are qualified only from verified Outer pointers and U5 object paths.",
+        "// Unresolved collisions remain reported; no FName number or registry-index suffix is invented.",
     ])
     header_text = "\n".join(header_lines) + "\n"
     json_payload = {
@@ -2289,6 +2566,7 @@ def export_sdk(
         "uenum_inventory_record_count": len(enum_rows),
         "type_category_counts_total": catalog_summary["category_counts"],
         "selected_type_count": len(type_records),
+        "type_cpp_name_resolution": type_name_resolution_summary,
         "selected_class_roots": len(class_roots),
         "selected_struct_roots": len(struct_roots),
         "dependency_type_count": len(dependency_rows),
@@ -2485,6 +2763,7 @@ def export_sdk(
         f"SELECTED_CLASS_ROOTS={len(class_roots)}",
         f"SELECTED_STRUCT_ROOTS={len(struct_roots)}",
         f"SELECTED_TYPES={len(type_records)}",
+        f"TYPE_CPP_NAME_RESOLUTION={type_name_resolution_summary}",
         f"DEPENDENCY_TYPES={len(dependency_rows)}",
         f"UNRESOLVED_TYPE_DEPENDENCIES={len(unresolved_dependencies)}",
         f"RENDERED_FIELDS={readback['fields']}",
@@ -2508,6 +2787,8 @@ def export_sdk(
         f"RETAINED_FIELD_RELATION_ROWS={len(field_relations_for_export)}",
         f"RETAINED_POINTER_CANDIDATE_ROWS={len(pointer_candidates_for_export)}",
         f"SELECTED_SOURCE_FIELD_ADDRESSES={len(selected_source_field_addresses)}",
+        f"TYPE_OWNER_PATH_QUALIFIED_IDENTIFIERS={type_name_resolution_summary['owner_path_qualified_type_count']}",
+        f"TYPE_NAME_COLLISION_GROUPS_UNRESOLVED={type_name_resolution_summary['unresolved_collision_group_count']}",
         f"CPP_TYPE_IDENTIFIER_COLLISIONS={identifier_audit['type_identifier_collision_count']}",
         f"CPP_FIELD_IDENTIFIER_COLLISIONS={identifier_audit['field_identifier_collision_count']}",
         f"CPP_FUNCTION_IDENTIFIER_COLLISIONS={identifier_audit['function_identifier_collision_count']}",
@@ -2653,6 +2934,82 @@ def self_test() -> None:
     bind_target_cpp_symbols(type_map,{"0x500":[ref_fixture]}, {}, [])
     if ref_fixture["references"][0].get("target_cpp_name")!="AnimBlueprintGeneratedConstantData_1":
         fail("SELF_TEST_REFERENCE_SYMBOL_ADDRESS_BINDING_FAILED")
+
+    def make_owner_type(address, name, category, object_class, outer, object_path):
+        header = bytearray(0x60)
+        if outer and outer.get("address"):
+            struct.pack_into("<Q", header, 0x20, int(outer["address"], 16))
+        return source_type_record({
+            "address": address,
+            "name": name,
+            "source_category": category,
+            "object_class": object_class,
+            "outer": outer or {},
+            "object_path": object_path,
+            "raw_header_hex": header.hex(),
+        })
+
+    owner_a = make_owner_type(
+        "0xA0", "ABP_A_C", "UCLASS", "AnimBlueprintGeneratedClass", {},
+        "/Game/OwnerA/ABP_A_C",
+    )
+    owner_b = make_owner_type(
+        "0xB0", "ABP_B_C", "UCLASS", "AnimBlueprintGeneratedClass", {},
+        "/Game/OwnerB/ABP_B_C",
+    )
+    duplicate_a = make_owner_type(
+        "0x10", "AnimBlueprintGeneratedConstantData", "USCRIPTSTRUCT", "ScriptStruct",
+        {"address": "0xA0", "name": "ABP_A_C", "object_class": "AnimBlueprintGeneratedClass"},
+        "/Game/OwnerA/ABP_A_C/AnimBlueprintGeneratedConstantData",
+    )
+    duplicate_b = make_owner_type(
+        "0x20", "AnimBlueprintGeneratedConstantData", "USCRIPTSTRUCT", "ScriptStruct",
+        {"address": "0xB0", "name": "ABP_B_C", "object_class": "AnimBlueprintGeneratedClass"},
+        "/Game/OwnerB/ABP_B_C/AnimBlueprintGeneratedConstantData",
+    )
+    duplicate_type_fixture = {
+        "0xA0": owner_a,
+        "0xB0": owner_b,
+        "0x10": duplicate_a,
+        "0x20": duplicate_b,
+    }
+    name_resolution_fixture = resolve_duplicate_type_cpp_names(duplicate_type_fixture)
+    if (
+        name_resolution_fixture["owner_path_qualified_group_count"] != 1
+        or name_resolution_fixture["owner_path_qualified_type_count"] != 2
+        or name_resolution_fixture["unresolved_collision_group_count"] != 0
+        or duplicate_a["cpp_name_base_candidate"] != "AnimBlueprintGeneratedConstantData"
+        or duplicate_b["cpp_name_base_candidate"] != "AnimBlueprintGeneratedConstantData"
+        or duplicate_a["cpp_name_candidate"] == duplicate_b["cpp_name_candidate"]
+        or duplicate_a["cpp_name_resolution_status"] != "OWNER_PATH_DISAMBIGUATED"
+        or duplicate_b["cpp_name_resolution_status"] != "OWNER_PATH_DISAMBIGUATED"
+    ):
+        fail("SELF_TEST_OWNER_PATH_TYPE_NAME_QUALIFICATION_FAILED")
+    validate_type_cpp_name_record(duplicate_a)
+    validate_type_cpp_name_record(duplicate_b)
+    address_bound_a = {"references": [{
+        "target_address": "0x10",
+        "target_name": "AnimBlueprintGeneratedConstantData",
+        "target_kind": "USCRIPTSTRUCT",
+    }]}
+    address_bound_b = {"references": [{
+        "target_address": "0x20",
+        "target_name": "AnimBlueprintGeneratedConstantData",
+        "target_kind": "USCRIPTSTRUCT",
+    }]}
+    bind_target_cpp_symbols(
+        duplicate_type_fixture,
+        {"0xF0": [address_bound_a, address_bound_b]},
+        {},
+        [],
+    )
+    if (
+        address_bound_a["references"][0].get("target_cpp_name") != duplicate_a["cpp_name_candidate"]
+        or address_bound_b["references"][0].get("target_cpp_name") != duplicate_b["cpp_name_candidate"]
+        or address_bound_a["references"][0].get("target_cpp_name")
+        == address_bound_b["references"][0].get("target_cpp_name")
+    ):
+        fail("SELF_TEST_OWNER_PATH_REFERENCE_BINDING_FAILED")
 
     if pointer_target_kind("StructProperty", "+0x70", {"object_class": "ScriptStruct"}) != "USCRIPTSTRUCT":
         fail("SELF_TEST_STRUCT_REFERENCE_KIND_FAILED")
@@ -2865,6 +3222,8 @@ def self_test() -> None:
     print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT=PASS")
+    print("U6_SELF_TEST_OWNER_PATH_TYPE_NAME_QUALIFICATION=PASS")
+    print("U6_SELF_TEST_OWNER_PATH_REFERENCE_BINDING=PASS")
     print("U6_SELF_TEST=PASS")
 
 
