@@ -19,6 +19,7 @@ import stage5_sdk_export as stage5
 
 SOURCE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SOURCE_DIR.parents[1]
+NEZNAY_ROOT = Path.home() / "neznay"
 PROFILES_DIR = SOURCE_DIR
 CATALOG_SCHEMA = "silverpalace_reflection_catalog/v1"
 UENUM_SCHEMA = "silverpalace_uenum_inventory/v1"
@@ -60,6 +61,19 @@ class ExportError(RuntimeError):
 
 def fail(message: str) -> None:
     raise ExportError(message)
+
+
+def resolve_neznay_dataset_path(value: Any, label: str) -> Path:
+    if not isinstance(value, str) or not value.strip():
+        fail(f"{label}_PATH_MISSING")
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute():
+        candidate = NEZNAY_ROOT / candidate
+    root = NEZNAY_ROOT.resolve()
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(root):
+        fail(f"{label}_PATH_OUTSIDE_NEZNAY={resolved}")
+    return resolved
 
 
 def sha256_file(path: Path) -> str:
@@ -845,12 +859,17 @@ def validate_catalog(
         fail("U5_CATALOG_REGISTRY_SHA256_MISMATCH")
     if registry.get("bytes") != expected_registry.get("bytes"):
         fail("U5_CATALOG_REGISTRY_BYTES_MISMATCH")
-    expected_registry_path = (PROJECT_ROOT / str(expected_registry.get("path", ""))).resolve()
-    observed_registry_path = Path(str(registry.get("path", ""))).expanduser()
-    if not observed_registry_path.is_absolute():
-        observed_registry_path = PROJECT_ROOT / observed_registry_path
-    if observed_registry_path.resolve() != expected_registry_path:
-        fail("U5_CATALOG_REGISTRY_PATH_MISMATCH")
+    expected_registry_path = resolve_neznay_dataset_path(
+        expected_registry.get("path"), "U5_PROFILE_REGISTRY"
+    )
+    observed_registry_path = resolve_neznay_dataset_path(
+        registry.get("path"), "U5_CATALOG_REGISTRY"
+    )
+    if observed_registry_path != expected_registry_path:
+        fail(
+            "U5_CATALOG_REGISTRY_PATH_MISMATCH="
+            f"observed={observed_registry_path} expected={expected_registry_path}"
+        )
 
     advertised = manifest.get("record_counts") or {}
     count_checks = {
@@ -1182,15 +1201,22 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_EXECUTABLE_UUID_MISMATCH")
     if identity.get("runtime_slide") != catalog_identity.get("runtime_slide"):
         fail("UENUM_INVENTORY_RUNTIME_SLIDE_MISMATCH")
-    expected_registry_path = (
-        PROJECT_ROOT / str(profile.get("registry_dataset", {}).get("path", ""))
-    ).resolve()
-    for source_registry in (registry, catalog_registry):
-        observed_path = Path(str(source_registry.get("path", ""))).expanduser()
-        if not observed_path.is_absolute():
-            observed_path = PROJECT_ROOT / observed_path
-        if observed_path.resolve() != expected_registry_path:
-            fail("UENUM_INVENTORY_REGISTRY_PATH_MISMATCH")
+    expected_registry_path = resolve_neznay_dataset_path(
+        (profile.get("registry_dataset") or {}).get("path"),
+        "UENUM_PROFILE_REGISTRY",
+    )
+    for source_name, source_registry in (
+        ("UENUM_INVENTORY", registry),
+        ("U5_CATALOG", catalog_registry),
+    ):
+        observed_path = resolve_neznay_dataset_path(
+            source_registry.get("path"), f"UENUM_{source_name}_REGISTRY"
+        )
+        if observed_path != expected_registry_path:
+            fail(
+                "UENUM_INVENTORY_REGISTRY_PATH_MISMATCH="
+                f"{source_name}: observed={observed_path} expected={expected_registry_path}"
+            )
     if (
         registry.get("sha256") != catalog_registry.get("sha256")
         or registry.get("bytes") != catalog_registry.get("bytes")
@@ -2536,6 +2562,26 @@ def self_test() -> None:
         golden_fixture["sha256"],
     ) != "CANONICAL_GOLDEN_BYTE_MATCH":
         fail("SELF_TEST_CANONICAL_CATALOG_FIXTURE_GATE_FAILED")
+    registry_path_fixture = "archive/data/U6_REGISTRY_PATH_SELF_TEST.jsonl.gz"
+    expected_registry_path = (NEZNAY_ROOT / registry_path_fixture).resolve()
+    if resolve_neznay_dataset_path(
+        registry_path_fixture, "SELF_TEST_RELATIVE_REGISTRY_PATH"
+    ) != expected_registry_path:
+        fail("SELF_TEST_RELATIVE_REGISTRY_PATH_RESOLUTION_FAILED")
+    if resolve_neznay_dataset_path(
+        str(expected_registry_path), "SELF_TEST_ABSOLUTE_REGISTRY_PATH"
+    ) != expected_registry_path:
+        fail("SELF_TEST_ABSOLUTE_REGISTRY_PATH_RESOLUTION_FAILED")
+    try:
+        resolve_neznay_dataset_path(
+            str(PROJECT_ROOT / "reports" / "sdk" / "README.md"),
+            "SELF_TEST_OUTSIDE_REGISTRY_PATH",
+        )
+    except ExportError:
+        pass
+    else:
+        fail("SELF_TEST_OUTSIDE_REGISTRY_PATH_ACCEPTED")
+    print("U6_SELF_TEST_REGISTRY_PATH_ROOT=PASS")
     rebuilt_path = Path.home() / "neznay" / "archive" / "data" / "U6_CATALOG_FIXTURE_SELF_TEST.jsonl.gz"
     if catalog_fixture_validation(
         rebuilt_path,

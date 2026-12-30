@@ -26,6 +26,7 @@
 ## Входы и запись
 
 - U6 читает U5 Reflection Catalog и U6 UEnum Inventory из `~/neznay/archive/data/` только для чтения. Отдельный U6 Preview не открывает core.
+- `registry_dataset.path` в build profiles трактуется относительно `~/neznay`; абсолютный `source_registry.path` принимается только если после разрешения указывает внутрь того же `~/neznay`. U5 Catalog и UEnum Inventory сравниваются с одним каноническим registry path, bytes и SHA256.
 - Legacy Stage 5 exporter читает CP32/37/38/39/80/84/96 datasets из `neznay`; SQLite базы открываются в read-only режиме.
 - Текущий legacy Stage 5 config полностью настроен только для сборки 1.0.0.31; набор входов для .41 не настроен.
 - Экспорт требует явный `--output-dir` на уже существующий каталог внутри `~/SpTry2`. Старые default пути записи в `neznay/archive/reports` удалены. Новые папки сами не создаются.

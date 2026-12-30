@@ -26,7 +26,8 @@
 - C++ type / enum references и nested property pointers связываются по адресу UObject; функция проверки коллизий учитывает display candidate.
 - Вывод требует явный существующий `--output-dir` внутри SpTry2; прежние default output paths в `neznay/archive/reports` отключены.
 - Зарегистрированный каталог результатов U6 Preview: `reports/sdk/`; в нём размещаются сгенерированные `.hpp`, `.json` и `.txt`.
-- На Mac: syntax checks всех пяти `.py` файлов, U6 self-test, Stage 5 self-test и Build Detector self-test завершились PASS. После исправления README повторный `tools/check.py`: 191 файл, 0 отсутствующих ссылок; `git status --short --branch` показал чистую ветку. Preview/collision audit и compiler validation этим не подтверждаются.
+- На Mac: syntax checks всех пяти `.py` файлов, U6 self-test, Stage 5 self-test и Build Detector self-test завершились PASS до последней правки пути. После добавления `reports/sdk/` `tools/check.py`: 192 файла, 0 отсутствующих ссылок. Первый U6 Preview запуск остановился до создания артефактов с `UENUM_INVENTORY_REGISTRY_PATH_MISMATCH`.
+- Причина найдена в переносе U6: `registry_dataset.path` из build profile относится к `~/neznay`, но валидатор разрешал относительный путь от `~/SpTry2`. В текущем исправлении оба представления registry path нормализуются к каноническому пути внутри `~/neznay`; проверки пути, размера и SHA256 сохранены. Повторные syntax/self-tests и оба Preview запуска после исправления ещё не выполнялись.
 - Новый collision audit и compiler validation ещё не выполнены. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется.
 
 ### 3. Карта / HUD
