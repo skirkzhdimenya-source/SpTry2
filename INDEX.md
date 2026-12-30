@@ -180,6 +180,14 @@
 - game-data/puzzles-safes/c_interactingobjectentrytableqd.data
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
+- src/sdk/1.0.0.31.json
+- src/sdk/1.0.0.41.json
+- src/sdk/README.md
+- src/sdk/build_detector.py
+- src/sdk/core_reader.py
+- src/sdk/stage5_sdk_export.py
+- src/sdk/stage5_target_config.py
+- src/sdk/universal_sdk_exporter.py
 - tools/check.py
 - tools/ue_container_tool.cs
 - tools/ue_container_tool.csproj
