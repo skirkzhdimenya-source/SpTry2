@@ -369,3 +369,51 @@ Cross-reference дочерних `CollectionID` в `P_CollectionTable` пока�
 | `c_zh.data` | 26112 | 1949814 | `205135d3ae19783a58384a8cd61717cc0ec8ef29cec6f294b6ac6665a3575c5d` | `c_zh.json` | 2908142 | `8a7ac9ced3dbd27b77dd5a0b3c18bd7b7729fcd44102ca5574edd34d8906aa00` |
 
 Контейнер и виртуальный путь для ранее сохранённых payload в текущих provenance-записях не указаны; эти два поля намеренно не угадывались и остаются unknown в JSON. Парсер завершил чтение всех перечисленных таблиц без ошибок. Локальный `python3 tools/check.py` после этой удалённой публикации ещё не запускался.
+
+## Фактический список PAK/UTOC в установленном PlayCover-клиенте — 30.12.2026
+
+Источник: полный вывод команды, выполненной пользователем на Mac 30.12.2026:
+
+```bash
+APP="$HOME/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app"
+find "$APP" -type f \( -iname '*.pak' -o -iname '*.utoc' \) -print | sort
+```
+
+Фактический каталог контейнеров:
+
+`/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/`
+
+В выводе найдены **20 файлов: 10 PAK и 10 UTOC**. Имена ниже сохранены в точном написании из вывода:
+
+```text
+global.utoc
+pakchunk0-audioandmovie-iosclient.pak
+pakchunk0-audioandmovie-iosclient.utoc
+pakchunk0-chapter0-iosclient.pak
+pakchunk0-chapter0-iosclient.utoc
+pakchunk0-extern-iosclient.pak
+pakchunk0-extern-iosclient.utoc
+pakchunk0-hugin-iosclient.pak
+pakchunk0-hugin-iosclient.utoc
+pakchunk0-logicres-iosclient.pak
+pakchunk0-logicres-iosclient.utoc
+pakchunk0-munin-iosclient.pak
+pakchunk0-munin-iosclient.utoc
+pakchunk0-project-iosclient.pak
+pakchunk0-project-iosclient.utoc
+pakchunk0-tabledata-iosclient.pak
+pakchunk0-tabledata-iosclient.utoc
+pakchunk0-uijson-iosclient.pak
+pakchunk0-uijson-iosclient.utoc
+pakchunk0_scriptrelease-iosclient.pak
+```
+
+Точный путь к Extern UTOC для `--default-key-check-container`:
+
+`$APP/cookeddata/silverpalace/content/paks/pakchunk0-extern-iosclient.utoc`
+
+Важно:
+- Не искать эти контейнеры непосредственно в корне `$APP`: фактическая папка — `$APP/cookeddata/silverpalace/content/paks/`.
+- В этом конкретном выводе `global.utoc` присутствует без одноимённого `.pak`, а `pakchunk0_scriptrelease-iosclient.pak` — без одноимённого `.utoc`. Сохраняем наблюдение как есть, не предполагая причину.
+- Это подтверждает только наличие файлов и их имена на момент выполнения `find`. Состояние монтирования, пригодность ключей, содержимое и фактическое использование каждого контейнера отдельно не проверялись.
+- Перед будущими командами использовать этот список как подтверждённую исходную точку, а не подставлять имена контейнеров в другой каталог по предположению. Если состав установленной сборки изменится, повторно получить список командой выше.
