@@ -26,3 +26,9 @@ Preserve the complete user-supplied terminal output for repository synchronizati
 The latest recorded local run is `SpTry2_Local_Pull_and_ToolsCheck_20261230_161150.txt`: `git pull --rebase` fast-forwarded from `6655d17` to `f9f2b3a`, then `tools/check.py` reported 199 files and zero missing references. The final status showed only `M INDEX.md`; this is consistent with the generator refreshing the index to include the already-committed `161020` transcript, which was absent from the committed index at `f9f2b3a`. The local check preceded publication of the `161150` transcript and the documentation/index updates, so pull those updates and rerun `tools/check.py` once to validate the final tree.
 
 The earlier run `SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt` remains as historical evidence: fast-forward from `3db7c4b` to `04268bb`, then 197 files and zero missing references.
+
+## C++ type-name collision policy
+
+The U6 exporter preserves the FName-derived base C++ identifier and separately records the emitted candidate and its resolution status. Duplicate `UCLASS/USCRIPTSTRUCT` identifiers are qualified as `<base>__Outer_<sanitized Outer name>__Path_<first 12 uppercase hex SHA256(immediate Outer object path)>` only when the UObject header Outer pointer at `+0x20`, the matching Outer `UCLASS` row in the same U5 Catalog, and the child/Outer object paths agree. Unverified or conflicting candidates remain unresolved; no FName Number or registry-index suffix is invented. Type references continue to bind by exact UObject address.
+
+Implementation: `src/sdk/universal_sdk_exporter.py`, commit `e2ea4ee952a8ad7509d67be1b8ac2a282c3471b0`. The source includes focused self-tests and JSON readback validation for owner-path qualification. The new self-test and fresh `.31`/`.41` Preview regression have not yet been run locally; the `.41` collision remains open until the generated report and JSON readback confirm zero unresolved type-name collisions.

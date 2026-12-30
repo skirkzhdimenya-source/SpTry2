@@ -21,7 +21,7 @@
 - UObject и UFunction: ID и Number читаются из `raw_header_hex` по смещениям `+0x18` и `+0x1C`.
 - Исходные base-name и raw words сохраняются; отдельно добавляется `display_name_candidate`.
 - Type / enum references и nested property pointers разрешаются по адресу UObject, а не только по базовому имени.
-- Оставшиеся C++ collisions не переименовываются наугад: после запуска U6 audit нужно рассмотреть остаток отдельно.
+- Для дублирующихся `UCLASS/USCRIPTSTRUCT` C++ identifiers U6 сохраняет исходный base identifier и применяет owner-qualified symbol `<base>__Outer_<sanitized Outer name>__Path_<first 12 uppercase hex SHA256(immediate Outer object path)>` только после тройной сверки: raw UObject Outer pointer `+0x20`, соответствующая Outer `UCLASS`-запись U5 Catalog и связь `object_path` дочернего объекта с полным путём непосредственного Outer. Недоказанные collisions и конфликты с уже существующими identifiers не переименовываются. Ссылки на типы остаются address-based. После изменения обязательны self-test и Preview regression для `.31` и `.41`; до успешного результата Stage 5 не разрешён.
 
 ## Входы и запись
 

@@ -35,7 +35,17 @@ Evidence source: full JSON records pasted by the user from a read-only scan of t
 
 The collision is a real duplicate base FName shared by two distinct Blueprint-generated ScriptStruct objects. It is not a FName Number decoding defect.
 
-The two objects are distinguishable by their full object paths / owning generated classes. The appropriate next renderer investigation is deterministic owner-qualified C++ naming (for example, namespaces derived from the verified containing path), with reference emission kept address-based. Do not invent FName suffixes or use registry indices as semantic names. The qualification policy has **not** been implemented or compiler-validated yet; the current Preview collision remains a valid failure gate.
+The two objects are distinguishable by their full object paths / owning generated classes. The U6 renderer implementation now uses a deterministic owner-qualified global C++ identifier for duplicate `UCLASS/USCRIPTSTRUCT` base names:
+
+```text
+<base>__Outer_<sanitized Outer name>__Path_<first 12 uppercase hex SHA256(immediate Outer object path)>
+```
+
+Qualification is accepted only when all available evidence agrees: the UObject raw header pointer at `+0x20` equals the Catalog Outer address; that address resolves to a `UCLASS` record with the same name and object class; the child's `object_path` ends with its own name and has the Outer name as its immediate parent segment; and the Outer record's own `object_path` equals that parent path. If any gate fails, or the generated identifier conflicts with another type, the original base identifiers remain and the collision stays visible. No FName Number or registry-index suffix is invented.
+
+The reference binder remains address-based. The renderer carries base/emitted identifier, resolution status, Outer and object-path evidence into JSON, and readback recomputes the path qualification from that evidence. A focused self-test fixture for two generated classes and address-bound references has been added.
+
+Implementation commit: `e2ea4ee952a8ad7509d67be1b8ac2a282c3471b0`. The self-test and new dual-build Preview runs have not yet been executed locally, so the original `.41` collision is still OPEN pending actual verification. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 
 `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`  
 `STAGE5_SDK_EXPORT_AUTHORIZED=NO`
