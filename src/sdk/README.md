@@ -11,7 +11,7 @@
 - `core_reader.py` — Git blob `82761d489913d471d5726bd9b0cea4e2929c0e15`.
 - `1.0.0.31.json` — Git blob `8eed11184fbfe03cf6bf682b4d58ca1b0cd29fc7`.
 - `1.0.0.41.json` — Git blob `3fd88af40b39784d2389bb9ced4f3f7d75ad7cdc`.
-- `UEnum pure helpers from universal_uenum_inventory.py` — Git blob `bb74d825bac3665118cbdccd1186587a36555c00`.
+- Two pure UEnum helper functions, copied from the historical inventory source — Git blob `bb74d825bac3665118cbdccd1186587a36555c00`.
 
 Профили .31 и .41 находятся рядом с инструментами, поскольку `build_detector.load_profiles()` читает JSON из одного каталога. Полный UEnum scanner не переносится: две реально используемые чистые helper-функции перенесены в U6 exporter.
 
