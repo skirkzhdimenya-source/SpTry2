@@ -554,3 +554,12 @@ Evidence:
 - This function does not assign 60 to `t.MaxFPS`. The 60-FPS menu setting therefore still needs to be traced to a setter, another CVar, or the platform frame-pacing/present path. Do not patch this registration's default: it is already zero in the supplied decompile.
 - Other frame-related registrations: `t.FramePacing.SleepForFrameRemainder` default argument 0; render-thread-one-frame-lag option default 1; `t.UnsteadyFPS` default 0 (described as deliberately varying 8–32 FPS); stat-FPS output-after-frame-generation option. Their exact impact on the game's 60-FPS limit has not been established.
 - Next static step: `sub_1047A427C(float)` is the CVar setter candidate from the first report; callers are now the target of the next automated IDA pass. Then trace the game-settings write for 30/45/60 and any independent iOS frame-pacing/present cap. No FPS patch has been applied yet.
+
+### iOS frame-pacer target selection — sub_1014921E4 (30.12.2026)
+
+- Полная пользовательская декомпиляция и три call-site Xrefs сохранены в reports/IDA_FPS_FramePacing_InitFunc_10321_20261230.md, в отдельном разделе iOS frame-pacer rate selection.
+- sub_1014921E4(int a1) лениво читает байт из /Script/IOSRuntimeSettings.IOSRuntimeSettings по ключу "b". При установленном bit 0 берёт UIScreen.maximumFramesPerSecond; иначе использует жёсткое значение 60.
+- Для a1 >= 1 рассчитывает v4 = v3 / a1, передаёт строку, сформированную из "%" и v4, в virtual method объекта qword_10D21E050 по смещению vtable 0x90 (144), с флагами 218103808 и аргументом 0. Возвращает v3 / v4, если v4 >= 1.
+- Формула согласуется с выбором интервала обновления (например, на максимуме 120: запросы 120/60/30 дают интервалы 1/2/4), но назначение a1, класс объекта, virtual method и связь с rhi.SyncInterval пока не подтверждены.
+- Xrefs: sub_1014993B4+0x70, sub_101499460+0x70, sub_1019AFBE8+0x2C. Следующий шаг — открыть псевдокод всех трёх callers и установить, какое значение они передают в a1. После этого проверить записи/xrefs к qword_10D21E050 и инициализатор sub_107C0797C().
+- Не применять патч к rhi.SyncInterval или config byte до установления caller values и идентичности объекта. Runtime-проверка этой функции ещё не проводилась.
