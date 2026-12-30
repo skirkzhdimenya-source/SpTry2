@@ -537,7 +537,7 @@ Evidence:
 
 ## IDA — FPS / frame-pacing static locator (30.12.2026)
 
-- Reusable read-only scanner: `tools/ida_string_xref_audit.py`. It adapts the string-enumeration and xref-reporting approach from the existing `neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_source_trace.py`; that source is unchanged. The IoStore-specific address assumptions and rename/comment operations were not carried over.
+- Reusable read-only scanner: `tools/ida_string_xref_audit.py`. It adapts the string-enumeration and xref-reporting approach from the existing read-only IDAPython IoStore tracer in `neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/`; the source in neznay is unchanged. The IoStore-specific address assumptions and rename/comment operations were not carried over.
 - The default search covers FPS, frame-rate, frame-pacing, Unreal iOS frame-pacer, maximum-frame-rate, and common config identifiers. For each matching IDA string the report records xrefs, containing functions, instruction windows, and up to 16 optional Hex-Rays pseudocode bodies.
 - IDAPython script is read-only: no binary byte patches, IDB renames/comments, process attach, live-memory read, or core scan. Hex-Rays is optional.
 - Report is saved directly to the existing `~/SpTry2/reports/` as `IDA_StringXrefAudit_<timestamp>.txt`. No new output directory or intermediate copy.
