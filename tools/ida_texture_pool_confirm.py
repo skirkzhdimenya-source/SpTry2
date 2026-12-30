@@ -15,7 +15,7 @@ import idautils
 import idc
 
 PREFERRED_IMAGE_BASE = 0x100000000
-OUTPUT_DIR = Path.home() / "SilverPalaceMapInventory" / "ida_map_recon"
+OUTPUT_DIR = Path.home() / "SpTry2" / "reports"
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 OUTPUT = OUTPUT_DIR / ("IDA_TexturePoolSiteConfirmation_" + STAMP + ".txt")
 
