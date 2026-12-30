@@ -54,3 +54,6 @@ U6 self-test читает эталонный U5 fixture из `~/neznay/archive/d
 ## Допуск Stage 5
 
 U7 dual-core regression остаётся принятой. Этот перенос восстанавливает FName Number в U6 model и готовит новый collision audit, но не закрывает остаточные collisions, compiler validation или неизвестные UE semantics. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` остаётся в силе; Preview не является compiler-ready SDK.
+
+
+Примечание: `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` — метрика по полному U5 Catalog, а не по выбранной Preview-выборке. Для acceptance конкретного Preview используй выбранный `CPP_IDENTIFIER_AUDIT`: ноль collision groups и проверку адресно ожидаемых type records.

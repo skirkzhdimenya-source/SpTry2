@@ -45,7 +45,7 @@ Qualification is accepted only when all available evidence agrees: the UObject r
 
 The reference binder remains address-based. The renderer carries base/emitted identifier, resolution status, Outer and object-path evidence into JSON, and readback recomputes the path qualification from that evidence. A focused self-test fixture for two generated classes and address-bound references has been added.
 
-Implementation commit: `e2ea4ee952a8ad7509d67be1b8ac2a282c3471b0`. The self-test and new dual-build Preview runs have not yet been executed locally, so the original `.41` collision is still OPEN pending actual verification. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+Implementation commit: `e2ea4ee952a8ad7509d67be1b8ac2a282c3471b0`. The self-test and new dual-build Preview runs have not yet been executed locally, so the original `.41` collision is still OPEN pending actual verification: both target records must be present in the selected JSON with `OWNER_PATH_DISAMBIGUATED` status and distinct C++ identifiers, and the selected Preview audit must report `CPP_TYPE_IDENTIFIER_COLLISIONS=0` with `JSON_SCHEMA_AND_POPULATION_READBACK=PASS`. `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` is a whole-Catalog metric, not a selected-Preview acceptance gate. `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 
 `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`  
 `STAGE5_SDK_EXPORT_AUTHORIZED=NO`
