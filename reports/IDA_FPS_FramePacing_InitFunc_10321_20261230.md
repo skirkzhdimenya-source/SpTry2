@@ -1360,3 +1360,71 @@ Open and decompile the remaining known caller, `sub_1019AFBE8`, at call site `su
 
 Confirmed here: the user-supplied pseudocode; the call to `sub_1014921E4`; the selected UTF-16 pointer source; the call to `sub_100FB7490`; direct conversion of its `double` result to `int`; logging of that integer at verbosity 4 or higher; and the function's return value `1`.  
 Not confirmed here: the runtime text/value, the origin/meaning of that text, the semantics of the surrounding dispatch, or any direct connection to a CVar. No binary patch or runtime test is represented by this caller excerpt.
+
+## IDA — third caller of iOS frame-pacer rate selection (sub_1019AFBE8)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt supplied by the user in chat.  
+Caller VA: 0x1019AFBE8 (from IDA symbol label).  
+Call site: sub_1019AFBE8+0x2C, BL sub_1014921E4.  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following pseudocode is preserved from the user's submission, with only whitespace and Markdown formatting normalized. It is decompiler output, not original source code.
+
+~~~cpp
+__int64 sub_1019AFBE8()
+{
+  __int64 result; // x0
+  __int64 v1; // x2
+  __int64 v2; // x3
+  __int64 v3; // x4
+  __int64 v4; // x5
+  __int64 v5; // x6
+  __int64 v6; // x7
+
+  dword_10D53E544 = 0;
+  if ( dword_10D53E540 != 0 )
+  {
+    dword_10D53E540 = 0;
+    result = sub_1014921E4(a1: 60);
+    if ( (unsigned __int8)byte_10D53D898 >= 5u )
+      return sub_10106FB24(
+               a1: (__int64)&byte_10D53D898,
+               a2: &off_10B6919E0,
+               a3: v1,
+               a4: v2,
+               a5: v3,
+               a6: v4,
+               a7: v5,
+               a8: v6,
+               a9: dword_10D53E540);
+  }
+  return result;
+}
+~~~
+
+### Facts directly visible in this caller
+
+1. The function unconditionally clears `dword_10D53E544`.
+2. It calls `sub_1014921E4(60)` only if `dword_10D53E540` was nonzero on entry.
+3. On that branch it first clears `dword_10D53E540`, then calls the frame-pacer selector with the literal integer argument `60`.
+4. If log verbosity `byte_10D53D898` is at least 5, it logs after clearing the flag and after the frame-pacer call; the logged `dword_10D53E540` value is therefore zero on this branch.
+5. The decompiler excerpt declares a local `result` and returns it even when the conditional branch is not entered. The excerpt alone does not establish whether the original machine-level control flow guarantees a defined value in that path; do not infer additional semantics from the decompiler's local-variable recovery.
+
+### Interpretation
+
+- Unlike the first two callers, this caller does not parse a supplied text value. It directly requests rate `60` from `sub_1014921E4`, conditionally on a nonzero state flag that it then clears.
+- This is a concrete path that can re-issue a 60-FPS frame-pacer request during a state transition/reset. It is not evidence that the path runs continuously, nor does the excerpt identify what `dword_10D53E540` represents or which event enters this function.
+- With `UIScreen.maximumFramesPerSecond=120` and dynamic-max-FPS enabled, the downstream function computes `v4 = 120 / 60 = 2` for this request. The object receiving the formatted value is still unidentified, so the exact underlying setting/API must not yet be named.
+- This completes inspection of all three known Xrefs to `sub_1014921E4`. Two callers pass an integer parsed from selected UTF-16 text; the third conditionally passes literal `60`.
+
+### Next single IDA target
+
+Inspect the data xrefs to `qword_10D21E050`: press `X` on that global and identify the references that initialize or write the pointer. Start with the write/initialization reference, if present. Do not patch the global or assume its object class. The purpose is to identify the object whose vtable method at byte offset `0x90` receives the formatted interval string.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied caller pseudocode; unconditional clearing of `dword_10D53E544`; conditional clearing of `dword_10D53E540`; literal call `sub_1014921E4(60)`; and the conditional verbosity-5 logging.  
+Not confirmed here: the semantic name of either state dword, the event that invokes this function, whether this reset path executes during normal gameplay, the identity of `qword_10D21E050`, or the runtime effect of the 60 request. No binary patch or runtime test is represented by this caller excerpt.
