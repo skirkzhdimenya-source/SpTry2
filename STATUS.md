@@ -503,3 +503,10 @@ pakchunk0_scriptrelease-iosclient.pak
 - InterfaceProperty использует type-erased `FScriptInterface` и сохраняет target interface candidate в комментарии/evidence. MulticastSparseDelegateProperty отображается как UE `FSparseDelegate`.
 - Добавлены self-tests dependency order, forward declarations и by-value cycle gate; локальный прогон этих изменений пока NOT RUN.
 - Настоящая UE compiler validation остаётся NOT RUN до локального Preview, подтверждения UE include environment и фактического запуска компилятора. Stage 5 authorization остаётся NO.
+
+#### Последняя локальная регрессия C++ renderer
+
+- Общий результат: PASS; компиляторная проверка UE headers остаётся `NOT_RUN`.
+- Build 1.0.0.31 (2026-12-30T17:44:48+01:00): status=PASS; types=815; fields=6575; dependencies=795; unresolved_dependencies=0; declaration_order={'policy': 'BASE_AND_BY_VALUE_SCRIPTSTRUCT_DEPENDENCIES_BEFORE_OWNER', 'selected_type_count': 815, 'inheritance_dependency_edges': 390, 'by_value_scriptstruct_dependency_edges': 1121}; identifier_collisions=0/0/0/0; readback=PASS; JSON=110307152 bytes SHA256=b8c3fa727d52fa2bc1e09f536d4e30ddfe67e0c0f6da2dab6f0fe24f05121ebb; header=4855806 bytes SHA256=6aa2947aa2a121653947c0996881c014d91978c488d0c2d5725ae9a706327527; report=`SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.txt`.
+- Build 1.0.0.41 (2026-12-30T17:45:16+01:00): status=PASS; types=816; fields=6583; dependencies=796; unresolved_dependencies=0; declaration_order={'policy': 'BASE_AND_BY_VALUE_SCRIPTSTRUCT_DEPENDENCIES_BEFORE_OWNER', 'selected_type_count': 816, 'inheritance_dependency_edges': 391, 'by_value_scriptstruct_dependency_edges': 1156}; identifier_collisions=0/0/0/0; readback=PASS; JSON=110589503 bytes SHA256=0d98b1867055f2a9f9695cb64c73be944ed6aebddcc9ddad86a8b751a00b389e; header=4862655 bytes SHA256=51ebe3659d60b213dbd92af2251d0d1ddd113c0f9cfdaf5140743fb50e3677c6; report=`SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_174457_230202.txt`.
+- Stage 5 authorization remains `NO`.

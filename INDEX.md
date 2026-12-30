@@ -187,11 +187,15 @@
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_170630_472491.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_171412_397923.txt
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.hpp
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.txt
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.txt
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_170658_857859.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_171442_836819.txt
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_174457_230202.hpp
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_174457_230202.txt
 - reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161020.txt
