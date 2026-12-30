@@ -19,6 +19,15 @@
 - Коллизии имён и проверка заголовка компилятором не закрыты.
 - CP-документы (CP32–CP101) — подзадачи и история этого направления.
 
+#### Рабочая копия U6 / Stage 5 renderer
+- Существующий U6 exporter и его локальные зависимости перенесены в `src/sdk/`; исходники `neznay/archive/source/tools/core_sdk_explorer/` не изменялись.
+- U6 использует явные U5 Catalog / UEnum Inventory из `~/neznay/archive/data/` только для чтения; отдельный U6 Preview не открывает core.
+- В exporter добавлено восстановление FName Number: FField header `+0x20`, UObject / UFunction header `+0x18/+0x1C`; base-name и raw words сохраняются отдельно от display candidate.
+- C++ type / enum references и nested property pointers связываются по адресу UObject; функция проверки коллизий учитывает display candidate.
+- Вывод требует явный существующий `--output-dir` внутри SpTry2; прежние default output paths в `neznay/archive/reports` отключены.
+- Перенос находится в draft PR; `tools/check.py`, Python compilation и self-tests на этой ветке ещё не запускались. Не считать FName исправление подтверждённым до этих проверок.
+- Новый collision audit и compiler validation ещё не выполнены. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется.
+
 ### 3. Карта / HUD
 
 #### Разделение проектов
