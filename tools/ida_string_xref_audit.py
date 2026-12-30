@@ -28,7 +28,7 @@ OUTPUT = OUTPUT_DIR / ("IDA_StringXrefAudit_" + STAMP + ".txt")
 SEARCH_PATTERN_TEXT = (
     r"(FPS|frame.?rate|frame.?pace|framepacer|maxfps|"
     r"FrameRateLock|bEnableDynamicMaxFPS|MaxRefreshRate|"
-    r"r\\.setframepace|t\\.MaxFPS|FrameRateLimit|"
+    r"r\.setframepace|t\.MaxFPS|FrameRateLimit|"
     r"PreferredFrameRate|MaximumFramesPerSecond|"
     r"CADisableMinimumFrameDurationOnPhone|IOSRuntimeSettings|"
     r"FPlatformRHIFramePacer|FIOSPlatformRHIFramePacer|"
@@ -51,7 +51,7 @@ def add(value=""):
 
 
 def clean(value, limit=900):
-    value = str(value).replace("\\r", " ").replace("\\n", " ")
+    value = str(value).replace("\r", " ").replace("\n", " ")
     return value if len(value) <= limit else value[:limit] + "...[TRUNCATED]"
 
 
@@ -208,7 +208,7 @@ def dump_pseudocode():
             else:
                 body = str(pseudocode)
                 if len(body) > MAX_PSEUDOCODE_CHARS:
-                    body = body[:MAX_PSEUDOCODE_CHARS] + "\\n[PSEUDOCODE_TRUNCATED]"
+                    body = body[:MAX_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
                 add(body)
         except Exception:
             add("  DECOMPILE_ERROR")
@@ -252,9 +252,9 @@ def main():
 def run_and_save_report():
     try:
         main()
-        report = "\\n".join(lines) + "\\n"
+        report = "\n".join(lines) + "\n"
     except Exception:
-        report = "\\n".join(lines) + "\\nSCRIPT_RUNTIME_ERROR=YES\\n" + traceback.format_exc()
+        report = "\n".join(lines) + "\nSCRIPT_RUNTIME_ERROR=YES\n" + traceback.format_exc()
     try:
         if not OUTPUT_DIR.is_dir():
             raise FileNotFoundError("Established report directory is missing: " + str(OUTPUT_DIR))

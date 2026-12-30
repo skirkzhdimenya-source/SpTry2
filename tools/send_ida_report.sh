@@ -18,7 +18,7 @@ if [ "$#" -eq 1 ]; then
         *) REPORT_INPUT="$PWD/$REPORT_INPUT" ;;
     esac
 else
-    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 1 -type f \\( -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o -name 'IDA_StringXrefAudit_*.txt' \\) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
+    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 1 -type f \( -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o -name 'IDA_StringXrefAudit_*.txt' \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
 fi
 
 test -n "$REPORT_INPUT" && test -f "$REPORT_INPUT" || {
