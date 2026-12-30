@@ -39,6 +39,10 @@ SEARCH_PATTERN_TEXT = (
     r"CADisableMinimumFrameDurationOnPhone|IOSRuntimeSettings|"
     r"FPlatformRHIFramePacer|FIOSPlatformRHIFramePacer|"
     r"FramePacing|FramePacer|FrameRateManager|"
+    r"sp\\.PlayerStateOptimization|PlayerStateOptimization|"
+    r"Enable player state driven CVar optimization|LogPlayerStateOptimization|"
+    r"r\\.Streaming\\.(MipBias|PoolSize|UsePerTextureBias|FullyLoadUsedTextures)|"
+    r"r\\.MipMapLODBias|r\\.HighQualityLightMaps|"
     r"30.?fps|45.?fps|60.?fps|120.?fps)"
 )
 
@@ -60,6 +64,17 @@ DATA_TARGET_SYMBOLS = (
     ("dword_10D06B860", "active iOS RHI sync interval", 4),
     ("dword_10D5387B0", "derived iOS preferred frame rate", 4),
     ("off_10B601F28", "r.SetFramePace command-object vtable pointer", 8),
+    ("dword_10D0BEFF8", "claimed sp.PlayerStateOptimization enable flag; verify all xrefs", 4),
+    ("qword_10D57ACA8", "claimed r.Streaming.PoolSize object/reference", 8),
+    ("qword_10D57ACB0", "claimed r.Streaming.PoolSize value storage; width/role unverified", 8),
+    ("qword_10D57AE58", "claimed r.Streaming.MipBias object/reference", 8),
+    ("qword_10D57AE60", "claimed r.Streaming.MipBias value storage; width/role unverified", 8),
+    ("qword_10D57AE70", "claimed r.Streaming.UsePerTextureBias object/reference", 8),
+    ("qword_10D57AE78", "claimed r.Streaming.UsePerTextureBias value storage; width/role unverified", 8),
+    ("qword_10D57AE88", "claimed r.Streaming.FullyLoadUsedTextures object/reference", 8),
+    ("qword_10D57AE90", "claimed r.Streaming.FullyLoadUsedTextures value storage; width/role unverified", 8),
+    ("qword_10D350288", "claimed r.HighQualityLightMaps object/reference", 8),
+    ("qword_10D350290", "claimed r.HighQualityLightMaps value storage; width/role unverified", 8),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -108,6 +123,17 @@ FRAME_PACER_FUNCTION_SYMBOLS = (
 TRACE_DIRECT_HELPER_PARENT_SYMBOLS = (
     "sub_109E74C14", "sub_107C079A8", "sub_107C07988", "sub_107C07994",
     "sub_109E74B64", "sub_109E74BBC",
+)
+
+# Focused player-state quality optimization trace requested after the FPS fix.
+# The symbols and globals are resolved by name in the active IDB; no writes are made.
+QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS = (
+    ("sub_1047242C0", "player-state optimization tick / enable-gate branch"),
+    ("sub_104721500", "player-state quality-tier selection"),
+    ("sub_1047258C4", "player-state CVar profile application path A"),
+    ("sub_104722B1C", "player-state CVar profile application path B"),
+    ("sub_104735444", "base-CVar restoration preparation helper"),
+    ("sub_104735610", "claimed base-CVar restoration helper"),
 )
 MAX_FRAME_TRACE_CALLERS = 160
 MAX_FRAME_TRACE_INSTRUCTIONS = 1800
@@ -546,7 +572,7 @@ def dump_frame_pacer_function(function_ea, label):
     trace_dumped_functions.add(start)
     remember_function((start, end, name), priority=True)
     add("=" * 104)
-    add("FRAME-PACER FUNCTION: %s" % clean(label, 320))
+    add("TARGET FUNCTION TRACE: %s" % clean(label, 320))
     add("FUNCTION=0x%X-0x%X | %s | %s" % (
         start, end, clean(name, 320), segment_info(start)
     ))
@@ -759,6 +785,42 @@ def dump_frame_pacer_trace():
 
 
 
+def dump_player_state_optimization_trace():
+    add("=" * 104)
+    add("TARGETED PLAYER-STATE QUALITY / CVar OPTIMIZATION TRACE")
+    add("PURPOSE=Verify sp.PlayerStateOptimization gate, profile writers, and base-value restore path")
+    add("SCOPE=6 named functions plus incoming xrefs to 11 claimed globals")
+    add("READ_ONLY=YES; no IDB or executable writes")
+    add("")
+
+    resolved = {}
+    for symbol_name, label in QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS:
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        if symbol_ea is None:
+            add("QUALITY_ROOT_SYMBOL_NOT_FOUND name=%s | %s" % (
+                symbol_name, clean(label, 320)
+            ))
+            continue
+        func = owner(symbol_ea)
+        if func is None:
+            add("QUALITY_ROOT_SYMBOL_NOT_A_FUNCTION name=%s | EA=0x%X | %s" % (
+                symbol_name, symbol_ea, clean(label, 320)
+            ))
+            continue
+        resolved[symbol_name] = func[0]
+        add("QUALITY_ROOT_SYMBOL_RESOLVED name=%s | EA=0x%X | FUNCTION=0x%X-0x%X %s" % (
+            symbol_name, symbol_ea, func[0], func[1], clean(func[2], 320)
+        ))
+        dump_frame_pacer_function(symbol_ea, label)
+
+    add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
+    add("QUALITY_OPTIMIZATION_ROOTS_RESOLVED=%d" % len(resolved))
+    add("QUALITY_OPTIMIZATION_FUNCTIONS_TRACED=%d" % len(resolved))
+    add("QUALITY_OPTIMIZATION_UNRESOLVED_ROOTS=%d" % (
+        len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS) - len(resolved)
+    ))
+    add("")
+
 def main():
     add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER AUTOTRACE")
     add("=" * 96)
@@ -783,6 +845,7 @@ def main():
         resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
         data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
         dump_frame_pacer_trace()
+        dump_player_state_optimization_trace()
         dump_pseudocode()
 
     add("")
@@ -802,6 +865,7 @@ def main():
     add("FRAME_PACER_FUNCTIONS_TRACED=%d" % len(trace_dumped_functions))
     add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
     add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
+    add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
     add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
