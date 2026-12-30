@@ -181,6 +181,10 @@
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
 - reports/sdk/README.md
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.hpp
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.hpp
+- reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.41_20261230_152916_319361.txt
 - src/sdk/1.0.0.31.json
 - src/sdk/1.0.0.41.json
 - src/sdk/README.md
