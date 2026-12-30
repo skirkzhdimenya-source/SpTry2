@@ -1,0 +1,118 @@
+========== SILVER PALACE TEXTURE POOL CHECK ==========
+IDB_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_IMAGEBASE=0x100000000
+PREFERRED_IMAGEBASE=0x100000000
+VA_TO_EA_DELTA=+0x0
+FUNCTION=sub_107D77044 [0x107d77044..0x107d78784)
+CHECK_FUNCTION_START=PASS
+
+--- Control flow and pool-size data path ---
+0x0000000107d777f4  zero-index MOV              bytes=[08 00 80 D2]  MOV             X8, #0
+0x0000000107d777f8  branch to shared load       bytes=[0A 00 00 14]  B               loc_107D77820
+0x0000000107d77808  fallback array ADRP         bytes=[E8 B7 02 90]  ADRP            X8, #qword_10D473AB0@PAGE
+0x0000000107d7780c  fallback array pointer load bytes=[1C 59 45 F9]  LDR             X28, [X8,#qword_10D473AB0@PAGEOFF]
+0x0000000107d77814  fallback selector branch    bytes=[00 FF 07 37]  TBNZ            W0, #0, loc_107D777F4
+0x0000000107d77818  fallback selector call      bytes=[28 DB 49 96]  BL              sub_100FEE4B8
+0x0000000107d7781c  fallback index EOR          bytes=[08 00 00 52]  EOR             W8, W0, #1
+0x0000000107d77820  selected pool MB load       bytes=[88 7B A8 B8]  LDRSW           X8, [X28,X8,LSL#2]
+0x0000000107d77824  MB to bytes shift           bytes=[09 AD 6C D3]  LSL             X9, X8, #0x14
+0x0000000107d77828  store pool byte count       bytes=[49 B7 00 F9]  STR             X9, [X26,#(qword_10D53D6A8 - 0x10D53D540)]
+CHECK_LDRSW_BYTES=PASS
+  EXPECTED=88 7B A8 B8
+  ACTUAL=88 7B A8 B8
+CHECK_LSL_BYTES=PASS
+  EXPECTED=09 AD 6C D3
+  ACTUAL=09 AD 6C D3
+CHECK_STR_BYTES=PASS
+  EXPECTED=49 B7 00 F9
+  ACTUAL=49 B7 00 F9
+CHECK_LDRSW_LSL_STR_CHAIN=PASS
+CHECK_ARRAY_POINTER_SETUP_ADRP_LDR=PASS
+CHECK_TBNZ_TO_ZERO_INDEX_BLOCK=PASS
+CHECK_ZERO_INDEX_BRANCH_TO_LOAD=PASS
+CHECK_EOR_FALLTHROUGH_TO_LOAD=PASS
+
+Incoming xrefs to pool load:
+  from 0x107d7781c type=21  EOR             W8, W0, #1
+  from 0x107d777f8 type=19  B               loc_107D77820
+
+Store target arithmetic:
+  X26_BASE=0x10d53d540
+  STR_OFFSET=0x168
+  EFFECTIVE_GLOBAL=0x10d53d6a8 (expected qword_10D53D6A8)
+  IDA_GLOBAL_NAME=qword_10D53D6A8
+
+Relevant globals from the supplied decompile:
+  0x10d53d6b0 PoolSizeVRAMPercentage storage (dword)     name=dword_10D53D6B0 bytes=FF FF FF FF FF FF FF FF
+  0x10d53d6a8 pool size in bytes (qword)                 name=qword_10D53D6A8 bytes=FF FF FF FF FF FF FF FF
+  0x10d473ab0 fallback pool-size array pointer           name=qword_10D473AB0 bytes=FF FF FF FF FF FF FF FF
+
+--- Nearby instructions ---
+  0x0000000107d77750  ADRL            X27, byte_10D53D898
+  0x0000000107d77754  ADRL            X27, byte_10D53D898
+  0x0000000107d77758  CMP             W8, #1
+  0x0000000107d7775c  B.LT            loc_107D777D4
+  0x0000000107d77760  LDR             X9, [X19,#0x38]
+  0x0000000107d77764  CMP             X9, #1
+  0x0000000107d77768  B.LT            loc_107D777D4
+  0x0000000107d7776c  UCVTF           S0, W8
+  0x0000000107d77770  MOV             W10, #0x3C23D70A
+  0x0000000107d77774  MOV             W10, #0x3C23D70A
+  0x0000000107d77778  FMOV            S1, W10
+  0x0000000107d7777c  UCVTF           S2, X9
+  0x0000000107d77780  FMUL            S0, S0, S1
+  0x0000000107d77784  FMUL            S0, S0, S2
+  0x0000000107d77788  MOV             W10, #0x3A800000
+  0x0000000107d7778c  FMOV            S1, W10
+  0x0000000107d77790  FMUL            S0, S0, S1
+  0x0000000107d77794  FMUL            S0, S0, S1
+  0x0000000107d77798  FCVTZS          X10, S0
+  0x0000000107d7779c  LSL             X11, X10, #0x14
+  0x0000000107d777a0  STR             X11, [X26,#(qword_10D53D6A8 - 0x10D53D540)]
+  0x0000000107d777a4  LDRB            W11, [X27]
+  0x0000000107d777a8  CMP             W11, #5
+  0x0000000107d777ac  MOV             X28, X20
+  0x0000000107d777b0  B.CC            loc_107D7786C
+  0x0000000107d777b4  LSR             X9, X9, #0x14
+  0x0000000107d777b8  STP             X8, X9, [SP,#0x130+var_128]
+  0x0000000107d777bc  STR             X10, [SP,#0x130+var_130]
+  0x0000000107d777c0  ADRL            X0, byte_10D53D898
+  0x0000000107d777c4  ADRL            X0, byte_10D53D898
+  0x0000000107d777c8  ADRL            X1, off_10C861398; "T"
+  0x0000000107d777cc  ADRL            X1, off_10C861398; "T"
+  0x0000000107d777d0  B               loc_107D77868
+  0x0000000107d777d4  ADRL            X8, byte_10D473AB8
+  0x0000000107d777d8  ADRL            X8, byte_10D473AB8
+  0x0000000107d777dc  LDARB           W8, [X8]
+  0x0000000107d777e0  TBZ             W8, #0, loc_107D77804
+  0x0000000107d777e4  ADRP            X8, #qword_10D473AB0@PAGE
+  0x0000000107d777e8  LDR             X28, [X8,#qword_10D473AB0@PAGEOFF]
+  0x0000000107d777ec  BL              sub_100FF16F0
+  0x0000000107d777f0  TBZ             W0, #0, loc_107D77818
+  0x0000000107d777f4  MOV             X8, #0
+  0x0000000107d777f8  B               loc_107D77820
+  0x0000000107d777fc  MOV             W23, #0
+  0x0000000107d77800  B               loc_107D772EC
+  0x0000000107d77804  BL              sub_109F758C4
+  0x0000000107d77808  ADRP            X8, #qword_10D473AB0@PAGE
+  0x0000000107d7780c  LDR             X28, [X8,#qword_10D473AB0@PAGEOFF]
+  0x0000000107d77810  BL              sub_100FF16F0
+  0x0000000107d77814  TBNZ            W0, #0, loc_107D777F4
+  0x0000000107d77818  BL              sub_100FEE4B8
+  0x0000000107d7781c  EOR             W8, W0, #1
+  0x0000000107d77820  LDRSW           X8, [X28,X8,LSL#2]  <== POOL LOAD
+  0x0000000107d77824  LSL             X9, X8, #0x14
+  0x0000000107d77828  STR             X9, [X26,#(qword_10D53D6A8 - 0x10D53D540)]
+  0x0000000107d7782c  LDRB            W9, [X27]
+  0x0000000107d77830  CMP             W9, #5
+  0x0000000107d77834  MOV             X28, X20
+  0x0000000107d77838  B.CC            loc_107D7786C
+
+TEXTURE_POOL_SITE_CONFIRMATION=PASS
+READ_ONLY=YES (IDB bytes/disassembly read only; no IDB or binary writes)
+=======================================================
+
+SCRIPT_EXECUTION_STATUS=PASS
+READ_ONLY=YES
+REPORT_PATH=/Users/denisrazuvaev/SpTry2/reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
+REPORT_WRITE_STATUS=PASS

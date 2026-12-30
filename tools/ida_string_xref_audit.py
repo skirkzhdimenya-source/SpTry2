@@ -1,0 +1,934 @@
+# Reusable read-only IDAPython FPS/string/xref audit.
+# Extension rationale: the existing string audit found FPS and t.MaxFPS references,
+# but did not trace the iOS frame-pacer function, its object initializer, or vtable call.
+# This extension reuses that audit rather than adding a second overlapping IDA tool.
+# Run in the open Silver Palace IDA database: File -> Script file...
+# It reads IDB strings, xrefs, instructions, and optional pseudocode only.
+# It does not patch executable bytes or alter IDB metadata.
+
+import datetime
+import re
+import subprocess
+import traceback
+
+import ida_bytes
+from pathlib import Path
+
+import ida_funcs
+import ida_nalt
+import ida_segment
+import idautils
+import idc
+
+try:
+    import ida_hexrays
+except Exception:
+    ida_hexrays = None
+
+
+OUTPUT_DIR = Path.home() / "SpTry2" / "reports"
+STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+OUTPUT = OUTPUT_DIR / ("IDA_FramePacer_AutoTrace_" + STAMP + ".txt")
+
+# Reusable filter: edit this expression for another investigation.
+SEARCH_PATTERN_TEXT = (
+    r"(FPS|frame.?rate|frame.?pace|framepacer|maxfps|"
+    r"FrameRateLock|bEnableDynamicMaxFPS|MaxRefreshRate|"
+    r"r\.setframepace|rhi\.|SyncInterval|VSync|FrameRateLock=|t\.MaxFPS|FrameRateLimit|"
+    r"PreferredFrameRate|MaximumFramesPerSecond|"
+    r"CADisableMinimumFrameDurationOnPhone|IOSRuntimeSettings|"
+    r"FPlatformRHIFramePacer|FIOSPlatformRHIFramePacer|"
+    r"FramePacing|FramePacer|FrameRateManager|"
+    r"sp\.PlayerStateOptimization|PlayerStateOptimization|"
+    r"Enable player state driven CVar optimization|LogPlayerStateOptimization|"
+    r"r\.Streaming\.(MipBias|PoolSize|UsePerTextureBias|FullyLoadUsedTextures)|"
+    r"r\.MipMapLODBias|r\.HighQualityLightMaps|"
+    r"30.?fps|45.?fps|60.?fps|120.?fps)"
+)
+
+# Symbol names are resolved in the active IDB; no preferred EAs are baked into the script.
+# These are the three CVar-related globals visible in the supplied InitFunc_10321 decompilation.
+DATA_TARGET_SYMBOLS = (
+    ("qword_10D3510A8", "t.MaxFPS registration object"),
+    ("qword_10D3510B0", "t.MaxFPS value/interface object"),
+    ("qword_10D3510B8", "t.MaxFPS accessor result"),
+    ("qword_10D21E050", "iOS frame-pacer target object storage slot"),
+    ("qword_10D21E0B8", "r.SetFramePace command object", 8),
+    ("unk_10D242EA8", "rhi.EnableConsole120Fps registration object", 8),
+    ("dword_10D53E540", "conditional one-shot 60-FPS reset state", 4),
+    ("dword_10D53E544", "rhi.EnableConsole120Fps CVar storage", 4),
+    ("qword_10D21E030", "r.vsync IConsoleVariable reference", 8),
+    ("qword_10D21E040", "rhi.syncinterval IConsoleVariable reference", 8),
+    ("qword_10D21E060", "iOS frame-pacer rate getter object", 8),
+    ("qword_10D331390", "secondary rhi.syncinterval-related storage", 8),
+    ("dword_10D06B860", "active iOS RHI sync interval", 4),
+    ("dword_10D5387B0", "derived iOS preferred frame rate", 4),
+    ("off_10B601F28", "r.SetFramePace command-object vtable pointer", 8),
+    ("dword_10D0BEFF8", "claimed sp.PlayerStateOptimization enable flag; verify all xrefs", 4),
+    ("qword_10D57ACA8", "claimed r.Streaming.PoolSize object/reference", 8),
+    ("qword_10D57ACB0", "claimed r.Streaming.PoolSize scalar value candidate; role unverified", 4),
+    ("qword_10D57AE58", "claimed r.Streaming.MipBias object/reference", 8),
+    ("qword_10D57AE60", "claimed r.Streaming.MipBias float value candidate; role unverified", 4),
+    ("qword_10D57AE70", "claimed r.Streaming.UsePerTextureBias object/reference", 8),
+    ("qword_10D57AE78", "claimed r.Streaming.UsePerTextureBias scalar value candidate; role unverified", 4),
+    ("qword_10D57AE88", "claimed r.Streaming.FullyLoadUsedTextures object/reference", 8),
+    ("qword_10D57AE90", "claimed r.Streaming.FullyLoadUsedTextures scalar value candidate; role unverified", 4),
+    ("qword_10D350288", "claimed r.HighQualityLightMaps object/reference", 8),
+    ("qword_10D350290", "claimed r.HighQualityLightMaps scalar value candidate; role unverified", 4),
+)
+
+MAX_XREFS_PER_DATA_SYMBOL = 512
+MAX_DATA_BACKREFS = 64
+MAX_XREFS_PER_DATA_FUNCTION = 512
+MAX_MATCHED_STRINGS = 400
+MAX_XREFS_PER_STRING = 100
+MAX_CONTEXT_INSTRUCTIONS = 10
+MAX_DECOMPILE_FUNCTIONS = 32
+MAX_PSEUDOCODE_CHARS = 14000
+
+# Symbol names are looked up in the active IDB; no build-specific EAs are embedded.
+# These are the already observed frame-pacer path and its known callers.
+FRAME_PACER_FUNCTION_SYMBOLS = (
+    ("sub_1014921E4", "iOS frame-pacer rate selector"),
+    ("sub_1014993B4", "first text-to-rate caller"),
+    ("sub_101499460", "second text-to-rate caller"),
+    ("sub_1019AFBE8", "conditional reset caller that requests 60"),
+    ("sub_109E74C14", "guarded initializer for qword_10D21E050"),
+    ("sub_107C079A8", "helper receiving &qword_10D21E050"),
+    ("sub_100FB7490", "UTF-16 numeric-text conversion helper"),
+    ("sub_10149D2C0", "implementation behind the guarded object-storage thunk"),
+    ("sub_10149D244", "initializer dependency behind sub_107C07988"),
+    ("sub_10149D27C", "initializer dependency behind sub_107C07994"),
+    ("sub_107C0797C", "guarded-initializer request thunk"),
+    ("sub_107C07988", "initializer dependency thunk"),
+    ("sub_107C07994", "initializer dependency thunk"),
+    ("sub_107C079AC", "guarded-initializer completion thunk"),
+    ("sub_107C079A0", "guarded-initializer fast-path thunk"),
+    ("InitFunc_528", "r.SetFramePace command registration"),
+    ("InitFunc_1012", "rhi.EnableConsole120Fps registration and callback setup"),
+    ("-[FIOSFramePacer run:]", "Objective-C FIOSFramePacer run method"),
+    ("-[FIOSFramePacer signal:]", "Objective-C FIOSFramePacer signal method"),
+    ("sub_101492034", "adjacent iOS frame-rate configuration helper"),
+    ("sub_10149233C", "adjacent iOS frame-pacer settings helper"),
+    ("sub_109E74B64", "guarded lookup for r.vsync"),
+    ("sub_109E74BBC", "guarded lookup for rhi.syncinterval"),
+    ("sub_109F22CE0", "secondary rhi.syncinterval reference path"),
+    ("sub_107C07980", "guarded initializer request for frame-pacer getter"),
+    ("sub_107C079B0", "console-manager wrapper used by CVar lookups"),
+    ("sub_107C079A4", "console-variable lookup by exact name"),
+    ("sub_107C079C0", "console-variable post-lookup helper"),
+    ("sub_107C0799C", "console-variable pointer storage helper"),
+    ("GameUserSettings::execGetFramePace", "GameUserSettings frame-pacer getter"),
+)
+TRACE_DIRECT_HELPER_PARENT_SYMBOLS = (
+    "sub_109E74C14", "sub_107C079A8", "sub_107C07988", "sub_107C07994",
+    "sub_109E74B64", "sub_109E74BBC",
+)
+
+# Focused player-state quality optimization trace requested after the FPS fix.
+# The symbols and globals are resolved by name in the active IDB; no writes are made.
+QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS = (
+    ("sub_1047242C0", "player-state optimization tick / enable-gate branch"),
+    ("sub_104721500", "player-state quality-tier selection"),
+    ("sub_1047258C4", "player-state CVar profile application path A"),
+    ("sub_104722B1C", "player-state CVar profile application path B"),
+    ("sub_104735444", "base-CVar restoration preparation helper"),
+    ("sub_104735610", "claimed base-CVar restoration helper"),
+)
+MAX_FRAME_TRACE_CALLERS = 160
+MAX_FRAME_TRACE_INSTRUCTIONS = 1800
+MAX_FRAME_TRACE_PSEUDOCODE_CHARS = 36000
+MAX_FRAME_TRACE_DIRECT_HELPERS = 48
+INDIRECT_CALL_MNEMONICS = (
+    "BLR", "BLRAA", "BLRAB", "BLRAAZ", "BLRABZ",
+)
+
+trace_dumped_functions = set()
+trace_direct_callees = {}
+trace_indirect_call_count = 0
+trace_slot90_candidate_count = 0
+
+lines = []
+discovered_functions = []
+priority_functions = []
+data_xref_functions = []
+
+
+def add(value=""):
+    lines.append(str(value))
+
+
+def clean(value, limit=900):
+    value = str(value).replace("\r", " ").replace("\n", " ")
+    return value if len(value) <= limit else value[:limit] + "...[TRUNCATED]"
+
+
+def owner(ea):
+    func = ida_funcs.get_func(ea)
+    if func is None:
+        return None
+    start = func.start_ea
+    return (start, func.end_ea, idc.get_func_name(start) or ("sub_%X" % start))
+
+
+def segment_info(ea):
+    seg = ida_segment.getseg(ea)
+    if seg is None:
+        return "SEG=<none>"
+    return "SEG=%s RANGE=0x%X-0x%X" % (
+        idc.get_segm_name(ea) or "?",
+        seg.start_ea,
+        seg.end_ea,
+    )
+
+
+def disasm(ea):
+    try:
+        return clean(idc.generate_disasm_line(ea, 0) or "<no disassembly>", 420)
+    except Exception as exc:
+        return "DISASM_ERROR=" + clean(exc, 240)
+
+
+def remember_function(func, priority=False):
+    if not func:
+        return
+    if all(existing[0] != func[0] for existing in discovered_functions):
+        discovered_functions.append(func)
+    if priority and all(existing[0] != func[0] for existing in priority_functions):
+        priority_functions.append(func)
+
+
+def remember_data_xref_function(func):
+    if not func:
+        return
+    remember_function(func, priority=True)
+    if all(existing[0] != func[0] for existing in data_xref_functions):
+        data_xref_functions.append(func)
+
+
+def dump_instruction_window(func, xref_ea, marker_label="XREF"):
+    try:
+        items = list(idautils.FuncItems(func[0]))
+    except Exception:
+        items = []
+    if not items:
+        add("    INSTRUCTION_WINDOW=<unavailable>")
+        return
+    try:
+        index = items.index(xref_ea)
+    except ValueError:
+        candidates = [i for i, ea in enumerate(items) if abs(ea - xref_ea) <= 16]
+        if not candidates:
+            add("    INSTRUCTION_WINDOW=<xref is not a function instruction>")
+            return
+        index = candidates[0]
+    lo = max(0, index - MAX_CONTEXT_INSTRUCTIONS)
+    hi = min(len(items), index + MAX_CONTEXT_INSTRUCTIONS + 1)
+    for ea in items[lo:hi]:
+        marker = "  <== " + marker_label if ea == xref_ea else ""
+        add("      0x%X  %s%s" % (ea, disasm(ea), marker))
+
+
+def scan_strings():
+    try:
+        strings = list(idautils.Strings())
+    except Exception:
+        add("STRING_ENUMERATION_ERROR")
+        add(traceback.format_exc())
+        return 0, 0
+
+    try:
+        pattern = re.compile(SEARCH_PATTERN_TEXT, re.IGNORECASE)
+    except re.error:
+        add("SEARCH_PATTERN_ERROR=" + repr(SEARCH_PATTERN_TEXT))
+        add(traceback.format_exc())
+        return len(strings), 0
+
+    matches = []
+    for item in strings:
+        try:
+            value = str(item)
+            ea = int(item.ea)
+        except Exception:
+            continue
+        if pattern.search(value):
+            matches.append((ea, value))
+
+    # Keep the new optimization toggle and texture CVar names inside the report's
+    # bounded string sample even when the general FPS/rhi filter finds many matches.
+    quality_priority = re.compile(
+        r"(?:PlayerStateOptimization|Enable player state driven CVar optimization|"
+        r"LogPlayerStateOptimization|r\.Streaming\.|r\.MipMapLODBias|"
+        r"r\.HighQualityLightMaps)",
+        re.IGNORECASE,
+    )
+    matches.sort(key=lambda item: (0 if quality_priority.search(item[1]) else 1, item[0]))
+    add("ALL_IDA_STRINGS=%d" % len(strings))
+    add("MATCHED_STRINGS=%d" % len(matches))
+    add("SEARCH_PATTERN=" + SEARCH_PATTERN_TEXT)
+    add("")
+
+    for string_ea, value in matches[:MAX_MATCHED_STRINGS]:
+        try:
+            xrefs = list(idautils.XrefsTo(string_ea))
+        except Exception:
+            xrefs = []
+        add("=" * 96)
+        add("STRING 0x%X | XREFS=%d | %s" % (
+            string_ea, len(xrefs), clean(value, 1800)
+        ))
+        for xref in xrefs[:MAX_XREFS_PER_STRING]:
+            ref_ea = int(xref.frm)
+            func = owner(ref_ea)
+            xref_type = getattr(xref, "type", "?")
+            is_code = getattr(xref, "iscode", "?")
+            if func:
+                remember_function(func)
+                add("  REF 0x%X | TYPE=%s IS_CODE=%s | FUNC 0x%X-0x%X %s | %s" % (
+                    ref_ea, xref_type, is_code, func[0], func[1],
+                    clean(func[2]), disasm(ref_ea)
+                ))
+                dump_instruction_window(func, ref_ea)
+            else:
+                add("  REF 0x%X | TYPE=%s IS_CODE=%s | %s | %s" % (
+                    ref_ea, xref_type, is_code,
+                    segment_info(ref_ea), disasm(ref_ea)
+                ))
+        if len(xrefs) > MAX_XREFS_PER_STRING:
+            add("  XREFS_TRUNCATED=%d" % (len(xrefs) - MAX_XREFS_PER_STRING))
+        if not xrefs:
+            add("  NO_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    if len(matches) > MAX_MATCHED_STRINGS:
+        add("MATCH_LIST_TRUNCATED=%d" % (len(matches) - MAX_MATCHED_STRINGS))
+    return len(strings), len(matches)
+
+
+
+def resolve_symbol_ea(symbol_name):
+    try:
+        ea = int(idc.get_name_ea_simple(symbol_name))
+    except Exception:
+        return None
+    badaddr = int(getattr(idc, "BADADDR", 0xFFFFFFFFFFFFFFFF))
+    return None if ea == badaddr or ea < 0 else ea
+
+
+def xref_type_name(xref):
+    try:
+        return str(idautils.XrefTypeName(int(getattr(xref, "type", -1))))
+    except Exception:
+        return "UNKNOWN"
+
+
+def scan_data_symbol_xrefs():
+    add("=" * 96)
+    add("DIRECT INCOMING XREFS TO FPS-RELATED GLOBAL DATA SYMBOLS")
+    add("XREF_API=idautils.XrefsTo(symbol_ea, 0)")
+    add("SYMBOL_RESOLUTION=idc.get_name_ea_simple(name)")
+    add("STATIC_BYTES_SOURCE=IDB_ONLY; NOT A RUNTIME VALUE")
+    add("")
+
+    resolved_symbols = 0
+    total_xrefs = 0
+    for target in DATA_TARGET_SYMBOLS:
+        symbol_name, purpose = target[0], target[1]
+        byte_count = int(target[2]) if len(target) > 2 else 8
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        add("-" * 88)
+        if symbol_ea is None:
+            add("DATA_SYMBOL name=%s | STATUS=NOT_FOUND_IN_ACTIVE_IDB | PURPOSE=%s" % (
+                symbol_name, purpose
+            ))
+            continue
+
+        resolved_symbols += 1
+        actual_name = idc.get_name(symbol_ea) or "<unnamed>"
+        add("DATA_SYMBOL name=%s | EA=0x%X | IDB_NAME=%s | PURPOSE=%s" % (
+            symbol_name, symbol_ea, clean(actual_name, 240), purpose
+        ))
+        try:
+            raw = ida_bytes.get_bytes(symbol_ea, byte_count)
+        except Exception:
+            raw = None
+        if raw is not None and len(raw) == byte_count:
+            value = int.from_bytes(raw, "little")
+            if byte_count == 8:
+                add("  IDB_STATIC_BYTES=%s IDB_STATIC_QWORD=0x%016X" % (raw.hex(), value))
+            else:
+                add("  IDB_STATIC_BYTES=%s IDB_STATIC_VALUE=0x%X SIZE=%d" % (raw.hex(), value, byte_count))
+        else:
+            add("  IDB_STATIC_BYTES=<unavailable>")
+
+        try:
+            xrefs = list(idautils.XrefsTo(symbol_ea, 0))
+            xrefs.sort(key=lambda x: (
+                int(getattr(x, "frm", 0)),
+                int(getattr(x, "type", -1)),
+                int(getattr(x, "to", symbol_ea)),
+            ))
+        except Exception as exc:
+            add("  XREF_ENUMERATION_ERROR=%s: %s" % (
+                type(exc).__name__, clean(exc, 500)
+            ))
+            continue
+
+        total_xrefs += len(xrefs)
+        add("  XREF_COUNT=%d" % len(xrefs))
+        emitted = xrefs[:MAX_XREFS_PER_DATA_SYMBOL]
+        for index, xref in enumerate(emitted, 1):
+            source_ea = int(xref.frm)
+            target_ea = int(getattr(xref, "to", symbol_ea))
+            type_code = int(getattr(xref, "type", -1))
+            type_name = xref_type_name(xref)
+            is_code = bool(getattr(xref, "iscode", False))
+            func = owner(source_ea)
+            add("  XREF[%03d] FROM=0x%X TO=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                index, source_ea, target_ea, type_name, type_code, is_code
+            ))
+            if func:
+                remember_data_xref_function(func)
+                add("    SOURCE_FUNCTION=0x%X-0x%X %s" % (
+                    func[0], func[1], clean(func[2], 320)
+                ))
+                add("    SOURCE_DISASM=" + disasm(source_ea))
+                dump_instruction_window(func, source_ea, "GLOBAL DATA XREF")
+            else:
+                add("    SOURCE_FUNCTION=<none>")
+                add("    SOURCE_SEGMENT=" + segment_info(source_ea))
+                add("    SOURCE_DISASM=" + disasm(source_ea))
+                # One level only: a data xref may point into a constant record
+                # whose own incoming references identify the code consumer.
+                try:
+                    backrefs = list(idautils.XrefsTo(source_ea, 0))
+                except Exception as exc:
+                    backrefs = []
+                    add("    BACKREF_ENUMERATION_ERROR=%s: %s" % (
+                        type(exc).__name__, clean(exc, 300)
+                    ))
+                add("    BACKREF_COUNT=%d" % len(backrefs))
+                for back_index, backref in enumerate(backrefs[:MAX_DATA_BACKREFS], 1):
+                    back_ea = int(backref.frm)
+                    back_func = owner(back_ea)
+                    add("    BACKREF[%03d] FROM=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                        back_index, back_ea,
+                        xref_type_name(backref),
+                        int(getattr(backref, "type", -1)),
+                        bool(getattr(backref, "iscode", False))
+                    ))
+                    if back_func:
+                        remember_data_xref_function(back_func)
+                        add("      BACKREF_FUNCTION=0x%X-0x%X %s" % (
+                            back_func[0], back_func[1], clean(back_func[2], 320)
+                        ))
+                        add("      BACKREF_DISASM=" + disasm(back_ea))
+                        dump_instruction_window(back_func, back_ea, "DATA BACKREF")
+                    else:
+                        add("      BACKREF_SEGMENT=" + segment_info(back_ea))
+                        add("      BACKREF_DISASM=" + disasm(back_ea))
+                if len(backrefs) > MAX_DATA_BACKREFS:
+                    add("    BACKREFS_TRUNCATED=%d" % (
+                        len(backrefs) - MAX_DATA_BACKREFS
+                    ))
+            add("")
+
+        if len(xrefs) > MAX_XREFS_PER_DATA_SYMBOL:
+            add("  XREFS_TRUNCATED=%d" % (
+                len(xrefs) - MAX_XREFS_PER_DATA_SYMBOL
+            ))
+        if not xrefs:
+            add("  NO_INCOMING_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    add("DATA_SYMBOLS_CONFIGURED=%d" % len(DATA_TARGET_SYMBOLS))
+    add("DATA_SYMBOLS_RESOLVED=%d" % resolved_symbols)
+    add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % total_xrefs)
+    return resolved_symbols, total_xrefs
+
+
+def scan_data_function_callers():
+    add("=" * 96)
+    add("INCOMING XREFS TO FUNCTIONS THAT REFERENCE FPS GLOBAL DATA")
+    add("XREF_API=idautils.XrefsTo(function_start, 0)")
+    add("PURPOSE=Find callers of the t.MaxFPS getter/setter candidates and registration owner.")
+    add("")
+
+    total_xrefs = 0
+    unique_callers = set()
+    for target in sorted(data_xref_functions, key=lambda item: item[0]):
+        target_start, target_end, target_name = target
+        add("-" * 88)
+        add("FUNCTION_TARGET start=0x%X end=0x%X name=%s" % (
+            target_start, target_end, clean(target_name, 320)
+        ))
+        try:
+            refs = list(idautils.XrefsTo(int(target_start), 0))
+            refs.sort(key=lambda x: (
+                int(getattr(x, "frm", 0)),
+                int(getattr(x, "type", -1)),
+                int(getattr(x, "to", target_start)),
+            ))
+        except Exception as exc:
+            add("  FUNCTION_XREF_ENUMERATION_ERROR=%s: %s" % (
+                type(exc).__name__, clean(exc, 500)
+            ))
+            continue
+
+        total_xrefs += len(refs)
+        add("  INCOMING_XREF_COUNT=%d" % len(refs))
+        for index, xref in enumerate(refs[:MAX_XREFS_PER_DATA_FUNCTION], 1):
+            source_ea = int(xref.frm)
+            xref_type = xref_type_name(xref)
+            type_code = int(getattr(xref, "type", -1))
+            is_code = bool(getattr(xref, "iscode", False))
+            caller = owner(source_ea)
+            add("  CALLER_XREF[%03d] FROM=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                index, source_ea, xref_type, type_code, is_code
+            ))
+            add("    SOURCE_DISASM=" + disasm(source_ea))
+            if caller:
+                add("    CALLER_FUNCTION=0x%X-0x%X %s" % (
+                    caller[0], caller[1], clean(caller[2], 320)
+                ))
+                if caller[0] != target_start:
+                    unique_callers.add(caller[0])
+                    remember_function(caller, priority=True)
+                dump_instruction_window(caller, source_ea, "FUNCTION INCOMING XREF")
+            else:
+                add("    CALLER_FUNCTION=<none>")
+                add("    SOURCE_SEGMENT=" + segment_info(source_ea))
+            add("")
+
+        if len(refs) > MAX_XREFS_PER_DATA_FUNCTION:
+            add("  FUNCTION_XREFS_TRUNCATED=%d" % (
+                len(refs) - MAX_XREFS_PER_DATA_FUNCTION
+            ))
+        if not refs:
+            add("  NO_INCOMING_FUNCTION_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % len(data_xref_functions))
+    add("DATA_FUNCTION_INCOMING_XREFS_TOTAL=%d" % total_xrefs)
+    add("UNIQUE_CALLER_FUNCTIONS=%d" % len(unique_callers))
+    return len(data_xref_functions), total_xrefs, len(unique_callers)
+
+def dump_pseudocode():
+    add("=" * 96)
+    add("PSEUDOCODE FOR FUNCTIONS REFERENCING MATCHED STRINGS OR FPS GLOBALS")
+    add("=" * 96)
+    if ida_hexrays is None:
+        add("IDA_HEXRAYS_IMPORT_UNAVAILABLE")
+        return
+    try:
+        if not ida_hexrays.init_hexrays_plugin():
+            add("HEX-RAYS_PLUGIN_NOT_INITIALIZED")
+            return
+    except Exception:
+        add("HEX-RAYS_INIT_ERROR")
+        add(traceback.format_exc())
+        return
+
+    priority_starts = {item[0] for item in priority_functions}
+    ordered = list(priority_functions) + [
+        item for item in discovered_functions if item[0] not in priority_starts
+    ]
+    ordered = [item for item in ordered if item[0] not in trace_dumped_functions]
+    selected = ordered[:MAX_DECOMPILE_FUNCTIONS]
+    add("DISCOVERED_FUNCTIONS=%d" % len(discovered_functions))
+    add("PRIORITY_DATA_XREF_FUNCTIONS=%d" % len(priority_functions))
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % len(data_xref_functions))
+    add("DECOMPILED_FUNCTIONS=%d" % len(selected))
+    add("PSEUDOCODE_FUNCTIONS_OMITTED=%d" % max(0, len(ordered) - len(selected)))
+    for func in selected:
+        add("-" * 80)
+        add("FUNCTION 0x%X-0x%X %s" % (
+            func[0], func[1], clean(func[2], 300)
+        ))
+        try:
+            pseudocode = ida_hexrays.decompile(func[0])
+            if pseudocode is None:
+                add("  DECOMPILE_RETURNED_NONE")
+            else:
+                body = str(pseudocode)
+                if len(body) > MAX_PSEUDOCODE_CHARS:
+                    body = body[:MAX_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
+                add(body)
+        except Exception:
+            add("  DECOMPILE_ERROR")
+            add(traceback.format_exc())
+
+
+
+def dump_frame_pacer_function(function_ea, label):
+    """Dump one function, its callers, direct callees, indirect calls and pseudocode."""
+    global trace_indirect_call_count, trace_slot90_candidate_count
+
+    func = ida_funcs.get_func(function_ea)
+    if func is None:
+        add("FRAME_TRACE_FUNCTION_NOT_DEFINED symbol_or_ea=%s label=%s" % (
+            clean(function_ea), clean(label, 320)
+        ))
+        return set()
+
+    start, end = func.start_ea, func.end_ea
+    name = idc.get_func_name(start) or ("sub_%X" % start)
+    if start in trace_dumped_functions:
+        add("FRAME_TRACE_FUNCTION_ALREADY_DUMPED 0x%X %s" % (start, clean(name)))
+        return set(trace_direct_callees.get(start, set()))
+
+    trace_dumped_functions.add(start)
+    remember_function((start, end, name), priority=True)
+    add("=" * 104)
+    add("TARGET FUNCTION TRACE: %s" % clean(label, 320))
+    add("FUNCTION=0x%X-0x%X | %s | %s" % (
+        start, end, clean(name, 320), segment_info(start)
+    ))
+
+    try:
+        callers = sorted(set(int(x) for x in idautils.CodeRefsTo(start, False)))
+    except Exception as exc:
+        callers = []
+        add("CALLER_ENUMERATION_ERROR=%s: %s" % (
+            type(exc).__name__, clean(exc, 500)
+        ))
+    add("CODE_CALLERS=%d" % len(callers))
+    for ref_ea in callers[:MAX_FRAME_TRACE_CALLERS]:
+        caller = owner(ref_ea)
+        if caller:
+            add("  CALLER 0x%X | FUNC 0x%X-0x%X %s | %s" % (
+                ref_ea, caller[0], caller[1], clean(caller[2], 320), disasm(ref_ea)
+            ))
+            if caller[0] != start:
+                remember_function(caller, priority=True)
+        else:
+            add("  CALLER 0x%X | %s | %s" % (
+                ref_ea, segment_info(ref_ea), disasm(ref_ea)
+            ))
+    if len(callers) > MAX_FRAME_TRACE_CALLERS:
+        add("CALLERS_TRUNCATED=%d" % (len(callers) - MAX_FRAME_TRACE_CALLERS))
+
+    try:
+        items = list(idautils.FuncItems(start))
+    except Exception as exc:
+        items = []
+        add("FUNCTION_ITEM_ENUMERATION_ERROR=%s: %s" % (
+            type(exc).__name__, clean(exc, 500)
+        ))
+
+    direct_callees = {}
+    tail_branch_targets = {}
+    indirect_sites = []
+    data_names = set()
+    add("DISASSEMBLY")
+    for index, insn_ea in enumerate(items[:MAX_FRAME_TRACE_INSTRUCTIONS]):
+        mnemonic = (idc.print_insn_mnem(insn_ea) or "").upper()
+        add("  0x%X  %s" % (insn_ea, disasm(insn_ea)))
+
+        if mnemonic == "BL":
+            try:
+                targets = list(idautils.CodeRefsFrom(insn_ea, False))
+            except Exception:
+                targets = []
+            for target_ea in targets:
+                target_ea = int(target_ea)
+                target_func = owner(target_ea)
+                if target_func:
+                    direct_callees[target_func[0]] = target_func
+                else:
+                    add("    DIRECT_CALL_TARGET=0x%X | %s" % (
+                        target_ea, disasm(target_ea)
+                    ))
+
+        if mnemonic == "B":
+            try:
+                branch_targets = list(idautils.CodeRefsFrom(insn_ea, False))
+            except Exception:
+                branch_targets = []
+            for target_ea in branch_targets:
+                target_ea = int(target_ea)
+                target_func = owner(target_ea)
+                if target_func and target_func[0] != start:
+                    tail_branch_targets[target_func[0]] = target_func
+                elif not target_func:
+                    add("    TAIL_BRANCH_TARGET=0x%X | %s" % (target_ea, disasm(target_ea)))
+
+        if mnemonic in INDIRECT_CALL_MNEMONICS:
+            indirect_sites.append((index, insn_ea, mnemonic))
+
+        try:
+            for data_ea in idautils.DataRefsFrom(insn_ea):
+                data_name = idc.get_name(int(data_ea)) or ""
+                if data_name:
+                    data_names.add(data_name)
+        except Exception:
+            pass
+
+    if len(items) > MAX_FRAME_TRACE_INSTRUCTIONS:
+        add("DISASSEMBLY_TRUNCATED=%d" % (
+            len(items) - MAX_FRAME_TRACE_INSTRUCTIONS
+        ))
+
+    add("DIRECT_CALL_TARGET_FUNCTIONS=%d" % len(direct_callees))
+    for target_start, target_func in sorted(direct_callees.items()):
+        add("  CALLEE 0x%X-0x%X %s" % (
+            target_func[0], target_func[1], clean(target_func[2], 320)
+        ))
+    add("TAIL_BRANCH_TARGET_FUNCTIONS=%d" % len(tail_branch_targets))
+    for target_start, target_func in sorted(tail_branch_targets.items()):
+        add("  TAIL_BRANCH 0x%X-0x%X %s" % (
+            target_func[0], target_func[1], clean(target_func[2], 320)
+        ))
+    add("REFERENCED_DATA_SYMBOLS=%d" % len(data_names))
+    for data_name in sorted(data_names, key=str.lower):
+        add("  DATA_SYMBOL " + clean(data_name, 320))
+
+    add("INDIRECT_CALL_SITES=%d" % len(indirect_sites))
+    for index, insn_ea, mnemonic in indirect_sites:
+        lo = max(0, index - 12)
+        hi = min(len(items), index + 3)
+        context = [disasm(items[i]) for i in range(lo, hi)]
+        context_text = "\n".join(context)
+        slot_candidate = bool(re.search(
+            r"(?:#|\+|,)\s*(?:0x0*90|144)\b",
+            context_text,
+            re.IGNORECASE
+        ))
+        trace_indirect_call_count += 1
+        if slot_candidate:
+            trace_slot90_candidate_count += 1
+        add("  INDIRECT_CALL 0x%X %s | POSSIBLE_VTABLE_SLOT_0x90=%s" % (
+            insn_ea, mnemonic, "YES" if slot_candidate else "NO"
+        ))
+        for context_ea in items[lo:hi]:
+            marker = "  <== INDIRECT CALL" if context_ea == insn_ea else ""
+            add("    0x%X  %s%s" % (
+                context_ea, disasm(context_ea), marker
+            ))
+
+    if ida_hexrays is None:
+        add("PSEUDOCODE=IDA_HEXRAYS_IMPORT_UNAVAILABLE")
+    else:
+        add("PSEUDOCODE")
+        try:
+            if not ida_hexrays.init_hexrays_plugin():
+                add("  HEXRAYS_PLUGIN_NOT_INITIALIZED")
+            else:
+                pseudocode = ida_hexrays.decompile(start)
+                if pseudocode is None:
+                    add("  DECOMPILE_RETURNED_NONE")
+                else:
+                    body = str(pseudocode)
+                    if len(body) > MAX_FRAME_TRACE_PSEUDOCODE_CHARS:
+                        body = body[:MAX_FRAME_TRACE_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
+                    add(body)
+        except Exception:
+            add("  DECOMPILE_ERROR")
+            add(traceback.format_exc())
+
+    trace_direct_callees[start] = set(direct_callees) | set(tail_branch_targets)
+    return set(trace_direct_callees[start])
+
+
+def dump_frame_pacer_trace():
+    add("=" * 104)
+    add("AUTOMATIC iOS FRAME-PACER CALL / OBJECT TRACE")
+    add("LOOKUP_MODE=IDA symbol names; no absolute EAs are configured")
+    add("DATA_TARGET=qword_10D21E050")
+    add("INDIRECT_CALL_SCAN=BLR-family; 0x90/144 context match is heuristic, not proof")
+    add("")
+
+    resolved = {}
+    root_starts = set()
+    for symbol_name, label in FRAME_PACER_FUNCTION_SYMBOLS:
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        if symbol_ea is None:
+            add("ROOT_SYMBOL_NOT_FOUND name=%s | %s" % (
+                symbol_name, clean(label, 320)
+            ))
+            continue
+        func = owner(symbol_ea)
+        if func is None:
+            add("ROOT_SYMBOL_NOT_A_FUNCTION name=%s | EA=0x%X | %s" % (
+                symbol_name, symbol_ea, clean(label, 320)
+            ))
+            continue
+        resolved[symbol_name] = func[0]
+        root_starts.add(func[0])
+        add("ROOT_SYMBOL_RESOLVED name=%s | EA=0x%X | FUNCTION=0x%X-0x%X %s" % (
+            symbol_name, symbol_ea, func[0], func[1], clean(func[2], 320)
+        ))
+        dump_frame_pacer_function(symbol_ea, label)
+
+    helper_candidates = {}
+    for parent_symbol in TRACE_DIRECT_HELPER_PARENT_SYMBOLS:
+        parent_start = resolved.get(parent_symbol)
+        if parent_start is None:
+            continue
+        for helper_start in trace_direct_callees.get(parent_start, set()):
+            helper_func = owner(helper_start)
+            if helper_func and helper_start not in root_starts:
+                helper_candidates[helper_start] = (
+                    helper_func,
+                    "one-hop direct callee of %s" % parent_symbol
+                )
+
+    add("=" * 104)
+    add("ONE-HOP HELPERS OF THE GUARDED INITIALIZER / STORAGE HELPER")
+    add("CANDIDATE_HELPER_FUNCTIONS=%d" % len(helper_candidates))
+    selected_helpers = sorted(helper_candidates.items())[:MAX_FRAME_TRACE_DIRECT_HELPERS]
+    for helper_start, (helper_func, label) in selected_helpers:
+        dump_frame_pacer_function(helper_start, label)
+    if len(helper_candidates) > MAX_FRAME_TRACE_DIRECT_HELPERS:
+        add("HELPER_FUNCTIONS_TRUNCATED=%d" % (
+            len(helper_candidates) - MAX_FRAME_TRACE_DIRECT_HELPERS
+        ))
+
+    add("FRAME_PACER_ROOT_SYMBOLS_CONFIGURED=%d" % len(FRAME_PACER_FUNCTION_SYMBOLS))
+    add("FRAME_PACER_ROOT_SYMBOLS_RESOLVED=%d" % len(resolved))
+    add("FRAME_PACER_FUNCTIONS_TRACED=%d" % len(trace_dumped_functions))
+    add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
+    add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
+    add("")
+
+
+
+def dump_player_state_optimization_trace():
+    add("=" * 104)
+    add("TARGETED PLAYER-STATE QUALITY / CVar OPTIMIZATION TRACE")
+    add("PURPOSE=Verify sp.PlayerStateOptimization gate, profile writers, and base-value restore path")
+    add("SCOPE=6 named functions plus incoming xrefs to 11 claimed globals")
+    add("READ_ONLY=YES; no IDB or executable writes")
+    add("")
+
+    resolved = {}
+    for symbol_name, label in QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS:
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        if symbol_ea is None:
+            add("QUALITY_ROOT_SYMBOL_NOT_FOUND name=%s | %s" % (
+                symbol_name, clean(label, 320)
+            ))
+            continue
+        func = owner(symbol_ea)
+        if func is None:
+            add("QUALITY_ROOT_SYMBOL_NOT_A_FUNCTION name=%s | EA=0x%X | %s" % (
+                symbol_name, symbol_ea, clean(label, 320)
+            ))
+            continue
+        resolved[symbol_name] = func[0]
+        add("QUALITY_ROOT_SYMBOL_RESOLVED name=%s | EA=0x%X | FUNCTION=0x%X-0x%X %s" % (
+            symbol_name, symbol_ea, func[0], func[1], clean(func[2], 320)
+        ))
+        dump_frame_pacer_function(symbol_ea, label)
+
+    add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
+    add("QUALITY_OPTIMIZATION_ROOTS_RESOLVED=%d" % len(resolved))
+    add("QUALITY_OPTIMIZATION_FUNCTIONS_TRACED=%d" % len(resolved))
+    add("QUALITY_OPTIMIZATION_UNRESOLVED_ROOTS=%d" % (
+        len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS) - len(resolved)
+    ))
+    add("")
+
+def main():
+    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER / PLAYER-STATE QUALITY AUTOTRACE")
+    add("=" * 96)
+    add("DATABASE=" + clean(idc.get_root_filename(), 600))
+    add("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 1200))
+    add("IMAGEBASE=0x%X" % ida_nalt.get_imagebase())
+    add("READ_ONLY_IDB=YES")
+    add("BYTE_PATCHES=NO")
+    add("IDB_RENAMES=NO")
+    add("IDB_COMMENTS=NO")
+    add("PROCESS_ATTACH=NO")
+    add("LIVE_MEMORY_READ=NO")
+    add("CORE_SCAN=NO")
+    add("OUTPUT=" + str(OUTPUT))
+    add("")
+
+    if not OUTPUT_DIR.is_dir():
+        add("ABORT: established report directory is unavailable: " + str(OUTPUT_DIR))
+        total_strings, matched_strings = 0, 0
+    else:
+        total_strings, matched_strings = scan_strings()
+        resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
+        data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
+        dump_frame_pacer_trace()
+        dump_player_state_optimization_trace()
+        dump_pseudocode()
+
+    add("")
+    add("=" * 96)
+    add("SUMMARY")
+    add("=" * 96)
+    add("TOTAL_IDA_STRINGS=%d" % total_strings)
+    add("MATCHED_STRINGS=%d" % matched_strings)
+    add("DATA_SYMBOLS_CONFIGURED=%d" % len(DATA_TARGET_SYMBOLS))
+    add("DATA_SYMBOLS_RESOLVED=%d" % (resolved_data_symbols if OUTPUT_DIR.is_dir() else 0))
+    add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % (data_symbol_xrefs if OUTPUT_DIR.is_dir() else 0))
+    add("DATA_XREF_OWNER_FUNCTIONS=%d" % (data_function_targets if OUTPUT_DIR.is_dir() else 0))
+    add("DATA_FUNCTION_INCOMING_XREFS_TOTAL=%d" % (data_function_xrefs if OUTPUT_DIR.is_dir() else 0))
+    add("UNIQUE_CALLER_FUNCTIONS=%d" % (data_caller_functions if OUTPUT_DIR.is_dir() else 0))
+    add("FUNCTIONS_WITH_STRING_DATA_OR_CALLER_XREFS=%d" % len(discovered_functions))
+    add("FRAME_PACER_ROOT_SYMBOLS_CONFIGURED=%d" % len(FRAME_PACER_FUNCTION_SYMBOLS))
+    add("FRAME_PACER_FUNCTIONS_TRACED=%d" % len(trace_dumped_functions))
+    add("FRAME_PACER_INDIRECT_CALLS=%d" % trace_indirect_call_count)
+    add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
+    add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
+    add("QUALITY_OPTIMIZATION_GLOBALS_CONFIGURED=%d" % 11)
+    add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
+    add("READ_ONLY=YES (IDB and game binary unchanged)")
+
+
+def run_and_save_report():
+    try:
+        main()
+        report = "\n".join(lines) + "\n"
+    except Exception:
+        report = "\n".join(lines) + "\nSCRIPT_RUNTIME_ERROR=YES\n" + traceback.format_exc()
+    try:
+        if not OUTPUT_DIR.is_dir():
+            raise FileNotFoundError("Established report directory is missing: " + str(OUTPUT_DIR))
+        if OUTPUT.exists():
+            raise FileExistsError("Refusing to overwrite: " + str(OUTPUT))
+        OUTPUT.write_text(report, encoding="utf-8")
+        print("REPORT_PATH=" + str(OUTPUT))
+        print("REPORT_BYTES=%d" % OUTPUT.stat().st_size)
+        print("REPORT_WRITE_STATUS=PASS")
+        print("IDA_FRAME_PACER_AUTOTRACE_COMPLETE=YES")
+        sender = Path.home() / "SpTry2" / "tools" / "send_ida_report.sh"
+        if sender.is_file():
+            print("REPORT_TRANSFER_START=" + str(sender))
+            try:
+                transfer = subprocess.run(
+                    ["/bin/bash", str(sender), str(OUTPUT)],
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    capture_output=True,
+                    check=False,
+                )
+                if transfer.stdout:
+                    safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stdout, end="" if safe_stdout.endswith("\n") else "\n")
+                if transfer.stderr:
+                    print("REPORT_TRANSFER_STDERR_BEGIN")
+                    safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stderr, end="" if safe_stderr.endswith("\n") else "\n")
+                    print("REPORT_TRANSFER_STDERR_END")
+                if transfer.returncode == 0:
+                    print("REPORT_TRANSFER_STATUS=PASS")
+                else:
+                    print("REPORT_TRANSFER_STATUS=FAILED EXIT_CODE=%d" % transfer.returncode)
+            except Exception:
+                print("REPORT_TRANSFER_STATUS=FAILED")
+                print(traceback.format_exc())
+        else:
+            print("REPORT_TRANSFER_STATUS=SKIPPED SENDER_NOT_FOUND=" + str(sender))
+    except Exception:
+        print("REPORT_PATH=" + str(OUTPUT))
+        print("REPORT_WRITE_STATUS=FAILED")
+        print("REPORT_WRITE_ERROR=" + traceback.format_exc())
+
+
+if __name__ == "__main__":
+    run_and_save_report()

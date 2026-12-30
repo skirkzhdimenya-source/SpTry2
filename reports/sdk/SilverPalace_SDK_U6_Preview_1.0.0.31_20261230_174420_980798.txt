@@ -1,0 +1,158 @@
+SILVER PALACE UNIVERSAL SDK EXPORTER — U6
+========================================
+RUN_LOCAL_TIME=2026-12-30T17:44:48+01:00
+TARGET_BUILD=1.0.0.31
+PROFILE_ID=silverpalace-content-1.0.0.31
+EXPORT_MODE=PREVIEW
+SDK_OUTPUT_KIND=U6_RECONSTRUCTION_TEST_NOT_FINAL_STAGE5_SDK
+INPUTS_OPENED_READ_ONLY=YES
+SQLITE_OPENED=NO
+CP37_REQUIRED=NO
+CP38_REQUIRED=NO
+CP80_REQUIRED=NO
+
+INPUT IDENTITY
+U5_CATALOG_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_Reflection_Catalog_U5_1.0.0.31_20261224_191028_829206.jsonl.gz
+U5_CATALOG_BYTES=36753885
+U5_CATALOG_SHA256=6026b5d0adbf9ecf08c1d8bb948a0278a2ca1f87e1b7e960b6106114fb0d7292
+U5_CATALOG_FIXTURE_VALIDATION=CANONICAL_GOLDEN_BYTE_MATCH
+U5_CATALOG_SCHEMA=silverpalace_reflection_catalog/v1
+UENUM_INVENTORY_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_Inventory_U6_1.0.0.31_20261224_202250.jsonl.gz
+UENUM_INVENTORY_BYTES=1998524
+UENUM_INVENTORY_SHA256=82c788590f3df09dcad8203c74737d5ac59d785f79ca153a101bb55a47ebe361
+UENUM_INVENTORY_SCHEMA=silverpalace_uenum_inventory/v1
+REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CORE_BYTES=11733532672
+CORE_MTIME_NS=1797579623114551911
+UENUM_CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+UENUM_CORE_MTIME_NS=1797579623114551911
+EXECUTABLE_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+RUNTIME_SLIDE=0x4D0000
+
+REFLECTION CATALOG
+CATALOG_TYPE_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+CATALOG_RECORD_COUNTS={'reflected_type': 40639, 'reflected_field': 143058, 'reflected_type_relation': 12557, 'reflected_field_relation': 10784, 'reflected_pointer_candidate': 223365}
+CHILD_FIELD_REFERENCES=132413
+UNIQUE_CHILD_FIELD_REFERENCES=132274
+CATALOG_PARTIAL_ROWS=0
+NESTED_NAME_RULE_ANOMALIES=1690
+PROPERTY_LINK_CANDIDATE_ROWS=163847
+REGISTRY_POINTER_CANDIDATE_ROWS=59518
+
+UENUM INVENTORY
+UENUM_OBJECTS=3243
+UENUM_UNIQUE_NAMES=3243
+UENUM_DUPLICATE_NAME_ROWS=0
+UENUM_PAIR_ENTRIES=20434
+UENUM_PAIR_ARRAY_INVALID_ROWS=0
+UENUM_CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+UENUM_PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+
+SDK OUTPUT
+SELECTED_CLASS_ROOTS=5
+SELECTED_STRUCT_ROOTS=5
+SELECTED_TYPES=815
+TYPE_DECLARATION_ORDER={'policy': 'BASE_AND_BY_VALUE_SCRIPTSTRUCT_DEPENDENCIES_BEFORE_OWNER', 'selected_type_count': 815, 'inheritance_dependency_edges': 390, 'by_value_scriptstruct_dependency_edges': 1121}
+TYPE_CPP_NAME_RESOLUTION={'policy': 'VERIFIED_OUTER_OBJECT_PATH_OWNER_QUALIFICATION', 'path_hash': 'SHA256_FIRST_12_HEX_OF_IMMEDIATE_OUTER_OBJECT_PATH', 'declaration_type_population': 17498, 'base_identifier_collision_group_count': 3, 'owner_path_qualified_group_count': 2, 'owner_path_qualified_type_count': 58, 'unresolved_collision_group_count': 1, 'resolved_collision_groups': [{'base_cpp_identifier': 'AnimBlueprintGeneratedConstantData', 'qualified_cpp_identifiers': ['AnimBlueprintGeneratedConstantData_Outer_ABP_PlotActor_Common_C_Path_35C3D0B265DE', 'AnimBlueprintGeneratedConstantData_Outer_ABP_PlotActor_Simple_C_Path_9D5942843401', 'AnimBlueprintGeneratedConstantData_Outer_ABP_PlotActorItem_Template_C_Path_DD17F3556C53', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_N_VelocityLocomotionBase_C_Path_1F0498766AD8', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_C_LocomotionBase_Hero_C_Path_42737B076286', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_SpecialMoveBase_C_Path_9CF50614719F', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_Sneak_Template_C_Path_301DAF387617', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_CoupleWalk_Template_C_Path_DD944CF6B11C', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_Snowball_Template_C_Path_5A9C84BA64E1', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_SkCtrl_Munin_C_Path_BF6446A76311', 'AnimBlueprintGeneratedConstantData_Outer_ABP_Weapon_Common_C_Path_03FD7B14CE99', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_Drowsy_Template_C_Path_9E71AD293A8E', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_SkillProcess_Custom_C_Path_6E6C1AD1560E', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_FlashLight_LocomotionBase_C_Path_06F4A48963FF', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_Focus_LocomotionBase_C_Path_97F5CDB5464A', 'AnimBlueprintGeneratedConstantData_Outer_ABP_HandHold_Template_C_Path_134E0EF1C7B0', 'AnimBlueprintGeneratedConstantData_Outer_ABP_BusDoor_C_Path_54BF7A0D21DC', 'AnimBlueprintGeneratedConstantData_Outer_ABP_Horse_SkeletalConrtol_C_Path_389691C497EA', 'AnimBlueprintGeneratedConstantData_Outer_ABP_Horse_C_Path_B10C60BB6FB9', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_RolePresentation_Base_C_Path_B7C17CD905D4', 'AnimBlueprintGeneratedConstantData_Outer_ABP_HorseLocomotion_Template_C_Path_7330113BEB9C', 'AnimBlueprintGeneratedConstantData_Outer_SP_PABP_Pegasus01_C_Path_7791459AA77C', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_SkeletonBlendBase_C_Path_10486E4F9268', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_BeHitBase_C_Path_0044448D953D', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_Humanoid_SkCtrlBase_C_Path_751743A3DE8C', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_DebuffBase_C_Path_1A8F156B70D3', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_SkillProcessBase_C_Path_5CADF515A869', 'AnimBlueprintGeneratedConstantData_Outer_SP_PABP_Munin_C_Path_2CBFEE248272', 'AnimBlueprintGeneratedConstantData_Outer_ABP_CharacterBase_C_Path_D4D2CBEA3017', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_ScenarioBinding_C_Path_4317FE094851', 'AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_LocomoIdle_C_Path_6EABFE781F87', 'AnimBlueprintGeneratedConstantData_Outer_SP_PABP_Lorin_C_Path_28F7F08CFB9E', 'AnimBlueprintGeneratedConstantData_Outer_ABP_JellyFish_C_Path_CE978981EB6B', 'AnimBlueprintGeneratedConstantData_Outer_SK_Bellboy_01_Skeleton_AnimBlueprint_C_Path_DEF6302BA13C'], 'type_addresses': ['0x7B0D49190', '0x7B641D5F0', '0x7B641E4D0', '0x7CD7C6D90', '0x7CD7C6230', '0x7D8BDE850', '0x7ADDFEAF0', '0x7ADDFFB90', '0x7ADDFE070', '0x7ADDFF490', '0x7ADDFE5B0', '0x7ADDFD510', '0x7ADDFC2B0', '0x7ADDFC1D0', '0x7B9E2DC10', '0x7B69DD6D0', '0x7B6849EB0', '0x7B914B730', '0x7B914B8F0', '0x7B914BB90', '0x7B83FFF10', '0x7BCB13110', '0x7C52A6CB0', '0x7C52A6E70', '0x7C52A7030', '0x7C52A71F0', '0x7C52A73B0', '0x7C52A7B90', '0x7C52A7730', '0x7C520C2B0', '0x7C50F50B0', '0x7CB39A3F0', '0x7C2E9EBD0', '0x7C912A770']}, {'base_cpp_identifier': 'AnimBlueprintGeneratedMutableData', 'qualified_cpp_identifiers': ['AnimBlueprintGeneratedMutableData_Outer_ABP_PlotActor_Common_C_Path_35C3D0B265DE', 'AnimBlueprintGeneratedMutableData_Outer_ABP_PlotActor_Simple_C_Path_9D5942843401', 'AnimBlueprintGeneratedMutableData_Outer_ABP_PlotActorItem_Template_C_Path_DD17F3556C53', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_N_VelocityLocomotionBase_C_Path_1F0498766AD8', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_C_LocomotionBase_Hero_C_Path_42737B076286', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_SpecialMoveBase_C_Path_9CF50614719F', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_Sneak_Template_C_Path_301DAF387617', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_SkCtrl_Munin_C_Path_BF6446A76311', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_Drowsy_Template_C_Path_9E71AD293A8E', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_SkillProcess_Custom_C_Path_6E6C1AD1560E', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_FlashLight_LocomotionBase_C_Path_06F4A48963FF', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_Focus_LocomotionBase_C_Path_97F5CDB5464A', 'AnimBlueprintGeneratedMutableData_Outer_ABP_HandHold_Template_C_Path_134E0EF1C7B0', 'AnimBlueprintGeneratedMutableData_Outer_ABP_Horse_SkeletalConrtol_C_Path_389691C497EA', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_RolePresentation_Base_C_Path_B7C17CD905D4', 'AnimBlueprintGeneratedMutableData_Outer_ABP_HorseLocomotion_Template_C_Path_7330113BEB9C', 'AnimBlueprintGeneratedMutableData_Outer_SP_PABP_Pegasus01_C_Path_7791459AA77C', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_BeHitBase_C_Path_0044448D953D', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_Humanoid_SkCtrlBase_C_Path_751743A3DE8C', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_DebuffBase_C_Path_1A8F156B70D3', 'AnimBlueprintGeneratedMutableData_Outer_ABP_ALI_SkillProcessBase_C_Path_5CADF515A869', 'AnimBlueprintGeneratedMutableData_Outer_SP_PABP_Munin_C_Path_2CBFEE248272', 'AnimBlueprintGeneratedMutableData_Outer_ABP_CharacterBase_C_Path_D4D2CBEA3017', 'AnimBlueprintGeneratedMutableData_Outer_SP_PABP_Lorin_C_Path_28F7F08CFB9E'], 'type_addresses': ['0x7B0D49270', '0x7B641D6D0', '0x7B641E5B0', '0x7CD7C6150', '0x7CD7C7730', '0x7CD7C4A90', '0x7ADDFDA50', '0x7ADDFCE10', '0x7ADDFF1F0', '0x7ADDFD7B0', '0x7ADDFCC50', '0x7B4789EB0', '0x7B69DD7B0', '0x7B914B810', '0x7B914BC70', '0x7B6E1DB30', '0x7BCB13030', '0x7C52A6F50', '0x7C52A7110', '0x7C52A72D0', '0x7C52A7490', '0x7C52A7C70', '0x7C52A7650', '0x7CB39A230']}], 'unresolved_collision_groups': [{'base_cpp_identifier': 'UMG_Common_Toast_C', 'type_addresses': ['0x78DAE3610', '0x7C7BD6410'], 'statuses': ['COLLISION_UNRESOLVED_OWNER_PATH', 'COLLISION_UNRESOLVED_OWNER_PATH'], 'reasons': ['OWNER_PATH_VERIFICATION_FAILED:OUTER_NOT_IN_REFLECTION_CATALOG']}]}
+DEPENDENCY_TYPES=795
+UNRESOLVED_TYPE_DEPENDENCIES=0
+RENDERED_FIELDS=6575
+TYPE_FNAME_NUMBER_NONZERO=131
+FIELD_FNAME_NUMBER_NONZERO=10945
+ADDRESS_BOUND_TYPE_REFERENCES=54828
+ADDRESS_UNRESOLVED_TYPE_REFERENCES=545656
+ADDRESS_BOUND_NESTED_POINTERS=6804
+RENDERED_MEMBER_FUNCTIONS=2290
+RENDERED_DETACHED_FUNCTIONS=0
+FUNCTION_ALIAS_CANDIDATES=0
+UFUNCTION_INVENTORY_SUMMARY={'reflected_ufunction_objects': 23141, 'canonical_callable_objects': 23088, 'lua_override_alias_candidates': 53, 'detached_canonical_callables': 677, 'canonical_outer_class_counts': {'AnimBlueprintGeneratedClass': 367, 'BlueprintGeneratedClass': 794, 'Class': 19792, 'LuaOverridesClass': 83, 'Package': 594, 'WidgetBlueprintGeneratedClass': 1458}, 'canonical_callable_group_counts': {'ANIM_BLUEPRINT': 367, 'BLUEPRINT': 2252, 'LUA_OVERRIDES': 83, 'NATIVE_UCLASS': 19792, 'PACKAGE_OUTER': 594}, 'render_scope_counts': {'TYPE_MEMBER_UCLASS_OR_USCRIPTSTRUCT': 22411, 'DETACHED_OUTER': 677}, 'alias_status': 'EXACT_NAME_AND_CHILDPROPERTIES_ADDRESS_SEQUENCE_ONLY', 'function_flags_status': 'NOT_CAPTURED_IN_U5_CATALOG', 'parameter_roles_status': 'NOT_DECODED_FROM_RAW_PROPERTY_FLAGS', 'function_abi_status': 'NOT_RECONSTRUCTED', 'd8_pointer_member_semantics': 'NOT_CAPTURED_IN_U5_CATALOG'}
+UFUNCTION_PARAMETER_ROLES=NOT_DECODED_FROM_RAW_PROPERTY_FLAGS
+UFUNCTION_ABI=NOT_RECONSTRUCTED
+REQUIRED_ENUM_NAMES=322
+RENDERED_ENUMS=322
+UENUM_HEADER_DECLARATIONS=COMMENTED_CANDIDATES_ONLY_NOT_ACTIVE
+MISSING_ENUM_NAMES=[]
+AMBIGUOUS_ENUM_NAMES=[]
+RETAINED_TYPE_RELATION_ROWS=390
+RETAINED_FIELD_RELATION_ROWS=665
+RETAINED_POINTER_CANDIDATE_ROWS=13331
+SELECTED_SOURCE_FIELD_ADDRESSES=11412
+TYPE_OWNER_PATH_QUALIFIED_IDENTIFIERS=58
+TYPE_NAME_COLLISION_GROUPS_UNRESOLVED=1
+CPP_TYPE_IDENTIFIER_COLLISIONS=0
+CPP_FIELD_IDENTIFIER_COLLISIONS=0
+CPP_FUNCTION_IDENTIFIER_COLLISIONS=0
+CPP_ENUM_IDENTIFIER_COLLISIONS=0
+CPP_IDENTIFIER_AUDIT_STATUS=NO_COLLISIONS_IN_EXPORTED_SCOPE
+
+OUTPUT READBACK
+HEADER_PATH=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.hpp
+HEADER_BYTES=4855806
+HEADER_SHA256=6aa2947aa2a121653947c0996881c014d91978c488d0c2d5725ae9a706327527
+HEADER_READBACK=PASS
+JSON_PATH=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.json
+JSON_BYTES=110307152
+JSON_SHA256=b8c3fa727d52fa2bc1e09f536d4e30ddfe67e0c0f6da2dab6f0fe24f05121ebb
+JSON_READBACK={'types': 815, 'fields': 6575, 'unique_field_addresses': 6575, 'shared_field_membership_occurrences': 0, 'nested_field_memberships': 517, 'function_parameter_memberships': 4172, 'enums': 322, 'raw_enum_objects': 3243, 'raw_enum_entries': 20434, 'raw_enum_unique_names_casefold': 3243, 'raw_enum_duplicate_name_rows': 0, 'functions': 2290, 'aliases': 0, 'unresolved_dependencies': 0, 'type_relationships': 390, 'field_relationships': 665, 'pointer_candidates': 13331, 'cpp_identifier_collisions': {'type_identifier_collision_groups': [], 'field_identifier_collision_groups': [], 'function_identifier_collision_groups': [], 'enum_identifier_collision_groups': [], 'type_identifier_collision_count': 0, 'field_identifier_collision_count': 0, 'function_identifier_collision_count': 0, 'enum_identifier_collision_count': 0, 'status': 'NO_COLLISIONS_IN_EXPORTED_SCOPE'}}
+JSON_SCHEMA_AND_POPULATION_READBACK=PASS
+
+CONFIDENCE / LIMITATIONS
+BOOL_PROPERTY_DESCRIPTOR=RAW_CANDIDATES_ONLY_NOT_REDECODED_BY_U6
+PROPERTIES_SIZE_0x58=CANDIDATE_NOT_PROMOTED
+OFFSET_INTERNAL_0x44=CANDIDATE_NOT_PROMOTED
+ARRAY_DIM_0x2C=NOT_EXPORTED_BY_U5_CATALOG
+ENUM_UNDERLYING_TYPE=UNKNOWN
+ENUM_NUMERIC_VALUES=RAW_SIGNED_INT64_OBSERVATIONS_ONLY
+UFUNCTION_PLUS_0xD8_MEMBER_SEMANTICS=NOT_CAPTURED_IN_U5_CATALOG
+PARAMETER_RETURN_OUT_CONST_ROLES=NOT_DECODED
+FUNCTION_ABI=NOT_RECONSTRUCTED
+GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+
+U6_RUN_STATUS=PASS
+U6_DUAL_BUILD_ACCEPTANCE=PENDING_OTHER_BUILD_AND_ARCHIVE_READBACK
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+ELAPSED_SECONDS=35.450
+REPORT_PATH=/Users/denisrazuvaev/SpTry2/reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_174420_980798.txt
+
+
+## Local exporter regression gates
+PYTHON_SYNTAX_EXIT=0
+PYTHON_SYNTAX_PASS=5
+U6_SELF_TEST_EXIT=0
+U6_SELF_TEST_REGISTRY_PATH_ROOT=PASS
+U6_SELF_TEST_CPP_DECLARATION_DEPENDENCY_ORDER=PASS
+U6_SELF_TEST_CPP_FORWARD_DECLARATIONS=PASS
+U6_SELF_TEST_CPP_DECLARATION_CYCLE_GATE=PASS
+U6_SELF_TEST_CATALOG_GOLDEN_FIXTURE_PATH_SCOPE=PASS
+U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS
+U6_SELF_TEST_FUOBJECT_LAYOUT_ZERO_POINTER_OFFSET=PASS
+U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS
+U6_SELF_TEST_REFERENCE_KIND_GATES=PASS
+U6_SELF_TEST_ENUM_NAME_AMBIGUITY_GATE=PASS
+U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS
+U6_SELF_TEST_NESTED_BYTE_ENUM_SLOT=PASS
+U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS
+U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS
+U6_SELF_TEST_USCRIPTSTRUCT_OWNED_UFUNCTION_SCOPE=PASS
+U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS
+U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS
+U6_SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT=PASS
+U6_SELF_TEST_OWNER_PATH_TYPE_NAME_QUALIFICATION=PASS
+U6_SELF_TEST_OWNER_PATH_REFERENCE_BINDING=PASS
+U6_SELF_TEST=PASS
+STAGE5_SELF_TEST_EXIT=0
+STAGE5_CONTAINER_ENUM_AND_TYPE_DEPENDENCY_TESTS=PASS
+STAGE5_SELF_TEST=PASS
+BUILD_DETECTOR_SELF_TEST_EXIT=0
+BUILD_DETECTOR_REAL_PROFILE_DATA_SELF_TEST=PASS
+BUILD_DETECTOR_REAL_PROFILE_SELECTION_SELF_TEST=PASS
+BUILD_DETECTOR_BINARY_IDENTITY_SELF_TEST=PASS
+BUILD_DETECTOR_SAME_BINARY_AMBIGUITY_SELF_TEST=PASS
+BUILD_DETECTOR_EXPLICIT_VERSION_SELECTION_SELF_TEST=PASS
+BUILD_DETECTOR_UNKNOWN_VERSION_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_INVALID_VERSION_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_BINARY_MISMATCH_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_UNKNOWN_BINARY_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_AMBIGUOUS_PROFILE_REJECTION_SELF_TEST=PASS
