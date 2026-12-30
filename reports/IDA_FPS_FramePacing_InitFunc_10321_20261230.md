@@ -1,4 +1,4 @@
-# Silver Palace — FPS / frame-pacing CVar registration
+# Silver Palace — FPS / frame-pacing CVar and iOS frame-pacer evidence
 
 Date: 2026-12-30  
 Repository: \`skirkzhdimenya-source/SpTry2\`  
@@ -974,3 +974,126 @@ LABEL_82:
 - Confirmed: the CVar name, description, default argument \`0.0\`, and the other registrations listed above are visible in the user-supplied decompilation.
 - Not yet confirmed: the function's preferred VA, exact machine bytes, runtime value of \`t.MaxFPS\`, the code path that changes it to 60, or whether the iOS present/frame-pacing layer independently clamps output.
 - This report is analysis of the decompiled excerpt only. It is not a binary patch, a runtime test, or proof that 120 FPS output is currently possible through this CVar alone.
+
+## IDA — iOS frame-pacer rate selection (sub_1014921E4)
+
+Date: 2026-12-30  
+Evidence source: complete decompiler excerpt and Xref list supplied by the user in chat.  
+Function VA: 0x1014921E4 (from IDA symbol label).  
+Binary version / Mach-O identity for this exact excerpt: not restated by the user; do not infer it from adjacent reports.
+
+### User-provided decompilation
+
+The following is the complete pseudocode supplied by the user, normalized only for Markdown formatting. It is decompiler output, not original source code.
+
+~~~cpp
+__int64 __fastcall sub_1014921E4(int a1)
+{
+  unsigned __int8 v2; // w8
+  signed int v3; // w20
+  __int64 v4; // x22
+  __int64 v5; // x19
+  __int16 *v6; // x1
+  void *__p; // [xsp+10h] [xbp-30h] BYREF
+  int v9; // [xsp+18h] [xbp-28h]
+
+  v2 = atomic_load((unsigned __int8 *)&byte_10D21E058);
+  if ( (v2 & 1) != 0 )
+  {
+    if ( qword_10D21E050 == 0 )
+      return 0;
+  }
+  else
+  {
+    sub_107C0797C();
+    if ( qword_10D21E050 == 0 )
+      return 0;
+  }
+  if ( (byte_10D21DF6F & 1) == 0 )
+  {
+    sub_1010CA4CC(
+      a1: qword_10D4D8480,
+      a2: L"/Script/IOSRuntimeSettings.IOSRuntimeSettings",
+      a3: "b",
+      a4: &byte_10D21DF6E,
+      a5: &xmmword_10D4D8488);
+    byte_10D21DF6F = 1;
+  }
+  if ( (byte_10D21DF6E & 1) != 0 )
+  {
+    v3 = (unsigned int)-[UIScreen maximumFramesPerSecond](
+                         +[UIScreen mainScreen](&OBJC_CLASS___UIScreen, "mainScreen"),
+                         "maximumFramesPerSecond");
+    if ( a1 < 1 )
+    {
+LABEL_7:
+      v4 = 0;
+      goto LABEL_10;
+    }
+  }
+  else
+  {
+    v3 = 60;
+    if ( a1 < 1 )
+      goto LABEL_7;
+  }
+  v4 = (unsigned int)(v3 / a1);
+LABEL_10:
+  v5 = qword_10D21E050;
+  sub_100F8B23C(a1: &__p, a2: "%", v4);
+  if ( v9 != 0 )
+    v6 = (__int16 *)__p;
+  else
+    v6 = &word_10A89FC26;
+  (*(void (__fastcall **)(__int64, __int16 *, __int64, _QWORD))(*(QWORD *)v5 + 144LL))(
+    a1: v5,
+    a2: v6,
+    a3: 218103808,
+    a4: 0);
+  if ( __p != nullptr )
+    operator delete(__p);
+  if ( (int)v4 >= 1 )
+    return (unsigned int)(v3 / (int)v4);
+  return 0;
+}
+~~~
+
+### User-provided Xrefs
+
+IDA Xrefs list, preserved as supplied:
+
+| Direction | Type | Address | Instruction |
+|---|---|---|---|
+| Down | p | sub_1014993B4+0x70 | BL sub_1014921E4 |
+| Down | p | sub_101499460+0x70 | BL sub_1014921E4 |
+| Down | p | sub_1019AFBE8+0x2C | BL sub_1014921E4 |
+
+The call-site argument values and surrounding caller logic have not yet been inspected.
+
+### Facts directly visible in this function
+
+1. The function checks whether qword_10D21E050 is initialized. If the initialization guard is not set, it calls sub_107C0797C() and then checks the pointer again. The pointed-to object's class and purpose are not identified by this excerpt.
+2. The configuration value is lazily read once through sub_1010CA4CC from /Script/IOSRuntimeSettings.IOSRuntimeSettings, using the literal key "b", into byte_10D21DF6E. The decompilation does not itself spell out a long property name for this byte.
+3. If bit 0 of byte_10D21DF6E is set, v3 is read from [UIScreen mainScreen].maximumFramesPerSecond. Otherwise v3 is hard-coded to 60.
+4. For a1 >= 1, the function computes v4 = v3 / a1 using integer division. For a1 < 1, it sets v4 = 0.
+5. It formats v4 using the format string "%", then passes that string to a virtual method at vtable byte offset 0x90 (144) on qword_10D21E050, together with flags 218103808 and a final zero argument.
+6. If v4 >= 1, the function returns v3 / v4; otherwise it returns zero.
+
+### Bounded interpretation and unresolved identity
+
+- The arithmetic makes v4 look like a refresh-interval divisor rather than the requested FPS itself. For example, if v3 is 120 and a1 is the requested rate, values a1=120, 60, and 30 produce v4=1, 2, and 4; the return value is the resulting integer rate v3/v4.
+- This is consistent with a frame-pacing mechanism that selects every Nth display refresh. It makes a sync-interval interpretation plausible, but it does not identify qword_10D21E050 as the rhi.SyncInterval CVar. The formatted string, object initialization, vtable target, and caller-provided a1 still need to be traced.
+- Earlier rejection of the rhi.SyncInterval possibility based on the idea that this function passes the requested FPS was too strong: this decompilation shows that the value passed to the object is v3/a1, not a1. Treat the object identity as unresolved, not disproved.
+- The association between the config byte and the bEnableDynamicMaxFPS setting remains a candidate mapping from surrounding binary strings/context; this exact excerpt exposes only the config path and key "b".
+
+### Next static targets
+
+1. Decompile the three callers listed above and inspect the exact value and source of a1 at each call.
+2. Trace all xrefs to qword_10D21E050, especially writes/initialization, and inspect sub_107C0797C().
+3. Identify the virtual method reached through vtable offset 0x90 before naming the object or changing any CVar.
+4. Do not patch rhi.SyncInterval, the config byte, or this call until the caller values and object/method identity are confirmed.
+
+### Evidence boundary
+
+Confirmed here: the user-supplied pseudocode, the three Xref call sites, the config lookup path/key, the 60-versus-UIScreen maximum branch, the integer-division formula, and the virtual call target offset.  
+Not confirmed here: exact Mach-O identity, actual runtime value of the config byte, caller-provided a1 values, object class at qword_10D21E050, virtual method identity, or runtime effect of changing the value. No binary patch or runtime test is represented by this report.
