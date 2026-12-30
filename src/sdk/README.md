@@ -37,10 +37,15 @@
 
 ```bash
 python3 tools/check.py
-python3 -m py_compile src/sdk/*.py
-python3 src/sdk/universal_sdk_exporter.py --self-test
-python3 src/sdk/stage5_sdk_export.py --self-test
-python3 src/sdk/build_detector.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+from pathlib import Path
+for path in sorted(Path("src/sdk").glob("*.py")):
+    compile(path.read_text(encoding="utf-8"), str(path), "exec")
+    print(f"PYTHON_SYNTAX_PASS={path}")
+PY
+PYTHONDONTWRITEBYTECODE=1 python3 src/sdk/universal_sdk_exporter.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3 src/sdk/stage5_sdk_export.py --self-test
+PYTHONDONTWRITEBYTECODE=1 python3 src/sdk/build_detector.py --self-test
 ```
 
 U6 self-test читает эталонный U5 fixture из `~/neznay/archive/data/` без записи туда. До получения вывода команд статус проверок — **NOT RUN**.
