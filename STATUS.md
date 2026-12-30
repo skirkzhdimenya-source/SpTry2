@@ -537,13 +537,13 @@ Evidence:
 
 ## IDA — FPS / frame-pacing static locator (30.12.2026)
 
-- Reusable read-only scanner: `tools/ida_string_xref_audit.py`. It adapts the string-enumeration and xref-reporting approach from the existing read-only IDAPython IoStore tracer in `neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/`; the source in neznay is unchanged. The IoStore-specific address assumptions and rename/comment operations were not carried over.
-- The default search covers FPS, frame-rate, frame-pacing, Unreal iOS frame-pacer, maximum-frame-rate, and common config identifiers. For each matching IDA string the report records xrefs, containing functions, instruction windows, and up to 16 optional Hex-Rays pseudocode bodies.
-- IDAPython script is read-only: no binary byte patches, IDB renames/comments, process attach, live-memory read, or core scan. Hex-Rays is optional.
-- Report is saved directly to the existing `~/SpTry2/reports/` as `IDA_StringXrefAudit_<timestamp>.txt`. No new output directory or intermediate copy.
-- `tools/send_ida_report.sh` now accepts both the existing texture-pool report and the FPS string/xref report. Its prior exact-file staging, checker, commit/push, report-hash readback, local/remote SHA equality, and clean-tree protections remain.
-- Purpose: identify the actual compiled FPS cap/options path before making a guarded V4.4 runtime patch. String presence alone is not proof of the active cap; the xrefs and disassembly must identify the consumer and the branch/value that enforces it.
-- Static script/source review only. IDA 9.4 execution and report transfer remain pending; no FPS patch has been made to V4.4 yet.
+- Reusable read-only scanner: `tools/ida_string_xref_audit.py`. It searches FPS-related strings and directly resolves the CVar-related global symbols from the supplied `InitFunc_10321` decompilation. The extension is integrated into the existing script; no second one-off IDA script was added.
+- Direct data targets are symbol names `qword_10D3510A8`, `qword_10D3510B0`, and `qword_10D3510B8`, resolved against the active IDB rather than converted to hard-coded EAs. For each target it records all incoming xrefs (with an explicit cap/truncation count), code/data type, source segment, containing function, disassembly, and instruction context. Non-function data sources receive one bounded incoming-backreference pass.
+- Referencing functions are prioritized in the optional Hex-Rays pseudocode section; the ordinary FPS-string scan remains enabled in the same report. Missing symbols and xref enumeration errors are recorded rather than silently skipped.
+- IDAPython script is read-only: it does not patch binary bytes, rename/comment IDB items, attach to the process, read live memory, or scan a core. Hex-Rays is optional. Static bytes printed for a target are explicitly IDB bytes, not runtime values.
+- Report is saved directly to the existing `~/SpTry2/reports/` as `IDA_StringXrefAudit_<timestamp>.txt`; the existing `tools/send_ida_report.sh` already accepts this report prefix. No new output directory or intermediate copy.
+- Purpose: identify callers and read/write sites for the registered `t.MaxFPS` storage, then connect those sites to the 30/45/60 game setting and any separate iOS frame-pacing/present cap before a guarded V4.4 patch.
+- Static source review only. IDA 9.4 execution and report transfer remain pending; no FPS patch has been made to V4.4.
 
 ## IDA — FPS / frame-pacing CVar registration evidence (30.12.2026)
 

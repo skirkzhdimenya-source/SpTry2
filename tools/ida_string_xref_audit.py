@@ -6,6 +6,8 @@
 import datetime
 import re
 import traceback
+
+import ida_bytes
 from pathlib import Path
 
 import ida_funcs
@@ -36,6 +38,16 @@ SEARCH_PATTERN_TEXT = (
     r"30.?fps|45.?fps|60.?fps|120.?fps)"
 )
 
+# Symbol names are resolved in the active IDB; no preferred EAs are baked into the script.
+# These are the three CVar-related globals visible in the supplied InitFunc_10321 decompilation.
+DATA_TARGET_SYMBOLS = (
+    ("qword_10D3510A8", "t.MaxFPS registration object"),
+    ("qword_10D3510B0", "t.MaxFPS value/interface object"),
+    ("qword_10D3510B8", "t.MaxFPS accessor result"),
+)
+
+MAX_XREFS_PER_DATA_SYMBOL = 512
+MAX_DATA_BACKREFS = 64
 MAX_MATCHED_STRINGS = 400
 MAX_XREFS_PER_STRING = 100
 MAX_CONTEXT_INSTRUCTIONS = 10
@@ -44,6 +56,7 @@ MAX_PSEUDOCODE_CHARS = 14000
 
 lines = []
 discovered_functions = []
+priority_functions = []
 
 
 def add(value=""):
@@ -81,12 +94,16 @@ def disasm(ea):
         return "DISASM_ERROR=" + clean(exc, 240)
 
 
-def remember_function(func):
-    if func and all(existing[0] != func[0] for existing in discovered_functions):
+def remember_function(func, priority=False):
+    if not func:
+        return
+    if all(existing[0] != func[0] for existing in discovered_functions):
         discovered_functions.append(func)
+    if priority and all(existing[0] != func[0] for existing in priority_functions):
+        priority_functions.append(func)
 
 
-def dump_instruction_window(func, xref_ea):
+def dump_instruction_window(func, xref_ea, marker_label="XREF"):
     try:
         items = list(idautils.FuncItems(func[0]))
     except Exception:
@@ -105,7 +122,7 @@ def dump_instruction_window(func, xref_ea):
     lo = max(0, index - MAX_CONTEXT_INSTRUCTIONS)
     hi = min(len(items), index + MAX_CONTEXT_INSTRUCTIONS + 1)
     for ea in items[lo:hi]:
-        marker = "  <== STRING XREF" if ea == xref_ea else ""
+        marker = "  <== " + marker_label if ea == xref_ea else ""
         add("      0x%X  %s%s" % (ea, disasm(ea), marker))
 
 
@@ -177,9 +194,146 @@ def scan_strings():
     return len(strings), len(matches)
 
 
+
+def resolve_symbol_ea(symbol_name):
+    try:
+        ea = int(idc.get_name_ea_simple(symbol_name))
+    except Exception:
+        return None
+    badaddr = int(getattr(idc, "BADADDR", 0xFFFFFFFFFFFFFFFF))
+    return None if ea == badaddr or ea < 0 else ea
+
+
+def xref_type_name(xref):
+    try:
+        return str(idautils.XrefTypeName(int(getattr(xref, "type", -1))))
+    except Exception:
+        return "UNKNOWN"
+
+
+def scan_data_symbol_xrefs():
+    add("=" * 96)
+    add("DIRECT INCOMING XREFS TO FPS-RELATED GLOBAL DATA SYMBOLS")
+    add("XREF_API=idautils.XrefsTo(symbol_ea, 0)")
+    add("SYMBOL_RESOLUTION=idc.get_name_ea_simple(name)")
+    add("STATIC_BYTES_SOURCE=IDB_ONLY; NOT A RUNTIME VALUE")
+    add("")
+
+    resolved_symbols = 0
+    total_xrefs = 0
+    for symbol_name, purpose in DATA_TARGET_SYMBOLS:
+        symbol_ea = resolve_symbol_ea(symbol_name)
+        add("-" * 88)
+        if symbol_ea is None:
+            add("DATA_SYMBOL name=%s | STATUS=NOT_FOUND_IN_ACTIVE_IDB | PURPOSE=%s" % (
+                symbol_name, purpose
+            ))
+            continue
+
+        resolved_symbols += 1
+        actual_name = idc.get_name(symbol_ea) or "<unnamed>"
+        add("DATA_SYMBOL name=%s | EA=0x%X | IDB_NAME=%s | PURPOSE=%s" % (
+            symbol_name, symbol_ea, clean(actual_name, 240), purpose
+        ))
+        try:
+            raw = ida_bytes.get_bytes(symbol_ea, 8)
+        except Exception:
+            raw = None
+        if raw is not None and len(raw) == 8:
+            add("  IDB_STATIC_BYTES=%s IDB_STATIC_QWORD=0x%016X" % (
+                raw.hex(), int.from_bytes(raw, "little")
+            ))
+        else:
+            add("  IDB_STATIC_BYTES=<unavailable>")
+
+        try:
+            xrefs = list(idautils.XrefsTo(symbol_ea, 0))
+            xrefs.sort(key=lambda x: (
+                int(getattr(x, "frm", 0)),
+                int(getattr(x, "type", -1)),
+                int(getattr(x, "to", symbol_ea)),
+            ))
+        except Exception as exc:
+            add("  XREF_ENUMERATION_ERROR=%s: %s" % (
+                type(exc).__name__, clean(exc, 500)
+            ))
+            continue
+
+        total_xrefs += len(xrefs)
+        add("  XREF_COUNT=%d" % len(xrefs))
+        emitted = xrefs[:MAX_XREFS_PER_DATA_SYMBOL]
+        for index, xref in enumerate(emitted, 1):
+            source_ea = int(xref.frm)
+            target_ea = int(getattr(xref, "to", symbol_ea))
+            type_code = int(getattr(xref, "type", -1))
+            type_name = xref_type_name(xref)
+            is_code = bool(getattr(xref, "iscode", False))
+            func = owner(source_ea)
+            add("  XREF[%03d] FROM=0x%X TO=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                index, source_ea, target_ea, type_name, type_code, is_code
+            ))
+            if func:
+                remember_function(func, priority=True)
+                add("    SOURCE_FUNCTION=0x%X-0x%X %s" % (
+                    func[0], func[1], clean(func[2], 320)
+                ))
+                add("    SOURCE_DISASM=" + disasm(source_ea))
+                dump_instruction_window(func, source_ea, "GLOBAL DATA XREF")
+            else:
+                add("    SOURCE_FUNCTION=<none>")
+                add("    SOURCE_SEGMENT=" + segment_info(source_ea))
+                add("    SOURCE_DISASM=" + disasm(source_ea))
+                # One level only: a data xref may point into a constant record
+                # whose own incoming references identify the code consumer.
+                try:
+                    backrefs = list(idautils.XrefsTo(source_ea, 0))
+                except Exception as exc:
+                    backrefs = []
+                    add("    BACKREF_ENUMERATION_ERROR=%s: %s" % (
+                        type(exc).__name__, clean(exc, 300)
+                    ))
+                add("    BACKREF_COUNT=%d" % len(backrefs))
+                for back_index, backref in enumerate(backrefs[:MAX_DATA_BACKREFS], 1):
+                    back_ea = int(backref.frm)
+                    back_func = owner(back_ea)
+                    add("    BACKREF[%03d] FROM=0x%X TYPE=%s(%d) IS_CODE=%s" % (
+                        back_index, back_ea,
+                        xref_type_name(backref),
+                        int(getattr(backref, "type", -1)),
+                        bool(getattr(backref, "iscode", False))
+                    ))
+                    if back_func:
+                        remember_function(back_func, priority=True)
+                        add("      BACKREF_FUNCTION=0x%X-0x%X %s" % (
+                            back_func[0], back_func[1], clean(back_func[2], 320)
+                        ))
+                        add("      BACKREF_DISASM=" + disasm(back_ea))
+                        dump_instruction_window(back_func, back_ea, "DATA BACKREF")
+                    else:
+                        add("      BACKREF_SEGMENT=" + segment_info(back_ea))
+                        add("      BACKREF_DISASM=" + disasm(back_ea))
+                if len(backrefs) > MAX_DATA_BACKREFS:
+                    add("    BACKREFS_TRUNCATED=%d" % (
+                        len(backrefs) - MAX_DATA_BACKREFS
+                    ))
+            add("")
+
+        if len(xrefs) > MAX_XREFS_PER_DATA_SYMBOL:
+            add("  XREFS_TRUNCATED=%d" % (
+                len(xrefs) - MAX_XREFS_PER_DATA_SYMBOL
+            ))
+        if not xrefs:
+            add("  NO_INCOMING_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    add("DATA_SYMBOLS_CONFIGURED=%d" % len(DATA_TARGET_SYMBOLS))
+    add("DATA_SYMBOLS_RESOLVED=%d" % resolved_symbols)
+    add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % total_xrefs)
+    return resolved_symbols, total_xrefs
+
 def dump_pseudocode():
     add("=" * 96)
-    add("PSEUDOCODE FOR FUNCTIONS REFERENCING MATCHED STRINGS")
+    add("PSEUDOCODE FOR FUNCTIONS REFERENCING MATCHED STRINGS OR FPS GLOBALS")
     add("=" * 96)
     if ida_hexrays is None:
         add("IDA_HEXRAYS_IMPORT_UNAVAILABLE")
@@ -193,9 +347,15 @@ def dump_pseudocode():
         add(traceback.format_exc())
         return
 
-    selected = discovered_functions[:MAX_DECOMPILE_FUNCTIONS]
+    priority_starts = {item[0] for item in priority_functions}
+    ordered = list(priority_functions) + [
+        item for item in discovered_functions if item[0] not in priority_starts
+    ]
+    selected = ordered[:MAX_DECOMPILE_FUNCTIONS]
     add("DISCOVERED_FUNCTIONS=%d" % len(discovered_functions))
+    add("PRIORITY_DATA_XREF_FUNCTIONS=%d" % len(priority_functions))
     add("DECOMPILED_FUNCTIONS=%d" % len(selected))
+    add("PSEUDOCODE_FUNCTIONS_OMITTED=%d" % max(0, len(ordered) - len(selected)))
     for func in selected:
         add("-" * 80)
         add("FUNCTION 0x%X-0x%X %s" % (
@@ -236,6 +396,7 @@ def main():
         total_strings, matched_strings = 0, 0
     else:
         total_strings, matched_strings = scan_strings()
+        resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
         dump_pseudocode()
 
     add("")
@@ -244,8 +405,11 @@ def main():
     add("=" * 96)
     add("TOTAL_IDA_STRINGS=%d" % total_strings)
     add("MATCHED_STRINGS=%d" % matched_strings)
-    add("FUNCTIONS_WITH_MATCHED_STRING_XREFS=%d" % len(discovered_functions))
-    add("STRING_XREF_AUDIT_COMPLETE=YES")
+    add("DATA_SYMBOLS_CONFIGURED=%d" % len(DATA_TARGET_SYMBOLS))
+    add("DATA_SYMBOLS_RESOLVED=%d" % (resolved_data_symbols if OUTPUT_DIR.is_dir() else 0))
+    add("DATA_SYMBOL_INCOMING_XREFS_TOTAL=%d" % (data_symbol_xrefs if OUTPUT_DIR.is_dir() else 0))
+    add("FUNCTIONS_WITH_STRING_OR_DATA_XREFS=%d" % len(discovered_functions))
+    add("STRING_AND_DATA_XREF_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
 
