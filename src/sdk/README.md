@@ -1,0 +1,50 @@
+# Core SDK Exporter — рабочая копия SpTry2
+
+Перенос существующего U6 SDK Preview exporter и его локальных зависимостей из исторического набора `neznay/archive/source/tools/core_sdk_explorer/`. Исходники `neznay` остаются только для чтения; рабочая версия находится здесь.
+
+## Происхождение
+
+- `universal_sdk_exporter.py` — Git blob `4772c07228612a0b294d41a98363f49901476ba7`.
+- `stage5_sdk_export.py` — Git blob `b5d3a87244916fbf5c678bffd6a24ee8bc2e288d`.
+- `stage5_target_config.py` — Git blob `16e85f8d5149d1d2fb370cd002cb30c8519033c3`.
+- `build_detector.py` — Git blob `7ae2cd571e94e3e7d76184fe09602de077cf4ef8`.
+- `core_reader.py` — Git blob `82761d489913d471d5726bd9b0cea4e2929c0e15`.
+- `1.0.0.31.json` — Git blob `8eed11184fbfe03cf6bf682b4d58ca1b0cd29fc7`.
+- `1.0.0.41.json` — Git blob `3fd88af40b39784d2389bb9ced4f3f7d75ad7cdc`.
+- `UEnum pure helpers from universal_uenum_inventory.py` — Git blob `bb74d825bac3665118cbdccd1186587a36555c00`.
+
+Профили .31 и .41 находятся рядом с инструментами, поскольку `build_detector.load_profiles()` читает JSON из одного каталога. Полный UEnum scanner не переносится: две реально используемые чистые helper-функции перенесены в U6 exporter.
+
+## Обработка FName Number
+
+- FField: исходные `name_entry_id` / `name_number_raw` сверяются с `raw_field_header_hex` по смещению `+0x20`.
+- UObject и UFunction: ID и Number читаются из `raw_header_hex` по смещениям `+0x18` и `+0x1C`.
+- Исходные base-name и raw words сохраняются; отдельно добавляется `display_name_candidate`.
+- Type / enum references и nested property pointers разрешаются по адресу UObject, а не только по базовому имени.
+- Оставшиеся C++ collisions не переименовываются наугад: после запуска U6 audit нужно рассмотреть остаток отдельно.
+
+## Входы и запись
+
+- U6 читает U5 Reflection Catalog и U6 UEnum Inventory из `~/neznay/archive/data/` только для чтения. Отдельный U6 Preview не открывает core.
+- Legacy Stage 5 exporter читает CP32/37/38/39/80/84/96 datasets из `neznay`; SQLite базы открываются в read-only режиме.
+- Текущий legacy Stage 5 config полностью настроен только для сборки 1.0.0.31; набор входов для .41 не настроен.
+- Экспорт требует явный `--output-dir` на уже существующий каталог внутри `~/SpTry2`. Старые default пути записи в `neznay/archive/reports` удалены. Новые папки сами не создаются.
+- Инструменты не прикрепляются к игровому процессу, не читают live memory и не изменяют core или IDA.
+
+## Проверки
+
+Из корня SpTry2 после checkout:
+
+```bash
+python3 tools/check.py
+python3 -m py_compile src/sdk/*.py
+python3 src/sdk/universal_sdk_exporter.py --self-test
+python3 src/sdk/stage5_sdk_export.py --self-test
+python3 src/sdk/build_detector.py --self-test
+```
+
+U6 self-test читает эталонный U5 fixture из `~/neznay/archive/data/` без записи туда. До получения вывода команд статус проверок — **NOT RUN**.
+
+## Допуск Stage 5
+
+U7 dual-core regression остаётся принятой. Этот перенос восстанавливает FName Number в U6 model и готовит новый collision audit, но не закрывает остаточные collisions, compiler validation или неизвестные UE semantics. `STAGE5_SDK_EXPORT_AUTHORIZED=NO` остаётся в силе; Preview не является compiler-ready SDK.
