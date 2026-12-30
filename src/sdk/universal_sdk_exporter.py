@@ -576,8 +576,9 @@ def verified_type_owner_path(
     base_identifier = type_row.get("cpp_name_base_candidate")
     if not isinstance(base_identifier, str) or not base_identifier:
         return None, "BASE_CPP_IDENTIFIER_MISSING"
-    qualified_identifier = (
-        f"{base_identifier}__Outer_{owner_identifier}__Path_{path_sha256[:12].upper()}"
+    qualified_identifier = stage5.cpp_ident(
+        f"{base_identifier}_Outer_{owner_identifier}_Path_{path_sha256[:12].upper()}",
+        "UNKNOWN_TYPE",
     )
     return {
         "cpp_name_candidate": qualified_identifier,
@@ -2981,6 +2982,10 @@ def self_test() -> None:
         or duplicate_a["cpp_name_base_candidate"] != "AnimBlueprintGeneratedConstantData"
         or duplicate_b["cpp_name_base_candidate"] != "AnimBlueprintGeneratedConstantData"
         or duplicate_a["cpp_name_candidate"] == duplicate_b["cpp_name_candidate"]
+        or stage5.cpp_ident(duplicate_a["cpp_name_candidate"], "UNKNOWN_TYPE")
+            != duplicate_a["cpp_name_candidate"]
+        or stage5.cpp_ident(duplicate_b["cpp_name_candidate"], "UNKNOWN_TYPE")
+            != duplicate_b["cpp_name_candidate"]
         or duplicate_a["cpp_name_resolution_status"] != "OWNER_PATH_DISAMBIGUATED"
         or duplicate_b["cpp_name_resolution_status"] != "OWNER_PATH_DISAMBIGUATED"
     ):

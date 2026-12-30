@@ -38,7 +38,7 @@ The collision is a real duplicate base FName shared by two distinct Blueprint-ge
 The two objects are distinguishable by their full object paths / owning generated classes. The U6 renderer implementation now uses a deterministic owner-qualified global C++ identifier for duplicate `UCLASS/USCRIPTSTRUCT` base names:
 
 ```text
-<base>__Outer_<sanitized Outer name>__Path_<first 12 uppercase hex SHA256(immediate Outer object path)>
+<base>_Outer_<sanitized Outer name>_Path_<first 12 uppercase hex SHA256(immediate Outer object path)>
 ```
 
 Qualification is accepted only when all available evidence agrees: the UObject raw header pointer at `+0x20` equals the Catalog Outer address; that address resolves to a `UCLASS` record with the same name and object class; the child's `object_path` ends with its own name and has the Outer name as its immediate parent segment; and the Outer record's own `object_path` equals that parent path. If any gate fails, or the generated identifier conflicts with another type, the original base identifiers remain and the collision stays visible. No FName Number or registry-index suffix is invented.
@@ -305,3 +305,72 @@ Both Preview runs and JSON outputs are required for the owner-path regression as
 ```
 
 Interpretation: this run did not satisfy all regression gates. The .41 collision remains open; Stage 5 authorization remains NO.
+
+
+## Local dual-build regression — readback failure and root cause
+
+User terminal session: 2026-12-30 16:47 (Europe/Brussels).
+
+### Raw output supplied by user
+
+```text
+PYTHON_SYNTAX_PASS=5
+U6_SELF_TEST_REGISTRY_PATH_ROOT=PASS
+U6_SELF_TEST_CATALOG_GOLDEN_FIXTURE_PATH_SCOPE=PASS
+U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS
+U6_SELF_TEST_FUOBJECT_LAYOUT_ZERO_POINTER_OFFSET=PASS
+U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS
+U6_SELF_TEST_REFERENCE_KIND_GATES=PASS
+U6_SELF_TEST_ENUM_NAME_AMBIGUITY_GATE=PASS
+U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS
+U6_SELF_TEST_NESTED_BYTE_ENUM_SLOT=PASS
+U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS
+U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS
+U6_SELF_TEST_USCRIPTSTRUCT_OWNED_UFUNCTION_SCOPE=PASS
+U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS
+U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS
+U6_SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT=PASS
+U6_SELF_TEST_OWNER_PATH_TYPE_NAME_QUALIFICATION=PASS
+U6_SELF_TEST_OWNER_PATH_REFERENCE_BINDING=PASS
+U6_SELF_TEST=PASS
+STAGE5_CONTAINER_ENUM_AND_TYPE_DEPENDENCY_TESTS=PASS
+STAGE5_SELF_TEST=PASS
+BUILD_DETECTOR_REAL_PROFILE_DATA_SELF_TEST=PASS
+BUILD_DETECTOR_REAL_PROFILE_SELECTION_SELF_TEST=PASS
+BUILD_DETECTOR_BINARY_IDENTITY_SELF_TEST=PASS
+BUILD_DETECTOR_SAME_BINARY_AMBIGUITY_SELF_TEST=PASS
+BUILD_DETECTOR_EXPLICIT_VERSION_SELECTION_SELF_TEST=PASS
+BUILD_DETECTOR_UNKNOWN_VERSION_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_INVALID_VERSION_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_BINARY_MISMATCH_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_UNKNOWN_BINARY_REJECTION_SELF_TEST=PASS
+BUILD_DETECTOR_AMBIGUOUS_PROFILE_REJECTION_SELF_TEST=PASS
+
+U6_PREVIEW_1.0.0.31 (exit 1):
+U6_EXPORT_ERROR=ExportError: SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH=0x7B914B730
+
+U6_PREVIEW_1.0.0.41 (exit 1):
+U6_EXPORT_ERROR=ExportError: SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH=0x99D7C2E70
+
+tools/check.py:
+Файлов: 203. Отсутствующих ссылок: 0
+
+LOCAL_SHA=e7a58199465187a7b88ba107195de4ede6c2e1bd
+REMOTE_SHA=e7a58199465187a7b88ba107195de4ede6c2e1bd
+GIT_CYCLE=PASS; SDK_REGRESSION=NOT_PASS; диагностические результаты сохранены.
+```
+
+The two failed exports nevertheless produced `.hpp` files before the JSON readback failure. Their declarations prove the owner-path resolver selected the expected owners:
+
+- `.31`, type `0x7B914B730`: `AnimBlueprintGeneratedConstantData_Outer_ABP_Horse_SkeletalConrtol_C_Path_389691C497EA`.
+- `.41`, type `0x99D7C2E70`: `AnimBlueprintGeneratedConstantData_Outer_ABP_ALI_N_CynthiaCatLocomotion_C_Path_05BDAD433AF2`.
+
+Both `.hpp` files are committed in `reports/sdk/`. The full generated JSON outputs were moved by the user's terminal block to the existing local-only `big/sdk/` directory; their byte sizes and SHA256 values are recorded in `BIG_FILES.md`. Their JSON readback did not pass.
+
+### Confirmed root cause
+
+The resolver initially constructed candidates with `__Outer_` and `__Path_`. `stage5.render_type()` then called `stage5.cpp_ident()`, whose implementation collapses all repeated underscores (`re.sub(r"_+", "_", text)`). The emitted HPP identifier therefore contained `_Outer_` / `_Path_`, but `validate_type_cpp_name_record()` recomputed the expected name using the unnormalized `__` form and rejected it. This is a deterministic normalization mismatch, not a failed UObject Outer proof.
+
+### Correction
+
+The candidate now uses single-underscore separators from the outset and passes through `stage5.cpp_ident()` before being stored. A self-test additionally asserts that both qualified names are unchanged by a second `cpp_ident()` call. Outer-pointer/catalog/path verification and address-based reference binding are unchanged. The new `.31` / `.41` Preview runs are still required before closing this collision.

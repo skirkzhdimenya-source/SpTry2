@@ -21,7 +21,7 @@
 - UObject и UFunction: ID и Number читаются из `raw_header_hex` по смещениям `+0x18` и `+0x1C`.
 - Исходные base-name и raw words сохраняются; отдельно добавляется `display_name_candidate`.
 - Type / enum references и nested property pointers разрешаются по адресу UObject, а не только по базовому имени.
-- Для дублирующихся `UCLASS/USCRIPTSTRUCT` C++ identifiers U6 сохраняет исходный base identifier и применяет owner-qualified symbol `<base>__Outer_<sanitized Outer name>__Path_<first 12 uppercase hex SHA256(immediate Outer object path)>` только после тройной сверки: raw UObject Outer pointer `+0x20`, соответствующая Outer `UCLASS`-запись U5 Catalog и связь `object_path` дочернего объекта с полным путём непосредственного Outer. Недоказанные collisions и конфликты с уже существующими identifiers не переименовываются. Ссылки на типы остаются address-based. После изменения обязательны self-test и Preview regression для `.31` и `.41`; до успешного результата Stage 5 не разрешён.
+- Для дублирующихся `UCLASS/USCRIPTSTRUCT` C++ identifiers U6 сохраняет исходный base identifier и применяет owner-qualified symbol `<base>_Outer_<sanitized Outer name>_Path_<first 12 uppercase hex SHA256(immediate Outer object path)>` только после тройной сверки: raw UObject Outer pointer `+0x20`, соответствующая Outer `UCLASS`-запись U5 Catalog и связь `object_path` дочернего объекта с полным путём непосредственного Outer. Итоговый candidate сразу проходит `stage5.cpp_ident()` и должен быть идемпотентным при повторной нормализации; двойные подчёркивания не используются как разделители, потому что `cpp_ident()` схлопывает последовательности `_`. Недоказанные collisions и конфликты с уже существующими identifiers не переименовываются. Ссылки на типы остаются address-based. До успешного dual-build Preview readback Stage 5 не разрешён.
 
 ## Входы и запись
 
@@ -57,3 +57,6 @@ U7 dual-core regression остаётся принятой. Этот перено
 
 
 Примечание: `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` — метрика по полному U5 Catalog, а не по выбранной Preview-выборке. Для acceptance конкретного Preview используй выбранный `CPP_IDENTIFIER_AUDIT`: ноль collision groups и проверку адресно ожидаемых type records.
+
+
+Первый dual-build regression 30.12.2026: пять syntax checks и все self-tests PASS, но оба Preview readback завершились `SDK_JSON_TYPE_CPP_QUALIFIED_IDENTIFIER_MISMATCH`. Причина найдена в нормализации разделителей: `stage5.cpp_ident()` схлопывает `__` в `_`, поэтому первоначальный expected identifier не совпадал с emitted header name. Код исправлен на одиночные разделители и в self-test добавлена проверка идемпотентности; повторный Preview ещё не выполнен.

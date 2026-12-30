@@ -34,3 +34,8 @@ The U6 exporter preserves the FName-derived base C++ identifier and separately r
 Implementation: `src/sdk/universal_sdk_exporter.py`, commit `e2ea4ee952a8ad7509d67be1b8ac2a282c3471b0`. The source includes focused self-tests and JSON readback validation for owner-path qualification. The new self-test and fresh `.31`/`.41` Preview regression have not yet been run locally; the `.41` collision remains open until the generated report and JSON readback confirm zero unresolved type-name collisions.
 
 Примечание: `TYPE_NAME_COLLISION_GROUPS_UNRESOLVED` — метрика по полному U5 Catalog, а не по выбранной Preview-выборке. Для acceptance конкретного Preview используй выбранный `CPP_IDENTIFIER_AUDIT`: ноль collision groups и проверку адресно ожидаемых type records.
+
+
+## Owner-path name normalization regression
+
+The first local dual-build run passed syntax and all self-tests, generated both headers with distinct verified Outer-qualified names, then failed JSON readback in both builds. Root cause: the expected identifier used `__` delimiters, but `stage5.cpp_ident()` collapses repeated underscores to `_`; the HPP therefore had a normalized identifier while the readback expected the unnormalized candidate. The renderer now creates the candidate with single `_Outer_` and `_Path_` delimiters and the self-test checks `cpp_ident(candidate) == candidate`. The `.31` / `.41` preview readback remains pending.
