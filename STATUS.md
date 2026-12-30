@@ -417,3 +417,42 @@ pakchunk0_scriptrelease-iosclient.pak
 - В этом конкретном выводе `global.utoc` присутствует без одноимённого `.pak`, а `pakchunk0_scriptrelease-iosclient.pak` — без одноимённого `.utoc`. Сохраняем наблюдение как есть, не предполагая причину.
 - Это подтверждает только наличие файлов и их имена на момент выполнения `find`. Состояние монтирования, пригодность ключей, содержимое и фактическое использование каждого контейнера отдельно не проверялись.
 - Перед будущими командами использовать этот список как подтверждённую исходную точку, а не подставлять имена контейнеров в другой каталог по предположению. Если состав установленной сборки изменится, повторно получить список командой выше.
+
+### Результат фактического монтирования контейнеров
+
+Пользователь запустил `tools/ue_container_tool.cs` с фактическим каталогом `cookeddata/silverpalace/content/paks/`, всеми найденными PAK/UTOC, текущим `AES_Key.txt` и точным `pakchunk0-extern-iosclient.utoc` для проверки Default key.
+
+Подтверждённый вывод запуска:
+- Game profile: `GAME_SilverPalace`.
+- Selected containers: 20; Registered containers: 20.
+- Initial mounts: 3.
+- Named AES GUIDs unlocked: 0.
+- AES mappings loaded: 511 (значения ключей не выводились).
+- Zero-GUID Default key: `VALIDATED_AND_SUBMITTED`; newly mounted readers: 16.
+- Mounted containers: 19; Unloaded containers: 1.
+- Indexed virtual paths: **222 386**.
+
+Распределение индексированных путей по выводу контейнеров (ненулевые значения):
+
+| Контейнер | Файлов в индексе |
+|---|---:|
+| `pakchunk0-audioandmovie-iosclient.pak` | 10 389 |
+| `pakchunk0-chapter0-iosclient.utoc` | 9 443 |
+| `pakchunk0-extern-iosclient.utoc` | 35 808 |
+| `pakchunk0-hugin-iosclient.utoc` | 3 505 |
+| `pakchunk0-logicres-iosclient.utoc` | 25 543 |
+| `pakchunk0-munin-iosclient.utoc` | 4 737 |
+| `pakchunk0-project-iosclient.pak` | 18 908 |
+| `pakchunk0-project-iosclient.utoc` | 16 279 |
+| `pakchunk0-tabledata-iosclient.pak` | 87 401 |
+| `pakchunk0-uijson-iosclient.pak` | 3 080 |
+| `pakchunk0_scriptrelease-iosclient.pak` | 7 293 |
+
+Сумма по этим 11 контейнерам равна 222 386. Остальные восемь зарегистрированных контейнеров показали 0 файлов. Единственный `UNLOADED` — `global.utoc`: в выводе у него `DIRECTORY_INDEX=False`, 0 файлов. Не делать вывод о причине отсутствия индекса без отдельной проверки.
+
+Для дальнейшего поиска приоритетны:
+- `pakchunk0-tabledata-iosclient.pak` — таблицы (`.data`).
+- `pakchunk0_scriptrelease-iosclient.pak` и `pakchunk0-logicres-iosclient.utoc` — кандидаты на скрипты/логику; содержимое и назначение ещё предстоит проверить по виртуальным путям.
+- `pakchunk0-uijson-iosclient.pak` — кандидат на UI-описания; назначение отдельных файлов ещё не установлено.
+
+Это фактический результат одного запуска инвентаризации, а не утверждение, что каждый смонтированный контейнер используется игрой во время работы. Поиск конкретных файлов костюмов/гардероба и извлечение ещё не выполнялись.
