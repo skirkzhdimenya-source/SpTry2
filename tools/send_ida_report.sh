@@ -18,7 +18,7 @@ if [ "$#" -eq 1 ]; then
         *) REPORT_INPUT="$PWD/$REPORT_INPUT" ;;
     esac
 else
-    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 1 -type f \( -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o -name 'IDA_StringXrefAudit_*.txt' \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
+    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 1 -type f \( -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o -name 'IDA_StringXrefAudit_*.txt' -o -name 'IDA_FramePacer_AutoTrace_*.txt' \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
 fi
 
 test -n "$REPORT_INPUT" && test -f "$REPORT_INPUT" || {
@@ -28,7 +28,7 @@ test -n "$REPORT_INPUT" && test -f "$REPORT_INPUT" || {
 REPORT_PARENT="$(cd "$(dirname "$REPORT_INPUT")" && pwd)"
 REPORT="$REPORT_PARENT/$(basename "$REPORT_INPUT")"
 case "$REPORT" in
-    "$REPORT_DIR"/IDA_TexturePoolSiteConfirmation_*.txt|"$REPORT_DIR"/IDA_StringXrefAudit_*.txt) ;;
+    "$REPORT_DIR"/IDA_TexturePoolSiteConfirmation_*.txt|"$REPORT_DIR"/IDA_StringXrefAudit_*.txt|"$REPORT_DIR"/IDA_FramePacer_AutoTrace_*.txt) ;;
     *)
         echo "ERROR: report must be a supported IDA report directly inside $REPORT_DIR"
         exit 2
@@ -53,6 +53,7 @@ RELATIVE_REPORT="reports/$(basename "$REPORT")"
 case "$(basename "$REPORT")" in
     IDA_TexturePoolSiteConfirmation_*.txt) COMMIT_MESSAGE="Archive IDA texture-pool confirmation report" ;;
     IDA_StringXrefAudit_*.txt) COMMIT_MESSAGE="Archive IDA string/xref audit report" ;;
+    IDA_FramePacer_AutoTrace_*.txt) COMMIT_MESSAGE="Archive IDA frame-pacer autotrace report" ;;
     *) echo "ERROR: unsupported IDA report prefix"; exit 2 ;;
 esac
 REPORT_SHA="$(/usr/bin/shasum -a 256 "$REPORT" | /usr/bin/awk '{print $1}')"

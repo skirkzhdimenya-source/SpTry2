@@ -8,6 +8,7 @@
 
 import datetime
 import re
+import subprocess
 import traceback
 
 import ida_bytes
@@ -761,6 +762,31 @@ def run_and_save_report():
         print("REPORT_BYTES=%d" % OUTPUT.stat().st_size)
         print("REPORT_WRITE_STATUS=PASS")
         print("IDA_FRAME_PACER_AUTOTRACE_COMPLETE=YES")
+        sender = Path.home() / "SpTry2" / "tools" / "send_ida_report.sh"
+        if sender.is_file():
+            print("REPORT_TRANSFER_START=" + str(sender))
+            try:
+                transfer = subprocess.run(
+                    ["/bin/bash", str(sender), str(OUTPUT)],
+                    text=True,
+                    capture_output=True,
+                    check=False,
+                )
+                if transfer.stdout:
+                    print(transfer.stdout, end="" if transfer.stdout.endswith("\n") else "\n")
+                if transfer.stderr:
+                    print("REPORT_TRANSFER_STDERR_BEGIN")
+                    print(transfer.stderr, end="" if transfer.stderr.endswith("\n") else "\n")
+                    print("REPORT_TRANSFER_STDERR_END")
+                if transfer.returncode == 0:
+                    print("REPORT_TRANSFER_STATUS=PASS")
+                else:
+                    print("REPORT_TRANSFER_STATUS=FAILED EXIT_CODE=%d" % transfer.returncode)
+            except Exception:
+                print("REPORT_TRANSFER_STATUS=FAILED")
+                print(traceback.format_exc())
+        else:
+            print("REPORT_TRANSFER_STATUS=SKIPPED SENDER_NOT_FOUND=" + str(sender))
     except Exception:
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_WRITE_STATUS=FAILED")

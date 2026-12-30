@@ -1548,8 +1548,9 @@ Purpose: automate the next static pass after identifying the iOS frame-pacer ent
 ### Output and safety boundaries
 
 - Report path: the existing ~/SpTry2/reports/IDA_FramePacer_AutoTrace_<timestamp>.txt; the script refuses to create the report if the established reports directory is missing or if its timestamped output already exists.
+- After writing the report, the IDAPython script invokes the existing ~/SpTry2/tools/send_ida_report.sh with this exact path. The sender now recognizes the IDA_FramePacer_AutoTrace_ prefix and performs the established guarded pull/check/commit/push/hash-readback workflow; it does not stage unrelated changes.
 - Read-only: no IDB renames/comments, no executable-byte patches, no process attachment, no live-memory reads, and no core scan.
 - Dependencies: IDAPython modules available inside IDA; Hex-Rays is optional for pseudocode. No separate Python packages or UE installation are required.
-- The script source was updated and read back from GitHub. It has not yet been executed in the user's IDA database; the actual xref counts, helper bodies, vtable method target, and cause of the 60 FPS presentation limit remain unverified.
+- The script source and its sender integration were updated and read back from GitHub. They have not yet been executed in the user's IDA database; the actual xref counts, helper bodies, vtable method target, and cause of the 60 FPS presentation limit remain unverified.
 - This autotrace supersedes the manual next action of opening only sub_107C079A8: run the updated script once and review its consolidated report. Do not patch qword_10D21E050, the config byte, or a guessed sync-interval setting based only on the heuristic.
 
