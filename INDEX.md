@@ -4,7 +4,6 @@
 - .gitignore
 - BIG_FILES.md
 - FOLDERS.md
-- INDEX.md
 - RULES.md
 - STATUS.md
 - archive/docs/ASSISTANT_WORKFLOW.md
