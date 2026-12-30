@@ -121,7 +121,35 @@ if [ "$STATUS_AFTER_PULL" != "?? $RELATIVE_REPORT" ]; then
     exit 2
 fi
 
-python3 tools/check.py
+# IDA can supply a Homebrew PYTHONHOME while PATH resolves python3 to Xcode.
+# Choose an interpreter from the same Python installation and clear overrides
+# so the child interpreter discovers its own standard library.
+PYTHON_CANDIDATES=()
+if [ -n "${PYTHONHOME:-}" ]; then
+    PYTHON_CANDIDATES+=("$PYTHONHOME/bin/python3" "$PYTHONHOME/bin/python3.13")
+fi
+PYTHON_CANDIDATES+=(
+    /opt/homebrew/bin/python3
+    /opt/homebrew/bin/python3.13
+    /usr/local/bin/python3
+)
+PYTHON_BIN=""
+for candidate in "${PYTHON_CANDIDATES[@]}"; do
+    if [ -x "$candidate" ]; then
+        PYTHON_BIN="$candidate"
+        break
+    fi
+done
+if [ -z "$PYTHON_BIN" ]; then
+    PYTHON_BIN="$(/usr/bin/env -u PYTHONHOME -u PYTHONPATH /bin/bash -c 'command -v python3' 2>/dev/null || true)"
+fi
+test -n "$PYTHON_BIN" && test -x "$PYTHON_BIN" || {
+    echo "ERROR: no usable Python 3 interpreter found"
+    exit 2
+}
+echo "PYTHON_EXECUTABLE=$PYTHON_BIN"
+env -u PYTHONHOME -u PYTHONPATH "$PYTHON_BIN" --version
+env -u PYTHONHOME -u PYTHONPATH "$PYTHON_BIN" tools/check.py
 
 # tools/check.py regenerates INDEX.md and may regenerate BIG_FILES.md.
 # Only this report and these generated metadata files may now be changed.
