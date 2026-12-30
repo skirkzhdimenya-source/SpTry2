@@ -15,3 +15,5 @@
 - `src/sdk/` : рабочая копия U6 / Stage 5 Core SDK exporter и его локальные зависимости
 - `reports/` : результаты запусков инструментов по направлениям
 - `reports/sdk/` : U6 SDK Preview headers, JSON-модели и отчёты collision audit
+- `big/` : локальные большие и чувствительные артефакты, не добавлять в Git
+- `big/sdk/` : полные JSON-модели U6 SDK Preview размером больше 50 МБ, только локально
