@@ -5,6 +5,8 @@
 import contextlib
 import datetime
 import io
+import re
+import subprocess
 import traceback
 from pathlib import Path
 
@@ -15,9 +17,20 @@ import idautils
 import idc
 
 PREFERRED_IMAGE_BASE = 0x100000000
-OUTPUT_DIR = Path.home() / "SpTry2" / "reports"
+OUTPUT_DIR = Path.home() / "SpTry2" / "reports" / "ida"
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-OUTPUT = OUTPUT_DIR / ("IDA_TexturePoolSiteConfirmation_" + STAMP + ".txt")
+
+
+def report_build_label():
+    try:
+        database_name = Path(idc.get_root_filename() or "").stem
+    except Exception:
+        database_name = ""
+    match = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", database_name)
+    return match.group(1) if match else "unknown"
+
+
+OUTPUT = OUTPUT_DIR / (report_build_label() + "_TexturePoolSiteConfirmation_" + STAMP + ".txt")
 
 FUNC_VA = 0x107D77044
 ZERO_MOV_VA = 0x107D777F4
@@ -214,6 +227,35 @@ def run_and_save_report():
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_WRITE_STATUS=PASS")
         print("IDA_REPORT_COMPLETE=YES")
+        sender = Path.home() / "SpTry2" / "tools" / "send_ida_report.sh"
+        if sender.is_file():
+            print("REPORT_TRANSFER_START=" + str(sender))
+            try:
+                transfer = subprocess.run(
+                    ["/bin/bash", str(sender), str(OUTPUT)],
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    capture_output=True,
+                    check=False,
+                )
+                if transfer.stdout:
+                    safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stdout, end="" if safe_stdout.endswith("\\n") else "\\n")
+                if transfer.stderr:
+                    print("REPORT_TRANSFER_STDERR_BEGIN")
+                    safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
+                    print(safe_stderr, end="" if safe_stderr.endswith("\\n") else "\\n")
+                    print("REPORT_TRANSFER_STDERR_END")
+                if transfer.returncode == 0:
+                    print("REPORT_TRANSFER_STATUS=PASS")
+                else:
+                    print("REPORT_TRANSFER_STATUS=FAILED EXIT_CODE=%d" % transfer.returncode)
+            except Exception:
+                print("REPORT_TRANSFER_STATUS=FAILED")
+                print(traceback.format_exc())
+        else:
+            print("REPORT_TRANSFER_STATUS=SKIPPED SENDER_NOT_FOUND=" + str(sender))
     except Exception as exc:
         print("SCRIPT_EXECUTION_STATUS=" + execution)
         print("REPORT_PATH=" + str(OUTPUT))

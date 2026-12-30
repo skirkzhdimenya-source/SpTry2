@@ -188,6 +188,7 @@
 - reports/IDA_StringXrefAudit_20261230_193922_520063.txt
 - reports/IDA_StringXrefAudit_20261230_194716_261771.txt
 - reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
+- reports/ida/README.md
 - reports/sdk/README.md
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.hpp
 - reports/sdk/SilverPalace_SDK_U6_Preview_1.0.0.31_20261230_152848_999801.txt
@@ -207,6 +208,9 @@
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_1551.txt
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161020.txt
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161150.txt
+- src/ida/README.md
+- src/ida/ida_string_xref_audit.py
+- src/ida/ida_texture_pool_confirm.py
 - src/sdk/1.0.0.31.json
 - src/sdk/1.0.0.41.json
 - src/sdk/README.md
@@ -216,8 +220,6 @@
 - src/sdk/stage5_target_config.py
 - src/sdk/universal_sdk_exporter.py
 - tools/check.py
-- tools/ida_string_xref_audit.py
-- tools/ida_texture_pool_confirm.py
 - tools/send_ida_report.sh
 - tools/ue_container_tool.cs
 - tools/ue_container_tool.csproj

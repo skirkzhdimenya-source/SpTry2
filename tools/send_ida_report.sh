@@ -1,11 +1,12 @@
 #!/bin/bash
-# Commit a report already created by the IDAPython script inside SpTry2/reports/.
-# No external staging directory, copy step, or report-transfer state file is used.
+# Commit a read-only IDA report already created inside SpTry2/reports/ida/.
+# Legacy reports directly inside reports/ remain accepted for verification/resubmission.
 set -euo pipefail
 
 REPO="$HOME/SpTry2"
 REPORT_DIR="$REPO/reports"
-BRANCH="stage5-fname-number-fix"
+IDA_REPORT_DIR="$REPORT_DIR/ida"
+BRANCH="main"
 
 if [ "$#" -gt 1 ]; then
     echo "Usage: send_ida_report.sh [report_path]"
@@ -18,7 +19,13 @@ if [ "$#" -eq 1 ]; then
         *) REPORT_INPUT="$PWD/$REPORT_INPUT" ;;
     esac
 else
-    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 1 -type f \( -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o -name 'IDA_StringXrefAudit_*.txt' -o -name 'IDA_FramePacer_AutoTrace_*.txt' \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
+    REPORT_INPUT="$(/usr/bin/find "$REPORT_DIR" -maxdepth 2 -type f \( \
+        -name 'IDA_TexturePoolSiteConfirmation_*.txt' -o \
+        -name 'IDA_StringXrefAudit_*.txt' -o \
+        -name 'IDA_FramePacer_AutoTrace_*.txt' -o \
+        -name '*_TexturePoolSiteConfirmation_*.txt' -o \
+        -name '*_FPS_TextureStreaming_Audit_*.txt' \
+    \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
 fi
 
 test -n "$REPORT_INPUT" && test -f "$REPORT_INPUT" || {
@@ -27,13 +34,31 @@ test -n "$REPORT_INPUT" && test -f "$REPORT_INPUT" || {
 }
 REPORT_PARENT="$(cd "$(dirname "$REPORT_INPUT")" && pwd)"
 REPORT="$REPORT_PARENT/$(basename "$REPORT_INPUT")"
-case "$REPORT" in
-    "$REPORT_DIR"/IDA_TexturePoolSiteConfirmation_*.txt|"$REPORT_DIR"/IDA_StringXrefAudit_*.txt|"$REPORT_DIR"/IDA_FramePacer_AutoTrace_*.txt) ;;
-    *)
-        echo "ERROR: report must be a supported IDA report directly inside $REPORT_DIR"
-        exit 2
-        ;;
-esac
+REPORT_NAME="$(basename "$REPORT")"
+
+if [ "$REPORT_PARENT" = "$IDA_REPORT_DIR" ]; then
+    case "$REPORT_NAME" in
+        *_TexturePoolSiteConfirmation_*.txt|*_FPS_TextureStreaming_Audit_*.txt) ;;
+        *)
+            echo "ERROR: reports/ida accepts only build-labelled texture-pool or FPS/texture-streaming reports"
+            exit 2
+            ;;
+    esac
+    RELATIVE_REPORT="reports/ida/$REPORT_NAME"
+elif [ "$REPORT_PARENT" = "$REPORT_DIR" ]; then
+    case "$REPORT_NAME" in
+        IDA_TexturePoolSiteConfirmation_*.txt|IDA_StringXrefAudit_*.txt|IDA_FramePacer_AutoTrace_*.txt) ;;
+        *)
+            echo "ERROR: legacy reports/ accepts only known historical IDA report prefixes"
+            exit 2
+            ;;
+    esac
+    RELATIVE_REPORT="reports/$REPORT_NAME"
+else
+    echo "ERROR: report must be directly inside reports/ida/ (or legacy reports/)"
+    exit 2
+fi
+
 test -s "$REPORT" || {
     echo "ERROR: report is empty"
     exit 2
@@ -49,9 +74,9 @@ test "$(git branch --show-current)" = "$BRANCH" || {
     exit 2
 }
 
-RELATIVE_REPORT="reports/$(basename "$REPORT")"
-case "$(basename "$REPORT")" in
-    IDA_TexturePoolSiteConfirmation_*.txt) COMMIT_MESSAGE="Archive IDA texture-pool confirmation report" ;;
+case "$REPORT_NAME" in
+    *_TexturePoolSiteConfirmation_*.txt|IDA_TexturePoolSiteConfirmation_*.txt) COMMIT_MESSAGE="Archive IDA texture-pool confirmation report" ;;
+    *_FPS_TextureStreaming_Audit_*.txt) COMMIT_MESSAGE="Archive IDA FPS and texture-streaming audit report" ;;
     IDA_StringXrefAudit_*.txt) COMMIT_MESSAGE="Archive IDA string/xref audit report" ;;
     IDA_FramePacer_AutoTrace_*.txt) COMMIT_MESSAGE="Archive IDA frame-pacer autotrace report" ;;
     *) echo "ERROR: unsupported IDA report prefix"; exit 2 ;;

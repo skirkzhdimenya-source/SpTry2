@@ -1,7 +1,7 @@
 # GitHub workflow for SpTry2
 
 Date: 2026-12-30  
-Scope: repository synchronization, commits, pushes, and GitHub-side writes for `stage5-fname-number-fix`.
+Scope: repository synchronization, commits, pushes, and GitHub-side writes for `main` after PR #1 was merged.
 
 This document separates two different operations:
 
@@ -78,7 +78,7 @@ Verify the result against the actual remote branch:
 
 ```bash
 LOCAL_SHA=$(git rev-parse HEAD)
-REMOTE_SHA=$(git ls-remote origin refs/heads/stage5-fname-number-fix | awk '{print $1}')
+REMOTE_SHA=$(git ls-remote origin refs/heads/main | awk '{print $1}')
 printf 'LOCAL_SHA=%s\nREMOTE_SHA=%s\n' "$LOCAL_SHA" "$REMOTE_SHA"
 test -n "$REMOTE_SHA" &&
 test "$LOCAL_SHA" = "$REMOTE_SHA" &&
@@ -88,7 +88,7 @@ printf 'PUSH_AND_CLEAN=PASS\n'
 
 A successful `git push` message alone is not the final verification. The local and remote SHAs must match, and `git status --porcelain` must be empty before claiming that the checkout is synchronized and clean.
 
-Do not force-push, rewrite branch history, or push this work to `main`. The current work branch is `stage5-fname-number-fix`; PR #1 remains the review path.
+Do not force-push or rewrite branch history. PR #1 was merged into `main` on 2026-12-30; `main` is now the working branch. The former `stage5-fname-number-fix` branch is retained as historical source.
 
 ## 4. Direct GitHub writes by the assistant
 
@@ -96,7 +96,7 @@ When the connected GitHub write tools are available, the assistant should perfor
 
 For a new file:
 1. Read the current branch head and verify the destination path does not already exist.
-2. Call `mcp__GitHub__create_file` with the exact repository, path, complete content, commit message, and explicit branch `stage5-fname-number-fix`.
+2. Call `mcp__GitHub__create_file` with the exact repository, path, complete content, commit message, and explicit branch `main`.
 3. Capture the returned commit SHA.
 
 For an existing file:
@@ -133,7 +133,7 @@ For a direct GitHub write, a safe completion-block shape is:
 ```bash
 set -euo pipefail
 cd "$HOME/SpTry2"
-BRANCH="stage5-fname-number-fix"
+BRANCH="main"
 test "$(git branch --show-current)" = "$BRANCH"
 git pull --rebase origin "$BRANCH"
 python3 tools/check.py

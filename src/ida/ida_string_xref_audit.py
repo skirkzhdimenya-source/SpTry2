@@ -26,9 +26,20 @@ except Exception:
     ida_hexrays = None
 
 
-OUTPUT_DIR = Path.home() / "SpTry2" / "reports"
+OUTPUT_DIR = Path.home() / "SpTry2" / "reports" / "ida"
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-OUTPUT = OUTPUT_DIR / ("IDA_FramePacer_AutoTrace_" + STAMP + ".txt")
+
+
+def report_build_label():
+    try:
+        database_name = Path(idc.get_root_filename() or "").stem
+    except Exception:
+        database_name = ""
+    match = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", database_name)
+    return match.group(1) if match else "unknown"
+
+
+OUTPUT = OUTPUT_DIR / (report_build_label() + "_FPS_TextureStreaming_Audit_" + STAMP + ".txt")
 
 # Reusable filter: edit this expression for another investigation.
 SEARCH_PATTERN_TEXT = (
@@ -43,6 +54,15 @@ SEARCH_PATTERN_TEXT = (
     r"Enable player state driven CVar optimization|LogPlayerStateOptimization|"
     r"r\.Streaming\.(MipBias|PoolSize|UsePerTextureBias|FullyLoadUsedTextures)|"
     r"r\.MipMapLODBias|r\.HighQualityLightMaps|"
+    r"r\.ScreenPercentage|r\.MobileContentScaleFactor|r\.DynamicRes\.OperationMode|"
+    r"TextureLODGroups|MaxLODSizeMobile|MaxLODSize|"
+    r"TextureStreaming|StreamingManagerTexture|FStreamingManagerTexture|IStreamingManager|"
+    r"TexturePool|Texture Pool|TextureMemory|Texture Memory|"
+    r"WantedMips|RequiredMips|ResidentMips|RequestedMips|"
+    r"NumWantingTextures|NumStreamingTextures|"
+    r"GetTextureMemory|GetTexturePoolSize|GetTextureMemoryStats|GetTextureGroupMemoryStats|"
+    r"GetMemoryStats|StreamingMemory|TextureStreamingStats|TextureStreamingBuildInfo|"
+    r"STAT_TexturePool|STAT_Streaming|stat streaming|stat texturegroup|"
     r"30.?fps|45.?fps|60.?fps|120.?fps)"
 )
 
@@ -75,6 +95,9 @@ DATA_TARGET_SYMBOLS = (
     ("qword_10D57AE90", "claimed r.Streaming.FullyLoadUsedTextures scalar value candidate; role unverified", 4),
     ("qword_10D350288", "claimed r.HighQualityLightMaps object/reference", 8),
     ("qword_10D350290", "claimed r.HighQualityLightMaps scalar value candidate; role unverified", 4),
+    ("qword_10D53D6A8", "texture-pool byte-count storage from the previously confirmed LDRSW/LSL/STR path", 8),
+    ("dword_10D53D6B0", "TextureStreaming/PoolSizeVRAMPercentage value storage", 4),
+    ("qword_10D473AB0", "fallback texture-pool-size array pointer", 8),
 )
 
 MAX_XREFS_PER_DATA_SYMBOL = 512
@@ -85,6 +108,30 @@ MAX_XREFS_PER_STRING = 100
 MAX_CONTEXT_INSTRUCTIONS = 10
 MAX_DECOMPILE_FUNCTIONS = 32
 MAX_PSEUDOCODE_CHARS = 14000
+
+# Keep all requested static targets explicit in the report.
+TEXTURE_STREAMING_TARGET_TERMS = (
+    ("CVar r.Streaming.PoolSize", ("r.Streaming.PoolSize",)),
+    ("CVar r.Streaming.MipBias", ("r.Streaming.MipBias",)),
+    ("CVar r.MipMapLODBias", ("r.MipMapLODBias",)),
+    ("CVar r.Streaming.UsePerTextureBias", ("r.Streaming.UsePerTextureBias",)),
+    ("CVar r.Streaming.FullyLoadUsedTextures", ("r.Streaming.FullyLoadUsedTextures",)),
+    ("CVar r.ScreenPercentage", ("r.ScreenPercentage",)),
+    ("CVar r.MobileContentScaleFactor", ("r.MobileContentScaleFactor",)),
+    ("CVar r.DynamicRes.OperationMode", ("r.DynamicRes.OperationMode",)),
+    ("TextureLODGroups container", ("TextureLODGroups",)),
+    ("TextureLODGroups field MaxLODSize", ("MaxLODSize",)),
+    ("TextureLODGroups field LODBias", ("LODBias",)),
+    ("TextureLODGroups field MaxLODSizeMobile", ("MaxLODSizeMobile",)),
+    ("Streaming used/required memory and stats candidates", (
+        "WantedMips", "RequiredMips", "ResidentMips", "RequestedMips",
+        "NumWantingTextures", "NumStreamingTextures", "GetTextureMemory",
+        "GetTexturePoolSize", "GetTextureMemoryStats", "GetTextureGroupMemoryStats",
+        "GetMemoryStats", "StreamingMemory", "TextureMemory", "TexturePool",
+        "TextureStreamingStats", "TextureStreamingBuildInfo", "STAT_TexturePool",
+        "STAT_Streaming", "FStreamingManagerTexture", "IStreamingManager",
+    )),
+)
 
 # Symbol names are looked up in the active IDB; no build-specific EAs are embedded.
 # These are the already observed frame-pacer path and its known callers.
@@ -152,6 +199,8 @@ lines = []
 discovered_functions = []
 priority_functions = []
 data_xref_functions = []
+string_match_records = []
+texture_target_match_count = 0
 
 
 def add(value=""):
@@ -254,21 +303,30 @@ def scan_strings():
         if pattern.search(value):
             matches.append((ea, value))
 
-    # Keep the new optimization toggle and texture CVar names inside the report's
-    # bounded string sample even when the general FPS/rhi filter finds many matches.
+    # Preserve exact CVar / TextureLODGroups / memory candidates ahead of generic FPS strings.
     quality_priority = re.compile(
         r"(?:PlayerStateOptimization|Enable player state driven CVar optimization|"
         r"LogPlayerStateOptimization|r\.Streaming\.|r\.MipMapLODBias|"
-        r"r\.HighQualityLightMaps)",
+        r"r\.HighQualityLightMaps|r\.ScreenPercentage|r\.MobileContentScaleFactor|"
+        r"r\.DynamicRes\.OperationMode|TextureLODGroups|MaxLODSizeMobile|"
+        r"MaxLODSize|FStreamingManagerTexture|IStreamingManager|TextureStreaming|"
+        r"WantedMips|RequiredMips|ResidentMips|GetTextureMemory|GetTexturePoolSize|"
+        r"GetTextureMemoryStats|PoolSizeVRAMPercentage)",
         re.IGNORECASE,
     )
     matches.sort(key=lambda item: (0 if quality_priority.search(item[1]) else 1, item[0]))
+    priority_matches = [item for item in matches if quality_priority.search(item[1])]
+    ordinary_matches = [item for item in matches if not quality_priority.search(item[1])]
+    emitted_matches = priority_matches + ordinary_matches[:max(0, MAX_MATCHED_STRINGS - len(priority_matches))]
+    string_match_records[:] = matches
     add("ALL_IDA_STRINGS=%d" % len(strings))
     add("MATCHED_STRINGS=%d" % len(matches))
+    add("PRIORITY_MATCHED_STRINGS=%d" % len(priority_matches))
+    add("EMITTED_MATCHED_STRINGS=%d" % len(emitted_matches))
     add("SEARCH_PATTERN=" + SEARCH_PATTERN_TEXT)
     add("")
 
-    for string_ea, value in matches[:MAX_MATCHED_STRINGS]:
+    for string_ea, value in emitted_matches:
         try:
             xrefs = list(idautils.XrefsTo(string_ea))
         except Exception:
@@ -300,9 +358,36 @@ def scan_strings():
             add("  NO_XREFS_RETURNED_BY_IDA")
         add("")
 
-    if len(matches) > MAX_MATCHED_STRINGS:
-        add("MATCH_LIST_TRUNCATED=%d" % (len(matches) - MAX_MATCHED_STRINGS))
+    if len(matches) > len(emitted_matches):
+        add("MATCH_LIST_TRUNCATED=%d" % (len(matches) - len(emitted_matches)))
     return len(strings), len(matches)
+
+
+def dump_texture_streaming_target_summary():
+    global texture_target_match_count
+    add("=" * 96)
+    add("REQUESTED TEXTURE-STREAMING / DEVICE-PROFILE TARGETS")
+    add("SOURCE=ACTIVE_IDB_STRINGS_AND_STATIC_XREFS_ONLY")
+    texture_target_match_count = 0
+    for target_label, terms in TEXTURE_STREAMING_TARGET_TERMS:
+        found = []
+        lowered_terms = tuple(term.lower() for term in terms)
+        for string_ea, value in string_match_records:
+            if any(term in value.lower() for term in lowered_terms):
+                found.append((string_ea, value))
+        texture_target_match_count += len(found)
+        add("-" * 88)
+        add("TARGET=%s | MATCHED_STRINGS=%d" % (target_label, len(found)))
+        for string_ea, value in found:
+            add("  FOUND_STRING EA=0x%X | %s" % (string_ea, clean(value, 1200)))
+        if not found:
+            add("  STATUS=NOT_FOUND_AS_IDB_STRING")
+    add("")
+    add("RUNTIME_CVAR_VALUES=NOT_READ")
+    add("TEXTURE_LOD_GROUP_EFFECTIVE_CONFIG_VALUES=NOT_READ")
+    add("USED_REQUIRED_STREAMING_MEMORY_RUNTIME_COUNTERS=NOT_READ")
+    add("NEXT_EVIDENCE=Inspect emitted xrefs / callers / pseudocode; verify actual config source and runtime getter path.")
+    add("")
 
 
 
@@ -324,7 +409,7 @@ def xref_type_name(xref):
 
 def scan_data_symbol_xrefs():
     add("=" * 96)
-    add("DIRECT INCOMING XREFS TO FPS-RELATED GLOBAL DATA SYMBOLS")
+    add("DIRECT INCOMING XREFS TO FPS / QUALITY / TEXTURE-STREAMING GLOBAL DATA SYMBOLS")
     add("XREF_API=idautils.XrefsTo(symbol_ea, 0)")
     add("SYMBOL_RESOLUTION=idc.get_name_ea_simple(name)")
     add("STATIC_BYTES_SOURCE=IDB_ONLY; NOT A RUNTIME VALUE")
@@ -451,7 +536,7 @@ def scan_data_function_callers():
     add("=" * 96)
     add("INCOMING XREFS TO FUNCTIONS THAT REFERENCE FPS GLOBAL DATA")
     add("XREF_API=idautils.XrefsTo(function_start, 0)")
-    add("PURPOSE=Find callers of the t.MaxFPS getter/setter candidates and registration owner.")
+    add("PURPOSE=Find callers of CVar / texture-streaming global data references.")
     add("")
 
     total_xrefs = 0
@@ -830,7 +915,7 @@ def dump_player_state_optimization_trace():
     add("")
 
 def main():
-    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER / PLAYER-STATE QUALITY AUTOTRACE")
+    add("SILVER PALACE — READ-ONLY IDA FPS / FRAME-PACER / PLAYER-STATE / TEXTURE-STREAMING AUTOTRACE")
     add("=" * 96)
     add("DATABASE=" + clean(idc.get_root_filename(), 600))
     add("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 1200))
@@ -841,6 +926,10 @@ def main():
     add("IDB_COMMENTS=NO")
     add("PROCESS_ATTACH=NO")
     add("LIVE_MEMORY_READ=NO")
+    add("RUNTIME_CVAR_READ=NO")
+    add("RUNTIME_TEXTURE_MEMORY_READ=NO")
+    add("CVAR_WRITES=NO")
+    add("GAME_THREAD_CALLBACKS=NO")
     add("CORE_SCAN=NO")
     add("OUTPUT=" + str(OUTPUT))
     add("")
@@ -850,6 +939,7 @@ def main():
         total_strings, matched_strings = 0, 0
     else:
         total_strings, matched_strings = scan_strings()
+        dump_texture_streaming_target_summary()
         resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
         data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
         dump_frame_pacer_trace()
@@ -875,6 +965,10 @@ def main():
     add("FRAME_PACER_SLOT_0x90_CONTEXT_CANDIDATES=%d" % trace_slot90_candidate_count)
     add("QUALITY_OPTIMIZATION_ROOTS_CONFIGURED=%d" % len(QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS))
     add("QUALITY_OPTIMIZATION_GLOBALS_CONFIGURED=%d" % 11)
+    add("TEXTURE_STREAMING_TARGET_CATEGORIES_CONFIGURED=%d" % len(TEXTURE_STREAMING_TARGET_TERMS))
+    add("TEXTURE_STREAMING_TARGET_MATCHED_STRINGS=%d" % texture_target_match_count)
+    add("RUNTIME_CVAR_VALUES_READ=NO")
+    add("RUNTIME_USED_REQUIRED_TEXTURE_MEMORY_READ=NO")
     add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
