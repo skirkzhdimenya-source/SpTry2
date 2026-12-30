@@ -1,0 +1,54 @@
+SPTRY2 LOCAL PULL + REPOSITORY CHECK
+=====================================
+
+Date/time from user's terminal: 2026-12-30 15:51:02 (local Mac time)
+Repository: ~/SpTry2
+Branch context: stage5-fname-number-fix (the pulled remote ref in the terminal output)
+Purpose: verify the latest GitHub research-report/rules update is present locally and check repository links.
+
+COMMAND (as supplied)
+---------------------
+cd "$HOME/SpTry2" &&
+git pull --rebase &&
+python3 tools/check.py
+
+RAW TERMINAL RESULT
+-------------------
+remote: Enumerating objects: 26, done.
+remote: Counting objects: 100% (26/26), done.
+remote: Compressing objects: 100% (17/17), done.
+remote: Total 19 (delta 11), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (19/19), 7.34 KiB | 469.00 KiB/s, done.
+From https://github.com/skirkzhdimenya-source/SpTry2
+   3db7c4b..04268bb  stage5-fname-number-fix -> origin/stage5-fname-number-fix
+Updating 3db7c4b..04268bb
+Fast-forward
+ INDEX.md                                             |   2 +
+ RULES.md                                             |  12 +
+ STATUS.md                                            |   6 +-
+ reports/sdk/README.md                                |   5 +
+ ...rintGeneratedConstantData_Collision_20261230.md  | 280 +++++++++++++++++++++
+ 5 files changed, 302 insertions(+), 3 deletions(-)
+ create mode 100644 reports/sdk/SilverPalace_U6_Preview_1.0.0.41_AnimBlueprintGeneratedConstantData_Collision_20261230.md
+
+Файлов: 197. Отсутствующих ссылок: 0
+
+RESULT
+------
+- Pull completed by fast-forward: old local tip 3db7c4b, new remote/local tip shown by the terminal: 04268bb.
+- GitHub report and rule update were received in the local working copy.
+- `python3 tools/check.py` completed successfully.
+- Repository file count reported by the check: 197.
+- Missing references: 0.
+- The check script regenerated `INDEX.md` as part of its run.
+
+LIMITATIONS
+-----------
+- This terminal excerpt does not include `git status --short`, so worktree cleanliness is not asserted.
+- This terminal excerpt does not include `git rev-parse HEAD` or `git ls-remote`; exact local/remote SHA equality is not asserted from this run alone.
+- No Python syntax check, U6 self-test, Preview regeneration, or compiler validation was run in this command.
+- Stage 5 remains unauthorized: `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+
+PROVENANCE
+----------
+This report preserves the user's pasted terminal transcript. Git pull details and check output are reproduced as provided. GitHub commit context for the pulled report/rule update: `04268bb19cea8e8846f60d7f830f8c4b15442c8d`.
