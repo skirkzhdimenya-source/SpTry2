@@ -1,0 +1,127 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  18
+; #Constants:      40
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "CommonDefine"
+;   K3 = "LuaFilePath"
+;   K4 = "SubModuleSystemList"
+;   K5 = "value"
+;   K6 = "SystemName"
+;   K7 = "CharacterOutsideAttribute"
+;   K8 = "SystemPath"
+;   K9 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterOutsideAttribute"
+;   K10 = "CharacterData"
+;   K11 = "Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_PlayerDetailData_CharacterData"
+;   K12 = "BagData"
+;   K13 = "Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_PlayerDetailData_BagData"
+;   K14 = "MotiveData"
+;   K15 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_MotiveData"
+;   K16 = "TalentData"
+;   K17 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_TalentData"
+;   K18 = "GemData"
+;   K19 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_GemData"
+;   K20 = "EquipmentData"
+;   K21 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_EquipmentData"
+;   K22 = "ConstellationData"
+;   K23 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_ConstellationData"
+;   K24 = "CharacterTempData"
+;   K25 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterTempData"
+;   K26 = "CharacterPreviewData"
+;   K27 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterPreviewData"
+;   K28 = "TeamData"
+;   K29 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_TeamData"
+;   K30 = "PddTempTeam"
+;   K31 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_TempTeam"
+;   K32 = "SwitchTempTeam"
+;   K33 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_SwitchTempTeam"
+;   K34 = "AutoFightTeam"
+;   K35 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_AutoFightTeam"
+;   K36 = "GuideBookData"
+;   K37 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_GuideBookData"
+;   K38 = "OverrideData"
+;   K39 = "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_OverrideData"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["_SP"]
+    2 [-]: GETFIELD   0 0 1        ; R0 := R0["MakeClass"]
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 2        ; R1 := R1["CommonDefine"]
+    5 [-]: GETFIELD   1 1 3        ; R1 := R1["LuaFilePath"]
+    6 [-]: GETFIELD   1 1 4        ; R1 := R1["SubModuleSystemList"]
+    7 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    8 [-]: NEWTABLE   1 0 16       ; R1 := {}
+    9 [-]: EXTRAARG   0            ; 
+   10 [-]: NEWTABLE   2 2 0        ; R2 := {}
+   11 [-]: EXTRAARG   0            ; 
+   12 [-]: SETFIELD   2 6 7k       ; R2["SystemName"] := "CharacterOutsideAttribute"
+   13 [-]: SETFIELD   2 8 9k       ; R2["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterOutsideAttribute"
+   14 [-]: NEWTABLE   3 2 0        ; R3 := {}
+   15 [-]: EXTRAARG   0            ; 
+   16 [-]: SETFIELD   3 6 10k      ; R3["SystemName"] := "CharacterData"
+   17 [-]: SETFIELD   3 8 11k      ; R3["SystemPath"] := "Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_PlayerDetailData_CharacterData"
+   18 [-]: NEWTABLE   4 2 0        ; R4 := {}
+   19 [-]: EXTRAARG   0            ; 
+   20 [-]: SETFIELD   4 6 12k      ; R4["SystemName"] := "BagData"
+   21 [-]: SETFIELD   4 8 13k      ; R4["SystemPath"] := "Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_PlayerDetailData_BagData"
+   22 [-]: NEWTABLE   5 2 0        ; R5 := {}
+   23 [-]: EXTRAARG   0            ; 
+   24 [-]: SETFIELD   5 6 14k      ; R5["SystemName"] := "MotiveData"
+   25 [-]: SETFIELD   5 8 15k      ; R5["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_MotiveData"
+   26 [-]: NEWTABLE   6 2 0        ; R6 := {}
+   27 [-]: EXTRAARG   0            ; 
+   28 [-]: SETFIELD   6 6 16k      ; R6["SystemName"] := "TalentData"
+   29 [-]: SETFIELD   6 8 17k      ; R6["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_TalentData"
+   30 [-]: NEWTABLE   7 2 0        ; R7 := {}
+   31 [-]: EXTRAARG   0            ; 
+   32 [-]: SETFIELD   7 6 18k      ; R7["SystemName"] := "GemData"
+   33 [-]: SETFIELD   7 8 19k      ; R7["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_GemData"
+   34 [-]: NEWTABLE   8 2 0        ; R8 := {}
+   35 [-]: EXTRAARG   0            ; 
+   36 [-]: SETFIELD   8 6 20k      ; R8["SystemName"] := "EquipmentData"
+   37 [-]: SETFIELD   8 8 21k      ; R8["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_EquipmentData"
+   38 [-]: NEWTABLE   9 2 0        ; R9 := {}
+   39 [-]: EXTRAARG   0            ; 
+   40 [-]: SETFIELD   9 6 22k      ; R9["SystemName"] := "ConstellationData"
+   41 [-]: SETFIELD   9 8 23k      ; R9["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_ConstellationData"
+   42 [-]: NEWTABLE   10 2 0       ; R10 := {}
+   43 [-]: EXTRAARG   0            ; 
+   44 [-]: SETFIELD   10 6 24k     ; R10["SystemName"] := "CharacterTempData"
+   45 [-]: SETFIELD   10 8 25k     ; R10["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterTempData"
+   46 [-]: NEWTABLE   11 2 0       ; R11 := {}
+   47 [-]: EXTRAARG   0            ; 
+   48 [-]: SETFIELD   11 6 26k     ; R11["SystemName"] := "CharacterPreviewData"
+   49 [-]: SETFIELD   11 8 27k     ; R11["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_CharacterPreviewData"
+   50 [-]: NEWTABLE   12 2 0       ; R12 := {}
+   51 [-]: EXTRAARG   0            ; 
+   52 [-]: SETFIELD   12 6 28k     ; R12["SystemName"] := "TeamData"
+   53 [-]: SETFIELD   12 8 29k     ; R12["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_TeamData"
+   54 [-]: NEWTABLE   13 2 0       ; R13 := {}
+   55 [-]: EXTRAARG   0            ; 
+   56 [-]: SETFIELD   13 6 30k     ; R13["SystemName"] := "PddTempTeam"
+   57 [-]: SETFIELD   13 8 31k     ; R13["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_TempTeam"
+   58 [-]: NEWTABLE   14 2 0       ; R14 := {}
+   59 [-]: EXTRAARG   0            ; 
+   60 [-]: SETFIELD   14 6 32k     ; R14["SystemName"] := "SwitchTempTeam"
+   61 [-]: SETFIELD   14 8 33k     ; R14["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_SwitchTempTeam"
+   62 [-]: NEWTABLE   15 2 0       ; R15 := {}
+   63 [-]: EXTRAARG   0            ; 
+   64 [-]: SETFIELD   15 6 34k     ; R15["SystemName"] := "AutoFightTeam"
+   65 [-]: SETFIELD   15 8 35k     ; R15["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/Team/s_CSM_PDD_AutoFightTeam"
+   66 [-]: NEWTABLE   16 2 0       ; R16 := {}
+   67 [-]: EXTRAARG   0            ; 
+   68 [-]: SETFIELD   16 6 36k     ; R16["SystemName"] := "GuideBookData"
+   69 [-]: SETFIELD   16 8 37k     ; R16["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_GuideBookData"
+   70 [-]: NEWTABLE   17 2 0       ; R17 := {}
+   71 [-]: EXTRAARG   0            ; 
+   72 [-]: SETFIELD   17 6 38k     ; R17["SystemName"] := "OverrideData"
+   73 [-]: SETFIELD   17 8 39k     ; R17["SystemPath"] := "/Module/CommonSubModule/SubModule_PlayerDetailData/ModuleSystem/s_CSM_PDD_OverrideData"
+   74 [-]: SETLIST    1 16 0       ; R1[0 + i] := R1 + i, 1 <= i <= 16
+   75 [-]: SETFIELD   0 5 1        ; R0["value"] := R1
+   76 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   77 [-]: RETURN     1 1 1        ; return R1 (0 values)
+

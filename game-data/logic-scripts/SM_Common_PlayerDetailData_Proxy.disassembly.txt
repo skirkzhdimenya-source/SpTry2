@@ -1,0 +1,950 @@
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  3
+; #Constants:      25
+;   K0 = "require"
+;   K1 = "Module/CommonSubModule/SubModule_CharacterTraining/ModuleProxy/CharacterTrainingModuleProxyBase"
+;   K2 = "__metatable"
+;   K3 = false
+;   K4 = "__index"
+;   K5 = "__newindex"
+;   K6 = "New"
+;   K7 = "GetCharacterData"
+;   K8 = "GetCharacterLevel"
+;   K9 = "GetCharacterBreakLevel"
+;   K10 = "GetCharacterCurrentMaxLevel"
+;   K11 = "GetTalentNodeLevel"
+;   K12 = "GetTalentNodeSkillLevel"
+;   K13 = "GetCharacterSkillDataForBattle"
+;   K14 = "GetMotiveData"
+;   K15 = "GetCharacterMotiveData"
+;   K16 = "GetCharacterEquipmentData"
+;   K17 = "GetCharacterConstellationLevel"
+;   K18 = "GetConstellationState"
+;   K19 = "GetCharacterOutsideAttributeDataMap"
+;   K20 = "GetCharacterOutsideAttributeValueMap"
+;   K21 = "GetCharacterOutsideAttributeData"
+;   K22 = "GetCharacterOutsideAttributeValue"
+;   K23 = "GetCharacterAttributes"
+;   K24 = "GetCharacterShowAttributes"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: GETTABUP   0 0 0        ; R0 := U0["require"]
+    2 [-]: LOADK      1 1          ; R1 := "Module/CommonSubModule/SubModule_CharacterTraining/ModuleProxy/CharacterTrainingModuleProxyBase"
+    3 [-]: CALL       0 2 2        ; R0(1 args, 1 results)
+    4 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    5 [-]: EXTRAARG   0            ; 
+    6 [-]: SETFIELD   1 2 3k       ; R1["__metatable"] := false
+    7 [-]: CLOSURE    2 0          ; R2 := closure(Function #0_0)
+    8 [-]: SETFIELD   1 4 2        ; R1["__index"] := R2
+    9 [-]: GETFIELD   2 0 5        ; R2 := R0["__newindex"]
+   10 [-]: SETFIELD   1 5 2        ; R1["__newindex"] := R2
+   11 [-]: CLOSURE    2 1          ; R2 := closure(Function #0_1)
+   12 [-]: SETFIELD   1 6 2        ; R1["New"] := R2
+   13 [-]: CLOSURE    2 2          ; R2 := closure(Function #0_2)
+   14 [-]: SETFIELD   1 7 2        ; R1["GetCharacterData"] := R2
+   15 [-]: CLOSURE    2 3          ; R2 := closure(Function #0_3)
+   16 [-]: SETFIELD   1 8 2        ; R1["GetCharacterLevel"] := R2
+   17 [-]: CLOSURE    2 4          ; R2 := closure(Function #0_4)
+   18 [-]: SETFIELD   1 9 2        ; R1["GetCharacterBreakLevel"] := R2
+   19 [-]: CLOSURE    2 5          ; R2 := closure(Function #0_5)
+   20 [-]: SETFIELD   1 10 2       ; R1["GetCharacterCurrentMaxLevel"] := R2
+   21 [-]: CLOSURE    2 6          ; R2 := closure(Function #0_6)
+   22 [-]: SETFIELD   1 11 2       ; R1["GetTalentNodeLevel"] := R2
+   23 [-]: CLOSURE    2 7          ; R2 := closure(Function #0_7)
+   24 [-]: SETFIELD   1 12 2       ; R1["GetTalentNodeSkillLevel"] := R2
+   25 [-]: CLOSURE    2 8          ; R2 := closure(Function #0_8)
+   26 [-]: SETFIELD   1 13 2       ; R1["GetCharacterSkillDataForBattle"] := R2
+   27 [-]: CLOSURE    2 9          ; R2 := closure(Function #0_9)
+   28 [-]: SETFIELD   1 14 2       ; R1["GetMotiveData"] := R2
+   29 [-]: CLOSURE    2 10         ; R2 := closure(Function #0_10)
+   30 [-]: SETFIELD   1 15 2       ; R1["GetCharacterMotiveData"] := R2
+   31 [-]: CLOSURE    2 11         ; R2 := closure(Function #0_11)
+   32 [-]: SETFIELD   1 16 2       ; R1["GetCharacterEquipmentData"] := R2
+   33 [-]: CLOSURE    2 12         ; R2 := closure(Function #0_12)
+   34 [-]: SETFIELD   1 17 2       ; R1["GetCharacterConstellationLevel"] := R2
+   35 [-]: CLOSURE    2 13         ; R2 := closure(Function #0_13)
+   36 [-]: SETFIELD   1 18 2       ; R1["GetConstellationState"] := R2
+   37 [-]: CLOSURE    2 14         ; R2 := closure(Function #0_14)
+   38 [-]: SETFIELD   1 19 2       ; R1["GetCharacterOutsideAttributeDataMap"] := R2
+   39 [-]: CLOSURE    2 15         ; R2 := closure(Function #0_15)
+   40 [-]: SETFIELD   1 20 2       ; R1["GetCharacterOutsideAttributeValueMap"] := R2
+   41 [-]: CLOSURE    2 16         ; R2 := closure(Function #0_16)
+   42 [-]: SETFIELD   1 21 2       ; R1["GetCharacterOutsideAttributeData"] := R2
+   43 [-]: CLOSURE    2 17         ; R2 := closure(Function #0_17)
+   44 [-]: SETFIELD   1 22 2       ; R1["GetCharacterOutsideAttributeValue"] := R2
+   45 [-]: CLOSURE    2 18         ; R2 := closure(Function #0_18)
+   46 [-]: SETFIELD   1 23 2       ; R1["GetCharacterAttributes"] := R2
+   47 [-]: CLOSURE    2 19         ; R2 := closure(Function #0_19)
+   48 [-]: SETFIELD   1 24 2       ; R1["GetCharacterShowAttributes"] := R2
+   49 [-]: RETURN     1 2 1        ; return R1 (1 values)
+   50 [-]: RETURN     2 1 1        ; return R2 (0 values)
+
+; Function:        0_0
+; Defined at line: 11
+; #Upvalues:       3
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      3
+;   K0 = nil
+;   K1 = "rawget"
+;   K2 = "_target_module"
+
+    0 [-]: GETUPVAL   2 0          ; R2 := U0
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN1    2            ; return R2
+    5 [-]: GETUPVAL   3 1          ; R3 := U1
+    6 [-]: GETTABLE   2 3 1        ; R2 := R3[R1]
+    7 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: RETURN1    2            ; return R2
+   10 [-]: GETTABUP   3 2 1        ; R3 := U2["rawget"]
+   11 [-]: MOVE       4 0          ; R4 := R0
+   12 [-]: LOADK      5 2          ; R5 := "_target_module"
+   13 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   14 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 16
+   15 [-]: JMP        3            ; goto 19
+   16 [-]: GETTABLE   4 3 1        ; R4 := R3[R1]
+   17 [-]: TEST       4 1          ; if not R4 == true then goto 19
+   18 [-]: JMP        1            ; goto 20
+   19 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   20 [-]: RETURN1    4            ; return R4
+   21 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 32
+; #Upvalues:       2
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      10
+;   K0 = "GetOtherSubModule"
+;   K1 = "PlayerDetailDataModule"
+;   K2 = nil
+;   K3 = "_SP"
+;   K4 = "Logger"
+;   K5 = "LogError"
+;   K6 = "SM_Common_PlayerDetailData_Proxy.New: PlayerDetailData module not found !"
+;   K7 = "setmetatable"
+;   K8 = "_data_system"
+;   K9 = "_target_module"
+
+    0 [-]: SELF       1 0 0k       ; R2 := R0; R1 := R0["GetOtherSubModule"]
+    1 [-]: LOADK      3 1          ; R3 := "PlayerDetailDataModule"
+    2 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+    3 [-]: EQK        1 2 0        ; if (R1 == nil) ~= false then goto 5
+    4 [-]: JMP        7            ; goto 12
+    5 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+    6 [-]: GETFIELD   2 2 4        ; R2 := R2["Logger"]
+    7 [-]: GETFIELD   2 2 5        ; R2 := R2["LogError"]
+    8 [-]: LOADK      3 6          ; R3 := "SM_Common_PlayerDetailData_Proxy.New: PlayerDetailData module not found !"
+    9 [-]: CALL       2 2 1        ; R2(1 args, 0 results)
+   10 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+   11 [-]: RETURN1    2            ; return R2
+   12 [-]: GETTABUP   2 0 7        ; R2 := U0["setmetatable"]
+   13 [-]: NEWTABLE   3 2 0        ; R3 := {}
+   14 [-]: EXTRAARG   0            ; 
+   15 [-]: SETFIELD   3 8 0        ; R3["_data_system"] := R0
+   16 [-]: SETFIELD   3 9 1        ; R3["_target_module"] := R1
+   17 [-]: GETUPVAL   4 1          ; R4 := U1
+   18 [-]: TAILCALL   2 3 0        ; return R2(2 args, all results)
+   19 [-]: RETURN     2 0 0        ; return R2 (... values)
+   20 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 54
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      5
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationCharacterData"
+;   K3 = "_target_module"
+;   K4 = "GetCharacterData"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        9            ; goto 11
+    2 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 4
+    3 [-]: JMP        7            ; goto 11
+    4 [-]: GETFIELD   5 0 1        ; R5 := R0["_data_system"]
+    5 [-]: SELF       5 5 2k       ; R6 := R5; R5 := R5["GetPresentationCharacterData"]
+    6 [-]: MOVE       7 1          ; R7 := R1
+    7 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+    8 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: RETURN1    5            ; return R5
+   11 [-]: GETFIELD   5 0 3        ; R5 := R0["_target_module"]
+   12 [-]: SELF       5 5 4k       ; R6 := R5; R5 := R5["GetCharacterData"]
+   13 [-]: MOVE       7 1          ; R7 := R1
+   14 [-]: MOVE       8 2          ; R8 := R2
+   15 [-]: MOVE       9 3          ; R9 := R3
+   16 [-]: MOVE       10 4         ; R10 := R4
+   17 [-]: TAILCALL   5 6 0        ; return R5(5 args, all results)
+   18 [-]: RETURN     5 0 0        ; return R5 (... values)
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 69
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationCharacterData"
+;   K3 = "level"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterLevel"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationCharacterData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["level"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   5 0 4        ; R5 := R0["_target_module"]
+   17 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["GetCharacterLevel"]
+   18 [-]: MOVE       7 1          ; R7 := R1
+   19 [-]: MOVE       8 2          ; R8 := R2
+   20 [-]: MOVE       9 3          ; R9 := R3
+   21 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   22 [-]: RETURN1    5            ; return R5
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 79
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationCharacterData"
+;   K3 = "break_level"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterBreakLevel"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationCharacterData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["break_level"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   5 0 4        ; R5 := R0["_target_module"]
+   17 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["GetCharacterBreakLevel"]
+   18 [-]: MOVE       7 1          ; R7 := R1
+   19 [-]: MOVE       8 2          ; R8 := R2
+   20 [-]: MOVE       9 3          ; R9 := R3
+   21 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   22 [-]: RETURN1    5            ; return R5
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 87
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      8
+;   K0 = "_data_system"
+;   K1 = "GetPresentationCharacterData"
+;   K2 = nil
+;   K3 = "_target_module"
+;   K4 = "GetCharacterCurrentMaxLevel"
+;   K5 = "CharacterDataClass"
+;   K6 = "GetMaxLevelByBreakLevel"
+;   K7 = "break_level"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["_data_system"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["GetPresentationCharacterData"]
+    2 [-]: MOVE       4 1          ; R4 := R1
+    3 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+    4 [-]: EQK        2 2 0        ; if (R2 == nil) ~= false then goto 6
+    5 [-]: JMP        5            ; goto 11
+    6 [-]: GETFIELD   3 0 3        ; R3 := R0["_target_module"]
+    7 [-]: SELF       3 3 4k       ; R4 := R3; R3 := R3["GetCharacterCurrentMaxLevel"]
+    8 [-]: MOVE       5 1          ; R5 := R1
+    9 [-]: TAILCALL   3 3 0        ; return R3(2 args, all results)
+   10 [-]: RETURN     3 0 0        ; return R3 (... values)
+   11 [-]: GETFIELD   3 0 3        ; R3 := R0["_target_module"]
+   12 [-]: GETFIELD   3 3 5        ; R3 := R3["CharacterDataClass"]
+   13 [-]: GETFIELD   3 3 6        ; R3 := R3["GetMaxLevelByBreakLevel"]
+   14 [-]: GETFIELD   4 2 7        ; R4 := R2["break_level"]
+   15 [-]: TAILCALL   3 2 0        ; return R3(1 args, all results)
+   16 [-]: RETURN     3 0 0        ; return R3 (... values)
+   17 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 105
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  14
+; #Constants:      9
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "talent_data"
+;   K4 = "SkillNodeMap"
+;   K5 = "AttributeNodeMap"
+;   K6 = "Level"
+;   K7 = "_target_module"
+;   K8 = "GetTalentNodeLevel"
+
+    0 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   5 0 1        ; R5 := R0["_data_system"]
+    5 [-]: SELF       5 5 2k       ; R6 := R5; R5 := R5["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       7 1          ; R7 := R1
+    7 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+    8 [-]: TEST       5 1          ; if not R5 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   11 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   6 5 3        ; R6 := R5["talent_data"]
+   14 [-]: TEST       6 1          ; if not R6 == true then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: LOADNIL    6 0          ; R6 to R6 := nil
+   17 [-]: EQK        6 0 1        ; if (R6 == nil) ~= true then goto 19
+   18 [-]: JMP        8            ; goto 27
+   19 [-]: GETFIELD   7 6 4        ; R7 := R6["SkillNodeMap"]
+   20 [-]: GETTABLE   7 7 2        ; R7 := R7[R2]
+   21 [-]: TEST       7 1          ; if not R7 == true then goto 23
+   22 [-]: JMP        5            ; goto 28
+   23 [-]: GETFIELD   7 6 5        ; R7 := R6["AttributeNodeMap"]
+   24 [-]: GETTABLE   7 7 2        ; R7 := R7[R2]
+   25 [-]: TEST       7 1          ; if not R7 == true then goto 27
+   26 [-]: JMP        1            ; goto 28
+   27 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+   28 [-]: EQK        7 0 1        ; if (R7 == nil) ~= true then goto 30
+   29 [-]: JMP        3            ; goto 33
+   30 [-]: GETFIELD   8 7 6        ; R8 := R7["Level"]
+   31 [-]: TEST       8 1          ; if not R8 == true then goto 33
+   32 [-]: JMP        7            ; goto 40
+   33 [-]: GETFIELD   8 0 7        ; R8 := R0["_target_module"]
+   34 [-]: SELF       8 8 8k       ; R9 := R8; R8 := R8["GetTalentNodeLevel"]
+   35 [-]: MOVE       10 1         ; R10 := R1
+   36 [-]: MOVE       11 2         ; R11 := R2
+   37 [-]: MOVE       12 3         ; R12 := R3
+   38 [-]: MOVE       13 4         ; R13 := R4
+   39 [-]: CALL       8 6 2        ; R8(5 args, 1 results)
+   40 [-]: RETURN1    8            ; return R8
+   41 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 118
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  16
+; #Constants:      11
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "talent_data"
+;   K4 = "SkillNodeMap"
+;   K5 = "_target_module"
+;   K6 = "GetTalentNodeSkillLevel"
+;   K7 = "GetTalentNodeSkillLevelFromTable"
+;   K8 = "CharacterID"
+;   K9 = "Level"
+;   K10 = "ExtraLevel"
+
+    0 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   5 0 1        ; R5 := R0["_data_system"]
+    5 [-]: SELF       5 5 2k       ; R6 := R5; R5 := R5["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       7 1          ; R7 := R1
+    7 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+    8 [-]: TEST       5 1          ; if not R5 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   11 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   6 5 3        ; R6 := R5["talent_data"]
+   14 [-]: TEST       6 1          ; if not R6 == true then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: LOADNIL    6 0          ; R6 to R6 := nil
+   17 [-]: EQK        6 0 1        ; if (R6 == nil) ~= true then goto 19
+   18 [-]: JMP        4            ; goto 23
+   19 [-]: GETFIELD   7 6 4        ; R7 := R6["SkillNodeMap"]
+   20 [-]: GETTABLE   7 7 2        ; R7 := R7[R2]
+   21 [-]: TEST       7 1          ; if not R7 == true then goto 23
+   22 [-]: JMP        1            ; goto 24
+   23 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+   24 [-]: EQK        7 0 0        ; if (R7 == nil) ~= false then goto 26
+   25 [-]: JMP        8            ; goto 34
+   26 [-]: GETFIELD   8 0 5        ; R8 := R0["_target_module"]
+   27 [-]: SELF       8 8 6k       ; R9 := R8; R8 := R8["GetTalentNodeSkillLevel"]
+   28 [-]: MOVE       10 1         ; R10 := R1
+   29 [-]: MOVE       11 2         ; R11 := R2
+   30 [-]: MOVE       12 3         ; R12 := R3
+   31 [-]: MOVE       13 4         ; R13 := R4
+   32 [-]: TAILCALL   8 6 0        ; return R8(5 args, all results)
+   33 [-]: RETURN     8 0 0        ; return R8 (... values)
+   34 [-]: GETFIELD   8 0 5        ; R8 := R0["_target_module"]
+   35 [-]: SELF       8 8 7k       ; R9 := R8; R8 := R8["GetTalentNodeSkillLevelFromTable"]
+   36 [-]: GETFIELD   10 6 8       ; R10 := R6["CharacterID"]
+   37 [-]: MOVE       11 2         ; R11 := R2
+   38 [-]: GETFIELD   12 7 9       ; R12 := R7["Level"]
+   39 [-]: CALL       8 5 3        ; R8(4 args, 2 results)
+   40 [-]: EQK        8 0 1        ; if (R8 == nil) ~= true then goto 42
+   41 [-]: JMP        2            ; goto 44
+   42 [-]: EQK        9 0 0        ; if (R9 == nil) ~= false then goto 44
+   43 [-]: JMP        8            ; goto 52
+   44 [-]: GETFIELD   10 0 5       ; R10 := R0["_target_module"]
+   45 [-]: SELF       10 10 6k     ; R11 := R10; R10 := R10["GetTalentNodeSkillLevel"]
+   46 [-]: MOVE       12 1         ; R12 := R1
+   47 [-]: MOVE       13 2         ; R13 := R2
+   48 [-]: MOVE       14 3         ; R14 := R3
+   49 [-]: MOVE       15 4         ; R15 := R4
+   50 [-]: TAILCALL   10 6 0       ; return R10(5 args, all results)
+   51 [-]: RETURN     10 0 0       ; return R10 (... values)
+   52 [-]: GETFIELD   10 7 10      ; R10 := R7["ExtraLevel"]
+   53 [-]: ADD        10 8 10      ; R10 := R8 + R10
+   54 [-]: MMBIN      8 10 6       ; metamethod 6 of R8, R10
+   55 [-]: GETFIELD   11 7 10      ; R11 := R7["ExtraLevel"]
+   56 [-]: ADD        11 9 11      ; R11 := R9 + R11
+   57 [-]: MMBIN      9 11 6       ; metamethod 6 of R9, R11
+   58 [-]: RETURN     10 3 0       ; return R10 (2 values)
+   59 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 137
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "skill_data_list"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterSkillDataForBattle"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["skill_data_list"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   5 0 4        ; R5 := R0["_target_module"]
+   17 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["GetCharacterSkillDataForBattle"]
+   18 [-]: MOVE       7 1          ; R7 := R1
+   19 [-]: MOVE       8 2          ; R8 := R2
+   20 [-]: MOVE       9 3          ; R9 := R3
+   21 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   22 [-]: RETURN1    5            ; return R5
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 149
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      8
+;   K0 = "_data_system"
+;   K1 = "GetPresentationOverrideAggregateData"
+;   K2 = "GetCurrentCharacterInstID"
+;   K3 = nil
+;   K4 = "motive_data"
+;   K5 = "UniqueID"
+;   K6 = "_target_module"
+;   K7 = "GetMotiveData"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["_data_system"]
+    1 [-]: SELF       2 2 1k       ; R3 := R2; R2 := R2["GetPresentationOverrideAggregateData"]
+    2 [-]: GETFIELD   4 0 0        ; R4 := R0["_data_system"]
+    3 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetCurrentCharacterInstID"]
+    4 [-]: CALL       4 2 0        ; R4(1 args, all results)
+    5 [-]: CALL       2 0 2        ; R2(... args, 1 results)
+    6 [-]: EQK        2 3 1        ; if (R2 == nil) ~= true then goto 8
+    7 [-]: JMP        3            ; goto 11
+    8 [-]: GETFIELD   3 2 4        ; R3 := R2["motive_data"]
+    9 [-]: TEST       3 1          ; if not R3 == true then goto 11
+   10 [-]: JMP        1            ; goto 12
+   11 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+   12 [-]: EQK        3 3 1        ; if (R3 == nil) ~= true then goto 14
+   13 [-]: JMP        5            ; goto 19
+   14 [-]: GETFIELD   4 3 5        ; R4 := R3["UniqueID"]
+   15 [-]: EQ         4 1 0        ; if (R4 == R1) ~= false then goto 17
+   16 [-]: JMP        2            ; goto 19
+   17 [-]: TESTSET    4 3 1        ; if not R3 == true then goto 19 else R4 := R3
+   18 [-]: JMP        4            ; goto 23
+   19 [-]: GETFIELD   4 0 6        ; R4 := R0["_target_module"]
+   20 [-]: SELF       4 4 7k       ; R5 := R4; R4 := R4["GetMotiveData"]
+   21 [-]: MOVE       6 1          ; R6 := R1
+   22 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   23 [-]: RETURN1    4            ; return R4
+   24 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 160
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "motive_data"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterMotiveData"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["motive_data"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   5 0 4        ; R5 := R0["_target_module"]
+   17 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["GetCharacterMotiveData"]
+   18 [-]: MOVE       7 1          ; R7 := R1
+   19 [-]: MOVE       8 2          ; R8 := R2
+   20 [-]: MOVE       9 3          ; R9 := R3
+   21 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   22 [-]: RETURN1    5            ; return R5
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_11
+; Defined at line: 170
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "equipment_data"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterEquipmentData"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["equipment_data"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   5 0 4        ; R5 := R0["_target_module"]
+   17 [-]: SELF       5 5 5k       ; R6 := R5; R5 := R5["GetCharacterEquipmentData"]
+   18 [-]: MOVE       7 1          ; R7 := R1
+   19 [-]: MOVE       8 2          ; R8 := R2
+   20 [-]: MOVE       9 3          ; R9 := R3
+   21 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   22 [-]: RETURN1    5            ; return R5
+   23 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 180
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      7
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "constellation_data"
+;   K4 = "level"
+;   K5 = "_target_module"
+;   K6 = "GetCharacterConstellationLevel"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   4 0 1        ; R4 := R0["_data_system"]
+    5 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       6 1          ; R6 := R1
+    7 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    8 [-]: TEST       4 1          ; if not R4 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+   11 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   5 4 3        ; R5 := R4["constellation_data"]
+   14 [-]: TEST       5 1          ; if not R5 == true then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   17 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 19
+   18 [-]: JMP        3            ; goto 22
+   19 [-]: GETFIELD   6 5 4        ; R6 := R5["level"]
+   20 [-]: TEST       6 1          ; if not R6 == true then goto 22
+   21 [-]: JMP        6            ; goto 28
+   22 [-]: GETFIELD   6 0 5        ; R6 := R0["_target_module"]
+   23 [-]: SELF       6 6 6k       ; R7 := R6; R6 := R6["GetCharacterConstellationLevel"]
+   24 [-]: MOVE       8 1          ; R8 := R1
+   25 [-]: MOVE       9 2          ; R9 := R2
+   26 [-]: MOVE       10 3         ; R10 := R3
+   27 [-]: CALL       6 5 2        ; R6(4 args, 1 results)
+   28 [-]: RETURN1    6            ; return R6
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 192
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      11
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationOverrideAggregateData"
+;   K3 = "constellation_data"
+;   K4 = "_target_module"
+;   K5 = "GetConstellationState"
+;   K6 = "level"
+;   K7 = "UE"
+;   K8 = "EConstellationState"
+;   K9 = "Activated"
+;   K10 = "Deactivated"
+
+    0 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 2
+    1 [-]: JMP        8            ; goto 10
+    2 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 4
+    3 [-]: JMP        6            ; goto 10
+    4 [-]: GETFIELD   5 0 1        ; R5 := R0["_data_system"]
+    5 [-]: SELF       5 5 2k       ; R6 := R5; R5 := R5["GetPresentationOverrideAggregateData"]
+    6 [-]: MOVE       7 1          ; R7 := R1
+    7 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+    8 [-]: TEST       5 1          ; if not R5 == true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+   11 [-]: EQK        5 0 1        ; if (R5 == nil) ~= true then goto 13
+   12 [-]: JMP        3            ; goto 16
+   13 [-]: GETFIELD   6 5 3        ; R6 := R5["constellation_data"]
+   14 [-]: TEST       6 1          ; if not R6 == true then goto 16
+   15 [-]: JMP        1            ; goto 17
+   16 [-]: LOADNIL    6 0          ; R6 to R6 := nil
+   17 [-]: EQK        6 0 0        ; if (R6 == nil) ~= false then goto 19
+   18 [-]: JMP        8            ; goto 27
+   19 [-]: GETFIELD   7 0 4        ; R7 := R0["_target_module"]
+   20 [-]: SELF       7 7 5k       ; R8 := R7; R7 := R7["GetConstellationState"]
+   21 [-]: MOVE       9 1          ; R9 := R1
+   22 [-]: MOVE       10 2         ; R10 := R2
+   23 [-]: MOVE       11 3         ; R11 := R3
+   24 [-]: MOVE       12 4         ; R12 := R4
+   25 [-]: TAILCALL   7 6 0        ; return R7(5 args, all results)
+   26 [-]: RETURN     7 0 0        ; return R7 (... values)
+   27 [-]: GETFIELD   7 6 6        ; R7 := R6["level"]
+   28 [-]: LE         2 7 0        ; if (R2 <= R7) ~= false then goto 30
+   29 [-]: JMP        5            ; goto 35
+   30 [-]: GETTABUP   7 0 7        ; R7 := U0["UE"]
+   31 [-]: GETFIELD   7 7 8        ; R7 := R7["EConstellationState"]
+   32 [-]: GETFIELD   7 7 9        ; R7 := R7["Activated"]
+   33 [-]: TEST       7 1          ; if not R7 == true then goto 35
+   34 [-]: JMP        3            ; goto 38
+   35 [-]: GETTABUP   7 0 7        ; R7 := U0["UE"]
+   36 [-]: GETFIELD   7 7 8        ; R7 := R7["EConstellationState"]
+   37 [-]: GETFIELD   7 7 10       ; R7 := R7["Deactivated"]
+   38 [-]: RETURN1    7            ; return R7
+   39 [-]: RETURN0                 ; return
+
+; Function:        0_14
+; Defined at line: 209
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      6
+;   K0 = nil
+;   K1 = "_data_system"
+;   K2 = "GetPresentationCharacterData"
+;   K3 = "attribute_data_map"
+;   K4 = "_target_module"
+;   K5 = "GetCharacterOutsideAttributeDataMap"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        6            ; goto 8
+    2 [-]: GETFIELD   3 0 1        ; R3 := R0["_data_system"]
+    3 [-]: SELF       3 3 2k       ; R4 := R3; R3 := R3["GetPresentationCharacterData"]
+    4 [-]: MOVE       5 1          ; R5 := R1
+    5 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    6 [-]: TEST       3 1          ; if not R3 == true then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+    9 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 11
+   10 [-]: JMP        3            ; goto 14
+   11 [-]: GETFIELD   4 3 3        ; R4 := R3["attribute_data_map"]
+   12 [-]: TEST       4 1          ; if not R4 == true then goto 14
+   13 [-]: JMP        5            ; goto 19
+   14 [-]: GETFIELD   4 0 4        ; R4 := R0["_target_module"]
+   15 [-]: SELF       4 4 5k       ; R5 := R4; R4 := R4["GetCharacterOutsideAttributeDataMap"]
+   16 [-]: MOVE       6 1          ; R6 := R1
+   17 [-]: MOVE       7 2          ; R7 := R2
+   18 [-]: CALL       4 4 2        ; R4(3 args, 1 results)
+   19 [-]: RETURN1    4            ; return R4
+   20 [-]: RETURN0                 ; return
+
+; Function:        0_15
+; Defined at line: 219
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      6
+;   K0 = nil
+;   K1 = "GetCharacterOutsideAttributeDataMap"
+;   K2 = "_target_module"
+;   K3 = "GetCharacterOutsideAttributeValueMap"
+;   K4 = "pairs"
+;   K5 = "GetValue"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        5            ; goto 7
+    2 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["GetCharacterOutsideAttributeDataMap"]
+    3 [-]: MOVE       6 1          ; R6 := R1
+    4 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    5 [-]: TEST       4 1          ; if not R4 == true then goto 7
+    6 [-]: JMP        1            ; goto 8
+    7 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+    8 [-]: EQK        4 0 0        ; if (R4 == nil) ~= false then goto 10
+    9 [-]: JMP        7            ; goto 17
+   10 [-]: GETFIELD   5 0 2        ; R5 := R0["_target_module"]
+   11 [-]: SELF       5 5 3k       ; R6 := R5; R5 := R5["GetCharacterOutsideAttributeValueMap"]
+   12 [-]: MOVE       7 1          ; R7 := R1
+   13 [-]: MOVE       8 2          ; R8 := R2
+   14 [-]: MOVE       9 3          ; R9 := R3
+   15 [-]: TAILCALL   5 5 0        ; return R5(4 args, all results)
+   16 [-]: RETURN     5 0 0        ; return R5 (... values)
+   17 [-]: TEST       3 1          ; if not R3 == true then goto 19
+   18 [-]: JMP        3            ; goto 22
+   19 [-]: NEWTABLE   5 0 0        ; R5 := {}
+   20 [-]: EXTRAARG   0            ; 
+   21 [-]: MOVE       3 5          ; R3 := R5
+   22 [-]: GETTABUP   5 0 4        ; R5 := U0["pairs"]
+   23 [-]: MOVE       6 4          ; R6 := R4
+   24 [-]: CALL       5 2 5        ; R5(1 args, 4 results)
+   25 [-]: TFORPREP   5 3          ; goto 29
+   26 [-]: SELF       11 10 5k     ; R12 := R10; R11 := R10["GetValue"]
+   27 [-]: CALL       11 2 2       ; R11(1 args, 1 results)
+   28 [-]: SETTABLE   3 9 11       ; R3[R9] := R11
+   29 [-]: TFORCALL   5 2          ; R9 to R10 := R5(R6, R7)
+   30 [-]: TFORLOOP   5 5          ; if R9 ~= nil then R7 := R9; goto 26
+   31 [-]: CLOSE      5            ; close upvalues and to-be-closed variables >= R5
+   32 [-]: RETURN     3 2 0        ; return R3 (1 values)
+   33 [-]: RETURN     5 1 0        ; return R5 (0 values)
+
+; Function:        0_16
+; Defined at line: 236
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      4
+;   K0 = nil
+;   K1 = "GetCharacterOutsideAttributeDataMap"
+;   K2 = "_target_module"
+;   K3 = "GetCharacterOutsideAttributeData"
+
+    0 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 2
+    1 [-]: JMP        5            ; goto 7
+    2 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["GetCharacterOutsideAttributeDataMap"]
+    3 [-]: MOVE       6 1          ; R6 := R1
+    4 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+    5 [-]: TEST       4 1          ; if not R4 == true then goto 7
+    6 [-]: JMP        1            ; goto 8
+    7 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+    8 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: GETTABLE   5 4 2        ; R5 := R4[R2]
+   11 [-]: TEST       5 1          ; if not R5 == true then goto 13
+   12 [-]: JMP        6            ; goto 19
+   13 [-]: GETFIELD   5 0 2        ; R5 := R0["_target_module"]
+   14 [-]: SELF       5 5 3k       ; R6 := R5; R5 := R5["GetCharacterOutsideAttributeData"]
+   15 [-]: MOVE       7 1          ; R7 := R1
+   16 [-]: MOVE       8 2          ; R8 := R2
+   17 [-]: MOVE       9 3          ; R9 := R3
+   18 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   19 [-]: RETURN1    5            ; return R5
+   20 [-]: RETURN0                 ; return
+
+; Function:        0_17
+; Defined at line: 246
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      5
+;   K0 = nil
+;   K1 = "GetCharacterOutsideAttributeData"
+;   K2 = "GetValue"
+;   K3 = "_target_module"
+;   K4 = "GetCharacterOutsideAttributeValue"
+
+    0 [-]: EQK        3 0 0        ; if (R3 == nil) ~= false then goto 2
+    1 [-]: JMP        6            ; goto 8
+    2 [-]: SELF       4 0 1k       ; R5 := R0; R4 := R0["GetCharacterOutsideAttributeData"]
+    3 [-]: MOVE       6 1          ; R6 := R1
+    4 [-]: MOVE       7 2          ; R7 := R2
+    5 [-]: CALL       4 4 2        ; R4(3 args, 1 results)
+    6 [-]: TEST       4 1          ; if not R4 == true then goto 8
+    7 [-]: JMP        1            ; goto 9
+    8 [-]: LOADNIL    4 0          ; R4 to R4 := nil
+    9 [-]: EQK        4 0 1        ; if (R4 == nil) ~= true then goto 11
+   10 [-]: JMP        4            ; goto 15
+   11 [-]: SELF       5 4 2k       ; R6 := R4; R5 := R4["GetValue"]
+   12 [-]: CALL       5 2 2        ; R5(1 args, 1 results)
+   13 [-]: TEST       5 1          ; if not R5 == true then goto 15
+   14 [-]: JMP        6            ; goto 21
+   15 [-]: GETFIELD   5 0 3        ; R5 := R0["_target_module"]
+   16 [-]: SELF       5 5 4k       ; R6 := R5; R5 := R5["GetCharacterOutsideAttributeValue"]
+   17 [-]: MOVE       7 1          ; R7 := R1
+   18 [-]: MOVE       8 2          ; R8 := R2
+   19 [-]: MOVE       9 3          ; R9 := R3
+   20 [-]: CALL       5 5 2        ; R5(4 args, 1 results)
+   21 [-]: RETURN1    5            ; return R5
+   22 [-]: RETURN0                 ; return
+
+; Function:        0_18
+; Defined at line: 256
+; #Upvalues:       1
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  13
+; #Constants:      5
+;   K0 = nil
+;   K1 = "_target_module"
+;   K2 = "GetCharacterAttributes"
+;   K3 = "ipairs"
+;   K4 = "GetCharacterOutsideAttributeDataMap"
+
+    0 [-]: EQK        2 0 1        ; if (R2 == nil) ~= true then goto 2
+    1 [-]: JMP        6            ; goto 8
+    2 [-]: GETFIELD   4 0 1        ; R4 := R0["_target_module"]
+    3 [-]: SELF       4 4 2k       ; R5 := R4; R4 := R4["GetCharacterAttributes"]
+    4 [-]: MOVE       6 1          ; R6 := R1
+    5 [-]: MOVE       7 2          ; R7 := R2
+    6 [-]: TAILCALL   4 4 0        ; return R4(3 args, all results)
+    7 [-]: RETURN     4 0 0        ; return R4 (... values)
+    8 [-]: TEST       3 1          ; if not R3 == true then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: NEWTABLE   4 0 0        ; R4 := {}
+   11 [-]: EXTRAARG   0            ; 
+   12 [-]: MOVE       3 4          ; R3 := R4
+   13 [-]: GETTABUP   4 0 3        ; R4 := U0["ipairs"]
+   14 [-]: MOVE       5 1          ; R5 := R1
+   15 [-]: CALL       4 2 5        ; R4(1 args, 4 results)
+   16 [-]: TFORPREP   4 10         ; goto 27
+   17 [-]: EQI        9 127 1      ; if (R9 == 0) ~= true then goto 19
+   18 [-]: JMP        8            ; goto 27
+   19 [-]: SELF       10 0 4k      ; R11 := R0; R10 := R0["GetCharacterOutsideAttributeDataMap"]
+   20 [-]: MOVE       12 9         ; R12 := R9
+   21 [-]: CALL       10 3 2       ; R10(2 args, 1 results)
+   22 [-]: TEST       10 1         ; if not R10 == true then goto 24
+   23 [-]: JMP        2            ; goto 26
+   24 [-]: NEWTABLE   10 0 0       ; R10 := {}
+   25 [-]: EXTRAARG   0            ; 
+   26 [-]: SETTABLE   3 9 10       ; R3[R9] := R10
+   27 [-]: TFORCALL   4 2          ; R8 to R9 := R4(R5, R6)
+   28 [-]: TFORLOOP   4 12         ; if R8 ~= nil then R6 := R8; goto 17
+   29 [-]: CLOSE      4            ; close upvalues and to-be-closed variables >= R4
+   30 [-]: RETURN     3 2 0        ; return R3 (1 values)
+   31 [-]: RETURN     4 1 0        ; return R4 (0 values)
+
+; Function:        0_19
+; Defined at line: 273
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  8
+; #Constants:      5
+;   K0 = nil
+;   K1 = "GetCharacterOutsideAttributeDataMap"
+;   K2 = "_target_module"
+;   K3 = "BuildCharacterAttributeDisplayDataFullList"
+;   K4 = "GetCharacterShowAttributes"
+
+    0 [-]: EQK        2 0 0        ; if (R2 == nil) ~= false then goto 2
+    1 [-]: JMP        5            ; goto 7
+    2 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["GetCharacterOutsideAttributeDataMap"]
+    3 [-]: MOVE       5 1          ; R5 := R1
+    4 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+    5 [-]: TEST       3 1          ; if not R3 == true then goto 7
+    6 [-]: JMP        1            ; goto 8
+    7 [-]: LOADNIL    3 0          ; R3 to R3 := nil
+    8 [-]: EQK        3 0 1        ; if (R3 == nil) ~= true then goto 10
+    9 [-]: JMP        6            ; goto 16
+   10 [-]: GETFIELD   4 0 2        ; R4 := R0["_target_module"]
+   11 [-]: SELF       4 4 3k       ; R5 := R4; R4 := R4["BuildCharacterAttributeDisplayDataFullList"]
+   12 [-]: MOVE       6 3          ; R6 := R3
+   13 [-]: CALL       4 3 2        ; R4(2 args, 1 results)
+   14 [-]: TEST       4 1          ; if not R4 == true then goto 16
+   15 [-]: JMP        5            ; goto 21
+   16 [-]: GETFIELD   4 0 2        ; R4 := R0["_target_module"]
+   17 [-]: SELF       4 4 4k       ; R5 := R4; R4 := R4["GetCharacterShowAttributes"]
+   18 [-]: MOVE       6 1          ; R6 := R1
+   19 [-]: MOVE       7 2          ; R7 := R2
+   20 [-]: CALL       4 4 2        ; R4(3 args, 1 results)
+   21 [-]: RETURN1    4            ; return R4
+   22 [-]: RETURN0                 ; return
+
