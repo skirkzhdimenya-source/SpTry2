@@ -58,6 +58,10 @@ Correct handling:
 
 If the index is regenerated after adding a report or document, include the updated index in the same logical delivery.
 
+### BIG_FILES.md: replacing generated placeholders
+
+`tools/check.py` rebuilds `BIG_FILES.md` from the local `big/` directory and preserves descriptions only from matching entries. When a file path already exists with `НЕТ ОПИСАНИЯ`, replace that line with the verified description; do not use a path-exists check as a reason to skip the update. The description must include the file's exact byte size and SHA256 from the generating report or a fresh local hash. After the update, run `python3 tools/check.py` and confirm there is no `НЕТ ОПИСАНИЯ` entry for the new file. A successful registration is not established by the path appearing alone.
+
 ## 3. Local commit and push
 
 After the task and its checks are complete, stage only the intended paths. For an index-only change:
