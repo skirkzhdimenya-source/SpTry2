@@ -97,6 +97,7 @@ DATA_TARGET_SYMBOLS = (
     ("qword_10D350290", "claimed r.HighQualityLightMaps scalar value candidate; role unverified", 4),
     ("qword_10D53D6A8", "texture-pool byte-count storage from the previously confirmed LDRSW/LSL/STR path", 8),
     ("dword_10D53D6B0", "TextureStreaming/PoolSizeVRAMPercentage value storage", 4),
+    ("byte_10D53D898", "texture-pool fallback selector byte read before CMP #5", 1),
     ("qword_10D473AB0", "fallback texture-pool-size array pointer", 8),
 )
 
@@ -179,6 +180,7 @@ QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS = (
     ("sub_104721500", "player-state quality-tier selection"),
     ("sub_1047258C4", "player-state CVar profile application path A"),
     ("sub_104722B1C", "player-state CVar profile application path B"),
+    ("sub_104722054", "CVar special-value reader used when vtable+72 returns nonzero"),
     ("sub_104735444", "base-CVar restoration preparation helper"),
     ("sub_104735610", "claimed base-CVar restoration helper"),
 )
@@ -882,7 +884,7 @@ def dump_player_state_optimization_trace():
     add("=" * 104)
     add("TARGETED PLAYER-STATE QUALITY / CVar OPTIMIZATION TRACE")
     add("PURPOSE=Verify sp.PlayerStateOptimization gate, profile writers, and base-value restore path")
-    add("SCOPE=6 named functions plus incoming xrefs to 11 claimed globals")
+    add("SCOPE=7 named functions plus incoming xrefs to 11 claimed globals")
     add("READ_ONLY=YES; no IDB or executable writes")
     add("")
 
