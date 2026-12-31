@@ -359,17 +359,41 @@ static void SearchFiles(
     int aesMappingCount,
     string defaultKeyStatus)
 {
-    if (string.IsNullOrWhiteSpace(options.RegexPattern))
-        throw new ArgumentException("search requires --regex <pattern>.");
+    List<string> terms = [];
+    Regex? regex = null;
 
-    var regexOptions = RegexOptions.CultureInvariant;
-    if (!options.CaseSensitive)
-        regexOptions |= RegexOptions.IgnoreCase;
+    if (!string.IsNullOrWhiteSpace(options.RegexPattern))
+    {
+        var regexOptions = RegexOptions.CultureInvariant;
+        if (!options.CaseSensitive)
+            regexOptions |= RegexOptions.IgnoreCase;
 
-    var regex = new Regex(
-        options.RegexPattern,
-        regexOptions,
-        TimeSpan.FromSeconds(2));
+        regex = new Regex(
+            options.RegexPattern,
+            regexOptions,
+            TimeSpan.FromSeconds(2));
+
+        if (regex.Match("").Success && regex.Match("").Length == 0)
+            throw new ArgumentException("The search regex must not match an empty string.");
+    }
+    else
+    {
+        var input = options.SearchTermsInput;
+        if (input is null)
+        {
+            Console.Write("Введите строки для поиска через | (пример: primer1|primer2|primer3): ");
+            input = Console.ReadLine();
+        }
+
+        terms = (input ?? "")
+            .Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Where(term => term.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (terms.Count == 0)
+            throw new ArgumentException("No search terms were entered. Separate literal terms with '|'.");
+    }
 
     if (!options.EncodingMode.Equals("raw", StringComparison.OrdinalIgnoreCase) &&
         !options.EncodingMode.Equals("utf16le", StringComparison.OrdinalIgnoreCase) &&
@@ -390,7 +414,7 @@ static void SearchFiles(
         throw new DirectoryNotFoundException("The existing SpTry2 reports directory is missing: " + reportsDirectory);
 
     var reportPath = options.ReportPath is null
-        ? Path.Combine(reportsDirectory, "UEContainerSearch_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt")
+        ? Path.Combine(reportsDirectory, "UEContainerSearch_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + ".txt")
         : Path.GetFullPath(options.ReportPath);
     EnsurePathInsideRoot(repositoryRoot, reportPath);
 
@@ -400,21 +424,26 @@ static void SearchFiles(
     if (File.Exists(reportPath))
         throw new IOException("Refusing to overwrite an existing search report: " + reportPath);
 
-    var report = new StringBuilder();
     var filesScanned = 0;
     var filesMatched = 0;
-    var totalMatches = 0;
+    long totalMatches = 0;
     var skippedBySize = 0;
     var readErrors = 0;
+    var termMatchCounts = terms.ToDictionary(term => term, _ => 0L, StringComparer.OrdinalIgnoreCase);
+    var comparison = options.CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
 
-    void Add(string value = "") => report.AppendLine(value);
+    using var reportStream = new FileStream(reportPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+    using var writer = new StreamWriter(reportStream, new UTF8Encoding(false));
+
+    void Add(string value = "") => writer.WriteLine(value);
 
     Add("UE CONTAINER CONTENT SEARCH");
     Add("===========================");
     Add("Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
     Add("Game profile: " + options.Game);
-    Add("Regex: " + options.RegexPattern);
-    Add("Case-insensitive: " + (!options.CaseSensitive));
+    Add("Search mode: " + (regex is null ? "literal terms separated by | (OR)" : "regular expression"));
+    Add("Search terms: " + (regex is null ? string.Join(" | ", terms.Select(EscapeSearchValue)) : EscapeSearchValue(options.RegexPattern!)));
+    Add("Case-sensitive: " + options.CaseSensitive);
     Add("Encoding views: " + options.EncodingMode);
     Add("AES mappings loaded: " + aesMappingCount + " (key bytes are never printed)");
     Add("Zero-GUID Default key: " + defaultKeyStatus);
@@ -423,8 +452,13 @@ static void SearchFiles(
     Add("Selected mounted files: " + selected.Length);
     Add("Maximum uncompressed file size: " + options.MaxFileBytes + " bytes");
     Add("Search input: GameFile.Read() payloads after CUE4Parse decryption/decompression");
-    Add("Raw view uses a one-byte-to-one-character Latin-1 mapping; UTF16LE view decodes little-endian text.");
+    Add("Byte offsets refer to the decoded/decompressed file payload, not physical .ucas/.pak offsets.");
+    Add("Every matching occurrence is written below; RAW and UTF16LE are reported as separate views.");
     Add("");
+
+    Console.WriteLine("Поиск запущен. Все совпадения записываются в:");
+    Console.WriteLine(reportPath);
+    Console.WriteLine("Файлов-кандидатов: " + selected.Length);
 
     foreach (var record in selected)
     {
@@ -448,56 +482,66 @@ static void SearchFiles(
             }
 
             filesScanned++;
-            var fileMatchCount = 0;
-            var samples = new List<string>();
-            var sampleSet = new HashSet<string>(StringComparer.Ordinal);
-            var positions = new List<string>();
+            long fileHitCount = 0;
 
-            void ScanView(string content, string viewName, int bytesPerCharacter, Func<string, string> formatter)
+            void EmitHit(string viewName, int characterIndex, int bytesPerCharacter, string value)
             {
-                foreach (Match match in regex.Matches(content))
+                var byteOffset = checked((long)characterIndex * bytesPerCharacter);
+                Add("HIT | container=" + EscapeSearchValue(record.Reader.Name) +
+                    " | source=" + EscapeSearchValue(record.Reader.Path) +
+                    " | virtual_path=" + EscapeSearchValue(record.File.Path) +
+                    " | view=" + viewName +
+                    " | byte_offset=0x" + byteOffset.ToString("X") +
+                    " (" + byteOffset + ")" +
+                    " | value=" + EscapeSearchValue(value));
+
+                fileHitCount++;
+                totalMatches++;
+                if (termMatchCounts.ContainsKey(value))
+                    termMatchCounts[value]++;
+            }
+
+            void ScanView(string content, string viewName, int bytesPerCharacter)
+            {
+                if (regex is not null)
                 {
-                    fileMatchCount++;
-                    totalMatches++;
+                    foreach (Match match in regex.Matches(content))
+                        EmitHit(viewName, match.Index, bytesPerCharacter, match.Value);
 
-                    var formatted = formatter(match.Value);
-                    var sampleKey = viewName + "|" + formatted;
-                    if (sampleSet.Add(sampleKey) && samples.Count < 15)
-                        samples.Add(viewName + ": " + formatted);
+                    return;
+                }
 
-                    if (positions.Count < 24)
+                foreach (var term in terms)
+                {
+                    var searchFrom = 0;
+                    while (searchFrom <= content.Length - term.Length)
                     {
-                        var byteOffset = checked((long)match.Index * bytesPerCharacter);
-                        positions.Add(viewName + "@0x" + byteOffset.ToString("X") + " = " + formatted);
+                        var foundAt = content.IndexOf(term, searchFrom, comparison);
+                        if (foundAt < 0)
+                            break;
+
+                        EmitHit(viewName, foundAt, bytesPerCharacter, term);
+                        // Advance by one character so overlapping occurrences are retained.
+                        searchFrom = foundAt + 1;
                     }
                 }
             }
 
             if (options.EncodingMode.Equals("raw", StringComparison.OrdinalIgnoreCase) ||
                 options.EncodingMode.Equals("both", StringComparison.OrdinalIgnoreCase))
-                ScanView(Encoding.Latin1.GetString(bytes), "RAW", 1, FormatRawMatch);
+                ScanView(Encoding.Latin1.GetString(bytes), "RAW", 1);
 
             if (options.EncodingMode.Equals("utf16le", StringComparison.OrdinalIgnoreCase) ||
                 options.EncodingMode.Equals("both", StringComparison.OrdinalIgnoreCase))
-                ScanView(Encoding.Unicode.GetString(bytes), "UTF16LE", 2, FormatTextMatch);
+                ScanView(Encoding.Unicode.GetString(bytes), "UTF16LE", 2);
 
-            if (fileMatchCount == 0)
-                continue;
-
-            filesMatched++;
-            Add("MATCH: " + record.Reader.Name + " | " + record.Reader.Path);
-            Add("  VIRTUAL_PATH: " + record.File.Path);
-            Add("  EXTENSION: " + record.File.Extension +
-                " | DECLARED_BYTES: " + record.File.Size +
-                " | PAYLOAD_BYTES: " + bytes.LongLength +
-                " | MATCHES: " + fileMatchCount);
-            Add("  UNIQUE_MATCH_SAMPLES:");
-            foreach (var sample in samples)
-                Add("    " + sample);
-            Add("  FIRST_MATCH_OFFSETS:");
-            foreach (var position in positions)
-                Add("    " + position);
-            Add("");
+            if (fileHitCount > 0)
+            {
+                filesMatched++;
+                Add("END_FILE_HITS | virtual_path=" + EscapeSearchValue(record.File.Path) +
+                    " | hit_count=" + fileHitCount);
+                Add("");
+            }
         }
         catch (Exception exception)
         {
@@ -516,17 +560,55 @@ static void SearchFiles(
     Add("Files selected: " + selected.Length);
     Add("Files read successfully: " + filesScanned);
     Add("Files with matches: " + filesMatched);
-    Add("Total matches across encoding views: " + totalMatches);
+    Add("Total matching occurrences across encoding views: " + totalMatches);
+    foreach (var item in termMatchCounts)
+        Add("TERM_HITS | " + EscapeSearchValue(item.Key) + " | " + item.Value);
     Add("Skipped by size limit: " + skippedBySize);
     Add("Read/search errors: " + readErrors);
     Add("Report: " + reportPath);
 
-    using (var stream = new FileStream(reportPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-    using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
-        writer.Write(report.ToString());
+    writer.Flush();
+    Console.WriteLine();
+    Console.WriteLine("Поиск завершён.");
+    Console.WriteLine("Файлов прочитано: " + filesScanned);
+    Console.WriteLine("Файлов с совпадениями: " + filesMatched);
+    Console.WriteLine("Все совпадения (с учётом RAW/UTF16LE): " + totalMatches);
+    Console.WriteLine("Пропущено по размеру: " + skippedBySize);
+    Console.WriteLine("Ошибок чтения: " + readErrors);
+    Console.WriteLine("Отчёт: " + reportPath);
+}
 
-    Console.WriteLine(report.ToString());
-    Console.WriteLine("SEARCH_REPORT: " + reportPath);
+static string EscapeSearchValue(string value)
+{
+    var builder = new StringBuilder();
+    foreach (var character in value)
+    {
+        switch (character)
+        {
+            case '\\':
+                builder.Append("\\\\");
+                break;
+            case '"':
+                builder.Append("\\\"");
+                break;
+            case '\r':
+                builder.Append("\\r");
+                break;
+            case '\n':
+                builder.Append("\\n");
+                break;
+            case '\t':
+                builder.Append("\\t");
+                break;
+            default:
+                if (char.IsControl(character))
+                    builder.Append("\\u").Append(((int)character).ToString("X4"));
+                else
+                    builder.Append(character);
+                break;
+        }
+    }
+    return "\"" + builder + "\"";
 }
 
 static string FormatRawMatch(string value)
@@ -797,6 +879,9 @@ static ToolOptions ParseOptions(string[] arguments)
         var option = arguments[index];
         switch (option)
         {
+            case "--terms":
+                options.SearchTermsInput = ReadOptionValue(arguments, ref index, option);
+                break;
             case "--regex":
                 options.RegexPattern = ReadOptionValue(arguments, ref index, option);
                 break;
@@ -880,13 +965,15 @@ Commands:
         [--source <container-substring>] [--limit <n> | --all]
       List indexed files from mounted containers. Filters may be combined.
 
-  search --regex <pattern> [--encoding raw|utf16le|both] [--case-sensitive]
+  search [--terms <term1|term2|...> | --regex <pattern>]
+         [--encoding raw|utf16le|both] [--case-sensitive]
          [--match <path-substring>] [--path <virtual-path>] [--extension <ext[,ext...]>]
          [--source <container-substring>] [--max-bytes <n>] [--report <existing-path>]
-      Search mounted file payloads in memory. The default scans raw bytes and UTF-16LE
-      text views; regex matching is case-insensitive unless --case-sensitive is set.
+      Without --terms or --regex, asks for literal search terms separated by |.
+      Every occurrence of every term is saved, including overlapping occurrences.
+      RAW and UTF16LE matches are recorded separately with decoded-payload byte offsets.
       The report is written under the existing SpTry2 reports/ directory by default.
-      Files larger than 50 MiB are skipped; --max-bytes changes the limit.
+      Files larger than the configured size limit are skipped and listed in the report.
 
   extract (--path <virtual-path> | --match <text>) [--extension <ext[,ext...]>]
           [--source <container-substring>] --out-dir <existing-SpTry2-directory>
@@ -922,6 +1009,8 @@ Notes:
   - Search scans decoded/decompressed payloads from mounted containers, not raw encrypted
     byte ranges inside .ucas/.pak files. Unmounted containers and size-skipped files are
     listed in the report so their contents are not mistaken for a negative result.
+  - Interactive search accepts literal terms separated by | and writes every occurrence
+    to the report; --regex remains available for advanced regular-expression searches.
   - Search reports are written under the existing SpTry2 reports/ directory by default.
   - Extraction output must be an existing directory inside the SpTry2 checkout.
   - Existing output files are never overwritten.
@@ -945,6 +1034,7 @@ sealed class ToolOptions
     public string? DefaultKeyCheckContainer { get; set; }
     public bool Recursive { get; set; }
     public bool ReadScriptData { get; set; }
+    public string? SearchTermsInput { get; set; }
     public string? RegexPattern { get; set; }
     public string EncodingMode { get; set; } = "both";
     public bool CaseSensitive { get; set; }
