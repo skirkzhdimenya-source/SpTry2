@@ -7,13 +7,105 @@
 - Реализация BigMap и встроенного HUD находится в отдельном репозитории `skirkzhdimenya-source/SpMap`. Его актуальное состояние указано ниже. Не переносить его исходники в SpTry2 и не смешивать с исследованиями оригинальной игры.
 - `neznay` сохраняет назначение репозитория с данными и исследованиями оригинальной игры. Не удалять его.
 
-## Графика — DeviceProfile / Scalability / Texture Streaming
+## Графика — DeviceProfile / Scalability / Texture Streaming (.46)
 
-- Полный графический конспект для установленного клиента .46: `reports/SilverPalace_Graphics_DeviceProfile_Scalability_1.0.0.46_20261231.md`.
-- IDA подтверждает startup-последовательность `InitScalabilitySystem → InitializeCVarsForActiveDeviceProfile → Scalability::LoadState → LoadConsoleVariablesFromINI`. Это доказывает наличие механизма, но не имя активного профиля и не итоговые runtime values.
-- Регистрационные defaults нескольких `sg.*` групп, `sg.UseScalabilityIniWithoutBase` и историческая таблица `C_GraphicsSetting` разобраны в отчёте; defaults не выдаются за выбранные runtime values.
-- Runtime CVar и Texture Pool измерения .46 принадлежат SpMap и собраны в `SpMap/reports/V4_4_Graphics_Runtime_1.0.0.46_20261231.md`, raw capture commit `a772ca31a80046639bd75ee2d054e506a652498d`.
-- Открытые вопросы: активный DeviceProfile, runtime `sg.*`, доступность platform Scalability.ini layers, и доказанная связь `C_GraphicsSetting` с runtime profile.
+### Идентичность клиента
+
+- Установленная игра: 1.0.0.46, обновление выполнено внутриигровой докачкой ресурсов без переустановки из App Store.
+- Пользовательский dwarfdump --uuid для установленного SilverPalaceClient совпал с UUID в прежнем crash log: 149022EB-5FDB-350F-8818-F8AB7AE9DAA0 (arm64). Это подтверждает тот же Mach-O build identity и поддерживает применимость прежних IDA preferred VAs; runtime addresses всё равно требуют ASLR/image slide.
+- SHA256 текущего executable в инвентаризации .46: 978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b. Старого SHA256 для byte-for-byte сравнения нет. Совпадение UUID не означает совпадения загруженных игровых ресурсов.
+- Отдельного core .46 пока нет; core 1.0.0.41 и SDK Preview .31/.41 остаются историческими материалами своих версий.
+
+### Startup: DeviceProfile и Scalability
+
+В IDA-функции sub_104A3ADC8 установлена последовательность:
+
+1. InitScalabilitySystem → sub_10455499C.
+2. InitializeCVarsForActiveDeviceProfile → sub_103EE6A58(0, 0, 0).
+3. Scalability::LoadState → sub_1045575AC.
+4. LoadConsoleVariablesFromINI → sub_1010E1650.
+
+Источник: [IDA report, startup sequence](reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_030034_386358.txt#L44592-L44645).
+
+Это подтверждает, что клиент на старте инициализирует Scalability, применяет CVars активного DeviceProfile, загружает состояние групп Scalability и читает console variables из INI. Это не раскрывает активное имя профиля или окончательные значения CVar.
+
+### Зарегистрированные Scalability groups
+
+IDA-регистрации описывают уровни 0..4 (Low, Medium, High, Epic, Cinematic) и registration default 3 (Epic) для явно распознанных групп, включая sg.AntiAliasingQuality, sg.GlobalIlluminationQuality и sg.ReflectionQuality. Для sg.ViewDistanceQuality, sg.AntiAliasingQuality, sg.ShadowQuality, sg.GlobalIlluminationQuality, sg.RayTracingQuality и sg.ReflectionQuality явно указано число доступных quality levels: пять (0..4).
+
+Это только регистрационные defaults и число вариантов. Они не доказывают, что на .46 реально применён Epic или любой другой заданный уровень.
+
+В том же блоке есть scalar quality state с диапазоном 10..100 и default 100, но в pseudocode его ключ представлен generic string "s". Не отождествлять его без дополнительных xrefs с sg.ResolutionQuality или иной конкретной CVar.
+
+Источники: [IDA report, Scalability group registration](reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_030034_386358.txt#L72143-L72265) и [quality-level registrations](reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_030034_386358.txt#L72421-L72505).
+
+### Scalability.ini и сохранённые группы
+
+- sg.UseScalabilityIniWithoutBase зарегистрирована с default 1. Значение 0 означает использование merged Scalability.ini; значение 1 — применение platform-specific Scalability.ini layers без BaseScalability.ini.
+- В Mach-O присутствуют диагностические строки для включённого режима, когда platform layers отсутствуют, а fallback на BaseScalability.ini отключён; также есть вариант, когда нужная секция не найдена в доступных platform layers.
+- Это потенциальная проблема поставки/доступности platform config, но нет доказательства, что такая ошибка произошла в конкретном запуске .46. Runtime значение CVar и состав доступных layers ещё не проверены.
+- sub_10455625C записывает настройки в config section ScalabilityGroups; sub_1045575AC читает/загружает сохранённое состояние. Среди явно распознанных ключей записи — sg.AntiAliasingQuality, sg.GlobalIlluminationQuality, sg.ReflectionQuality.
+
+Источник для sg.UseScalabilityIniWithoutBase: [IDA report](reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_030034_386358.txt#L72401-L72410).
+
+### DeviceProfile implementation: найдено / неизвестно
+
+В Mach-O обнаружены секции/имена DeviceProfiles и Scalability, BaseProfileName, обработка DeviceProfileNameAndVideoMemory и DeviceProfileNameAndTypes, а также модуль IOSDeviceProfileSelector.
+
+Связанные функции в IDA: sub_103EE5974, sub_103EE331C, sub_103EE6D70, sub_103EE7A4C; startup-функция инициализации активного профиля — sub_103EE6A58.
+
+Не установлено: имя реально активного DeviceProfile в PlayCover, итоговые применённые profile CVar values и источник выбора этого профиля. Наличие IOSDeviceProfileSelector в бинарнике не доказывает конкретный выбранный профиль.
+
+### Историческая таблица C_GraphicsSetting
+
+В read-only репозитории neznay сохранён исходный protobuf payload [SilverPalace_Content_TableData_Binary_Client_c_graphicssetting.data.data](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/evidence/probe_bundles/safe_type_reference_probe_20261226201642/Matches/SilverPalace_Content_TableData_Binary_Client_c_graphicssetting.data.data), Git blob a17e64eafa2b55928ba759395a064c07e79d4cb8.
+
+В разобранном historical наборе было 137 строк Plat=IOS:
+
+| Level | Записей |
+|---:|---:|
+| 1 — максимальная детализация по описанию схемы | 0 |
+| 2 | 45 |
+| 3 | 12 |
+| 4 | 4 |
+| 5 — минимальная детализация по описанию схемы | 76 |
+
+Поля включают ID, GPU, DeviceModel, LevelSetting, DefaultLevel, MappingLevel, Plat, EnableRT, Level, DeviceProcessedName. Точная версия клиента, из которого получен этот снимок, не установлена; не считать таблицу доказанно относящейся к .46.
+
+IDA string/xref scan не нашёл прямых совпадений C_GraphicsSetting, DeviceProcessedName, LevelSetting, MappingLevel, EnableRT в executable strings. Это ограниченный отрицательный результат: generic table/protobuf loader мог не содержать этих имён в Mach-O. Связь этой таблицы с активным DeviceProfile или runtime graphics settings не доказана.
+
+### Runtime CVar и Texture Pool на .46
+
+Runtime V4.4 capture сохранён в SpMap: [logs/runtime/SilverPalace_BigMap_20261231_101308_89942.log](https://github.com/skirkzhdimenya-source/SpMap/blob/a772ca31a80046639bd75ee2d054e506a652498d/logs/runtime/SilverPalace_BigMap_20261231_101308_89942.log), commit a772ca31a80046639bd75ee2d054e506a652498d.
+
+Каждая из следующих CVar измерялась 191 раз; указанное значение оставалось постоянным в capture:
+
+| CVar | Runtime value |
+|---|---:|
+| r.ScreenPercentage | 100 |
+| r.Streaming.MipBias | 0 |
+| r.MipMapLODBias | 0 |
+| r.Streaming.UsePerTextureBias | 1 |
+| r.Streaming.FullyLoadUsedTextures | 0 |
+| r.Streaming.LimitPoolSizeToVRAM | 1 |
+| r.Streaming.PoolSize (CVar getter) | 200 |
+
+Дополнительно:
+- Fallback override V4.4 установлен на 4096 MiB; он касается fallback path. Более ранняя percentage-of-VRAM ветка не изменена и может обходить fallback.
+- Runtime pool global прочитан 191 раз: 29 sample показывали 200 MiB, 162 — 3072 MiB. Первый 3072-MiB sample — 10:10:27.009; последний sample на 10:13:09.328 всё ещё показывал 3072 MiB.
+- Отложенный Set r.Streaming.PoolSize=3072 в 10:10:26.148 сразу вернул VALUE_MISMATCH: CVar getter и pool global в этот момент ещё показывали 200. Getter оставался 200 во всех 191 sample.
+- Set запускался на main dispatch queue; принадлежность потока к Unreal Game Thread не подтверждена. Переход pool global произошёл в следующем sample, но одной временной последовательности недостаточно для доказательства причинности. Нельзя называть CVar успешно установленной в 3072 или утверждать, что сам Set вызвал переход.
+- Значения pool global — не объём реально занятой видеопамяти. Этот capture не измерял used/required texture memory.
+
+### Открытые вопросы
+
+- Какое имя DeviceProfile реально активно в PlayCover.
+- Какие значения имеют runtime sg.* группы после применения профиля и INI.
+- Какое значение реально имеет sg.UseScalabilityIniWithoutBase и доступны ли platform Scalability.ini layers.
+- Связана ли историческая таблица C_GraphicsSetting с выбором DeviceProfile.
+- Каковы used/required texture memory и реальная загрузка GPU.
+
+Не считать registration defaults текущими настройками игры. Для завершения исследования нужны read-only runtime samples эффективных Scalability/DeviceProfile values и проверка platform config layers клиента .46.
 
 ## Три направления (не смешивать)
 
