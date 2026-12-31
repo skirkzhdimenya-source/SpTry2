@@ -607,3 +607,11 @@ Evidence:
 - Ограничение: статический IDA-сканер не считывает текущие значения CVar, эффективные per-group DeviceProfile values или runtime used/required texture memory. Он ищет реализацию и xrefs; runtime counters и запись CVar не реализованы. Никаких CVar writes, game-thread callbacks или изменений 120 FPS в этих скриптах нет.
 - Проверки до запуска в IDA: исходники проверены на согласованные пути и синтаксические изменения; требуется выполнить локальный `python3 tools/check.py`, Python syntax checks и `bash -n tools/send_ida_report.sh`. Сам аудит ещё не запускался в IDA 9.4; результаты строк/xrefs и фактические runtime значения пока не подтверждены.
 - Следующий шаг: запустить `src/ida/ida_string_xref_audit.py` в открытой базе SilverPalaceClient и изучить полный отчёт из `reports/ida/`. После статического подтверждения адресов/offsets отдельно проектировать read-only runtime sampling; не добавлять CVar writes до доказательства точного объекта и game-thread context.
+
+
+### IDA — Hex-Rays pseudocode без символьных лимитов (31.12.2026)
+
+- Отчёт `reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_022030_925266.txt` сохранён на GitHub (2 455 516 байт, commit `cf8a4997f1f1a552d1e335c9c078c5baed130c1b`). Pseudocode целевой `sub_104722054` присутствует полностью: внутри его блока нет `[PSEUDOCODE_TRUNCATED]`.
+- В 13 других блоках pseudocode этого же отчёта есть `[PSEUDOCODE_TRUNCATED]`. Причина — два ограничения в скрипте: `MAX_PSEUDOCODE_CHARS=14000` и `MAX_FRAME_TRACE_PSEUDOCODE_CHARS=36000`.
+- Оба ограничения и обе операции обрезания удалены из `src/ida/ida_string_xref_audit.py`. В обоих путях вывода Hex-Rays результат теперь добавляется целиком через `add(str(pseudocode))`, без ограничения по числу символов.
+- Исправленная версия ещё не запускалась в IDA. Существующий отчёт не переписывался и сохраняет исходные 13 маркеров усечения; повторный запуск нужен только для получения полного pseudocode остальных функций.

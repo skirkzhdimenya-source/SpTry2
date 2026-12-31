@@ -108,7 +108,6 @@ MAX_MATCHED_STRINGS = 400
 MAX_XREFS_PER_STRING = 100
 MAX_CONTEXT_INSTRUCTIONS = 10
 MAX_DECOMPILE_FUNCTIONS = 32
-MAX_PSEUDOCODE_CHARS = 14000
 
 # Keep all requested static targets explicit in the report.
 TEXTURE_STREAMING_TARGET_TERMS = (
@@ -186,7 +185,6 @@ QUALITY_OPTIMIZATION_FUNCTION_SYMBOLS = (
 )
 MAX_FRAME_TRACE_CALLERS = 160
 MAX_FRAME_TRACE_INSTRUCTIONS = 1800
-MAX_FRAME_TRACE_PSEUDOCODE_CHARS = 36000
 MAX_FRAME_TRACE_DIRECT_HELPERS = 48
 INDIRECT_CALL_MNEMONICS = (
     "BLR", "BLRAA", "BLRAB", "BLRAAZ", "BLRABZ",
@@ -638,8 +636,6 @@ def dump_pseudocode():
                 add("  DECOMPILE_RETURNED_NONE")
             else:
                 body = str(pseudocode)
-                if len(body) > MAX_PSEUDOCODE_CHARS:
-                    body = body[:MAX_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
                 add(body)
         except Exception:
             add("  DECOMPILE_ERROR")
@@ -806,8 +802,6 @@ def dump_frame_pacer_function(function_ea, label):
                     add("  DECOMPILE_RETURNED_NONE")
                 else:
                     body = str(pseudocode)
-                    if len(body) > MAX_FRAME_TRACE_PSEUDOCODE_CHARS:
-                        body = body[:MAX_FRAME_TRACE_PSEUDOCODE_CHARS] + "\n[PSEUDOCODE_TRUNCATED]"
                     add(body)
         except Exception:
             add("  DECOMPILE_ERROR")
