@@ -88,6 +88,10 @@ try
 
     var defaultKeyStatus = ApplyDefaultKey(provider, keyMappings, options.DefaultKeyCheckContainer);
     provider.Mount();
+    var mountedPayloadKeyAssignments = ApplyMountedPayloadKeys(
+        provider,
+        keyMappings,
+        defaultKeyStatus.StartsWith("VALIDATED_AND_SUBMITTED", StringComparison.Ordinal));
 
     Console.WriteLine("UE CONTAINER TOOL");
     Console.WriteLine("================");
@@ -100,6 +104,7 @@ try
     Console.WriteLine("Zero-GUID Default key: " + defaultKeyStatus);
     Console.WriteLine("Mounted containers: " + provider.MountedVfs.Count);
     Console.WriteLine("Unloaded containers: " + provider.UnloadedVfs.Count);
+    Console.WriteLine("Mounted readers assigned AES for encrypted payloads: " + mountedPayloadKeyAssignments.Count);
     Console.WriteLine("Indexed virtual paths: " + provider.Files.Count);
     Console.WriteLine();
 
@@ -112,7 +117,7 @@ try
             PrintFiles(provider, options);
             break;
         case "search":
-            SearchFiles(provider, options, keyMappings.Count, defaultKeyStatus);
+            SearchFiles(provider, options, keyMappings.Count, defaultKeyStatus, mountedPayloadKeyAssignments);
             break;
         case "extract":
             ExtractFiles(provider, options);
@@ -263,6 +268,40 @@ static string ApplyDefaultKey(
     return "VALIDATED_AND_SUBMITTED; newly mounted readers=" + mounted;
 }
 
+static List<string> ApplyMountedPayloadKeys(
+    DefaultFileProvider provider,
+    IReadOnlyDictionary<string, string> mappings,
+    bool defaultKeyValidated)
+{
+    var assignments = new List<string>();
+
+    foreach (var reader in provider.MountedVfs
+        .Where(reader => reader.EncryptedFileCount > 0)
+        .OrderBy(reader => reader.Name, StringComparer.OrdinalIgnoreCase)
+        .ThenBy(reader => reader.Path, StringComparer.OrdinalIgnoreCase))
+    {
+        var guid = reader.EncryptionKeyGuid.ToString().ToUpperInvariant();
+        if (guid.Equals(ToolConstants.ZeroGuidText, StringComparison.OrdinalIgnoreCase) &&
+            !defaultKeyValidated)
+            continue;
+
+        if (!mappings.TryGetValue(guid, out var keyBytes))
+            continue;
+
+        // CUE4Parse SubmitKeysAsync only visits unloaded VFS readers. A PAK can
+        // mount with a plaintext index while its individual file payloads are
+        // encrypted; those already-mounted readers need the matching AES key
+        // assigned explicitly before GameFile.Read().
+        reader.AesKey = new FAesKey(keyBytes);
+        assignments.Add(
+            reader.Name + " | GUID=" + guid +
+            " | encrypted files=" + reader.EncryptedFileCount +
+            " | " + reader.Path);
+    }
+
+    return assignments;
+}
+
 static void PrintContainers(DefaultFileProvider provider)
 {
     Console.WriteLine("STATUS\tNAME\tGUID\tENCRYPTED\tDIRECTORY_INDEX\tFILES\tENCRYPTED_FILES\tREAD_ORDER\tPATH");
@@ -357,7 +396,8 @@ static void SearchFiles(
     DefaultFileProvider provider,
     ToolOptions options,
     int aesMappingCount,
-    string defaultKeyStatus)
+    string defaultKeyStatus,
+    IReadOnlyList<string> mountedPayloadKeyAssignments)
 {
     List<string> terms = [];
     var termComparer = options.CaseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
@@ -445,6 +485,9 @@ static void SearchFiles(
     Add("Encoding views: " + options.EncodingMode);
     Add("AES mappings loaded: " + aesMappingCount + " (key bytes are never printed)");
     Add("Zero-GUID Default key: " + defaultKeyStatus);
+    Add("Mounted readers assigned AES for encrypted payloads: " + mountedPayloadKeyAssignments.Count);
+    foreach (var assignment in mountedPayloadKeyAssignments)
+        Add("PAYLOAD_AES_ASSIGNED | " + assignment);
     Add("Mounted containers: " + provider.MountedVfs.Count);
     Add("Unloaded containers: " + provider.UnloadedVfs.Count + " (not searched)");
     Add("Selected mounted files: " + selected.Length);
@@ -1007,6 +1050,9 @@ Notes:
   - Search scans decoded/decompressed payloads from mounted containers, not raw encrypted
     byte ranges inside .ucas/.pak files. Unmounted containers and size-skipped files are
     listed in the report so their contents are not mistaken for a negative result.
+  - After mounting, AES mappings are also assigned to already-mounted readers that contain
+    encrypted file payloads. This covers PAKs whose index is plaintext but whose entries
+    are encrypted; the zero-GUID Default key is assigned only after exact UTOC validation.
   - Interactive search accepts literal terms separated by | and writes every occurrence
     to the report; --regex remains available for advanced regular-expression searches.
   - Search reports are written under the existing SpTry2 reports/ directory by default.
