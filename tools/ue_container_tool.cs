@@ -360,6 +360,7 @@ static void SearchFiles(
     string defaultKeyStatus)
 {
     List<string> terms = [];
+    var termComparer = options.CaseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
     Regex? regex = null;
 
     if (!string.IsNullOrWhiteSpace(options.RegexPattern))
@@ -388,7 +389,7 @@ static void SearchFiles(
         terms = (input ?? "")
             .Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Where(term => term.Length > 0)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Distinct(termComparer)
             .ToList();
 
         if (terms.Count == 0)
@@ -404,9 +405,6 @@ static void SearchFiles(
         .OrderBy(record => record.Reader.Name, StringComparer.OrdinalIgnoreCase)
         .ThenBy(record => record.File.Path, StringComparer.OrdinalIgnoreCase)
         .ToArray();
-
-    if (selected.Length == 0)
-        throw new FileNotFoundException("No mounted virtual files matched the container/path filters.");
 
     var repositoryRoot = FindSpTry2Root();
     var reportsDirectory = Path.Combine(repositoryRoot, "reports");
@@ -429,7 +427,7 @@ static void SearchFiles(
     long totalMatches = 0;
     var skippedBySize = 0;
     var readErrors = 0;
-    var termMatchCounts = terms.ToDictionary(term => term, _ => 0L, StringComparer.OrdinalIgnoreCase);
+    var termMatchCounts = terms.ToDictionary(term => term, _ => 0L, termComparer);
     var comparison = options.CaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase;
 
     using var reportStream = new FileStream(reportPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
