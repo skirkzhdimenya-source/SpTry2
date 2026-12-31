@@ -63,7 +63,35 @@ SEARCH_PATTERN_TEXT = (
     r"GetTextureMemory|GetTexturePoolSize|GetTextureMemoryStats|GetTextureGroupMemoryStats|"
     r"GetMemoryStats|StreamingMemory|TextureStreamingStats|TextureStreamingBuildInfo|"
     r"STAT_TexturePool|STAT_Streaming|stat streaming|stat texturegroup|"
-    r"30.?fps|45.?fps|60.?fps|120.?fps)"
+    r"30.?fps|45.?fps|60.?fps|120.?fps|"
+    r"UDeviceProfileManager|FDeviceProfile|DeviceProfileManager|DeviceProfileSelector|"
+    r"DeviceProfileName|BaseProfileName|GetActiveProfileName|GetActiveProfile|DeviceProfile|"
+    r"ScalabilityGroups|Scalability|"
+    r"sg\.(ResolutionQuality|ViewDistanceQuality|AntiAliasingQuality|ShadowQuality|"
+    r"PostProcessQuality|TextureQuality|EffectsQuality|FoliageQuality|ShadingQuality|"
+    r"GlobalIlluminationQuality|ReflectionQuality)|"
+    r"C_GraphicsSetting|GraphicsSetting|DeviceProcessedName|LevelSetting|MappingLevel|EnableRT|"
+    r"r\.(MobileHDR|MobileMSAA|MobileContentScaleFactor|Mobile\.ShadingPath|"
+    r"MaxAnisotropy|ViewDistanceScale|StaticMeshLODDistanceScale|SkeletalMeshLODBias|"
+    r"LandscapeLODBias|Shadow\.MaxResolution|Shadow\.CSM\.MaxCascades|Shadow\.DistanceScale|"
+    r"BloomQuality|DepthOfFieldQuality|MotionBlurQuality|AmbientOcclusionLevels|"
+    r"SSR\.Quality|VolumetricFog|RefractionQuality)|foliage\.LODDistanceScale)"
+)
+
+DEVICE_GRAPHICS_PRIORITY_TEXT = (
+    r"(?:UDeviceProfileManager|FDeviceProfile|DeviceProfileManager|"
+    r"DeviceProfileSelector|DeviceProfileName|BaseProfileName|"
+    r"GetActiveProfileName|GetActiveProfile|DeviceProfile|"
+    r"ScalabilityGroups|Scalability|sg\.(?:ResolutionQuality|ViewDistanceQuality|"
+    r"AntiAliasingQuality|ShadowQuality|PostProcessQuality|TextureQuality|"
+    r"EffectsQuality|FoliageQuality|ShadingQuality|GlobalIlluminationQuality|"
+    r"ReflectionQuality)|C_GraphicsSetting|GraphicsSetting|DeviceProcessedName|"
+    r"LevelSetting|MappingLevel|EnableRT|r\.(?:MobileHDR|MobileMSAA|"
+    r"MobileContentScaleFactor|Mobile\.ShadingPath|MaxAnisotropy|ViewDistanceScale|"
+    r"StaticMeshLODDistanceScale|SkeletalMeshLODBias|LandscapeLODBias|"
+    r"Shadow\.MaxResolution|Shadow\.CSM\.MaxCascades|Shadow\.DistanceScale|"
+    r"BloomQuality|DepthOfFieldQuality|MotionBlurQuality|AmbientOcclusionLevels|"
+    r"SSR\.Quality|VolumetricFog|RefractionQuality)|foliage\.LODDistanceScale)"
 )
 
 # Symbol names are resolved in the active IDB; no preferred EAs are baked into the script.
@@ -130,6 +158,39 @@ TEXTURE_STREAMING_TARGET_TERMS = (
         "GetMemoryStats", "StreamingMemory", "TextureMemory", "TexturePool",
         "TextureStreamingStats", "TextureStreamingBuildInfo", "STAT_TexturePool",
         "STAT_Streaming", "FStreamingManagerTexture", "IStreamingManager",
+    )),
+)
+
+DEVICE_GRAPHICS_TARGET_TERMS = (
+    ("Unreal DeviceProfile selection", (
+        "UDeviceProfileManager", "FDeviceProfile", "DeviceProfileManager",
+        "DeviceProfileSelector", "DeviceProfileName", "BaseProfileName",
+        "GetActiveProfileName", "GetActiveProfile", "DeviceProfile",
+    )),
+    ("Unreal Scalability groups", (
+        "ScalabilityGroups", "sg.ResolutionQuality", "sg.ViewDistanceQuality",
+        "sg.AntiAliasingQuality", "sg.ShadowQuality", "sg.PostProcessQuality",
+        "sg.TextureQuality", "sg.EffectsQuality", "sg.FoliageQuality",
+        "sg.ShadingQuality", "sg.GlobalIlluminationQuality", "sg.ReflectionQuality",
+    )),
+    ("iOS/mobile renderer controls", (
+        "r.MobileHDR", "r.MobileMSAA", "r.MobileContentScaleFactor",
+        "r.Mobile.ShadingPath", "r.ScreenPercentage", "r.DynamicRes.OperationMode",
+        "r.MaxAnisotropy",
+    )),
+    ("View distance and geometry LOD", (
+        "r.ViewDistanceScale", "r.StaticMeshLODDistanceScale",
+        "r.SkeletalMeshLODBias", "r.LandscapeLODBias", "foliage.LODDistanceScale",
+    )),
+    ("Shadow and post-process quality", (
+        "r.Shadow.MaxResolution", "r.Shadow.CSM.MaxCascades",
+        "r.Shadow.DistanceScale", "r.BloomQuality", "r.DepthOfFieldQuality",
+        "r.MotionBlurQuality", "r.AmbientOcclusionLevels", "r.SSR.Quality",
+        "r.VolumetricFog", "r.RefractionQuality",
+    )),
+    ("Silver Palace C_GraphicsSetting table linkage", (
+        "C_GraphicsSetting", "GraphicsSetting", "DeviceProcessedName",
+        "LevelSetting", "MappingLevel", "EnableRT",
     )),
 )
 
@@ -201,6 +262,7 @@ priority_functions = []
 data_xref_functions = []
 string_match_records = []
 texture_target_match_count = 0
+device_graphics_target_match_count = 0
 
 
 def add(value=""):
@@ -303,7 +365,9 @@ def scan_strings():
         if pattern.search(value):
             matches.append((ea, value))
 
-    # Preserve exact CVar / TextureLODGroups / memory candidates ahead of generic FPS strings.
+    # Prioritize device-profile / game graphics selectors and their quality CVar xrefs.
+    device_graphics_priority = re.compile(DEVICE_GRAPHICS_PRIORITY_TEXT, re.IGNORECASE)
+    # Keep the existing FPS and streaming targets in the same ranked string pass.
     quality_priority = re.compile(
         r"(?:PlayerStateOptimization|Enable player state driven CVar optimization|"
         r"LogPlayerStateOptimization|r\.Streaming\.|r\.MipMapLODBias|"
@@ -311,7 +375,8 @@ def scan_strings():
         r"r\.DynamicRes\.OperationMode|TextureLODGroups|MaxLODSizeMobile|"
         r"MaxLODSize|FStreamingManagerTexture|IStreamingManager|TextureStreaming|"
         r"WantedMips|RequiredMips|ResidentMips|GetTextureMemory|GetTexturePoolSize|"
-        r"GetTextureMemoryStats|PoolSizeVRAMPercentage)",
+        r"GetTextureMemoryStats|PoolSizeVRAMPercentage|"
+        + DEVICE_GRAPHICS_PRIORITY_TEXT + r")",
         re.IGNORECASE,
     )
     matches.sort(key=lambda item: (0 if quality_priority.search(item[1]) else 1, item[0]))
@@ -341,7 +406,7 @@ def scan_strings():
             xref_type = getattr(xref, "type", "?")
             is_code = getattr(xref, "iscode", "?")
             if func:
-                remember_function(func)
+                remember_function(func, priority=bool(device_graphics_priority.search(value)))
                 add("  REF 0x%X | TYPE=%s IS_CODE=%s | FUNC 0x%X-0x%X %s | %s" % (
                     ref_ea, xref_type, is_code, func[0], func[1],
                     clean(func[2]), disasm(ref_ea)
@@ -361,6 +426,36 @@ def scan_strings():
     if len(matches) > len(emitted_matches):
         add("MATCH_LIST_TRUNCATED=%d" % (len(matches) - len(emitted_matches)))
     return len(strings), len(matches)
+
+
+
+def dump_device_graphics_target_summary():
+    global device_graphics_target_match_count
+    add("=" * 96)
+    add("REQUESTED DEVICE-PROFILE / GRAPHICS-QUALITY TARGETS")
+    add("SOURCE=ACTIVE_IDB_STRINGS_AND_STATIC_XREFS_ONLY")
+    device_graphics_target_match_count = 0
+    for target_label, terms in DEVICE_GRAPHICS_TARGET_TERMS:
+        found = []
+        lowered_terms = tuple(term.lower() for term in terms)
+        for string_ea, value in string_match_records:
+            if any(term.lower() in value.lower() for term in lowered_terms):
+                found.append((string_ea, value))
+        device_graphics_target_match_count += len(found)
+        add("-" * 88)
+        add("TARGET=%s | MATCHED_STRINGS=%d" % (target_label, len(found)))
+        for string_ea, value in found:
+            add("  FOUND_STRING EA=0x%X | %s" % (string_ea, clean(value, 1600)))
+        if not found:
+            add("  STATUS=NOT_FOUND_AS_IDB_STRING")
+    add("")
+    add("ACTIVE_UNREAL_DEVICE_PROFILE_NAME=NOT_READ")
+    add("EFFECTIVE_DEVICE_PROFILE_CVARS=NOT_READ")
+    add("SCALABILITY_GROUP_VALUES=NOT_READ")
+    add("SILVER_PALACE_GRAPHICS_SETTING_SELECTED_ROW=NOT_READ")
+    add("NOTE=The game C_GraphicsSetting table is separate evidence; do not assume it is Unreal DeviceProfile.")
+    add("NEXT_EVIDENCE=Trace DeviceProfile selector and game table lookup xrefs; then add read-only runtime sampling.")
+    add("")
 
 
 def dump_texture_streaming_target_summary():
@@ -936,6 +1031,7 @@ def main():
     else:
         total_strings, matched_strings = scan_strings()
         dump_texture_streaming_target_summary()
+        dump_device_graphics_target_summary()
         resolved_data_symbols, data_symbol_xrefs = scan_data_symbol_xrefs()
         data_function_targets, data_function_xrefs, data_caller_functions = scan_data_function_callers()
         dump_frame_pacer_trace()
@@ -963,6 +1059,8 @@ def main():
     add("QUALITY_OPTIMIZATION_GLOBALS_CONFIGURED=%d" % 11)
     add("TEXTURE_STREAMING_TARGET_CATEGORIES_CONFIGURED=%d" % len(TEXTURE_STREAMING_TARGET_TERMS))
     add("TEXTURE_STREAMING_TARGET_MATCHED_STRINGS=%d" % texture_target_match_count)
+    add("DEVICE_GRAPHICS_TARGET_CATEGORIES_CONFIGURED=%d" % len(DEVICE_GRAPHICS_TARGET_TERMS))
+    add("DEVICE_GRAPHICS_TARGET_MATCHED_STRINGS=%d" % device_graphics_target_match_count)
     add("RUNTIME_CVAR_VALUES_READ=NO")
     add("RUNTIME_USED_REQUIRED_TEXTURE_MEMORY_READ=NO")
     add("FRAME_PACER_STRING_DATA_XREF_AUDIT_COMPLETE=YES")
