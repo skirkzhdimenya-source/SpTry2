@@ -188,6 +188,7 @@
 - reports/IDA_StringXrefAudit_20261230_193922_520063.txt
 - reports/IDA_StringXrefAudit_20261230_194716_261771.txt
 - reports/IDA_TexturePoolSiteConfirmation_20261230_183746_703344.txt
+- reports/UEContainerSearch_20261231_010515.txt
 - reports/ida/README.md
 - reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_001141_367296.txt
 - reports/sdk/README.md
