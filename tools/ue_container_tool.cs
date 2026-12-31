@@ -573,7 +573,7 @@ static void SearchFiles(
     Console.WriteLine("Все совпадения (с учётом RAW/UTF16LE): " + totalMatches);
     Console.WriteLine("Пропущено по размеру: " + skippedBySize);
     Console.WriteLine("Ошибок чтения: " + readErrors);
-    Console.WriteLine("Отчёт: " + reportPath);
+    Console.WriteLine("SEARCH_REPORT: " + reportPath);
 }
 
 static string EscapeSearchValue(string value)
