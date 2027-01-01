@@ -205,6 +205,7 @@
 - reports/ida/unknown_CameraPitch_Audit_20270101_205659_906707.txt
 - reports/ida/unknown_CameraPitch_Audit_20270101_210323_582300.txt
 - reports/ida/unknown_CameraPitch_Audit_20270101_211055_421828.txt
+- reports/ida/unknown_CameraPitch_Audit_20270101_214018_678739.txt
 - reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_001141_367296.txt
 - reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_022030_925266.txt
 - reports/ida/unknown_FPS_TextureStreaming_Audit_20261231_030034_386358.txt
