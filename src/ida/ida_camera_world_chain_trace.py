@@ -87,6 +87,7 @@ PROPERTY_TARGETS = {
     "POV": (0x10, "SDK Preview .41 CameraCacheEntry.POV candidate; exact property string was absent in prior quick check"),
     "Rotation": (0x18, "SDK Preview .41 MinimalViewInfo.Rotation candidate; generic name, inspect owner links"),
     "ViewTarget": (0x320, "SDK Preview .41 PlayerCameraManager.ViewTarget candidate; current-build owner must be checked"),
+    "Target": (0x0, "SDK Preview .41 TViewTarget.Target candidate; generic name, inspect owner links"),
     "PendingViewTarget": (0x10D0, "SDK Preview .41 PlayerCameraManager.PendingViewTarget candidate; current-build owner must be checked"),
     "Pitch": (0x0, "SDK Preview .41 Rotator.Pitch candidate; generic name, inspect owner links"),
     "ViewPitchMin": (0x3ACC, "confirmed current-build PlayerCameraManager metadata"),
