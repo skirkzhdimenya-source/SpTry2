@@ -1083,17 +1083,27 @@ def dump_player_state_optimization_trace():
 
 
 CAMERA_PITCH_STRING_RE = re.compile(
-    r"(?:PlayerCameraManager|ProcessViewRotation|LimitViewPitch|"
+    r"(?:PlayerCameraManager|SPPlayerCameraManager|ProcessViewRotation|LimitViewPitch|"
+    r"LimitPitchMin|LimitPitchMax|UpdateViewRotation|RecoverViewRotation|"
     r"ViewPitchMin|ViewPitchMax|GetViewRotation|GetControlRotation|"
     r"GetPlayerViewPoint|ViewRotation|ControlRotation|DesiredRotation|"
     r"CameraManager|CameraView|AddPitchInput|AddYawInput|"
     r"SetControlRotation|PitchMin|PitchMax)", re.IGNORECASE
 )
 CAMERA_PITCH_FUNCTION_RE = re.compile(
-    r"(?:ProcessViewRotation|LimitViewPitch|ViewPitchMin|ViewPitchMax|"
-    r"PlayerCameraManager|GetViewRotation|GetControlRotation|"
-    r"GetPlayerViewPoint|SetControlRotation|AddPitchInput|AddYawInput)",
-    re.IGNORECASE
+    r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
+    r"LimitPitchMin|LimitPitchMax|ProcessViewRotation|LimitViewPitch|"
+    r"ViewPitchMin|ViewPitchMax|PlayerCameraManager|GetViewRotation|"
+    r"GetControlRotation|GetPlayerViewPoint|SetControlRotation|"
+    r"AddPitchInput|AddYawInput)", re.IGNORECASE
+)
+CAMERA_PITCH_FOCUS_STRING_RE = re.compile(
+    r"(?:LimitPitchMin|LimitPitchMax|UpdateViewRotation|"
+    r"RecoverViewRotation|SPPlayerCameraManager)", re.IGNORECASE
+)
+CAMERA_PITCH_FOCUS_FUNCTION_RE = re.compile(
+    r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
+    r"LimitPitchMin|LimitPitchMax)", re.IGNORECASE
 )
 CAMERA_PITCH_OFFSETS = {
     0x3ACC: "ViewPitchMin candidate from SDK Preview 1.0.0.41",
@@ -1102,21 +1112,25 @@ CAMERA_PITCH_OFFSETS = {
 CAMERA_PITCH_OFFSET_MIN = 0x3AAC
 CAMERA_PITCH_OFFSET_MAX = 0x3AF0
 
-CAMERA_PITCH_MAX_STRINGS = 160
+CAMERA_PITCH_MAX_STRINGS = 200
 CAMERA_PITCH_MAX_STRING_XREFS = 20
 CAMERA_PITCH_MAX_OPERAND_HITS = 240
 CAMERA_PITCH_MAX_CONTEXTS = 48
-CAMERA_PITCH_MAX_FUNCTIONS = 12
+CAMERA_PITCH_MAX_FUNCTIONS = 16
 CAMERA_PITCH_MAX_HELPERS = 6
 CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS = 180
 CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION = 1200
-CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS = 240
+CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS = 400
 CAMERA_PITCH_MAX_TRACE_CALLERS = 40
-CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS = 12
+CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS = 16
+CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH = 2
+CAMERA_PITCH_MAX_DATA_CHAIN_NODES = 24
+CAMERA_PITCH_MAX_DATA_CHAIN_XREFS = 32
 CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES = 0x10000
 CAMERA_PITCH_STRONG_RE = re.compile(
-    r"(?:ProcessViewRotation|LimitViewPitch|ViewPitchMin|ViewPitchMax|PlayerCameraManager)",
-    re.IGNORECASE
+    r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
+    r"LimitPitchMin|LimitPitchMax|ProcessViewRotation|LimitViewPitch|"
+    r"ViewPitchMin|ViewPitchMax|PlayerCameraManager)", re.IGNORECASE
 )
 camera_pitch_candidates = {}
 camera_pitch_name_matches = set()
@@ -1124,6 +1138,11 @@ camera_pitch_offset_functions = set()
 camera_pitch_offset_scanned = set()
 camera_pitch_string_count = 0
 camera_pitch_xref_count = 0
+camera_pitch_string_hits = []
+camera_pitch_data_chain_functions = set()
+camera_pitch_data_chain_root_count = 0
+camera_pitch_data_chain_node_count = 0
+camera_pitch_data_chain_xref_count = 0
 camera_pitch_exact_displacements = 0
 camera_pitch_near_displacements = 0
 camera_pitch_exact_immediates = 0
@@ -1164,6 +1183,7 @@ def dump_camera_instruction_window(func, xref_ea, marker_label="XREF"):
 
 def scan_camera_pitch_strings():
     global camera_pitch_string_count, camera_pitch_xref_count
+    global camera_pitch_string_hits
     hits = []
     total_strings = 0
     report_progress("Enumerating IDB strings", force=True)
@@ -1187,9 +1207,11 @@ def scan_camera_pitch_strings():
         return 0
 
     hits.sort(key=lambda hit: (
-        0 if CAMERA_PITCH_STRONG_RE.search(hit[1]) else 1,
+        0 if CAMERA_PITCH_FOCUS_STRING_RE.search(hit[1]) else
+        1 if CAMERA_PITCH_STRONG_RE.search(hit[1]) else 2,
         hit[0]
     ))
+    camera_pitch_string_hits = list(hits)
     camera_pitch_string_count = len(hits)
     add("=" * 96)
     add("CAMERA / VIEW ROTATION / PITCH LIMIT STRINGS")
@@ -1271,6 +1293,171 @@ def scan_camera_pitch_function_names():
     add("")
     report_progress("Named-symbol pass complete", force=True)
     return len(ordered)
+
+
+def dump_camera_pitch_data_record(slot_ea, label):
+    seg = ida_segment.getseg(slot_ea)
+    if seg is None:
+        add("  DATA_RECORD_WINDOW=<no segment> EA=0x%X LABEL=%s" % (
+            slot_ea, clean(label, 180)
+        ))
+        return
+    center = int(slot_ea) & ~7
+    first = max(seg.start_ea, center - 0x20)
+    first = (first + 7) & ~7
+    last = min(seg.end_ea, center + 0x28)
+    add("  DATA_RECORD_WINDOW EA=0x%X LABEL=%s RANGE=0x%X-0x%X SOURCE=IDB_STATIC_BYTES" % (
+        slot_ea, clean(label, 180), first, last
+    ))
+    for ea in range(first, last, 8):
+        raw = ida_bytes.get_bytes(ea, 8)
+        if raw is None or len(raw) != 8:
+            continue
+        value = int.from_bytes(raw, "little")
+        target_name = idc.get_name(value) or ""
+        target_seg = ida_segment.getseg(value)
+        target_segment = idc.get_segm_name(value) if target_seg else ""
+        add("    QWORD EA=0x%X RAW=%s VALUE=0x%016X NAME=%s TARGET_SEGMENT=%s" % (
+            ea, raw.hex(), value, clean(target_name, 180),
+            clean(target_segment, 80)
+        ))
+
+
+def trace_camera_pitch_data_reference_chains():
+    global camera_pitch_data_chain_root_count
+    global camera_pitch_data_chain_node_count
+    global camera_pitch_data_chain_xref_count
+    focus_hits = [
+        (ea, value) for ea, value in camera_pitch_string_hits
+        if CAMERA_PITCH_FOCUS_STRING_RE.search(value)
+    ]
+    focus_hits = focus_hits[:12]
+    add("=" * 96)
+    add("CAMERA PITCH FIELD / METHOD METADATA — BOUNDED INCOMING DATA-XREF CHAINS")
+    add("FOCUS_STRINGS=%d MAX_DEPTH=%d MAX_NODES_PER_ROOT=%d MAX_XREFS_PER_NODE=%d" % (
+        len(focus_hits), CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH,
+        CAMERA_PITCH_MAX_DATA_CHAIN_NODES, CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
+    ))
+    add("PURPOSE=Resolve code consumers and containing static metadata for LimitPitchMin/Max, UpdateViewRotation, RecoverViewRotation, and SPPlayerCameraManager.")
+    add("STATIC_BYTES_SOURCE=IDB_ONLY; NOT RUNTIME MEMORY")
+    for root_index, (string_ea, value) in enumerate(focus_hits, 1):
+        report_progress("Tracing pitch field metadata references", root_index, len(focus_hits), force=True)
+        camera_pitch_data_chain_root_count += 1
+        add("-" * 88)
+        add("FOCUS_STRING[%02d] EA=0x%X VALUE=%s" % (
+            root_index, string_ea, clean(value, 360)
+        ))
+        try:
+            direct_refs = list(idautils.XrefsTo(string_ea, 0))
+            direct_refs.sort(key=lambda x: (
+                int(getattr(x, "frm", 0)),
+                int(getattr(x, "type", -1))
+            ))
+        except Exception as exc:
+            direct_refs = []
+            add("  DIRECT_XREF_ERROR=%s: %s" % (
+                type(exc).__name__, clean(exc, 360)
+            ))
+        add("  STRING_XREF_COUNT=%d" % len(direct_refs))
+        camera_pitch_data_chain_xref_count += len(direct_refs)
+        queue = []
+        seen_nodes = set()
+        for ref_index, ref in enumerate(direct_refs[:CAMERA_PITCH_MAX_DATA_CHAIN_XREFS], 1):
+            source_ea = int(ref.frm)
+            is_code = bool(getattr(ref, "iscode", False))
+            func = owner(source_ea)
+            add("  STRING_XREF[%02d] FROM=0x%X TYPE=%s IS_CODE=%s DISASM=%s" % (
+                ref_index, source_ea, xref_type_name(ref), is_code, disasm(source_ea)
+            ))
+            if func:
+                reason = "direct xref to focus string %r at 0x%X" % (value, source_ea)
+                add_camera_pitch_candidate(func, reason)
+                camera_pitch_data_chain_functions.add(func[0])
+                add("    CODE_FUNCTION=0x%X-0x%X %s" % (
+                    func[0], func[1], clean(func[2], 280)
+                ))
+                dump_camera_instruction_window(func, source_ea, "PITCH METADATA STRING")
+            else:
+                add("    DATA_XREF_SEGMENT=" + segment_info(source_ea))
+                dump_camera_pitch_data_record(source_ea, value)
+                if (ida_segment.getseg(source_ea) is not None
+                        and source_ea not in seen_nodes
+                        and len(seen_nodes) < CAMERA_PITCH_MAX_DATA_CHAIN_NODES):
+                    seen_nodes.add(source_ea)
+                    queue.append((source_ea, 0))
+        if len(direct_refs) > CAMERA_PITCH_MAX_DATA_CHAIN_XREFS:
+            add("  STRING_XREFS_OMITTED=%d" % (
+                len(direct_refs) - CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
+            ))
+
+        processed_nodes = 0
+        while queue and processed_nodes < CAMERA_PITCH_MAX_DATA_CHAIN_NODES:
+            node_ea, depth = queue.pop(0)
+            processed_nodes += 1
+            camera_pitch_data_chain_node_count += 1
+            add("  DATA_CHAIN_NODE DEPTH=%d EA=0x%X %s" % (
+                depth + 1, node_ea, segment_info(node_ea)
+            ))
+            try:
+                backrefs = list(idautils.XrefsTo(node_ea, 0))
+                backrefs.sort(key=lambda x: (
+                    int(getattr(x, "frm", 0)),
+                    int(getattr(x, "type", -1))
+                ))
+            except Exception as exc:
+                backrefs = []
+                add("    BACKREF_ERROR=%s: %s" % (
+                    type(exc).__name__, clean(exc, 360)
+                ))
+            camera_pitch_data_chain_xref_count += len(backrefs)
+            add("    INCOMING_XREF_COUNT=%d" % len(backrefs))
+            for back_index, backref in enumerate(
+                backrefs[:CAMERA_PITCH_MAX_DATA_CHAIN_XREFS], 1
+            ):
+                back_ea = int(backref.frm)
+                back_func = owner(back_ea)
+                add("    DATA_BACKREF[%02d] FROM=0x%X TYPE=%s IS_CODE=%s DISASM=%s" % (
+                    back_index, back_ea, xref_type_name(backref),
+                    bool(getattr(backref, "iscode", False)), disasm(back_ea)
+                ))
+                if back_func:
+                    reason = "incoming data-xref chain from %r depth=%d at 0x%X" % (
+                        value, depth + 1, back_ea
+                    )
+                    add_camera_pitch_candidate(back_func, reason)
+                    camera_pitch_data_chain_functions.add(back_func[0])
+                    add("      CODE_FUNCTION=0x%X-0x%X %s" % (
+                        back_func[0], back_func[1], clean(back_func[2], 280)
+                    ))
+                    dump_camera_instruction_window(back_func, back_ea, "PITCH DATA BACKREF")
+                elif depth < CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH:
+                    if (ida_segment.getseg(back_ea) is not None
+                            and back_ea not in seen_nodes):
+                        if len(seen_nodes) >= CAMERA_PITCH_MAX_DATA_CHAIN_NODES:
+                            add("    DATA_CHAIN_NODE_LIMIT_REACHED=YES")
+                            break
+                        seen_nodes.add(back_ea)
+                        queue.append((back_ea, depth + 1))
+            if len(backrefs) > CAMERA_PITCH_MAX_DATA_CHAIN_XREFS:
+                add("    BACKREFS_OMITTED=%d" % (
+                    len(backrefs) - CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
+                ))
+        if queue:
+            add("  DATA_CHAIN_STOPPED_AT_NODE_LIMIT=YES")
+        if not direct_refs:
+            add("  NO_DIRECT_XREFS_RETURNED_BY_IDA")
+        add("")
+
+    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d" % (
+        camera_pitch_data_chain_root_count, camera_pitch_data_chain_node_count,
+        camera_pitch_data_chain_xref_count, len(camera_pitch_data_chain_functions)
+    ))
+    add("")
+    report_progress("Pitch metadata reference chains complete", force=True)
+    return (
+        camera_pitch_data_chain_root_count, camera_pitch_data_chain_node_count,
+        camera_pitch_data_chain_xref_count, len(camera_pitch_data_chain_functions)
+    )
 
 
 def scan_camera_pitch_offset_operands(function_starts, scan_label):
@@ -1519,14 +1706,19 @@ def main_camera_pitch():
     add("PROCESS_ATTACH=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITE=NO")
     add("SDK41_OFFSET_CANDIDATES_UNVERIFIED_FOR_CURRENT_BUILD=YES")
     add("OFFSET_SEARCH_IS_TARGETED_NOT_GLOBAL=YES")
-    add("LIMITS: strings=%d xrefs_per_string=%d offset_functions=%d traced=%d helpers=%d pseudocode=%d" % (
+    add("LIMITS: strings=%d xrefs_per_string=%d offset_functions=%d traced=%d helpers=%d pseudocode=%d data_chain_depth=%d data_chain_nodes=%d data_chain_xrefs=%d" % (
         CAMERA_PITCH_MAX_STRINGS, CAMERA_PITCH_MAX_STRING_XREFS,
         CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS, CAMERA_PITCH_MAX_FUNCTIONS,
-        CAMERA_PITCH_MAX_HELPERS, CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS
+        CAMERA_PITCH_MAX_HELPERS, CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS,
+        CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH, CAMERA_PITCH_MAX_DATA_CHAIN_NODES,
+        CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
     ))
 
     total_strings = scan_camera_pitch_strings()
     named_functions = scan_camera_pitch_function_names()
+    data_chain_roots, data_chain_nodes, data_chain_xrefs, data_chain_functions = (
+        trace_camera_pitch_data_reference_chains()
+    )
 
     initial_starts = sorted(camera_pitch_candidates)
     report_progress("Scanning candidate functions for SDK offset operands", force=True)
@@ -1535,13 +1727,18 @@ def main_camera_pitch():
     def rank_candidate(start, reasons):
         name = idc.get_func_name(start) or ("sub_%X" % start)
         reason_text = " ".join(reasons)
+        combined = name + " " + reason_text
+        if CAMERA_PITCH_FOCUS_FUNCTION_RE.search(combined):
+            return 0
         if start in camera_pitch_offset_functions and any(
             reason.startswith("displacement operand") for reason in reasons
         ):
-            return 0
-        if CAMERA_PITCH_STRONG_RE.search(name + " " + reason_text):
             return 1
-        return 2
+        if CAMERA_PITCH_STRONG_RE.search(combined):
+            return 2
+        if start in camera_pitch_data_chain_functions:
+            return 2
+        return 3
 
     ordered = []
     for start, reasons in camera_pitch_candidates.items():
@@ -1602,6 +1799,9 @@ def main_camera_pitch():
     ))
     add("NAMED_CAMERA_FUNCTIONS=%d CANDIDATE_FUNCTIONS=%d TRACED=%d HELPERS=%d PSEUDOCODE=%d" % (
         named_functions, len(ordered), trace_count, len(helper_items), pseudocode_count
+    ))
+    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d" % (
+        data_chain_roots, data_chain_nodes, data_chain_xrefs, data_chain_functions
     ))
     add("OFFSET_SCAN_FUNCTIONS=%d OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION_MAX=%d" % (
         len(camera_pitch_offset_scanned),
