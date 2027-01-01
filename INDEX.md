@@ -223,6 +223,7 @@
 - reports/sdk/SpTry2_Local_Pull_and_ToolsCheck_20261230_161150.txt
 - src/ida/README.md
 - src/ida/ida_camera_pitch_chain_quick_check.py
+- src/ida/ida_camera_world_chain_trace.py
 - src/ida/ida_string_xref_audit.py
 - src/ida/ida_texture_pool_confirm.py
 - src/sdk/1.0.0.31.json
