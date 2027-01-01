@@ -7,8 +7,10 @@
 # It does not patch executable bytes or alter IDB metadata.
 
 import datetime
+import itertools
 import re
 import subprocess
+import time
 import traceback
 
 import ida_bytes
@@ -24,6 +26,11 @@ try:
     import ida_hexrays
 except Exception:
     ida_hexrays = None
+
+try:
+    import ida_kernwin
+except Exception:
+    ida_kernwin = None
 
 
 OUTPUT_DIR = Path.home() / "SpTry2" / "reports" / "ida"
@@ -261,15 +268,80 @@ trace_slot90_candidate_count = 0
 lines = []
 discovered_functions = []
 priority_functions = []
+discovered_function_starts = set()
+priority_function_starts = set()
 data_xref_functions = []
 string_match_records = []
 texture_target_match_count = 0
 device_graphics_target_match_count = 0
 
 
-def add(value=""):
-    lines.append(str(value))
 
+REPORT_HANDLE = None
+REPORT_LINE_COUNT = 0
+LAST_PROGRESS_TIME = 0.0
+WAIT_BOX_VISIBLE = False
+
+
+class AuditCancelled(Exception):
+    pass
+
+
+def flush_report():
+    if REPORT_HANDLE is not None:
+        REPORT_HANDLE.flush()
+
+
+def add(value=""):
+    global REPORT_LINE_COUNT
+    text_value = str(value)
+    if REPORT_HANDLE is None:
+        lines.append(text_value)
+        return
+    REPORT_HANDLE.write(text_value + "\n")
+    REPORT_LINE_COUNT += 1
+    if REPORT_LINE_COUNT % 128 == 0:
+        REPORT_HANDLE.flush()
+
+
+def report_progress(stage, current=None, total=None, force=False):
+    global LAST_PROGRESS_TIME, WAIT_BOX_VISIBLE
+    now = time.monotonic()
+    if not force and now - LAST_PROGRESS_TIME < 2.0:
+        return
+    LAST_PROGRESS_TIME = now
+    if current is None:
+        message = stage
+    elif total is None:
+        message = "%s: %d processed" % (stage, current)
+    else:
+        message = "%s: %d/%d" % (stage, current, total)
+    print("[camera_pitch] " + message, flush=True)
+    flush_report()
+    if ida_kernwin is None:
+        return
+    try:
+        if not WAIT_BOX_VISIBLE:
+            ida_kernwin.show_wait_box(message)
+            WAIT_BOX_VISIBLE = True
+        else:
+            ida_kernwin.replace_wait_box(message)
+        if hasattr(ida_kernwin, "user_cancelled") and ida_kernwin.user_cancelled():
+            raise AuditCancelled()
+    except AuditCancelled:
+        raise
+    except Exception:
+        pass
+
+
+def hide_progress():
+    global WAIT_BOX_VISIBLE
+    if ida_kernwin is not None and WAIT_BOX_VISIBLE:
+        try:
+            ida_kernwin.hide_wait_box()
+        except Exception:
+            pass
+    WAIT_BOX_VISIBLE = False
 
 def clean(value, limit=900):
     value = str(value).replace("\r", " ").replace("\n", " ")
@@ -305,9 +377,11 @@ def disasm(ea):
 def remember_function(func, priority=False):
     if not func:
         return
-    if all(existing[0] != func[0] for existing in discovered_functions):
+    if func[0] not in discovered_function_starts:
+        discovered_function_starts.add(func[0])
         discovered_functions.append(func)
-    if priority and all(existing[0] != func[0] for existing in priority_functions):
+    if priority and func[0] not in priority_function_starts:
+        priority_function_starts.add(func[0])
         priority_functions.append(func)
 
 
@@ -1027,15 +1101,27 @@ CAMERA_PITCH_OFFSETS = {
 }
 CAMERA_PITCH_OFFSET_MIN = 0x3AAC
 CAMERA_PITCH_OFFSET_MAX = 0x3AF0
-CAMERA_PITCH_MAX_STRINGS = 500
-CAMERA_PITCH_MAX_STRING_XREFS = 100
-CAMERA_PITCH_MAX_OPERAND_HITS = 500
-CAMERA_PITCH_MAX_CONTEXTS = 120
-CAMERA_PITCH_MAX_FUNCTIONS = 48
-CAMERA_PITCH_MAX_HELPERS = 24
+
+CAMERA_PITCH_MAX_STRINGS = 160
+CAMERA_PITCH_MAX_STRING_XREFS = 20
+CAMERA_PITCH_MAX_OPERAND_HITS = 240
+CAMERA_PITCH_MAX_CONTEXTS = 48
+CAMERA_PITCH_MAX_FUNCTIONS = 12
+CAMERA_PITCH_MAX_HELPERS = 6
+CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS = 180
+CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION = 1200
+CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS = 240
+CAMERA_PITCH_MAX_TRACE_CALLERS = 40
+CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS = 12
+CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES = 0x10000
+CAMERA_PITCH_STRONG_RE = re.compile(
+    r"(?:ProcessViewRotation|LimitViewPitch|ViewPitchMin|ViewPitchMax|PlayerCameraManager)",
+    re.IGNORECASE
+)
 camera_pitch_candidates = {}
 camera_pitch_name_matches = set()
 camera_pitch_offset_functions = set()
+camera_pitch_offset_scanned = set()
 camera_pitch_string_count = 0
 camera_pitch_xref_count = 0
 camera_pitch_exact_displacements = 0
@@ -1053,44 +1139,80 @@ def add_camera_pitch_candidate(func, reason):
     remember_function(func, priority=True)
 
 
+def dump_camera_instruction_window(func, xref_ea, marker_label="XREF"):
+    # Inspect only a small local address range, not the whole containing function.
+    try:
+        radius = MAX_CONTEXT_INSTRUCTIONS * 4
+        lo = max(func[0], xref_ea - radius)
+        hi = min(func[1], xref_ea + radius + 4)
+        items = list(idautils.Heads(lo, hi))
+    except Exception:
+        items = []
+    if not items:
+        add("    INSTRUCTION_WINDOW=<unavailable>")
+        return
+    index = min(range(len(items)), key=lambda i: abs(items[i] - xref_ea))
+    if abs(items[index] - xref_ea) > 16:
+        add("    INSTRUCTION_WINDOW=<xref is not near an item head>")
+        return
+    begin = max(0, index - MAX_CONTEXT_INSTRUCTIONS)
+    finish = min(len(items), index + MAX_CONTEXT_INSTRUCTIONS + 1)
+    for ea in items[begin:finish]:
+        marker = "  <== " + marker_label if ea == xref_ea else ""
+        add("      0x%X  %s%s" % (ea, disasm(ea), marker))
+
+
 def scan_camera_pitch_strings():
     global camera_pitch_string_count, camera_pitch_xref_count
+    hits = []
+    total_strings = 0
+    report_progress("Enumerating IDB strings", force=True)
     try:
-        strings = list(idautils.Strings())
+        for item in idautils.Strings():
+            total_strings += 1
+            if total_strings % 5000 == 0:
+                report_progress("Enumerating IDB strings", total_strings)
+            try:
+                value = str(item)
+                ea = int(item.ea)
+            except Exception:
+                continue
+            if CAMERA_PITCH_STRING_RE.search(value):
+                hits.append((ea, value))
+    except AuditCancelled:
+        raise
     except Exception:
         add("CAMERA_STRING_ENUMERATION_ERROR")
         add(traceback.format_exc())
         return 0
-    hits = []
-    for item in strings:
-        try:
-            value = str(item)
-            ea = int(item.ea)
-        except Exception:
-            continue
-        if CAMERA_PITCH_STRING_RE.search(value):
-            hits.append((ea, value))
+
     hits.sort(key=lambda hit: (
-        0 if re.search(r"ProcessViewRotation|LimitViewPitch|ViewPitchMin|ViewPitchMax|PlayerCameraManager", hit[1], re.I) else 1,
+        0 if CAMERA_PITCH_STRONG_RE.search(hit[1]) else 1,
         hit[0]
     ))
     camera_pitch_string_count = len(hits)
     add("=" * 96)
     add("CAMERA / VIEW ROTATION / PITCH LIMIT STRINGS")
     add("ALL_IDA_STRINGS=%d MATCHED=%d EMITTED=%d" % (
-        len(strings), len(hits), min(len(hits), CAMERA_PITCH_MAX_STRINGS)
+        total_strings, len(hits), min(len(hits), CAMERA_PITCH_MAX_STRINGS)
     ))
-    for string_ea, value in hits[:CAMERA_PITCH_MAX_STRINGS]:
+    for index, (string_ea, value) in enumerate(hits[:CAMERA_PITCH_MAX_STRINGS], 1):
+        if index % 20 == 0:
+            report_progress("Resolving xrefs to camera strings", index, min(len(hits), CAMERA_PITCH_MAX_STRINGS))
         try:
-            refs = list(idautils.XrefsTo(string_ea, 0))
+            refs = list(itertools.islice(
+                idautils.XrefsTo(string_ea, 0), CAMERA_PITCH_MAX_STRING_XREFS + 1
+            ))
         except Exception as exc:
             refs = []
             add("XREF_ERROR 0x%X %s" % (string_ea, clean(exc, 300)))
+        xrefs_truncated = len(refs) > CAMERA_PITCH_MAX_STRING_XREFS
+        refs = refs[:CAMERA_PITCH_MAX_STRING_XREFS]
         add("-" * 72)
-        add("STRING 0x%X XREFS=%d VALUE=%s" % (
-            string_ea, len(refs), clean(value, 1000)
+        add("STRING 0x%X XREFS_READ=%d TRUNCATED=%s VALUE=%s" % (
+            string_ea, len(refs), xrefs_truncated, clean(value, 1000)
         ))
-        for ref in refs[:CAMERA_PITCH_MAX_STRING_XREFS]:
+        for ref in refs:
             camera_pitch_xref_count += 1
             source_ea = int(ref.frm)
             func = owner(source_ea)
@@ -1105,104 +1227,144 @@ def scan_camera_pitch_strings():
                 add("    FUNCTION=0x%X-0x%X %s" % (
                     func[0], func[1], clean(func[2], 280)
                 ))
-                dump_instruction_window(func, source_ea, "CAMERA STRING XREF")
-        if len(refs) > CAMERA_PITCH_MAX_STRING_XREFS:
-            add("  XREFS_OMITTED=%d" % (len(refs) - CAMERA_PITCH_MAX_STRING_XREFS))
+                dump_camera_instruction_window(func, source_ea, "CAMERA STRING XREF")
+        if xrefs_truncated:
+            add("  XREFS_OMITTED=AT_LEAST_1")
     if len(hits) > CAMERA_PITCH_MAX_STRINGS:
         add("MATCHED_STRINGS_OMITTED=%d" % (len(hits) - CAMERA_PITCH_MAX_STRINGS))
+    add("STRINGS_ENUMERATED=%d" % total_strings)
     add("")
-    return len(strings)
+    report_progress("Camera string/xref pass complete", force=True)
+    return total_strings
 
 
 def scan_camera_pitch_function_names():
     hits = []
+    named_items = 0
+    report_progress("Scanning named IDB symbols", force=True)
     try:
-        function_starts = list(idautils.Functions())
+        for ea, name in idautils.Names():
+            named_items += 1
+            if named_items % 10000 == 0:
+                report_progress("Scanning named IDB symbols", named_items)
+            if not CAMERA_PITCH_FUNCTION_RE.search(name or ""):
+                continue
+            func = owner(ea)
+            if func:
+                hits.append(func)
+                camera_pitch_name_matches.add(func[0])
+                add_camera_pitch_candidate(func, "IDB function-name match: " + clean(name, 180))
+    except AuditCancelled:
+        raise
     except Exception as exc:
-        add("CAMERA_FUNCTION_ENUMERATION_ERROR=" + clean(exc, 400))
-        return 0
-    for ea in function_starts:
-        name = idc.get_func_name(ea) or ""
-        if not CAMERA_PITCH_FUNCTION_RE.search(name):
-            continue
-        func = owner(ea)
-        if func:
-            hits.append(func)
-            camera_pitch_name_matches.add(func[0])
-            add_camera_pitch_candidate(func, "IDB function-name match")
+        add("CAMERA_FUNCTION_NAME_ENUMERATION_ERROR=" + clean(exc, 400))
+    unique = {func[0]: func for func in hits}
+    ordered = [unique[key] for key in sorted(unique)]
     add("=" * 96)
-    add("CAMERA / PITCH-RELATED IDB FUNCTION NAMES=%d" % len(hits))
-    for func in hits:
+    add("CAMERA / PITCH-RELATED NAMED FUNCTIONS=%d NAMED_IDB_ITEMS_SCANNED=%d" % (
+        len(ordered), named_items
+    ))
+    for func in ordered:
         add("FUNCTION 0x%X-0x%X %s" % (
             func[0], func[1], clean(func[2], 320)
         ))
     add("")
-    return len(hits)
+    report_progress("Named-symbol pass complete", force=True)
+    return len(ordered)
 
 
-def scan_camera_pitch_offset_operands():
+def scan_camera_pitch_offset_operands(function_starts, scan_label):
     global camera_pitch_exact_displacements, camera_pitch_near_displacements
     global camera_pitch_exact_immediates, camera_pitch_near_immediates
     displ = getattr(idc, "o_displ", None)
     imm = getattr(idc, "o_imm", None)
     accepted = {kind for kind in (displ, imm) if kind is not None}
-    hits = []
-    add("=" * 96)
-    add("ARM64 OPERAND SCAN AROUND HISTORICAL SDK 1.0.0.41 FIELDS")
-    add("ViewPitchMin=0x3ACC; ViewPitchMax=0x3AD0")
-    add("SEARCH_WINDOW=0x%X..0x%X" % (
-        CAMERA_PITCH_OFFSET_MIN, CAMERA_PITCH_OFFSET_MAX
+    starts = sorted(set(
+        int(ea) for ea in function_starts
+        if int(ea) not in camera_pitch_offset_scanned
     ))
-    add("DISPLACEMENTS AND IMMEDIATES ARE DISTINCT EVIDENCE TYPES")
-    try:
-        functions = list(idautils.Functions())
-    except Exception as exc:
-        add("OFFSET_FUNCTION_ENUMERATION_ERROR=" + clean(exc, 400))
-        return 0, 0, 0, 0
-    for function_ea in functions:
+    if len(starts) > CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS:
+        add("OFFSET_SCAN_FUNCTIONS_OMITTED=%d" % (
+            len(starts) - CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS
+        ))
+        starts = starts[:CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS]
+
+    hits = []
+    scanned_instructions = 0
+    add("=" * 96)
+    add("ARM64 PITCH-OFFSET OPERAND SCAN: " + scan_label)
+    add("SCOPE=CAMERA_CANDIDATE_FUNCTIONS_ONLY; NO_WHOLE_IDB_INSTRUCTION_SCAN")
+    add("HISTORICAL_SDK41_CANDIDATES=ViewPitchMin:0x3ACC,ViewPitchMax:0x3AD0")
+    add("FUNCTIONS_SELECTED=%d" % len(starts))
+    for function_index, function_ea in enumerate(starts, 1):
+        if function_index % 10 == 0:
+            report_progress(
+                "Checking candidate-function operands (" + scan_label + ")",
+                function_index, len(starts)
+            )
         func = ida_funcs.get_func(function_ea)
         if func is None:
             continue
+        camera_pitch_offset_scanned.add(func.start_ea)
+        name = idc.get_func_name(func.start_ea) or ("sub_%X" % func.start_ea)
         try:
-            for insn in idautils.FuncItems(func.start_ea):
-                for operand in range(8):
-                    kind = idc.get_operand_type(insn, operand)
-                    if kind == getattr(idc, "o_void", 0):
-                        break
-                    if kind not in accepted:
-                        continue
-                    value = int(idc.get_operand_value(insn, operand))
-                    if not (CAMERA_PITCH_OFFSET_MIN <= value <= CAMERA_PITCH_OFFSET_MAX):
-                        continue
-                    is_displ = kind == displ
-                    exact = value in CAMERA_PITCH_OFFSETS
-                    name = idc.get_func_name(func.start_ea) or ("sub_%X" % func.start_ea)
-                    hits.append((
-                        0 if is_displ and exact else 1 if is_displ else 2 if exact else 3,
-                        insn, operand, value, is_displ, exact,
-                        func.start_ea, func.end_ea, name,
-                        idc.print_operand(insn, operand) or ""
-                    ))
-                    camera_pitch_offset_functions.add(func.start_ea)
-                    reason = ("displacement" if is_displ else "immediate") + " operand 0x%X" % value
-                    if exact:
-                        reason += " equals SDK41 candidate; current-build field use is unconfirmed"
-                    add_camera_pitch_candidate(
-                        (func.start_ea, func.end_ea, name), reason
-                    )
-                    if is_displ:
-                        if exact: camera_pitch_exact_displacements += 1
-                        else: camera_pitch_near_displacements += 1
-                    else:
-                        if exact: camera_pitch_exact_immediates += 1
-                        else: camera_pitch_near_immediates += 1
+            items = list(itertools.islice(
+                idautils.FuncItems(func.start_ea),
+                CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION + 1
+            ))
         except Exception as exc:
             add("OFFSET_SCAN_ERROR FUNCTION=0x%X NAME=%s ERROR=%s" % (
-                func.start_ea, clean(idc.get_func_name(func.start_ea) or "", 160),
-                clean(exc, 360)
+                func.start_ea, clean(name, 160), clean(exc, 360)
             ))
+            continue
+        truncated = len(items) > CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION
+        if truncated:
+            items = items[:CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION]
+        scanned_instructions += len(items)
+        for insn in items:
+            for operand in range(6):
+                kind = idc.get_operand_type(insn, operand)
+                if kind == getattr(idc, "o_void", 0):
+                    break
+                if kind not in accepted:
+                    continue
+                value = int(idc.get_operand_value(insn, operand))
+                if not (CAMERA_PITCH_OFFSET_MIN <= value <= CAMERA_PITCH_OFFSET_MAX):
+                    continue
+                is_displ = kind == displ
+                exact = value in CAMERA_PITCH_OFFSETS
+                hits.append((
+                    0 if is_displ and exact else 1 if is_displ else 2 if exact else 3,
+                    insn, operand, value, is_displ, exact,
+                    func.start_ea, func.end_ea, name,
+                    idc.print_operand(insn, operand) or ""
+                ))
+                camera_pitch_offset_functions.add(func.start_ea)
+                reason = ("displacement" if is_displ else "immediate") + " operand 0x%X" % value
+                if exact:
+                    reason += " equals SDK41 candidate; current-build field use is unconfirmed"
+                add_camera_pitch_candidate(
+                    (func.start_ea, func.end_ea, name), reason
+                )
+                if is_displ:
+                    if exact:
+                        camera_pitch_exact_displacements += 1
+                    else:
+                        camera_pitch_near_displacements += 1
+                else:
+                    if exact:
+                        camera_pitch_exact_immediates += 1
+                    else:
+                        camera_pitch_near_immediates += 1
+        if truncated:
+            add("FUNCTION_INSTRUCTION_SCAN_CAPPED FUNCTION=0x%X LIMIT=%d" % (
+                func.start_ea, CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION
+            ))
+
     hits.sort(key=lambda hit: (hit[0], hit[6], hit[1], hit[2]))
-    add("OFFSET_OPERAND_HITS=%d" % len(hits))
+    add("OFFSET_OPERAND_HITS=%d INSTRUCTIONS_CHECKED=%d FUNCTIONS_SCANNED=%d" % (
+        len(hits), scanned_instructions, len(camera_pitch_offset_scanned)
+    ))
     add("EXACT_DISPLACEMENTS=%d NEARBY_DISPLACEMENTS=%d" % (
         camera_pitch_exact_displacements, camera_pitch_near_displacements
     ))
@@ -1221,16 +1383,127 @@ def scan_camera_pitch_offset_operands():
         ))
         add("  " + disasm(insn))
         if index < CAMERA_PITCH_MAX_CONTEXTS:
-            dump_instruction_window((start, end, name), insn, "PITCH OFFSET OPERAND")
+            dump_camera_instruction_window((start, end, name), insn, "PITCH OFFSET OPERAND")
     if len(hits) > CAMERA_PITCH_MAX_OPERAND_HITS:
-        add("OFFSET_OPERANDS_OMITTED=%d" % (len(hits) - CAMERA_PITCH_MAX_OPERAND_HITS))
+        add("OFFSET_OPERANDS_OMITTED=%d" % (
+            len(hits) - CAMERA_PITCH_MAX_OPERAND_HITS
+        ))
     if not hits:
-        add("NO_OPERANDS_IN_CANDIDATE_WINDOW")
+        add("NO_PITCH_OFFSET_OPERANDS_IN_SELECTED_CAMERA_FUNCTIONS")
     add("")
-    return (
-        camera_pitch_exact_displacements, camera_pitch_near_displacements,
-        camera_pitch_exact_immediates, camera_pitch_near_immediates
-    )
+    report_progress("Candidate operand scan complete (" + scan_label + ")", force=True)
+    return len(hits)
+
+
+def dump_camera_function(func, reason):
+    start, end, name = func
+    add("=" * 96)
+    add("CAMERA FUNCTION TRACE: " + clean(reason, 320))
+    add("FUNCTION=0x%X-0x%X %s SIZE=0x%X" % (
+        start, end, clean(name, 320), end - start
+    ))
+    try:
+        callers = list(itertools.islice(
+            idautils.CodeRefsTo(start, False),
+            CAMERA_PITCH_MAX_TRACE_CALLERS + 1
+        ))
+    except Exception as exc:
+        callers = []
+        add("CALLER_ENUMERATION_ERROR=" + clean(exc, 400))
+    callers_truncated = len(callers) > CAMERA_PITCH_MAX_TRACE_CALLERS
+    callers = sorted(set(int(ea) for ea in callers[:CAMERA_PITCH_MAX_TRACE_CALLERS]))
+    add("CODE_CALLERS_READ=%d TRUNCATED=%s" % (len(callers), callers_truncated))
+    for ref_ea in callers:
+        caller = owner(ref_ea)
+        if caller:
+            add("  CALLER 0x%X FUNC=0x%X-0x%X %s | %s" % (
+                ref_ea, caller[0], caller[1], clean(caller[2], 240), disasm(ref_ea)
+            ))
+        else:
+            add("  CALLER 0x%X | %s" % (ref_ea, disasm(ref_ea)))
+
+    try:
+        items = list(itertools.islice(
+            idautils.FuncItems(start), CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS + 1
+        ))
+    except Exception as exc:
+        items = []
+        add("FUNCTION_ITEM_ENUMERATION_ERROR=" + clean(exc, 400))
+    truncated = len(items) > CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS
+    items = items[:CAMERA_PITCH_MAX_TRACE_INSTRUCTIONS]
+    add("DISASSEMBLY_INSTRUCTIONS=%d TRUNCATED=%s" % (len(items), truncated))
+    direct_callees = {}
+    for insn in items:
+        add("  0x%X  %s" % (insn, disasm(insn)))
+        if (idc.print_insn_mnem(insn) or "").upper() != "BL":
+            continue
+        try:
+            for target_ea in idautils.CodeRefsFrom(insn, False):
+                callee = owner(int(target_ea))
+                if callee and callee[0] != start:
+                    direct_callees[callee[0]] = callee
+        except Exception:
+            pass
+    add("DIRECT_CALLEES=%d" % len(direct_callees))
+    for callee in sorted(direct_callees.values(), key=lambda item: item[0]):
+        add("  CALLEE 0x%X-0x%X %s" % (
+            callee[0], callee[1], clean(callee[2], 280)
+        ))
+    return direct_callees
+
+
+def dump_camera_pseudocode(functions):
+    add("=" * 96)
+    add("HEX-RAYS PSEUDOCODE — SELECTED CAMERA FUNCTIONS ONLY")
+    if ida_hexrays is None:
+        add("IDA_HEXRAYS_IMPORT_UNAVAILABLE")
+        return 0
+    try:
+        if not ida_hexrays.init_hexrays_plugin():
+            add("HEX-RAYS_PLUGIN_NOT_INITIALIZED")
+            return 0
+    except Exception:
+        add("HEX-RAYS_INIT_ERROR")
+        add(traceback.format_exc())
+        return 0
+
+    selected = []
+    seen = set()
+    for func, reason in functions:
+        if func[0] in seen:
+            continue
+        seen.add(func[0])
+        selected.append((func, reason))
+        if len(selected) >= CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS:
+            break
+    add("DECOMPILE_SELECTED=%d LIMIT=%d" % (
+        len(selected), CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS
+    ))
+    decompiled = 0
+    for index, (func, reason) in enumerate(selected, 1):
+        report_progress("Hex-Rays camera pseudocode", index, len(selected), force=True)
+        start, end, name = func
+        add("-" * 80)
+        add("PSEUDOCODE_FUNCTION 0x%X-0x%X %s REASON=%s" % (
+            start, end, clean(name, 280), clean(reason, 280)
+        ))
+        if end - start > CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES:
+            add("PSEUDOCODE_SKIPPED=FUNCTION_SIZE_LIMIT SIZE=0x%X LIMIT=0x%X" % (
+                end - start, CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES
+            ))
+            continue
+        try:
+            pseudocode = ida_hexrays.decompile(start)
+            if pseudocode is None:
+                add("DECOMPILE_RETURNED_NONE")
+            else:
+                add(str(pseudocode))
+                decompiled += 1
+        except Exception:
+            add("DECOMPILE_ERROR")
+            add(traceback.format_exc())
+    add("PSEUDOCODE_SUCCESS_COUNT=%d" % decompiled)
+    return decompiled
 
 
 def main_camera_pitch():
@@ -1242,25 +1515,36 @@ def main_camera_pitch():
     add("READ_ONLY_IDB=YES BYTE_PATCHES=NO IDB_RENAMES=NO IDB_COMMENTS=NO")
     add("PROCESS_ATTACH=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITE=NO")
     add("SDK41_OFFSET_CANDIDATES_UNVERIFIED_FOR_CURRENT_BUILD=YES")
+    add("OFFSET_SEARCH_IS_TARGETED_NOT_GLOBAL=YES")
+    add("LIMITS: strings=%d xrefs_per_string=%d offset_functions=%d traced=%d helpers=%d pseudocode=%d" % (
+        CAMERA_PITCH_MAX_STRINGS, CAMERA_PITCH_MAX_STRING_XREFS,
+        CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS, CAMERA_PITCH_MAX_FUNCTIONS,
+        CAMERA_PITCH_MAX_HELPERS, CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS
+    ))
+
     total_strings = scan_camera_pitch_strings()
     named_functions = scan_camera_pitch_function_names()
-    exact_d, near_d, exact_i, near_i = scan_camera_pitch_offset_operands()
+
+    initial_starts = sorted(camera_pitch_candidates)
+    report_progress("Scanning candidate functions for SDK offset operands", force=True)
+    scan_camera_pitch_offset_operands(initial_starts, "string-xref and named-function candidates")
+
+    def rank_candidate(start, reasons):
+        name = idc.get_func_name(start) or ("sub_%X" % start)
+        reason_text = " ".join(reasons)
+        if start in camera_pitch_offset_functions and any(
+            reason.startswith("displacement operand") for reason in reasons
+        ):
+            return 0
+        if CAMERA_PITCH_STRONG_RE.search(name + " " + reason_text):
+            return 1
+        return 2
 
     ordered = []
     for start, reasons in camera_pitch_candidates.items():
         func = owner(start)
-        if not func:
-            continue
-        exact_displ = any(
-            reason.startswith("displacement operand 0x3ACC") or
-            reason.startswith("displacement operand 0x3AD0")
-            for reason in reasons
-        )
-        rank = 0 if exact_displ else (
-            1 if start in camera_pitch_offset_functions else
-            2 if start in camera_pitch_name_matches else 3
-        )
-        ordered.append((rank, start, func, reasons))
+        if func:
+            ordered.append((rank_candidate(start, reasons), start, func, reasons))
     ordered.sort(key=lambda item: (item[0], item[1]))
 
     add("=" * 96)
@@ -1272,52 +1556,64 @@ def main_camera_pitch():
         for reason in reasons:
             add("  REASON=" + clean(reason, 500))
 
+    trace_targets = ordered[:CAMERA_PITCH_MAX_FUNCTIONS]
     helper_candidates = {}
-    traced = 0
-    for rank, _, func, reasons in ordered[:CAMERA_PITCH_MAX_FUNCTIONS]:
-        callees = dump_frame_pacer_function(
-            func[0], "camera pitch candidate; " + "; ".join(reasons[:5])
+    trace_count = 0
+    for index, (rank, _, func, reasons) in enumerate(trace_targets, 1):
+        report_progress("Tracing camera-related functions", index, len(trace_targets), force=True)
+        callees = dump_camera_function(
+            func, "candidate rank=%d; %s" % (rank, "; ".join(reasons[:4]))
         )
-        traced += 1
-        inspect_helpers = (
-            func[0] in camera_pitch_offset_functions or
-            re.search(r"ProcessViewRotation|LimitViewPitch|PlayerCameraManager", func[2], re.I)
-        )
-        if inspect_helpers:
-            for callee in callees:
-                if callee in camera_pitch_candidates or callee in trace_dumped_functions:
-                    continue
-                helper = owner(callee)
-                if helper:
-                    helper_candidates.setdefault(
-                        helper[0], (helper, "one-hop direct callee of " + func[2])
-                    )
+        trace_count += 1
+        if rank <= 1 or func[0] in camera_pitch_offset_functions:
+            for callee_start, callee in callees.items():
+                if callee_start not in camera_pitch_candidates:
+                    helper_candidates.setdefault(callee_start, callee)
 
-    add("=" * 96)
-    add("ONE-HOP CAMERA / PITCH HELPERS=%d" % len(helper_candidates))
-    helper_count = 0
-    for _, (helper, reason) in sorted(helper_candidates.items())[:CAMERA_PITCH_MAX_HELPERS]:
-        dump_frame_pacer_function(helper[0], reason)
-        helper_count += 1
-    dump_pseudocode()
+    helper_items = [
+        helper_candidates[key]
+        for key in sorted(helper_candidates)
+    ][:CAMERA_PITCH_MAX_HELPERS]
+    if helper_items:
+        scan_camera_pitch_offset_operands(
+            [func[0] for func in helper_items],
+            "one-hop direct callees of high-priority camera candidates"
+        )
+        for index, func in enumerate(helper_items, 1):
+            report_progress("Tracing direct camera helpers", index, len(helper_items), force=True)
+            dump_camera_function(func, "one-hop direct callee of a high-priority camera function")
+
+    pseudocode_targets = []
+    for rank, _, func, reasons in ordered:
+        pseudocode_targets.append((
+            func, "candidate rank=%d; %s" % (rank, "; ".join(reasons[:4]))
+        ))
+    for func in helper_items:
+        pseudocode_targets.append((func, "one-hop direct camera helper"))
+    pseudocode_count = dump_camera_pseudocode(pseudocode_targets)
 
     add("=" * 96)
     add("CAMERA-PITCH SUMMARY")
     add("TOTAL_IDA_STRINGS=%d CAMERA_STRINGS=%d CAMERA_STRING_XREFS=%d" % (
         total_strings, camera_pitch_string_count, camera_pitch_xref_count
     ))
-    add("NAMED_CAMERA_FUNCTIONS=%d CANDIDATE_FUNCTIONS=%d TRACED=%d HELPERS=%d" % (
-        named_functions, len(ordered), traced, helper_count
+    add("NAMED_CAMERA_FUNCTIONS=%d CANDIDATE_FUNCTIONS=%d TRACED=%d HELPERS=%d PSEUDOCODE=%d" % (
+        named_functions, len(ordered), trace_count, len(helper_items), pseudocode_count
+    ))
+    add("OFFSET_SCAN_FUNCTIONS=%d OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION_MAX=%d" % (
+        len(camera_pitch_offset_scanned),
+        CAMERA_PITCH_MAX_OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION
     ))
     add("EXACT_DISPLACEMENTS=%d NEARBY_DISPLACEMENTS=%d EXACT_IMMEDIATES=%d NEARBY_IMMEDIATES=%d" % (
-        exact_d, near_d, exact_i, near_i
+        camera_pitch_exact_displacements, camera_pitch_near_displacements,
+        camera_pitch_exact_immediates, camera_pitch_near_immediates
     ))
     add("CURRENT_BUILD_OFFSETS_CONFIRMED=NO")
     add("OPEN_WORLD_CLAMP_IMPLEMENTATION_CONFIRMED=NO")
+    add("OFFSET_SCAN_SCOPE=ONLY_FUNCTIONS_DISCOVERED_FROM_CAMERA_STRINGS_XREFS_NAMES_AND_SELECTED_DIRECT_CALLEES")
+    add("NO_GLOBAL_INSTRUCTION_SWEEP=YES")
     add("FUNCTION_PSEUDOCODE_CHARACTER_TRUNCATION=NONE")
     add("READ_ONLY=YES (IDB and executable unchanged; no process/runtime memory access)")
-
-
 
 def main():
     if AUDIT_PROFILE == "camera_pitch":
@@ -1388,56 +1684,88 @@ def main():
     add("READ_ONLY=YES (IDB and game binary unchanged)")
 
 
+
 def run_and_save_report():
-    try:
-        main()
-        report = "\n".join(lines) + "\n"
-    except Exception:
-        report = "\n".join(lines) + "\nSCRIPT_RUNTIME_ERROR=YES\n" + traceback.format_exc()
+    global REPORT_HANDLE, REPORT_LINE_COUNT
+    completed = False
+    runtime_error = False
     try:
         if not OUTPUT_DIR.is_dir():
-            raise FileNotFoundError("Established report directory is missing: " + str(OUTPUT_DIR))
-        if OUTPUT.exists():
-            raise FileExistsError("Refusing to overwrite: " + str(OUTPUT))
-        OUTPUT.write_text(report, encoding="utf-8")
+            raise FileNotFoundError(
+                "Established report directory is unavailable: " + str(OUTPUT_DIR)
+            )
+        REPORT_HANDLE = OUTPUT.open("x", encoding="utf-8")
+        REPORT_LINE_COUNT = 0
+        add("IDA_CAMERA_PITCH_AUDIT_STARTED=" + STAMP)
+        add("REPORT_PATH=" + str(OUTPUT))
+        try:
+            main()
+            add("AUDIT_STATUS=COMPLETE")
+            completed = True
+        except AuditCancelled:
+            add("AUDIT_STATUS=INTERRUPTED_BY_USER")
+            add("REPORT_IS_PARTIAL=YES")
+        except Exception:
+            runtime_error = True
+            add("SCRIPT_RUNTIME_ERROR=YES")
+            add(traceback.format_exc())
+            add("AUDIT_STATUS=ERROR")
+        finally:
+            flush_report()
+            if REPORT_HANDLE is not None:
+                REPORT_HANDLE.close()
+                REPORT_HANDLE = None
+            hide_progress()
+
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_BYTES=%d" % OUTPUT.stat().st_size)
         print("REPORT_WRITE_STATUS=PASS")
-        print("IDA_RESEARCH_AUDIT_COMPLETE=YES")
-        sender = Path.home() / "SpTry2" / "tools" / "send_ida_report.sh"
-        if sender.is_file():
-            print("REPORT_TRANSFER_START=" + str(sender))
-            try:
-                transfer = subprocess.run(
-                    ["/bin/bash", str(sender), str(OUTPUT)],
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    capture_output=True,
-                    check=False,
-                )
-                if transfer.stdout:
-                    safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
-                    print(safe_stdout, end="" if safe_stdout.endswith("\n") else "\n")
-                if transfer.stderr:
-                    print("REPORT_TRANSFER_STDERR_BEGIN")
-                    safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
-                    print(safe_stderr, end="" if safe_stderr.endswith("\n") else "\n")
-                    print("REPORT_TRANSFER_STDERR_END")
-                if transfer.returncode == 0:
-                    print("REPORT_TRANSFER_STATUS=PASS")
-                else:
-                    print("REPORT_TRANSFER_STATUS=FAILED EXIT_CODE=%d" % transfer.returncode)
-            except Exception:
-                print("REPORT_TRANSFER_STATUS=FAILED")
-                print(traceback.format_exc())
+        if completed and not runtime_error:
+            print("IDA_RESEARCH_AUDIT_COMPLETE=YES")
+            sender = Path.home() / "SpTry2" / "tools" / "send_ida_report.sh"
+            if sender.is_file():
+                print("REPORT_TRANSFER_START=" + str(sender))
+                try:
+                    transfer = subprocess.run(
+                        ["/bin/bash", str(sender), str(OUTPUT)],
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        capture_output=True,
+                        check=False,
+                    )
+                    if transfer.stdout:
+                        safe_stdout = transfer.stdout.encode("ascii", errors="backslashreplace").decode("ascii")
+                        print(safe_stdout, end="" if safe_stdout.endswith("\n") else "\n")
+                    if transfer.stderr:
+                        print("REPORT_TRANSFER_STDERR_BEGIN")
+                        safe_stderr = transfer.stderr.encode("ascii", errors="backslashreplace").decode("ascii")
+                        print(safe_stderr, end="" if safe_stderr.endswith("\n") else "\n")
+                        print("REPORT_TRANSFER_STDERR_END")
+                    if transfer.returncode == 0:
+                        print("REPORT_TRANSFER_STATUS=PASS")
+                    else:
+                        print("REPORT_TRANSFER_STATUS=FAILED EXIT_CODE=%d" % transfer.returncode)
+                except Exception:
+                    print("REPORT_TRANSFER_STATUS=FAILED")
+                    print(traceback.format_exc())
+            else:
+                print("REPORT_TRANSFER_STATUS=SKIPPED SENDER_NOT_FOUND=" + str(sender))
         else:
-            print("REPORT_TRANSFER_STATUS=SKIPPED SENDER_NOT_FOUND=" + str(sender))
+            print("IDA_RESEARCH_AUDIT_COMPLETE=NO")
+            print("REPORT_TRANSFER_STATUS=SKIPPED_INCOMPLETE_REPORT")
     except Exception:
+        hide_progress()
+        if REPORT_HANDLE is not None:
+            try:
+                REPORT_HANDLE.flush()
+                REPORT_HANDLE.close()
+            except Exception:
+                pass
+            REPORT_HANDLE = None
         print("REPORT_PATH=" + str(OUTPUT))
         print("REPORT_WRITE_STATUS=FAILED")
         print("REPORT_WRITE_ERROR=" + traceback.format_exc())
-
 
 if __name__ == "__main__":
     run_and_save_report()
