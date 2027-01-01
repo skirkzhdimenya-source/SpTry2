@@ -1128,6 +1128,9 @@ CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH = 2
 CAMERA_PITCH_MAX_DATA_CHAIN_NODES = 24
 CAMERA_PITCH_MAX_DATA_CHAIN_XREFS = 32
 CAMERA_PITCH_MAX_FORWARD_METADATA_RECORDS = 24
+CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS = 200000
+CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS = 5000000
+CAMERA_PITCH_MAX_GLOBAL_EXACT_STORED_HITS = 1000
 CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES = 0x10000
 CAMERA_PITCH_STRONG_RE = re.compile(
     r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
@@ -1149,6 +1152,10 @@ camera_pitch_data_chain_xref_count = 0
 camera_pitch_forward_metadata_tables_seen = set()
 camera_pitch_forward_metadata_records_seen = set()
 camera_pitch_forward_metadata_record_count = 0
+camera_pitch_global_exact_offset_functions = set()
+camera_pitch_global_exact_displacements = 0
+camera_pitch_global_exact_immediates = 0
+camera_pitch_global_exact_hit_count = 0
 camera_pitch_exact_displacements = 0
 camera_pitch_near_displacements = 0
 camera_pitch_exact_immediates = 0
@@ -1357,6 +1364,49 @@ def dump_camera_pitch_forward_metadata_records(table_ea, root_value):
         ))
         return
     camera_pitch_forward_metadata_tables_seen.add(table_key)
+
+    # Include the parent/header qwords immediately preceding the sibling-pointer
+    # array. The earlier window began at table_key + 8 and could miss its owner.
+    header_first = max(seg.start_ea, table_key - 0x20)
+    header_last = min(seg.end_ea, table_key + 0x08)
+    add("  FORWARD_METADATA_TABLE_HEADER EA=0x%X KEY=0x%X RANGE=0x%X-0x%X SOURCE=IDB_STATIC_BYTES" % (
+        table_ea, table_key, header_first, header_last
+    ))
+    for header_ea in range(header_first, header_last, 8):
+        raw = ida_bytes.get_bytes(header_ea, 8)
+        if raw is None or len(raw) != 8:
+            continue
+        value = int.from_bytes(raw, "little")
+        target_seg = ida_segment.getseg(value)
+        target_segment = idc.get_segm_name(value) if target_seg else ""
+        add("    HEADER_QWORD EA=0x%X RAW=%s VALUE=0x%016X NAME=%s TARGET_SEGMENT=%s" % (
+            header_ea, raw.hex(), value, clean(idc.get_name(value) or "", 160),
+            clean(target_segment, 80)
+        ))
+    try:
+        table_refs = list(idautils.XrefsTo(table_key, 0))
+        table_refs.sort(key=lambda x: (
+            int(getattr(x, "frm", 0)), int(getattr(x, "type", -1))
+        ))
+    except Exception as exc:
+        table_refs = []
+        add("  FORWARD_METADATA_TABLE_XREF_ERROR=%s" % clean(exc, 320))
+    add("  FORWARD_METADATA_TABLE_INCOMING_XREFS=%d" % len(table_refs))
+    for ref_index, ref in enumerate(table_refs[:CAMERA_PITCH_MAX_DATA_CHAIN_XREFS], 1):
+        ref_ea = int(ref.frm)
+        ref_func = owner(ref_ea)
+        add("    TABLE_BACKREF[%02d] FROM=0x%X TYPE=%s IS_CODE=%s DISASM=%s" % (
+            ref_index, ref_ea, xref_type_name(ref),
+            bool(getattr(ref, "iscode", False)), disasm(ref_ea)
+        ))
+        if ref_func:
+            add_camera_pitch_candidate(
+                ref_func, "incoming xref to ViewPitch field metadata table at 0x%X" % table_key
+            )
+            camera_pitch_data_chain_functions.add(ref_func[0])
+            dump_camera_instruction_window(ref_func, ref_ea, "VIEW PITCH TABLE OWNER")
+        else:
+            dump_camera_pitch_data_record(ref_ea, "incoming xref to ViewPitch field metadata table")
 
     first = max(seg.start_ea, center - 0x20)
     first = (first + 7) & ~7
@@ -1645,6 +1695,10 @@ def scan_camera_pitch_offset_operands(function_starts, scan_label):
     add("EXACT_IMMEDIATES=%d NEARBY_IMMEDIATES=%d" % (
         camera_pitch_exact_immediates, camera_pitch_near_immediates
     ))
+    add("GLOBAL_EXACT_OFFSET_HITS=%d DISPLACEMENTS=%d IMMEDIATES=%d UNIQUE_FUNCTIONS=%d" % (
+        camera_pitch_global_exact_hit_count, camera_pitch_global_exact_displacements,
+        camera_pitch_global_exact_immediates, len(camera_pitch_global_exact_offset_functions)
+    ))
     for index, hit in enumerate(hits[:CAMERA_PITCH_MAX_OPERAND_HITS]):
         _, insn, operand, value, is_displ, exact, start, end, name, operand_text = hit
         add("%s %s EA=0x%X FUNC=0x%X-0x%X %s OPERAND[%d]=%s VALUE=0x%X TEXT=%r %s" % (
@@ -1780,6 +1834,146 @@ def dump_camera_pseudocode(functions):
     return decompiled
 
 
+
+def scan_camera_pitch_exact_offsets_in_text():
+    """Search only the two exact ViewPitch offsets across defined __text functions."""
+    global camera_pitch_global_exact_displacements
+    global camera_pitch_global_exact_immediates
+    global camera_pitch_global_exact_hit_count
+
+    displ = getattr(idc, "o_displ", None)
+    imm = getattr(idc, "o_imm", None)
+    accepted = {kind for kind in (displ, imm) if kind is not None}
+    text_segments = []
+    for segment_start in idautils.Segments():
+        seg = ida_segment.getseg(segment_start)
+        if seg is not None and idc.get_segm_name(seg.start_ea) == "__text":
+            text_segments.append(seg)
+
+    add("=" * 96)
+    add("ARM64 EXACT VIEW-PITCH OFFSET SEARCH — ALL DEFINED FUNCTIONS IN __text")
+    add("SCOPE=__text ONLY; OPERANDS MUST EQUAL 0x3ACC OR 0x3AD0; NO NEARBY OFFSETS")
+    add("MAX_FUNCTIONS=%d MAX_INSTRUCTIONS=%d" % (
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS,
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS
+    ))
+    if not text_segments:
+        add("GLOBAL_EXACT_OFFSET_SCAN_STATUS=NO___text_SEGMENT")
+        return
+
+    starts = set()
+    for seg in text_segments:
+        try:
+            for function_ea in idautils.Functions(seg.start_ea, seg.end_ea):
+                func = ida_funcs.get_func(function_ea)
+                if func is not None and seg.start_ea <= func.start_ea < seg.end_ea:
+                    starts.add(func.start_ea)
+        except Exception as exc:
+            add("GLOBAL_EXACT_FUNCTION_ENUMERATION_ERROR=%s" % clean(exc, 400))
+
+    ordered_starts = sorted(starts)
+    enumerated_functions = len(ordered_starts)
+    function_limit_hit = enumerated_functions > CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS
+    if function_limit_hit:
+        ordered_starts = ordered_starts[:CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS]
+
+    add("TEXT_SEGMENTS=%d FUNCTIONS_ENUMERATED=%d FUNCTIONS_SELECTED=%d" % (
+        len(text_segments), enumerated_functions, len(ordered_starts)
+    ))
+    hits = []
+    functions_scanned = 0
+    instructions_checked = 0
+    instruction_limit_hit = False
+    scan_errors = 0
+
+    for function_index, function_ea in enumerate(ordered_starts, 1):
+        if function_index == 1 or function_index % 128 == 0:
+            report_progress(
+                "Searching exact ViewPitch offsets in __text",
+                function_index, len(ordered_starts)
+            )
+        func = ida_funcs.get_func(function_ea)
+        if func is None:
+            continue
+        name = idc.get_func_name(func.start_ea) or ("sub_%X" % func.start_ea)
+        try:
+            for insn in idautils.FuncItems(func.start_ea):
+                if instructions_checked >= CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS:
+                    instruction_limit_hit = True
+                    break
+                instructions_checked += 1
+                for operand in range(6):
+                    kind = idc.get_operand_type(insn, operand)
+                    if kind == getattr(idc, "o_void", 0):
+                        break
+                    if kind not in accepted:
+                        continue
+                    value = int(idc.get_operand_value(insn, operand))
+                    if value not in CAMERA_PITCH_OFFSETS:
+                        continue
+                    is_displ = kind == displ
+                    camera_pitch_global_exact_hit_count += 1
+                    if is_displ:
+                        camera_pitch_global_exact_displacements += 1
+                    else:
+                        camera_pitch_global_exact_immediates += 1
+                    camera_pitch_global_exact_offset_functions.add(func.start_ea)
+                    reason = "exact __text %s operand 0x%X" % (
+                        "displacement" if is_displ else "immediate", value
+                    )
+                    add_camera_pitch_candidate(
+                        (func.start_ea, func.end_ea, name), reason
+                    )
+                    if len(hits) < CAMERA_PITCH_MAX_GLOBAL_EXACT_STORED_HITS:
+                        hits.append((
+                            func.start_ea, func.end_ea, name, insn, operand,
+                            value, is_displ, idc.print_operand(insn, operand) or ""
+                        ))
+            functions_scanned += 1
+        except AuditCancelled:
+            raise
+        except Exception as exc:
+            scan_errors += 1
+            add("GLOBAL_EXACT_OFFSET_SCAN_ERROR FUNCTION=0x%X NAME=%s ERROR=%s" % (
+                func.start_ea, clean(name, 180), clean(exc, 360)
+            ))
+        if instruction_limit_hit:
+            break
+
+    hits.sort(key=lambda hit: (hit[3], hit[0], hit[4]))
+    truncated = function_limit_hit or instruction_limit_hit
+    add("GLOBAL_EXACT_OFFSET_FUNCTIONS_SCANNED=%d INSTRUCTIONS_CHECKED=%d" % (
+        functions_scanned, instructions_checked
+    ))
+    add("GLOBAL_EXACT_OFFSET_HITS=%d DISPLACEMENTS=%d IMMEDIATES=%d" % (
+        camera_pitch_global_exact_hit_count,
+        camera_pitch_global_exact_displacements,
+        camera_pitch_global_exact_immediates
+    ))
+    add("GLOBAL_EXACT_OFFSET_UNIQUE_FUNCTIONS=%d SCAN_ERRORS=%d TRUNCATED=%s" % (
+        len(camera_pitch_global_exact_offset_functions), scan_errors, truncated
+    ))
+    for index, hit in enumerate(hits):
+        start, end, name, insn, operand, value, is_displ, operand_text = hit
+        add("GLOBAL_EXACT %s EA=0x%X FUNC=0x%X-0x%X %s OPERAND[%d]=%s VALUE=0x%X TEXT=%r" % (
+            "DISPLACEMENT" if is_displ else "IMMEDIATE",
+            insn, start, end, clean(name, 240), operand,
+            "o_displ" if is_displ else "o_imm", value,
+            clean(operand_text, 180)
+        ))
+        add("  " + disasm(insn))
+        if index < CAMERA_PITCH_MAX_CONTEXTS:
+            dump_camera_instruction_window(
+                (start, end, name), insn, "EXACT VIEW-PITCH OFFSET"
+            )
+    if camera_pitch_global_exact_hit_count > len(hits):
+        add("GLOBAL_EXACT_OFFSET_HIT_DETAILS_OMITTED=%d" % (
+            camera_pitch_global_exact_hit_count - len(hits)
+        ))
+    add("GLOBAL_EXACT_OFFSET_SCAN_COMPLETE=%s" % (not truncated))
+    add("")
+
+
 def main_camera_pitch():
     add("SILVER PALACE — READ-ONLY OPEN-WORLD CAMERA PITCH AUDIT")
     add("=" * 96)
@@ -1789,7 +1983,11 @@ def main_camera_pitch():
     add("READ_ONLY_IDB=YES BYTE_PATCHES=NO IDB_RENAMES=NO IDB_COMMENTS=NO")
     add("PROCESS_ATTACH=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITE=NO")
     add("SDK41_OFFSET_CANDIDATES_UNVERIFIED_FOR_CURRENT_BUILD=YES")
-    add("OFFSET_SEARCH_IS_TARGETED_NOT_GLOBAL=YES")
+    add("OFFSET_SEARCH=CAMERA_CANDIDATES_PLUS_EXACT_0x3ACC_0x3AD0_ACROSS___text")
+    add("EXACT_TEXT_SCAN_LIMITS=functions:%d instructions:%d" % (
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS,
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS
+    ))
     add("LIMITS: strings=%d xrefs_per_string=%d offset_functions=%d traced=%d helpers=%d pseudocode=%d data_chain_depth=%d data_chain_nodes=%d data_chain_xrefs=%d" % (
         CAMERA_PITCH_MAX_STRINGS, CAMERA_PITCH_MAX_STRING_XREFS,
         CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS, CAMERA_PITCH_MAX_FUNCTIONS,
@@ -1808,6 +2006,7 @@ def main_camera_pitch():
     initial_starts = sorted(camera_pitch_candidates)
     report_progress("Scanning candidate functions for SDK offset operands", force=True)
     scan_camera_pitch_offset_operands(initial_starts, "string-xref and named-function candidates")
+    scan_camera_pitch_exact_offsets_in_text()
 
     def rank_candidate(start, reasons):
         name = idc.get_func_name(start) or ("sub_%X" % start)
@@ -1815,8 +2014,10 @@ def main_camera_pitch():
         combined = name + " " + reason_text
         if CAMERA_PITCH_FOCUS_FUNCTION_RE.search(combined):
             return 0
-        if start in camera_pitch_metadata_code_functions:
+        if start in camera_pitch_global_exact_offset_functions:
             return 1
+        if start in camera_pitch_metadata_code_functions:
+            return 2
         if start in camera_pitch_offset_functions and any(
             reason.startswith("displacement operand") for reason in reasons
         ):
@@ -1900,7 +2101,12 @@ def main_camera_pitch():
         camera_pitch_exact_displacements, camera_pitch_near_displacements,
         camera_pitch_exact_immediates, camera_pitch_near_immediates
     ))
-    add("CURRENT_BUILD_OFFSETS_CONFIRMED=NO")
+    add("CURRENT_BUILD_EXACT_OFFSET_CODE_REFERENCES_FOUND=%s" % (
+        camera_pitch_global_exact_hit_count > 0
+    ))
+    add("CURRENT_BUILD_FIELD_OWNER_CONFIRMED=NO")
+    add("CURRENT_BUILD_RUNTIME_OBJECT_CONFIRMED=NO")
+    add("CURRENT_BUILD_OFFSETS_CONFIRMED=NO (not yet a safe runtime patch target)")
     add("OPEN_WORLD_CLAMP_IMPLEMENTATION_CONFIRMED=NO")
     add("OFFSET_SCAN_SCOPE=ONLY_FUNCTIONS_DISCOVERED_FROM_CAMERA_STRINGS_XREFS_NAMES_AND_SELECTED_DIRECT_CALLEES")
     add("NO_GLOBAL_INSTRUCTION_SWEEP=YES")
