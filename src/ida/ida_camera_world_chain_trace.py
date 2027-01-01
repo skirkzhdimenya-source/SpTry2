@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Focused read-only IDAPython audit for the direct camera acquisition chain:
-GEngine -> GameViewport -> GameInstance -> LocalPlayers ->
-PlayerController -> PlayerCameraManager.
+Focused read-only IDAPython audit for the direct camera acquisition chain and
+open-world pitch state:
+GEngine -> GameViewport -> GameInstance -> LocalPlayers -> PlayerController ->
+PlayerCameraManager -> CameraCache / ViewTarget.
 
-The pass checks reflected property metadata using the current-build encoded
-offset at name-pointer slot +0x30, compares known chain fields with their
-expected offsets, enumerates all observed GameViewport/GameInstance records,
-and audits qword_10D57B620 as a candidate GEngine singleton.
+The pass checks current-build reflected property metadata at name-pointer slot
++0x30, compares camera-chain and pitch-state field candidates, inventories
+pitch-limit property names and camera-related IDA names, and audits the GEngine
+candidate. It remains static IDB analysis only.
 
 Run in the existing SilverPalaceClient IDB: IDA -> File -> Script file...
 No IDB edits, renames, comments, patches, process attachment, live-memory reads,
@@ -80,7 +81,14 @@ PROPERTY_TARGETS = {
     "GameInstance": (0x78, "SDK Preview .41 GameViewportClient.GameInstance candidate"),
     "LocalPlayers": (0x38, "SDK Preview .41 GameInstance.LocalPlayers; code path previously confirmed"),
     "PlayerController": (0x30, "SDK Preview .41 LocalPlayer.PlayerController; code path previously confirmed"),
+    "ControlRotation": (0x308, "SDK Preview .41 Controller.ControlRotation candidate; current-build owner and metadata must be checked"),
     "PlayerCameraManager": (0x348, "SDK Preview .41 PlayerController.PlayerCameraManager; code path previously confirmed"),
+    "CameraCachePrivate": (0x1EB0, "SDK Preview .41 PlayerCameraManager.CameraCachePrivate candidate; prior offset hit, owner still needs confirmation"),
+    "POV": (0x10, "SDK Preview .41 CameraCacheEntry.POV candidate; exact property string was absent in prior quick check"),
+    "Rotation": (0x18, "SDK Preview .41 MinimalViewInfo.Rotation candidate; generic name, inspect owner links"),
+    "ViewTarget": (0x320, "SDK Preview .41 PlayerCameraManager.ViewTarget candidate; current-build owner must be checked"),
+    "PendingViewTarget": (0x10D0, "SDK Preview .41 PlayerCameraManager.PendingViewTarget candidate; current-build owner must be checked"),
+    "Pitch": (0x0, "SDK Preview .41 Rotator.Pitch candidate; generic name, inspect owner links"),
     "ViewPitchMin": (0x3ACC, "confirmed current-build PlayerCameraManager metadata"),
     "ViewPitchMax": (0x3AD0, "confirmed current-build PlayerCameraManager metadata"),
 }
@@ -701,6 +709,135 @@ def audit_property_context():
     emit("TOTAL_REFLECTED_METADATA_RECORDS=%d" % total_records)
 
 
+PITCH_LIMIT_NAME_RE = re.compile(
+    r"(?:pitch.*(?:min|max|limit|range|clamp)|(?:min|max|limit|range|clamp).*pitch)",
+    re.IGNORECASE,
+)
+CAMERA_CLASS_NAME_RE = re.compile(
+    r"(?:camera|springarm|viewtarget|playercamera)",
+    re.IGNORECASE,
+)
+MAX_PITCH_LIMIT_STRINGS = 256
+MAX_PITCH_LIMIT_RECORDS_PER_STRING = 6
+MAX_CAMERA_CLASS_NAMES = 240
+
+
+def audit_pitch_limit_name_inventory():
+    emit("")
+    emit("=" * 104)
+    emit("PITCH LIMIT / RANGE PROPERTY-NAME INVENTORY")
+    candidates = []
+    try:
+        for item in idautils.Strings():
+            try:
+                value = str(item)
+                if PITCH_LIMIT_NAME_RE.search(value):
+                    candidates.append((int(item.ea), value))
+            except Exception:
+                continue
+    except Exception as exc:
+        emit("PITCH_LIMIT_STRING_ENUM_ERROR=%s:%s" % (
+            type(exc).__name__, clean(exc)
+        ))
+        return
+
+    candidates.sort(key=lambda item: item[0])
+    emit("PITCH_LIMIT_NAME_STRINGS=%d" % len(candidates))
+    total_metadata_records = 0
+    for string_ea, value in candidates[:MAX_PITCH_LIMIT_STRINGS]:
+        try:
+            refs = list(idautils.XrefsTo(string_ea, 0))
+        except Exception:
+            refs = []
+        records = {}
+        for ref in refs:
+            slot = int(ref.frm) & ~7
+            if qword(slot) != string_ea:
+                continue
+            encoded = qword(slot + METADATA_OFFSET_DELTA)
+            if encoded is None:
+                continue
+            records[slot] = ((encoded >> 16) & 0xFFFF, encoded)
+
+        emit("PITCH_LIMIT_NAME ea=0x%X value=%s xrefs=%d metadata_records=%d" % (
+            string_ea, clean(value, 180), len(refs), len(records)
+        ))
+        ordered = sorted(records.items())
+        total_metadata_records += len(ordered)
+        for slot, (offset, encoded) in ordered[:MAX_PITCH_LIMIT_RECORDS_PER_STRING]:
+            emit("  PITCH_LIMIT_RECORD slot=0x%X offset=0x%X encoded=0x%016X" % (
+                slot, offset, encoded
+            ))
+            dump_metadata_window(slot, value, None, offset)
+        if len(ordered) > MAX_PITCH_LIMIT_RECORDS_PER_STRING:
+            emit("  PITCH_LIMIT_RECORDS_OMITTED=%d" % (
+                len(ordered) - MAX_PITCH_LIMIT_RECORDS_PER_STRING
+            ))
+
+    if len(candidates) > MAX_PITCH_LIMIT_STRINGS:
+        emit("PITCH_LIMIT_STRINGS_OMITTED=%d" % (
+            len(candidates) - MAX_PITCH_LIMIT_STRINGS
+        ))
+    emit("PITCH_LIMIT_METADATA_RECORDS=%d" % total_metadata_records)
+
+
+def audit_camera_class_name_inventory():
+    emit("")
+    emit("=" * 104)
+    emit("CAMERA / VIEW-TARGET CLASS AND SYMBOL NAME INVENTORY")
+    hits = []
+    try:
+        for ea, name in idautils.Names():
+            value = str(name)
+            if CAMERA_CLASS_NAME_RE.search(value):
+                hits.append(("NAME", int(ea), value))
+    except Exception as exc:
+        emit("CAMERA_IDA_NAME_ENUM_ERROR=%s:%s" % (
+            type(exc).__name__, clean(exc)
+        ))
+
+    try:
+        for item in idautils.Strings():
+            try:
+                value = str(item)
+                if CAMERA_CLASS_NAME_RE.search(value) and len(value) <= 180:
+                    hits.append(("STRING", int(item.ea), value))
+            except Exception:
+                continue
+    except Exception as exc:
+        emit("CAMERA_CLASS_STRING_ENUM_ERROR=%s:%s" % (
+            type(exc).__name__, clean(exc)
+        ))
+
+    # Deduplicate identical kind/address/value records and keep the output bounded.
+    hits = sorted(set(hits), key=lambda item: (item[1], item[0], item[2]))
+    emit("CAMERA_CLASS_NAME_HITS=%d" % len(hits))
+    for kind, ea, value in hits[:MAX_CAMERA_CLASS_NAMES]:
+        emit("  CAMERA_NAME kind=%s ea=0x%X value=%s" % (
+            kind, ea, clean(value, 220)
+        ))
+        try:
+            refs = list(idautils.XrefsTo(ea, 0))
+        except Exception:
+            refs = []
+        emit("    XREFS=%d" % len(refs))
+        for ref in refs[:8]:
+            source = int(ref.frm)
+            owner = function_owner(source)
+            emit("      FROM=0x%X OWNER=%s TYPE=%s INS=%s" % (
+                source,
+                (("0x%X %s" % (owner[0], owner[2])) if owner else "<data>"),
+                clean(xref_type_name(ref), 100),
+                clean(idc.generate_disasm_line(source, 0) or "", 240),
+            ))
+        if len(refs) > 8:
+            emit("      XREFS_OMITTED=%d" % (len(refs) - 8))
+    if len(hits) > MAX_CAMERA_CLASS_NAMES:
+        emit("CAMERA_CLASS_NAME_HITS_OMITTED=%d" % (
+            len(hits) - MAX_CAMERA_CLASS_NAMES
+        ))
+
+
 def audit_engine_name_presence():
     emit("")
     emit("=" * 104)
@@ -796,6 +933,8 @@ def main():
 
     audit_global_slots()
     audit_property_context()
+    audit_pitch_limit_name_inventory()
+    audit_camera_class_name_inventory()
     audit_engine_name_presence()
 
     emit("")
@@ -812,6 +951,9 @@ def main():
     emit("GENGINE_IDENTITY=ASSESS_WRITE_XREFS_LIFECYCLE_CALLS_AND_MEMBER_ACCESS_CONTEXTS")
     emit("GAMEVIEWPORT_DUPLICATE_METADATA_OWNERS=SEE_OWNER_LINK_AND_ASSOCIATED_FUNCTION_SECTIONS")
     emit("GAMEINSTANCE_AND_CAMERA_CHAIN_OFFSETS=SEE_REFLECTED_FIELD_RECORD_CONTEXT")
+    emit("CAMERA_PITCH_STATE_FIELDS=CONTROLROTATION_CAMERACACHE_VIEWTARGET")
+    emit("PITCH_LIMIT_PROPERTY_NAMES=SEE_PITCH_LIMIT_NAME_INVENTORY")
+    emit("CAMERA_CLASS_NAMES=SEE_CAMERA_CLASS_NAME_INVENTORY")
     emit("VIEW_PITCH_OFFSETS=0x3ACC_AND_0x3AD0_CONFIRMED_BY_CURRENT_BUILD_METADATA")
     emit("STATIC_IDB_ANALYSIS_ONLY=YES")
     emit("AUDIT_STATUS=COMPLETE")
