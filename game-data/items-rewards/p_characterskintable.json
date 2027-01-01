@@ -1,0 +1,2135 @@
+{
+  "format": "protobuf-lossless-readable-export",
+  "version": 1,
+  "source": {
+    "path": "game-data/items-rewards/p_characterskintable.data",
+    "github_blob_sha1": "e7f7a3206d10f712aaf9397459be82c9648f78b5",
+    "byte_length": 3136,
+    "sha256": "24dc25673578ac815199d7025eb30af129d31064174d96a10b9a0505bc37fe6d",
+    "container": "unknown from current provenance",
+    "virtual_path": "unknown from current provenance"
+  },
+  "schema": {
+    "encoding": "UTF-8",
+    "text": "syntax = \"proto2\";message P_CharacterSkinTable{    /** 皮肤ID（10_角色ID_3位数序号） */    optional uint32 ID = 1;    /** 角色ID */    optional uint32 CharacterID = 2;    /** 皮肤ID（DT_CharacterSkin） */    optional uint32 PawnSkinID = 3;    /** 好感度演员ID */    optional uint32 AffinityPlotID = 4;    /** 皮肤类型 */    optional int32 SkinType = 5;    /** 解锁道具ID */    optional uint32 UnlockItemID = 6;    /** 解锁时发放道具 */    repeated uint32 UnlockGainItems = 7;    /** 皮肤名称 */    optional uint64 SkinName = 8;    /** 皮肤介绍 */    optional uint64 SkinDesc = 9;    /** 皮肤展示图标 */    optional bytes SkinDisplayIcon = 10;    /** 头像资产 */    optional bytes HeadIcon = 11;    /** 胸像资产 */    optional bytes CardIcon = 12;    /** 展柜半身像资产 */    optional bytes CardLargeIcon = 13;    /** 队伍头像资产 */    optional bytes TeamHeadIcon = 14;    /** 解锁时演出 */    optional bool UnlockPerformance = 15;    /** 解锁时视频 */    optional bytes UnlockMovie = 16;    /** 解锁时彩绘 */    optional bytes UnlockIllustration = 17;    /** 排序 */    optional uint32 Order = 18;}message P_CharacterSkinTable_ARRAY {    repeated P_CharacterSkinTable items = 1;}",
+    "fields": [
+      {
+        "number": 1,
+        "label": "optional",
+        "type": "uint32",
+        "name": "ID"
+      },
+      {
+        "number": 2,
+        "label": "optional",
+        "type": "uint32",
+        "name": "CharacterID"
+      },
+      {
+        "number": 3,
+        "label": "optional",
+        "type": "uint32",
+        "name": "PawnSkinID"
+      },
+      {
+        "number": 4,
+        "label": "optional",
+        "type": "uint32",
+        "name": "AffinityPlotID"
+      },
+      {
+        "number": 5,
+        "label": "optional",
+        "type": "int32",
+        "name": "SkinType"
+      },
+      {
+        "number": 6,
+        "label": "optional",
+        "type": "uint32",
+        "name": "UnlockItemID"
+      },
+      {
+        "number": 7,
+        "label": "repeated",
+        "type": "uint32",
+        "name": "UnlockGainItems"
+      },
+      {
+        "number": 8,
+        "label": "optional",
+        "type": "uint64",
+        "name": "SkinName"
+      },
+      {
+        "number": 9,
+        "label": "optional",
+        "type": "uint64",
+        "name": "SkinDesc"
+      },
+      {
+        "number": 10,
+        "label": "optional",
+        "type": "bytes",
+        "name": "SkinDisplayIcon"
+      },
+      {
+        "number": 11,
+        "label": "optional",
+        "type": "bytes",
+        "name": "HeadIcon"
+      },
+      {
+        "number": 12,
+        "label": "optional",
+        "type": "bytes",
+        "name": "CardIcon"
+      },
+      {
+        "number": 13,
+        "label": "optional",
+        "type": "bytes",
+        "name": "CardLargeIcon"
+      },
+      {
+        "number": 14,
+        "label": "optional",
+        "type": "bytes",
+        "name": "TeamHeadIcon"
+      },
+      {
+        "number": 15,
+        "label": "optional",
+        "type": "bool",
+        "name": "UnlockPerformance"
+      },
+      {
+        "number": 16,
+        "label": "optional",
+        "type": "bytes",
+        "name": "UnlockMovie"
+      },
+      {
+        "number": 17,
+        "label": "optional",
+        "type": "bytes",
+        "name": "UnlockIllustration"
+      },
+      {
+        "number": 18,
+        "label": "optional",
+        "type": "uint32",
+        "name": "Order"
+      },
+      {
+        "number": 1,
+        "label": "repeated",
+        "type": "P_CharacterSkinTable",
+        "name": "items"
+      }
+    ]
+  },
+  "record_count": 24,
+  "records": [
+    {
+      "row": 1,
+      "values": {
+        "ID": 101501001,
+        "CharacterID": 1501,
+        "PawnSkinID": 1501001,
+        "AffinityPlotID": 91000098,
+        "SkinType": 2,
+        "UnlockItemID": 22315011,
+        "UnlockGainItems": [
+          22210028
+        ],
+        "SkinName": 1631501001,
+        "SkinDesc": 1600004179,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_15011_skin_1",
+        "HeadIcon": "icon_character_head_15011_skin_1",
+        "CardIcon": "T_Character_Bust_15011_skin_1",
+        "CardLargeIcon": "icon_character_card_large_15011_skin_1",
+        "TeamHeadIcon": "T_Character_Bust_HUD_15011_Skin_1",
+        "UnlockPerformance": true,
+        "UnlockMovie": "GaCha_Ashley",
+        "UnlockIllustration": "T_CharacterPortrait_15011_skin_1",
+        "Order": 1
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101501001"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1501"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "1501001"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000098"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 6,
+          "name": "UnlockItemID",
+          "wire_type": 0,
+          "varint": "22315011"
+        },
+        {
+          "number": 7,
+          "name": "UnlockGainItems",
+          "wire_type": 0,
+          "varint": "22210028"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1631501001"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1600004179"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_15011_skin_1",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMTFfc2tpbl8x"
+        },
+        {
+          "number": 11,
+          "name": "HeadIcon",
+          "wire_type": 2,
+          "decoded_utf8": "icon_character_head_15011_skin_1",
+          "base64": "aWNvbl9jaGFyYWN0ZXJfaGVhZF8xNTAxMV9za2luXzE="
+        },
+        {
+          "number": 12,
+          "name": "CardIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_Character_Bust_15011_skin_1",
+          "base64": "VF9DaGFyYWN0ZXJfQnVzdF8xNTAxMV9za2luXzE="
+        },
+        {
+          "number": 13,
+          "name": "CardLargeIcon",
+          "wire_type": 2,
+          "decoded_utf8": "icon_character_card_large_15011_skin_1",
+          "base64": "aWNvbl9jaGFyYWN0ZXJfY2FyZF9sYXJnZV8xNTAxMV9za2luXzE="
+        },
+        {
+          "number": 14,
+          "name": "TeamHeadIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_Character_Bust_HUD_15011_Skin_1",
+          "base64": "VF9DaGFyYWN0ZXJfQnVzdF9IVURfMTUwMTFfU2tpbl8x"
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "1"
+        },
+        {
+          "number": 16,
+          "name": "UnlockMovie",
+          "wire_type": 2,
+          "decoded_utf8": "GaCha_Ashley",
+          "base64": "R2FDaGFfQXNobGV5"
+        },
+        {
+          "number": 17,
+          "name": "UnlockIllustration",
+          "wire_type": 2,
+          "decoded_utf8": "T_CharacterPortrait_15011_skin_1",
+          "base64": "VF9DaGFyYWN0ZXJQb3J0cmFpdF8xNTAxMV9za2luXzE="
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "1"
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "values": {
+        "ID": 101501002,
+        "CharacterID": 1501,
+        "PawnSkinID": 1501002,
+        "AffinityPlotID": 91000097,
+        "SkinType": 1,
+        "UnlockItemID": 22315012,
+        "UnlockGainItems": [
+          22210049
+        ],
+        "SkinName": 1631501004,
+        "SkinDesc": 1631501005,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_15011_skin_2",
+        "HeadIcon": "icon_character_head_15011_skin_2",
+        "CardIcon": "T_Character_Bust_15011_skin_2",
+        "CardLargeIcon": "icon_character_card_large_15011_skin_2",
+        "TeamHeadIcon": "T_Character_Bust_HUD_15011_Skin_2",
+        "UnlockPerformance": false,
+        "UnlockIllustration": "T_CharacterPortrait_15011_skin_2",
+        "Order": 2
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101501002"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1501"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "1501002"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000097"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "1"
+        },
+        {
+          "number": 6,
+          "name": "UnlockItemID",
+          "wire_type": 0,
+          "varint": "22315012"
+        },
+        {
+          "number": 7,
+          "name": "UnlockGainItems",
+          "wire_type": 0,
+          "varint": "22210049"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1631501004"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501005"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_15011_skin_2",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMTFfc2tpbl8y"
+        },
+        {
+          "number": 11,
+          "name": "HeadIcon",
+          "wire_type": 2,
+          "decoded_utf8": "icon_character_head_15011_skin_2",
+          "base64": "aWNvbl9jaGFyYWN0ZXJfaGVhZF8xNTAxMV9za2luXzI="
+        },
+        {
+          "number": 12,
+          "name": "CardIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_Character_Bust_15011_skin_2",
+          "base64": "VF9DaGFyYWN0ZXJfQnVzdF8xNTAxMV9za2luXzI="
+        },
+        {
+          "number": 13,
+          "name": "CardLargeIcon",
+          "wire_type": 2,
+          "decoded_utf8": "icon_character_card_large_15011_skin_2",
+          "base64": "aWNvbl9jaGFyYWN0ZXJfY2FyZF9sYXJnZV8xNTAxMV9za2luXzI="
+        },
+        {
+          "number": 14,
+          "name": "TeamHeadIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_Character_Bust_HUD_15011_Skin_2",
+          "base64": "VF9DaGFyYWN0ZXJfQnVzdF9IVURfMTUwMTFfU2tpbl8y"
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 17,
+          "name": "UnlockIllustration",
+          "wire_type": 2,
+          "decoded_utf8": "T_CharacterPortrait_15011_skin_2",
+          "base64": "VF9DaGFyYWN0ZXJQb3J0cmFpdF8xNTAxMV9za2luXzI="
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "2"
+        }
+      ]
+    },
+    {
+      "row": 3,
+      "values": {
+        "ID": 101001000,
+        "CharacterID": 1001,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 0,
+        "SkinType": 2,
+        "SkinName": 1601001002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1001",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101001000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1001"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601001002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1001",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwMQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 4,
+      "values": {
+        "ID": 101502000,
+        "CharacterID": 1502,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000112,
+        "SkinType": 2,
+        "SkinName": 1601502002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1502",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101502000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1502"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000112"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601502002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1502",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMg=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 5,
+      "values": {
+        "ID": 101004000,
+        "CharacterID": 1004,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000103,
+        "SkinType": 2,
+        "SkinName": 1601004002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1004",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101004000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1004"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000103"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601004002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1004",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwNA=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 6,
+      "values": {
+        "ID": 101501000,
+        "CharacterID": 1501,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000105,
+        "SkinType": 2,
+        "SkinName": 1601501002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1501",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101501000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1501"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000105"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601501002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1501",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 7,
+      "values": {
+        "ID": 101003000,
+        "CharacterID": 1003,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000107,
+        "SkinType": 2,
+        "SkinName": 1601003002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1003",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101003000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1003"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000107"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601003002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1003",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwMw=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 8,
+      "values": {
+        "ID": 101505000,
+        "CharacterID": 1505,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000115,
+        "SkinType": 2,
+        "SkinName": 1601505002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1505",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101505000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1505"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000115"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601505002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1505",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwNQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 9,
+      "values": {
+        "ID": 101006000,
+        "CharacterID": 1006,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000113,
+        "SkinType": 2,
+        "SkinName": 1601006002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1006",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101006000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1006"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000113"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601006002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1006",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwNg=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 10,
+      "values": {
+        "ID": 101007000,
+        "CharacterID": 1007,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000106,
+        "SkinType": 2,
+        "SkinName": 1601007002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1007",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101007000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1007"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000106"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601007002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1007",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwNw=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "values": {
+        "ID": 101503000,
+        "CharacterID": 1503,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000114,
+        "SkinType": 2,
+        "SkinName": 1601503002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1503",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101503000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1503"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000114"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601503002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1503",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMw=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "values": {
+        "ID": 101005000,
+        "CharacterID": 1005,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000108,
+        "SkinType": 2,
+        "SkinName": 1601005002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1005",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101005000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1005"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000108"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601005002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1005",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwNQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "values": {
+        "ID": 101504000,
+        "CharacterID": 1504,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000110,
+        "SkinType": 2,
+        "SkinName": 1601504002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1504",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101504000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1504"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000110"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601504002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1504",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwNA=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 14,
+      "values": {
+        "ID": 101002000,
+        "CharacterID": 1002,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 0,
+        "SkinType": 2,
+        "SkinName": 1601001002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1002",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101002000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1002"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601001002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1002",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwMg=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 15,
+      "values": {
+        "ID": 101016000,
+        "CharacterID": 1016,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000109,
+        "SkinType": 2,
+        "SkinName": 1601016002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1016",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101016000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1016"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000109"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601016002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1016",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAxNg=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "values": {
+        "ID": 101009000,
+        "CharacterID": 1009,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000111,
+        "SkinType": 2,
+        "SkinName": 1601009002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1009",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101009000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1009"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000111"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601009002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1009",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwOQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "values": {
+        "ID": 101008000,
+        "CharacterID": 1008,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000104,
+        "SkinType": 2,
+        "SkinName": 1601008002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1008",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101008000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1008"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000104"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601008002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1008",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAwOA=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 18,
+      "values": {
+        "ID": 1015011000,
+        "CharacterID": 15011,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 0,
+        "SkinType": 2,
+        "SkinName": 1601501002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_15011",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "1015011000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "15011"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601501002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_15011",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwMTE="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 19,
+      "values": {
+        "ID": 101011000,
+        "CharacterID": 1011,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000088,
+        "SkinType": 2,
+        "SkinName": 1601011002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1011",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101011000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1011"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000088"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601011002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1011",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAxMQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 20,
+      "values": {
+        "ID": 101010000,
+        "CharacterID": 1010,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000093,
+        "SkinType": 2,
+        "SkinName": 1601010002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1010",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101010000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1010"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000093"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601010002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1010",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAxMA=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 21,
+      "values": {
+        "ID": 101509000,
+        "CharacterID": 1509,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000090,
+        "SkinType": 2,
+        "SkinName": 1601509002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1509",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101509000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1509"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000090"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601509002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1509",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwOQ=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 22,
+      "values": {
+        "ID": 101013000,
+        "CharacterID": 1013,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000094,
+        "SkinType": 2,
+        "SkinName": 1601013002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1013",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101013000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1013"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000094"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601013002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1013",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAxMw=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 23,
+      "values": {
+        "ID": 101014000,
+        "CharacterID": 1014,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000087,
+        "SkinType": 2,
+        "SkinName": 1601014002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1014",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101014000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1014"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000087"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601014002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1014",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTAxNA=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "values": {
+        "ID": 101507000,
+        "CharacterID": 1507,
+        "PawnSkinID": 999,
+        "AffinityPlotID": 91000089,
+        "SkinType": 2,
+        "SkinName": 1601507002,
+        "SkinDesc": 1631501000,
+        "SkinDisplayIcon": "T_SkinDisplayIcon_1507",
+        "UnlockPerformance": false,
+        "Order": 0
+      },
+      "wire_fields": [
+        {
+          "number": 1,
+          "name": "ID",
+          "wire_type": 0,
+          "varint": "101507000"
+        },
+        {
+          "number": 2,
+          "name": "CharacterID",
+          "wire_type": 0,
+          "varint": "1507"
+        },
+        {
+          "number": 3,
+          "name": "PawnSkinID",
+          "wire_type": 0,
+          "varint": "999"
+        },
+        {
+          "number": 4,
+          "name": "AffinityPlotID",
+          "wire_type": 0,
+          "varint": "91000089"
+        },
+        {
+          "number": 5,
+          "name": "SkinType",
+          "wire_type": 0,
+          "varint": "2"
+        },
+        {
+          "number": 8,
+          "name": "SkinName",
+          "wire_type": 0,
+          "varint": "1601507002"
+        },
+        {
+          "number": 9,
+          "name": "SkinDesc",
+          "wire_type": 0,
+          "varint": "1631501000"
+        },
+        {
+          "number": 10,
+          "name": "SkinDisplayIcon",
+          "wire_type": 2,
+          "decoded_utf8": "T_SkinDisplayIcon_1507",
+          "base64": "VF9Ta2luRGlzcGxheUljb25fMTUwNw=="
+        },
+        {
+          "number": 15,
+          "name": "UnlockPerformance",
+          "wire_type": 0,
+          "varint": "0"
+        },
+        {
+          "number": 18,
+          "name": "Order",
+          "wire_type": 0,
+          "varint": "0"
+        }
+      ]
+    }
+  ],
+  "decode": {
+    "status": "complete",
+    "array_wrapper_fields": 24,
+    "decoded_records": 24,
+    "unknown_fields": 0,
+    "parse_errors": [],
+    "note": "All 24 records and every field declared by the embedded proto2 schema were decoded. Length-delimited asset/name paths are preserved as UTF-8 and base64 wire data. No unknown fields or parse errors were encountered. Container and virtual-path provenance are absent from the source repository evidence."
+  }
+}

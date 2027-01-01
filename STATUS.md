@@ -602,7 +602,19 @@ pakchunk0_scriptrelease-iosclient.pak
 - `pakchunk0_scriptrelease-iosclient.pak` и `pakchunk0-logicres-iosclient.utoc` — кандидаты на скрипты/логику; содержимое и назначение ещё предстоит проверить по виртуальным путям.
 - `pakchunk0-uijson-iosclient.pak` — кандидат на UI-описания; назначение отдельных файлов ещё не установлено.
 
-Это фактический результат одного запуска инвентаризации, а не утверждение, что каждый смонтированный контейнер используется игрой во время работы. Поиск конкретных файлов костюмов/гардероба и извлечение ещё не выполнялись.
+Это фактический результат одного запуска инвентаризации, а не утверждение, что каждый смонтированный контейнер используется игрой во время работы. Последующее исследование таблиц и Lua-системы скинов сохранено ниже; точная связь этих файлов с контейнерами/версией 1.0.0.46 пока не установлена.
+
+#### Ashley / CharacterID 1501 — два существующих костюма (2027-01-01)
+
+- Полная декодировка `game-data/items-rewards/p_characterskintable.data` сохранена рядом как `game-data/items-rewards/p_characterskintable.json`: 24/24 записей, embedded proto2 schema, неизвестных полей и ошибок декодирования нет. Источник: Git blob SHA1 `e7f7a3206d10f712aaf9397459be82c9648f78b5`, 3 136 bytes, SHA256 `24dc25673578ac815199d7025eb30af129d31064174d96a10b9a0505bc37fe6d`. Container и virtual path не зафиксированы; не приписывать таблицу сборке .46 без подтверждения.
+- Для CharacterID=1501 найдены две отдельные записи: Magic Night («Магическая ночь»), ID=101501001 / PawnSkinID=1501001 / unlock item 22315011 / SkinName 1631501001 / SkinDesc 1600004179; и New Assistant («Новая помощница»), ID=101501002 / PawnSkinID=1501002 / unlock item 22315012 / SkinName 1631501004 / SkinDesc 1631501005. У них разные существующие display/card/portrait asset tokens.
+- c_itemuitable.json содержит оба unlock item ID и соответствующие bust-icon paths; c_zh.json подтверждает локализованные названия Magic Night и New Assistant.
+- c_UMG_CharacterSkin_Main уже включает locked skin records в список (GetSkinIDList 120–127; PDD GetCharacterSkinIDList 2688–2728). Ограничение идёт через IsSkinUnlocked (PDD 2661–2663) и locked UI state (widget 160–209, 308–352); обработчик Equip вызывает штатный Request_CharacterChangeSkin (widget 408–412).
+- Request_ChangeSkin преобразует public SkinID в protocol ID и отправляет CS_CHARACTER_CHANGE_SKIN_REQ (PDD 430–507). Только response result==0 меняет локальный character record, вызывает _RefreshCharacterAssembleSkinID и broadcast (PDD 508–529). Server ownership validation не подтверждён; одного UI bypass недостаточно, чтобы утверждать успех экипировки.
+- PawnSkinID path: GetCharacterPawnSkinID (PDD 2540–2547) → SetCharacterAssembleSkinID (PDD 997–1009; CharacterOperator 2109–2116). Visual-only runtime application ещё не тестировался.
+- Не подделывать network unlock notifications, server response или account inventory. Минимальный следующий эксперимент — локальный allowlist только для SkinID 101501001/101501002, оставить штатный request/response, затем логировать server result и фактическую смену Pawn appearance.
+- Внешние неофициальные справочники описывают Cinderella/Ashley №1501 и те же outfits; New Assistant предназначена для exploration и возвращает базовый облик в бою, Magic Night имеет специальные combat/transform/idle effects: https://silverpalacegame.wiki/characters/ashley/ ; https://silvernia.dev/zh-tw/guides/after-story/ .
+- Таблица/скрипты находятся в tracked SpTry2, однако их точная связь с загруженными ресурсами клиента .46 пока неизвестна. Полный разбор: reports/CharacterSkin_Ashley_20270101.md.
 
 #### Подготовленное исправление C++-генерации (после синхронизации и локальных тестов)
 
