@@ -47,7 +47,9 @@
 
 - `c_UMG_CharacterSkin_Main.decompiled.lua:120–127`: `GetSkinIDList()` вызывает `GetCharacterSkinIDList(inst_id)` без `unlocked_only=true`.
 - `s_PlayerDetailData_CharacterData.decompiled.lua:2688–2728`: по умолчанию формирует и unlocked, и locked списки. Значит, записи уже появляются в wheel view; добавлять строки или переделывать UI-list не требуется.
-- `IsSkinUnlocked()` в PDD 2661–2663 возвращает true для default skin или для ID в `_unlocked_skin_id_map`.
+- `IsSkinUnlocked()` в PDD 2661–2663 возвращает true для default skin или для ID в `_unlocked_skin_id_map`. `SM_Common_PlayerDetailData:IsCharacterSkinUnlocked`, строки 728–730 в `SM_Common_PlayerDetailData.decompiled.lua`, только делегирует этот вызов в CharacterDataSystem.
+- Два UI callsite находятся в `c_UMG_CharacterSkin_Main`: `UpdateSelectAndMask` (строка 163) и `UpdateSkinChange` (около строки 338). Они используют `PlayerDetailDataModule:IsCharacterSkinUnlocked` только для отображения owned/locked и состояния кнопки.
+- **Рекомендуемая точка локального UI allowlist:** только две owner-проверки в `c_UMG_CharacterSkin_Main` для SkinID `101501001` и `101501002`. Не менять глобальный `_unlocked_skin_id_map` и PDD `IsSkinUnlocked`: `GetCharacterSkinIDList` использует `IsSkinUnlocked` для разделения unlocked/locked списка, а глобальный override может затронуть прочие игровые экраны/системы. Это открывает штатный UI для проверки запроса, но не делает серверный unlock.
 - Widget 160–209 рисует owner/locked overlays; widget 308–352 задаёт state index для текущего, unlocked и locked outfit.
 - Widget 408–412 вызывает штатный `Request_CharacterChangeSkin` для выбранного SkinID.
 
