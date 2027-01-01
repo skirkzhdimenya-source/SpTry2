@@ -78,3 +78,13 @@ Raw report: `unknown_CameraPitch_Audit_20270101_210323_582300.txt` (329 638 byte
 - `sub_104A3773C` also reads an object at `+0xAB0`; its pointer provenance is to be traced. The static table associated with the `+0x200` metadata record references `sub_1039749C4` and `sub_1039757DC`; those functions are added to the next pass.
 - The same existing script `src/ida/ida_camera_world_chain_trace.py` was extended in place with these five function targets. Run it in the already-open IDA database with **File → Script file...**. The next report should establish whether the directly accessed `GEngine+0xAB0` member is the desired `UGameViewportClient` and identify the other record's owner.
 - Do not add the V4.4 runtime sampler until this last field is resolved. No WorldContexts/UWorld analysis, process attachment, live reads, IDB edits, or game-memory writes are introduced.
+
+## Direct GEngine → GameViewport confirmed — 01.01.2027
+
+Raw report: `unknown_CameraPitch_Audit_20270101_211055_421828.txt` (386 292 bytes, blob SHA `d8d6194f454b070a83fd9ab0c2c46d77d4a32557`, sender commit `97fd2ded2d54a63b41aee83bdce4a986effe4bc6`). The pass completed with 13/13 target functions resolved and remained static IDB-only.
+
+- `qword_10D57B620` is confirmed as GEngine by the startup path that constructs `/Script/Engine.Engine` / `GameEngine`, stores the result in that slot, and subsequently calls `ParseCommandline` and `Init`; teardown clears it.
+- **`GEngine.GameViewport = +0xAB0` is now confirmed.** The current-build reflected `GameViewport` record at name slot `0x10B91B738` encodes `+0xAB0`; its type getter resolves `Engine.GameViewportClient`. The `SPFunctionLibrary::execGetViewportSize` caller uses helper `sub_106896F04`, which loads GEngine, reads `GEngine+0xAB0`, null-checks the resulting pointer and passes it to the viewport-dimension helper `sub_103FC6730`. `FEngineLoop::Tick` also directly reads `GEngine+0xAB0` and dispatches a virtual call on that object. Another consumer `sub_1068D0E48` independently reads the same member.
+- The other same-name record, `GameViewport +0x200` at name slot `0x10B918130`, is not the member used by those GEngine code paths. Do not confuse the two.
+- The remaining current-build confirmed links are `GameInstance +0x78`, `LocalPlayers +0x38`, `PlayerController +0x30`, `PlayerCameraManager +0x348`, `ViewPitchMin +0x3ACC`, and `ViewPitchMax +0x3AD0`.
+- Thus the full requested acquisition path is statically established: `GEngine → GameViewport (+0xAB0) → GameInstance (+0x78) → LocalPlayers (+0x38) → PlayerController (+0x30) → PlayerCameraManager (+0x348)`. The 1 Hz read-only V4.4 sampler can now be implemented using the existing FIOSAsyncTask/MainAppThread scheduling path; current pitch remains out of scope.
