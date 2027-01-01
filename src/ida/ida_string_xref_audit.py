@@ -1283,11 +1283,14 @@ def scan_camera_pitch_offset_operands(function_starts, scan_label):
         int(ea) for ea in function_starts
         if int(ea) not in camera_pitch_offset_scanned
     ))
-    if len(starts) > CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS:
+    remaining_function_budget = max(
+        0, CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS - len(camera_pitch_offset_scanned)
+    )
+    if len(starts) > remaining_function_budget:
         add("OFFSET_SCAN_FUNCTIONS_OMITTED=%d" % (
-            len(starts) - CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS
+            len(starts) - remaining_function_budget
         ))
-        starts = starts[:CAMERA_PITCH_MAX_OFFSET_SCAN_FUNCTIONS]
+        starts = starts[:remaining_function_budget]
 
     hits = []
     scanned_instructions = 0
