@@ -1,0 +1,759 @@
+SILVER PALACE — QUICK CAMERA CHAIN / GWORLD IDA CHECK
+========================================================================================
+DATABASE=SilverPalaceClient
+INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IMAGEBASE=0x100000000
+REPORT=/Users/denisrazuvaev/SpTry2/reports/ida/unknown_CameraPitch_Audit_20270101_191658_185568.txt
+IDB_MODIFICATION=NO
+EXECUTABLE_PATCH=NO
+PROCESS_ATTACH=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITE=NO
+
+=== REFLECTED PROPERTY OFFSETS ===
+
+FIELD=OwningGameInstance EXPECTED_OFFSET=0x2B0 BASIS=SDK Preview candidate
+  STRING_EA=0x10A28DD43 XREFS=2
+    XREF from=0x10B918170 code=NO owner=<no function> instruction=DCQ aOwninggameinst
+      NAME_POINTER_SLOT=0x10B918170 OFFSET_QWORD=0x10B9181A0 RAW=0x0000000002080001 OFFSET=0x208 MARKER=0x1 MATCH=NO
+    XREF from=0x10BD08CC8 code=NO owner=<no function> instruction=DCQ aOwninggameinst
+      NAME_POINTER_SLOT=0x10BD08CC8 OFFSET_QWORD=0x10BD08CF8 RAW=0x0000000002B00001 OFFSET=0x2B0 MARKER=0x1 MATCH=YES
+  UNIQUE_METADATA_RECORDS=2 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=LocalPlayers EXPECTED_OFFSET=0x38 BASIS=SDK Preview candidate
+  STRING_EA=0x10A2D0F31 XREFS=2
+    XREF from=0x10BB858B0 code=NO owner=<no function> instruction=DCQ aLocalplayers
+      NAME_POINTER_SLOT=0x10BB858B0 OFFSET_QWORD=0x10BB858E0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BB858F0 code=NO owner=<no function> instruction=DCQ aLocalplayers
+      NAME_POINTER_SLOT=0x10BB858F0 OFFSET_QWORD=0x10BB85920 RAW=0x0000000000380001 OFFSET=0x38 MARKER=0x1 MATCH=YES
+  UNIQUE_METADATA_RECORDS=2 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=PlayerController EXPECTED_OFFSET=0x30 BASIS=SDK Preview candidate
+  STRING_EA=0x10A266CBE XREFS=60
+    XREF from=0x10B70D2B0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B70D2B0 OFFSET_QWORD=0x10B70D2E0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B87D790 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B87D790 OFFSET_QWORD=0x10B87D7C0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B87D860 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B87D860 OFFSET_QWORD=0x10B87D890 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B87ECA0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B87ECA0 OFFSET_QWORD=0x10B87ECD0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B89B300 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B89B300 OFFSET_QWORD=0x10B89B330 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B89B4F0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B89B4F0 OFFSET_QWORD=0x10B89B520 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B89B5C0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B89B5C0 OFFSET_QWORD=0x10B89B5F0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B89CAF8 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B89CAF8 OFFSET_QWORD=0x10B89CB28 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B89CE30 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10B89CE30 OFFSET_QWORD=0x10B89CE60 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BA65528 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BA65528 OFFSET_QWORD=0x10BA65558 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BA655B0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BA655B0 OFFSET_QWORD=0x10BA655E0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BB94030 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BB94030 OFFSET_QWORD=0x10BB94060 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BC85E78 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BC85E78 OFFSET_QWORD=0x10BC85EA8 RAW=0x0000000000300001 OFFSET=0x30 MARKER=0x1 MATCH=YES
+    XREF from=0x10BCDD300 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BCDD300 OFFSET_QWORD=0x10BCDD330 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9A168 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BF9A168 OFFSET_QWORD=0x10BF9A198 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9A238 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BF9A238 OFFSET_QWORD=0x10BF9A268 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9A308 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BF9A308 OFFSET_QWORD=0x10BF9A338 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9DEE0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BF9DEE0 OFFSET_QWORD=0x10BF9DF10 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BFA5178 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BFA5178 OFFSET_QWORD=0x10BFA51A8 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BFA5290 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BFA5290 OFFSET_QWORD=0x10BFA52C0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BFA53F0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BFA53F0 OFFSET_QWORD=0x10BFA5420 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BFA54C0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BFA54C0 OFFSET_QWORD=0x10BFA54F0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BFA55D8 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10BFA55D8 OFFSET_QWORD=0x10BFA5608 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10C156530 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10C156530 OFFSET_QWORD=0x10C156560 RAW=0x0000000005580001 OFFSET=0x558 MARKER=0x1 MATCH=NO
+    XREF from=0x10C2F8CD0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10C2F8CD0 OFFSET_QWORD=0x10C2F8D00 RAW=0x0000000000700001 OFFSET=0x70 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4C7B0 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4C7B0 OFFSET_QWORD=0x10CD4C7E0 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4CA10 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4CA10 OFFSET_QWORD=0x10CD4CA40 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4CF30 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4CF30 OFFSET_QWORD=0x10CD4CF60 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4D048 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4D048 OFFSET_QWORD=0x10CD4D078 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4D698 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4D698 OFFSET_QWORD=0x10CD4D6C8 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4DD08 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4DD08 OFFSET_QWORD=0x10CD4DD38 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10CD4E238 code=NO owner=<no function> instruction=DCQ aPlayercontroll
+      NAME_POINTER_SLOT=0x10CD4E238 OFFSET_QWORD=0x10CD4E268 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREFS_TRUNCATED shown=32 total=60
+  STRING_EA=0x10AC5DBE0 XREFS=14
+    XREF from=0x10443DA88 code=NO owner=0x10443DA1C-0x10443DAD0 sub_10443DA1C instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x10443DA88 value=0x912F802190034101 MATCH=NO
+    XREF from=0x10445463C code=NO owner=0x1044545D4-0x104454694 sub_1044545D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104454638 value=0xB0034041913B4800 MATCH=NO
+    XREF from=0x104454700 code=NO owner=0x104454694-0x104454748 sub_104454694 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104454700 value=0x912F8021B0034041 MATCH=NO
+    XREF from=0x10445BE1C code=NO owner=0x10445BD70-0x10445BF40 sub_10445BD70 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x10445BE18 value=0xD0034001913B4800 MATCH=NO
+    XREF from=0x10445BEF0 code=NO owner=0x10445BD70-0x10445BF40 sub_10445BD70 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x10445BEF0 value=0x912F8021D0034001 MATCH=NO
+    XREF from=0x104461858 code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104461858 value=0x912F802190033FE1 MATCH=NO
+    XREF from=0x1044618C0 code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x1044618C0 value=0x912F802190033FE1 MATCH=NO
+    XREF from=0x104461980 code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104461980 value=0x912F802190033FE1 MATCH=NO
+    XREF from=0x1044619E4 code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x1044619E0 value=0x90033FE1A90073F9 MATCH=NO
+    XREF from=0x104461AA4 code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104461AA0 value=0x90033FE1913B4800 MATCH=NO
+    XREF from=0x104461AFC code=NO owner=0x1044617D4-0x104461B78 sub_1044617D4 instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104461AF8 value=0x90033FE1A90067FB MATCH=NO
+    XREF from=0x104466944 code=NO owner=0x1044668A8-0x1044669C8 PlayerState::execGetPlayerController instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104466940 value=0xF0033FA1913B4800 MATCH=NO
+    XREF from=0x104466A50 code=NO owner=0x1044669C8-0x104466AD0 Validate_PlayerController_Class instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104466A50 value=0x912F8021F0033FA1 MATCH=NO
+    XREF from=0x104467F88 code=NO owner=0x104467E6C-0x104468020 sub_104467E6C instruction=ADRL            X1, aPlayercontroll_2; "PlayerController"
+      NAME_POINTER_SLOT=0x104467F88 value=0x912F8021D0033FA1 MATCH=NO
+  UNIQUE_METADATA_RECORDS=32 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=PlayerCameraManager EXPECTED_OFFSET=0x348 BASIS=SDK Preview candidate
+  STRING_EA=0x10A2E6996 XREFS=5
+    XREF from=0x10BC8F170 code=NO owner=<no function> instruction=DCQ aPlayercamerama
+      NAME_POINTER_SLOT=0x10BC8F170 OFFSET_QWORD=0x10BC8F1A0 RAW=0x0000000003480001 OFFSET=0x348 MARKER=0x1 MATCH=YES
+    XREF from=0x10BF9BF90 code=NO owner=<no function> instruction=DCQ aPlayercamerama
+      NAME_POINTER_SLOT=0x10BF9BF90 OFFSET_QWORD=0x10BF9BFC0 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9C1C8 code=NO owner=<no function> instruction=DCQ aPlayercamerama
+      NAME_POINTER_SLOT=0x10BF9C1C8 OFFSET_QWORD=0x10BF9C1F8 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10BF9E920 code=NO owner=<no function> instruction=DCQ aPlayercamerama
+      NAME_POINTER_SLOT=0x10BF9E920 OFFSET_QWORD=0x10BF9E950 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10C156570 code=NO owner=<no function> instruction=DCQ aPlayercamerama
+      NAME_POINTER_SLOT=0x10C156570 OFFSET_QWORD=0x10C1565A0 RAW=0x0000000005600001 OFFSET=0x560 MARKER=0x1 MATCH=NO
+  STRING_EA=0x10AB9D1A4 XREFS=4
+    XREF from=0x1039F9ADC code=NO owner=0x1039F9A74-0x1039F9B34 sub_1039F9A74 instruction=ADRL            X1, aPlayercamerama_1; "PlayerCameraManager"
+      NAME_POINTER_SLOT=0x1039F9AD8 value=0x90038D21913B4800 MATCH=NO
+    XREF from=0x1039F9BA0 code=NO owner=0x1039F9B34-0x1039F9BE8 sub_1039F9B34 instruction=ADRL            X1, aPlayercamerama_1; "PlayerCameraManager"
+      NAME_POINTER_SLOT=0x1039F9BA0 value=0x9106902190038D21 MATCH=NO
+    XREF from=0x1039F9C54 code=NO owner=0x1039F9BE8-0x1039F9C9C sub_1039F9BE8 instruction=ADRL            X1, aPlayercamerama_1; "PlayerCameraManager"
+      NAME_POINTER_SLOT=0x1039F9C50 value=0x90038D21913B4800 MATCH=NO
+    XREF from=0x1039F9D1C code=NO owner=0x1039F9CB0-0x1039F9D64 sub_1039F9CB0 instruction=ADRL            X1, aPlayercamerama_1; "PlayerCameraManager"
+      NAME_POINTER_SLOT=0x1039F9D18 value=0x90038D21913B4800 MATCH=NO
+  UNIQUE_METADATA_RECORDS=5 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=CameraCachePrivate EXPECTED_OFFSET=0x1EB0 BASIS=SDK Preview candidate
+  STRING_EA=0x10A2A1E2A XREFS=1
+    XREF from=0x10B9F8C88 code=NO owner=<no function> instruction=DCQ aCameracachepri
+      NAME_POINTER_SLOT=0x10B9F8C88 OFFSET_QWORD=0x10B9F8CB8 RAW=0x000000001EB00001 OFFSET=0x1EB0 MARKER=0x1 MATCH=YES
+  UNIQUE_METADATA_RECORDS=1 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=POV EXPECTED_OFFSET=0x10 BASIS=SDK Preview candidate
+  PROPERTY_STRING=NOT_FOUND
+
+FIELD=Rotation EXPECTED_OFFSET=0x18 BASIS=SDK Preview candidate
+  STRING_EA=0x10A244F46 XREFS=155
+    XREF from=0x101183BE0 code=NO owner=0x101182B5C-0x10118438C HYP_NameRegistry_Init instruction=ADRL            X1, aRotation; "Rotation"
+      NAME_POINTER_SLOT=0x101183BE0 value=0x913D1821B0048601 MATCH=NO
+    XREF from=0x106738DF0 code=NO owner=0x106738C80-0x10673919C sub_106738C80 instruction=ADRL            X1, aRotation; "Rotation"
+      NAME_POINTER_SLOT=0x106738DF0 value=0x913D18219001D861 MATCH=NO
+    XREF from=0x10B61CFF8 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B61CFF8 OFFSET_QWORD=0x10B61D028 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B61D108 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B61D108 OFFSET_QWORD=0x10B61D138 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B61D218 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B61D218 OFFSET_QWORD=0x10B61D248 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B649A60 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B649A60 OFFSET_QWORD=0x10B649A90 RAW=0x0000000000200001 OFFSET=0x20 MARKER=0x1 MATCH=NO
+    XREF from=0x10B64A580 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B64A580 OFFSET_QWORD=0x10B64A5B0 RAW=0x0000000000180001 OFFSET=0x18 MARKER=0x1 MATCH=YES
+    XREF from=0x10B64A738 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B64A738 OFFSET_QWORD=0x10B64A768 RAW=0x0000000000200001 OFFSET=0x20 MARKER=0x1 MATCH=NO
+    XREF from=0x10B6D7950 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B6D7950 OFFSET_QWORD=0x10B6D7980 RAW=0x0000000000400001 OFFSET=0x40 MARKER=0x1 MATCH=NO
+    XREF from=0x10B70A848 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B70A848 OFFSET_QWORD=0x10B70A878 RAW=0x0000000000400001 OFFSET=0x40 MARKER=0x1 MATCH=NO
+    XREF from=0x10B74D150 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B74D150 OFFSET_QWORD=0x10B74D180 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B75C878 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B75C878 OFFSET_QWORD=0x10B75C8A8 RAW=0x0000000000400001 OFFSET=0x40 MARKER=0x1 MATCH=NO
+    XREF from=0x10B7CC720 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B7CC720 OFFSET_QWORD=0x10B7CC750 RAW=0x0000000000F00001 OFFSET=0xF0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B7E2738 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B7E2738 OFFSET_QWORD=0x10B7E2768 RAW=0x0000000000F80001 OFFSET=0xF8 MARKER=0x1 MATCH=NO
+    XREF from=0x10B7FCC60 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B7FCC60 OFFSET_QWORD=0x10B7FCC90 RAW=0x0000000000080001 OFFSET=0x8 MARKER=0x1 MATCH=NO
+    XREF from=0x10B7FCE30 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B7FCE30 OFFSET_QWORD=0x10B7FCE60 RAW=0x0000000000200001 OFFSET=0x20 MARKER=0x1 MATCH=NO
+    XREF from=0x10B7FD3E8 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B7FD3E8 OFFSET_QWORD=0x10B7FD418 RAW=0x0000000004780003 OFFSET=0x478 MARKER=0x3 MATCH=NO
+    XREF from=0x10B8111D0 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B8111D0 OFFSET_QWORD=0x10B811200 RAW=0x0000000003380003 OFFSET=0x338 MARKER=0x3 MATCH=NO
+    XREF from=0x10B83B438 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B83B438 OFFSET_QWORD=0x10B83B468 RAW=0x0000000003180001 OFFSET=0x318 MARKER=0x1 MATCH=NO
+    XREF from=0x10B87B420 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B87B420 OFFSET_QWORD=0x10B87B450 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B8D3710 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B8D3710 OFFSET_QWORD=0x10B8D3740 RAW=0x0000000000000001 OFFSET=0x0 MARKER=0x1 MATCH=NO
+    XREF from=0x10B900018 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B900018 OFFSET_QWORD=0x10B900048 RAW=0x0000000000480001 OFFSET=0x48 MARKER=0x1 MATCH=NO
+    XREF from=0x10B9029A0 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B9029A0 OFFSET_QWORD=0x10B9029D0 RAW=0x0000000000180001 OFFSET=0x18 MARKER=0x1 MATCH=YES
+    XREF from=0x10B918520 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B918520 OFFSET_QWORD=0x10B918550 RAW=0x0000000000180001 OFFSET=0x18 MARKER=0x1 MATCH=YES
+    XREF from=0x10B925FD0 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B925FD0 OFFSET_QWORD=0x10B926000 RAW=0x0000000000180001 OFFSET=0x18 MARKER=0x1 MATCH=YES
+    XREF from=0x10B94F1A8 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B94F1A8 OFFSET_QWORD=0x10B94F1D8 RAW=0x0000000000300001 OFFSET=0x30 MARKER=0x1 MATCH=NO
+    XREF from=0x10B94F470 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B94F470 OFFSET_QWORD=0x10B94F4A0 RAW=0x0000000000480001 OFFSET=0x48 MARKER=0x1 MATCH=NO
+    XREF from=0x10B9EB408 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10B9EB408 OFFSET_QWORD=0x10B9EB438 RAW=0x0000000000280001 OFFSET=0x28 MARKER=0x1 MATCH=NO
+    XREF from=0x10BA460E0 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10BA460E0 OFFSET_QWORD=0x10BA46110 RAW=0x0000000000480001 OFFSET=0x48 MARKER=0x1 MATCH=NO
+    XREF from=0x10BA4BEF8 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10BA4BEF8 OFFSET_QWORD=0x10BA4BF28 RAW=0x0000000000480001 OFFSET=0x48 MARKER=0x1 MATCH=NO
+    XREF from=0x10BAC1AA0 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10BAC1AA0 OFFSET_QWORD=0x10BAC1AD0 RAW=0x0000000000400001 OFFSET=0x40 MARKER=0x1 MATCH=NO
+    XREF from=0x10BACD840 code=NO owner=<no function> instruction=DCQ aRotation
+      NAME_POINTER_SLOT=0x10BACD840 OFFSET_QWORD=0x10BACD870 RAW=0x0000000000300001 OFFSET=0x30 MARKER=0x1 MATCH=NO
+    XREFS_TRUNCATED shown=32 total=155
+  UNIQUE_METADATA_RECORDS=30 EXPECTED_OFFSET_MATCHES=4
+
+FIELD=ViewPitchMin EXPECTED_OFFSET=0x3ACC BASIS=current-build metadata reference; PlayerCameraManager owner
+  STRING_EA=0x10A2A1F87 XREFS=1
+    XREF from=0x10B9F92A0 code=NO owner=<no function> instruction=DCQ aViewpitchmin
+      NAME_POINTER_SLOT=0x10B9F92A0 OFFSET_QWORD=0x10B9F92D0 RAW=0x000000003ACC0001 OFFSET=0x3ACC MARKER=0x1 MATCH=YES
+  UNIQUE_METADATA_RECORDS=1 EXPECTED_OFFSET_MATCHES=1
+
+FIELD=ViewPitchMax EXPECTED_OFFSET=0x3AD0 BASIS=current-build metadata reference; PlayerCameraManager owner
+  STRING_EA=0x10A2A1F94 XREFS=1
+    XREF from=0x10B9F92D8 code=NO owner=<no function> instruction=DCQ aViewpitchmax
+      NAME_POINTER_SLOT=0x10B9F92D8 OFFSET_QWORD=0x10B9F9308 RAW=0x000000003AD00001 OFFSET=0x3AD0 MARKER=0x1 MATCH=YES
+  UNIQUE_METADATA_RECORDS=1 EXPECTED_OFFSET_MATCHES=1
+
+=== GWORLD STRING REFERENCES ===
+GWORLD_STRING ea=0x10A2899D0 value='StreamingWorld'
+  XREFS=1
+  XREF from=0x10B8F0CB8 code=NO owner=<no function> instruction=DCQ aStreamingworld
+GWORLD_STRING ea=0x10A2DC775 value='OwningWorld'
+  XREFS=1
+  XREF from=0x10BC231F8 code=NO owner=<no function> instruction=DCQ aOwningworld
+GWORLD_STRING ea=0x10A2F5072 value='DebugWorldPartitionTrace'
+  XREFS=1
+  XREF from=0x109F3F320 code=NO owner=0x109F3F300-0x109F3F340 sub_109F3F300 instruction=ADRL            X1, aDebugworldpart; "DebugWorldPartitionTrace"
+GWORLD_STRING ea=0x10A359177 value='AimLagWorldDistanceCurve'
+  XREFS=1
+  XREF from=0x10C08AD68 code=NO owner=<no function> instruction=DCQ aAimlagworlddis
+GWORLD_STRING ea=0x10A36C610 value='RestorePendingWorldActors'
+  XREFS=3
+  XREF from=0x10C121560 code=NO owner=<no function> instruction=DCQ aRestorepending
+  XREF from=0x10C122D98 code=NO owner=<no function> instruction=DCQ aRestorepending
+  XREF from=0x10C125F30 code=NO owner=<no function> instruction=DCQ aRestorepending
+GWORLD_STRING ea=0x10A36D2E8 value='PendingWorldActorVisibleByName'
+  XREFS=2
+  XREF from=0x10C125170 code=NO owner=<no function> instruction=DCQ aPendingworldac
+  XREF from=0x10C1251E8 code=NO owner=<no function> instruction=DCQ aPendingworldac
+GWORLD_STRING ea=0x10A36D307 value='PendingWorldActorVisibleByName_Key'
+  XREFS=1
+  XREF from=0x10C1251B0 code=NO owner=<no function> instruction=DCQ aPendingworldac_0
+GWORLD_STRING ea=0x10A36D32A value='PendingWorldActorCityHashByName'
+  XREFS=2
+  XREF from=0x10C125220 code=NO owner=<no function> instruction=DCQ aPendingworldac_1
+  XREF from=0x10C125290 code=NO owner=<no function> instruction=DCQ aPendingworldac_1
+GWORLD_STRING ea=0x10A36D34A value='PendingWorldActorCityHashByName_Key'
+  XREFS=1
+  XREF from=0x10C125258 code=NO owner=<no function> instruction=DCQ aPendingworldac_2
+GWORLD_STRING ea=0x10A375F21 value='ESPInputStateGroup::BigWorld'
+  XREFS=1
+  XREF from=0x10C16E6B8 code=NO owner=<no function> instruction=DCQ aEspinputstateg_1
+GWORLD_STRING ea=0x10A3D1BD3 value='PendingWorldStreamingStaticSystemNames'
+  XREFS=2
+  XREF from=0x10C487C18 code=NO owner=<no function> instruction=DCQ aPendingworldst
+  XREF from=0x10C487C50 code=NO owner=<no function> instruction=DCQ aPendingworldst
+GWORLD_STRING ea=0x10A3D1BFA value='PendingWorldStreamingTaskKeys'
+  XREFS=2
+  XREF from=0x10C487C88 code=NO owner=<no function> instruction=DCQ aPendingworldst_0
+  XREF from=0x10C487CC0 code=NO owner=<no function> instruction=DCQ aPendingworldst_0
+GWORLD_STRING ea=0x10A3DAA2B value='SPNPCDebugWorldGridInfo'
+  XREFS=1
+  XREF from=0x10C4E2E70 code=NO owner=<no function> instruction=DCQ aSpnpcdebugworl
+GWORLD_STRING ea=0x10A3DAC4D value='GetNPCDebugWorldGridInfo'
+  XREFS=3
+  XREF from=0x10C4E3B98 code=NO owner=<no function> instruction=DCQ aGetnpcdebugwor
+  XREF from=0x10C4E4138 code=NO owner=<no function> instruction=DCQ aGetnpcdebugwor
+  XREF from=0x10C4E4D20 code=NO owner=<no function> instruction=DCQ aGetnpcdebugwor
+GWORLD_STRING ea=0x10A3EA6F7 value='BigWorldSCSToOwnerDistScale'
+  XREFS=1
+  XREF from=0x10C582260 code=NO owner=<no function> instruction=DCQ aBigworldscstoo
+GWORLD_STRING ea=0x10A3EA992 value='BigWorldState'
+  XREFS=1
+  XREF from=0x10C5832A0 code=NO owner=<no function> instruction=DCQ aBigworldstate
+GWORLD_STRING ea=0x10A3EAB0E value='AccelerationCurve_BigWorld'
+  XREFS=2
+  XREF from=0x10C584160 code=NO owner=<no function> instruction=DCQ aAccelerationcu_1
+  XREF from=0x10C584EF8 code=NO owner=<no function> instruction=DCQ aAccelerationcu_1
+GWORLD_STRING ea=0x10A3EAB29 value='MaxSpeedCurve_BigWorld'
+  XREFS=2
+  XREF from=0x10C5841A0 code=NO owner=<no function> instruction=DCQ aMaxspeedcurveB
+  XREF from=0x10C584F38 code=NO owner=<no function> instruction=DCQ aMaxspeedcurveB
+GWORLD_STRING ea=0x10A3EAB40 value='TurnRatioCurve_BigWorld'
+  XREFS=2
+  XREF from=0x10C5841E0 code=NO owner=<no function> instruction=DCQ aTurnratiocurve_0
+  XREF from=0x10C584F78 code=NO owner=<no function> instruction=DCQ aTurnratiocurve_0
+GWORLD_STRING ea=0x10A3ED0C0 value='FollowTargetID_BigWorld'
+  XREFS=1
+  XREF from=0x10C592BD8 code=NO owner=<no function> instruction=DCQ aFollowtargetid_0
+GWORLD_STRING ea=0x10A3ED53F value='bBigWorld'
+  XREFS=1
+  XREF from=0x10C595FB8 code=NO owner=<no function> instruction=DCQ aBbigworld
+GWORLD_STRING ea=0x10A3ED583 value='bInBigWorld'
+  XREFS=1
+  XREF from=0x10C596460 code=NO owner=<no function> instruction=DCQ aBinbigworld
+GWORLD_STRING ea=0x10A3EDAEA value='ESPSCSState::e_scs_state_BigWorld'
+  XREFS=1
+  XREF from=0x10C592450 code=NO owner=<no function> instruction=DCQ aEspscsstateESc_2
+GWORLD_STRING ea=0x10A402115 value='BigWorldNPCPositiveAccelerationScale'
+  XREFS=1
+  XREF from=0x10C67CFC0 code=NO owner=<no function> instruction=DCQ aBigworldnpcpos
+GWORLD_STRING ea=0x10A40213A value='BigWorldNPCNegativeAccelerationScale'
+  XREFS=1
+  XREF from=0x10C67CFF8 code=NO owner=<no function> instruction=DCQ aBigworldnpcneg
+GWORLD_STRING ea=0x10A40215F value='BigWorldNPCMaxPresentationAcceleration'
+  XREFS=1
+  XREF from=0x10C67D030 code=NO owner=<no function> instruction=DCQ aBigworldnpcmax
+GWORLD_STRING ea=0x10A402BE4 value='BigWorldNPCManager'
+  XREFS=1
+  XREF from=0x10C681410 code=NO owner=<no function> instruction=DCQ aBigworldnpcman
+GWORLD_STRING ea=0x10A43CFDF value='/Users/happyelements/UE5/Builds/LSJ-0102001009/G/IOS_1.0_official_Weekly_Global_Game/Project/Plugins/SPProject/SPGame/Source/SPGameFramework/System/NPCActor/BigWorldNPCManagerSystem.cpp'
+  XREFS=38
+  XREF from=0x10C793250 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793270 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793290 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7932B0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7932D0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7932F0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793310 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793330 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793350 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793370 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793390 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7933B0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7933D0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7933F0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793410 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793430 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793450 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793470 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793490 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7934B0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7934D0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C7934F0 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793510 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREF from=0x10C793530 code=NO owner=<no function> instruction=DCQ aUsersHappyelem_1089
+  XREFS_TRUNCATED shown=24 total=38
+GWORLD_STRING ea=0x10A456EC9 value='ESPHorseRaceState::TravelToBigWorld'
+  XREFS=1
+  XREF from=0x10C829880 code=NO owner=<no function> instruction=DCQ aEsphorseracest_11
+GWORLD_STRING ea=0x10A4A216B value='EPCGWorldQueryFilterByTag'
+  XREFS=2
+  XREF from=0x10CB107E8 code=NO owner=<no function> instruction=DCQ aEpcgworldquery
+  XREF from=0x10CB107F0 code=NO owner=<no function> instruction=DCQ aEpcgworldquery
+GWORLD_STRING ea=0x10A4A2213 value='PCGWorldCommonQueryParams'
+  XREFS=1
+  XREF from=0x10CB10B18 code=NO owner=<no function> instruction=DCQ aPcgworldcommon
+GWORLD_STRING ea=0x10A4A223F value='PCGWorldVolumetricQueryParams'
+  XREFS=1
+  XREF from=0x10CB10B98 code=NO owner=<no function> instruction=DCQ aPcgworldvolume
+GWORLD_STRING ea=0x10A4A22CF value='PCGWorldRayHitQueryParams'
+  XREFS=1
+  XREF from=0x10CB11278 code=NO owner=<no function> instruction=DCQ aPcgworldrayhit
+GWORLD_STRING ea=0x10A4A22E9 value='./../Plugins/PCG/Source/PCG/Private/Data/PCGWorldData.cpp'
+  XREFS=3
+  XREF from=0x10CB118D0 code=NO owner=<no function> instruction=DCQ aPluginsPcgSour_15
+  XREF from=0x10CB118F0 code=NO owner=<no function> instruction=DCQ aPluginsPcgSour_15
+  XREF from=0x10CB11910 code=NO owner=<no function> instruction=DCQ aPluginsPcgSour_15
+GWORLD_STRING ea=0x10A4A2B26 value='EPCGWorldQueryFilterByTag::NoTagFilter'
+  XREFS=1
+  XREF from=0x10CB107A8 code=NO owner=<no function> instruction=DCQ aEpcgworldquery_0
+GWORLD_STRING ea=0x10A4A2B4D value='EPCGWorldQueryFilterByTag::IncludeTagged'
+  XREFS=1
+  XREF from=0x10CB107B8 code=NO owner=<no function> instruction=DCQ aEpcgworldquery_1
+GWORLD_STRING ea=0x10A4A2B76 value='EPCGWorldQueryFilterByTag::ExcludeTagged'
+  XREFS=1
+  XREF from=0x10CB107C8 code=NO owner=<no function> instruction=DCQ aEpcgworldquery_2
+GWORLD_STRING ea=0x10A4A97B1 value='./../Plugins/PCG/Source/PCG/Private/PCGWorldActor.cpp'
+  XREFS=1
+  XREF from=0x10CB6A558 code=NO owner=<no function> instruction=DCQ aPluginsPcgSour_127
+GWORLD_STRING ea=0x10AA23E08 value='RWPackIFGWorldOffset'
+  XREFS=1
+  XREF from=0x1027888A4 code=NO owner=0x102788864-0x1027888F0 sub_102788864 instruction=ADRL            X9, aRwpackifgworld; "RWPackIFGWorldOffset"
+GWORLD_STRING ea=0x10AA2408C value='WPackSPGWorldOffset'
+  XREFS=0
+GWORLD_STRING ea=0x10AAD7C88 value='.ProbeGI.Visualize.DebugWorldPositionX'
+  XREFS=0
+GWORLD_STRING ea=0x10AAD7D38 value='.ProbeGI.Visualize.DebugWorldPositionY'
+  XREFS=0
+GWORLD_STRING ea=0x10AAD7DE8 value='.ProbeGI.Visualize.DebugWorldPositionZ'
+  XREFS=0
+GWORLD_STRING ea=0x10AB67FD0 value='Sequencer.Audio.IgnoreAudioSyncDuringWorldTimeDilation'
+  XREFS=1
+  XREF from=0x103547B78 code=NO owner=0x1035474D4-0x10354807C InitFunc_6080 instruction=ADRL            X1, aSequencerAudio; "Sequencer.Audio.IgnoreAudioSyncDuringWo"...
+GWORLD_STRING ea=0x10AC168F0 value='Level::OnLevelLoaded(%s)(bIsOwningWorldGameWorld=%d, bIsOwningWorldPartitioned=%d, InitializeForMainWorld=%d, InitializeForEditor=%d, InitializeForGame=%d)'
+  XREFS=0
+GWORLD_STRING ea=0x10ACC0A3C value='ogWorld'
+  XREFS=0
+GWORLD_STRING ea=0x10ACC5424 value='ogWorldComposition'
+  XREFS=0
+GWORLD_STRING ea=0x10ACC8044 value='wp.Runtime.SetLogWorldPartitionVerbosity'
+  XREFS=1
+  XREF from=0x1048BBFC0 code=NO owner=0x1048BBAA0-0x1048BCB14 InitFunc_10494 instruction=ADRL            X1, aWpRuntimeSetlo; "wp.Runtime.SetLogWorldPartitionVerbosit"...
+GWORLD_STRING ea=0x10ACC9D04 value='LogWorldPartition'
+  XREFS=1
+  XREF from=0x1048BC65C code=NO owner=0x1048BBAA0-0x1048BCB14 InitFunc_10494 instruction=ADRL            X1, aLogworldpartit; "LogWorldPartition"
+GWORLD_STRING ea=0x10ACCD800 value='LogWorldSettings'
+  XREFS=1
+  XREF from=0x1048E990C code=NO owner=0x1048E8254-0x1048E9B5C InitFunc_10535 instruction=ADRL            X1, aLogworldsettin; "LogWorldSettings"
+GWORLD_STRING ea=0x10AD60884 value='ullingWorldSpaceOffset'
+  XREFS=0
+GWORLD_STRING ea=0x10ADADD80 value='LogWorldSubsystemInput'
+  XREFS=1
+  XREF from=0x105646B44 code=NO owner=0x105646758-0x105647360 InitFunc_18628 instruction=ADRL            X1, aLogworldsubsys; "LogWorldSubsystemInput"
+GWORLD_STRING ea=0x10ADE37E0 value='BigWorldNPCManagerSystemConfig'
+  XREFS=2
+  XREF from=0x105BB1104 code=NO owner=0x105BB1098-0x105BB1148 sub_105BB1098 instruction=ADRL            X1, aBigworldnpcman_0; "BigWorldNPCManagerSystemConfig"
+  XREF from=0x105BB11C8 code=NO owner=0x105BB115C-0x105BB120C sub_105BB115C instruction=ADRL            X1, aBigworldnpcman_0; "BigWorldNPCManagerSystemConfig"
+GWORLD_STRING ea=0x10ADE3858 value='UBigWorldNPCManagerSystem'
+  XREFS=1
+  XREF from=0x10C0E7038 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_0
+GWORLD_STRING ea=0x10AE16578 value='SPNPCDebugWorldGridInfo'
+  XREFS=2
+  XREF from=0x1061B9338 code=NO owner=0x1061B9304-0x1061B9354 sub_1061B9304 instruction=ADRL            X2, aSpnpcdebugworl_0; "SPNPCDebugWorldGridInfo"
+  XREF from=0x10C4E2F40 code=NO owner=<no function> instruction=DCQ aSpnpcdebugworl_0
+GWORLD_STRING ea=0x10AF34A78 value='BigWorldNPCManagerSystem::EnterTimeDilation: World is not null'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6BB30 value='p.BigWorldNPCDebugInfo'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6BB7C value='(Routine) UBigWorldNPCManagerSystem::SetSystemConfigPath (Args)SystemConfigPath:[%s]'
+  XREFS=1
+  XREF from=0x10C793248 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor
+GWORLD_STRING ea=0x10AF6BC28 value='BigWorldNPCManagerSystem::SetSystemConfigPath Invalid Config Path'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6BCAC value='(Routine) UBigWorldNPCManagerSystem::AsyncLoadSystemConfig'
+  XREFS=1
+  XREF from=0x10C793288 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_0
+GWORLD_STRING ea=0x10AF6BD24 value='igWorldNPCManager_Config'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6BD58 value='igWorldNPCManagerSystem Config Path is invalid %s'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6BDBC value='(Routine) UBigWorldNPCManagerSystem::UnloadSystemConfig'
+  XREFS=1
+  XREF from=0x10C7932C8 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_1
+GWORLD_STRING ea=0x10AF6BE2C value='UBigWorldNPCManagerSystem::RequestAppearanceIDFromAvatarTypeID  NPC Avatar is Not Ready,Please Check if you PreOrder ! (Args)OrderNPCTypeID:[%d]  InCaller:[%s]'
+  XREFS=1
+  XREF from=0x10C7932E8 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_1
+GWORLD_STRING ea=0x10AF6BF6C value='(Routine) UBigWorldNPCManagerSystem::OnSystemConfigLoaded'
+  XREFS=1
+  XREF from=0x10C793308 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_2
+GWORLD_STRING ea=0x10AF6BFE0 value='UBigWorldNPCManagerSystem::OnSystemConfigLoaded'
+  XREFS=1
+  XREF from=0x107438264 code=NO owner=0x10743815C-0x107438510 sub_10743815C instruction=ADRL            X1, aUbigworldnpcma; "UBigWorldNPCManagerSystem::OnSystemConf"...
+GWORLD_STRING ea=0x10AF6C040 value='UBigWorldNPCManagerSystem::OnSystemConfigLoaded  SystemConig Cast Failed From Path %s'
+  XREFS=1
+  XREF from=0x10C793328 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_2
+GWORLD_STRING ea=0x10AF6C0EC value='(Routine) UBigWorldNPCManagerSystem::PreOrderNPCAvatarAsset (Args)OrderNPCTypeID:[%d]  InCaller:[%s]'
+  XREFS=1
+  XREF from=0x10C793348 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_3
+GWORLD_STRING ea=0x10AF6C1B8 value='s_BigWorldNPCManager'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6C1E4 value='BigWorldNPCManagerSystem::PreOrderNPCAvatarAsset NPC has Been PreOrdered, Please Wait for Boardcast. (Args)OrderNPCTypeID:[%d]  InCaller:[%s]'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6C300 value='UBigWorldNPCManagerSystem::PreOrderNPCAvatarAsset Invalid NPCType ID ! (Args)OrderNPCTypeID:[%d]  InCaller:[%s]'
+  XREFS=1
+  XREF from=0x10C793388 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_3
+GWORLD_STRING ea=0x10AF6C3E0 value='(Routine) UBigWorldNPCManagerSystem::AbandonNPCAvatarAsset (Args)OrderNPCTypeID:[%d]  InCaller:[%s]'
+  XREFS=1
+  XREF from=0x10C7933A8 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_4
+GWORLD_STRING ea=0x10AF6C4A8 value='(Routine) UBigWorldNPCManagerSystem::AbandonAllNPCAvatarAsset'
+  XREFS=1
+  XREF from=0x10C7933C8 code=NO owner=<no function> instruction=DCQ aRoutineUbigwor_5
+GWORLD_STRING ea=0x10AF6C62C value='BigWorldNPCManagerSystem::GetNPCDefaultHalfHeightFromAvatarID  AvatarType %d is not in NPCAvatarAssetDataMap, please Order it before use'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6C740 value='BigWorldNPCManagerSystem::CreateNPC(%d) Invalid Appearance ID !!!'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6C7C4 value='UBigWorldNPCManagerSystem::CreateNPC(%d) AvatarAsset is not ready'
+  XREFS=1
+  XREF from=0x10C793468 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_4
+GWORLD_STRING ea=0x10AF6C848 value='UBigWorldNPCManagerSystem::CreateNPC No Instance, Please ask for PG !!!'
+  XREFS=1
+  XREF from=0x10C793488 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_5
+GWORLD_STRING ea=0x10AF6C8D8 value='UBigWorldNPCManagerSystem::AsyncCreateNPC(%d) Invalid Appearance ID !!!'
+  XREFS=1
+  XREF from=0x10C7934A8 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_6
+GWORLD_STRING ea=0x10AF6C968 value='UBigWorldNPCManagerSystem::AsyncCreateNPC(%d) AvatarAsset is not ready'
+  XREFS=1
+  XREF from=0x10C7934C8 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_7
+GWORLD_STRING ea=0x10AF6C9F8 value='BigWorldNPCManagerSystem::AsyncCreateNPC No Instance, Please ask for PG !!!'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6CE84 value='BigWorldNPCManagerSystem::DestroyNPC Invalid InstanceUniqueID!!! InArgs:[%d]'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6CF20 value='Routine) UBigWorldNPCManagerSystem::DestroyAllInstanceInternal'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6D30C value='UBigWorldNPCManagerSystem::AssemblePedestrian InActorComponentFitter == nullptr'
+  XREFS=1
+  XREF from=0x10C7936C8 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_8
+GWORLD_STRING ea=0x10AF6D3AC value='UBigWorldNPCManagerSystem::AssemblePedestrian SceneComponent == nullptr'
+  XREFS=1
+  XREF from=0x10C7936E8 code=NO owner=<no function> instruction=DCQ aUbigworldnpcma_9
+GWORLD_STRING ea=0x10AF6DFD8 value='PatrolNPCManager::PostInitProperties Outer is not a valid UBigWorldNPCManagerSystem.'
+  XREFS=0
+GWORLD_STRING ea=0x10AF6FB54 value='ogBigWorldNPCManagerSystem'
+  XREFS=0
+GWORLD_STRING ea=0x10AF71AC8 value='HumanFlowActor::Destroyed  # The Actor [%s] is Destroyed which not call from Manager, please Use UBigWorldNPCManagerSystem::DestroyNPC'
+  XREFS=0
+GWORLD_STRING ea=0x10AFD4878 value='USPFunctionAssemblerFunctionLibrary::Assemble BigWorldNPCManagerSystem == nullptr'
+  XREFS=1
+  XREF from=0x10C7AF4B0 code=NO owner=<no function> instruction=DCQ aUspfunctionass_11
+GWORLD_STRING ea=0x10AFEED44 value='TrafficFlow BigWorldNPC ColorCount=%d，车辆颜色不下发'
+  XREFS=1
+  XREF from=0x10C7BAA78 code=NO owner=<no function> instruction=DCQ aTrafficflowBig
+GWORLD_STRING ea=0x10AFEF174 value='rafficFlow BigWorldNPC PlateCount=%d，车辆车牌保持空白'
+  XREFS=0
+GWORLD_STRING ea=0x10AFF046C value='TrafficFlow 预订 BigWorld NPC Avatar 失败：AvatarTypeID=%d'
+  XREFS=1
+  XREF from=0x10C7BAFB8 code=NO owner=<no function> instruction=DCQ aTrafficflowBig_0
+GWORLD_STRING ea=0x10AFF04D8 value='TrafficFlow BigWorld NPC 构建超时：Vehicle=%d AvatarTypeID=%d'
+  XREFS=1
+  XREF from=0x10C7BAFD8 code=NO owner=<no function> instruction=DCQ aTrafficflowBig_1
+GWORLD_STRING ea=0x10AFF054C value='rafficFlow BigWorld NPC Avatar '
+  XREFS=0
+GWORLD_STRING ea=0x10B0080C2 value='p.LogWorldState'
+  XREFS=1
+  XREF from=0x107B23A98 code=NO owner=0x107B23388-0x107B23E1C InitFunc_80777 instruction=ADRL            X1, unk_10B0080C2
+GWORLD_STRING ea=0x10B00C1D8 value='LogWorldRegion'
+  XREFS=1
+  XREF from=0x107B238A8 code=NO owner=0x107B23388-0x107B23E1C InitFunc_80777 instruction=ADRL            X1, aLogworldregion; "LogWorldRegion"
+GWORLD_STRING ea=0x10B00C1F8 value='ogWorldStateDialogue'
+  XREFS=0
+GWORLD_STRING ea=0x10B00C224 value='ogWorldStateFight'
+  XREFS=0
+GWORLD_STRING ea=0x10B00C27C value='LogWorldStateManager'
+  XREFS=1
+  XREF from=0x107B23A3C code=NO owner=0x107B23388-0x107B23E1C InitFunc_80777 instruction=ADRL            X1, aLogworldstatem; "LogWorldStateManager"
+GWORLD_STRING ea=0x10B0BCB2C value='PCGWorldCommonQueryParams'
+  XREFS=2
+  XREF from=0x108859A84 code=NO owner=0x108859A50-0x108859AA0 sub_108859A50 instruction=ADRL            X2, aPcgworldcommon_0; "PCGWorldCommonQueryParams"
+  XREF from=0x10CB11840 code=NO owner=<no function> instruction=DCQ aPcgworldcommon_0
+GWORLD_STRING ea=0x10B0BCB60 value='PCGWorldVolumetricQueryParams'
+  XREFS=2
+  XREF from=0x108859B84 code=NO owner=0x108859B50-0x108859BA0 sub_108859B50 instruction=ADRL            X2, aPcgworldvolume_0; "PCGWorldVolumetricQueryParams"
+  XREF from=0x10CB11868 code=NO owner=<no function> instruction=DCQ aPcgworldvolume_0
+
+=== GWORLD / WORLD / CAMERA IDA NAMES ===
+NAMED_GWORLD_SYMBOLS=144
+  SYMBOL ea=0x105BB17A8 name=BigWorldNPCManagerSystem::execAbandonNPCAvatarAsset
+  SYMBOL ea=0x105BB18C4 name=BigWorldNPCManagerSystem::execAbandonNPCsByType
+  SYMBOL ea=0x105BB19E0 name=BigWorldNPCManagerSystem::execAsyncCreateNPC
+  SYMBOL ea=0x105BB1AB4 name=BigWorldNPCManagerSystem::execAsyncLoadSystemConfig
+  SYMBOL ea=0x105BB1B0C name=BigWorldNPCManagerSystem::execCancelTimeDilation
+  SYMBOL ea=0x105BB1B70 name=BigWorldNPCManagerSystem::execChangeNPCAvatarByAppearanceID
+  SYMBOL ea=0x105BB1C8C name=BigWorldNPCManagerSystem::execClearSystem
+  SYMBOL ea=0x105BB1CE4 name=BigWorldNPCManagerSystem::execCreateNPC
+  SYMBOL ea=0x105BB1DB8 name=BigWorldNPCManagerSystem::execDEBUG_AsyncCreateNPC
+  SYMBOL ea=0x105BB1ED4 name=BigWorldNPCManagerSystem::execDEBUG_DestroyVehicle
+  SYMBOL ea=0x105BB1F98 name=BigWorldNPCManagerSystem::execDEBUG_ForceDestroyPatrol
+  SYMBOL ea=0x105BB205C name=BigWorldNPCManagerSystem::execDEBUG_GetPatrolInstIDs
+  SYMBOL ea=0x105BB2120 name=BigWorldNPCManagerSystem::execDEBUG_GetPatrolNPCMemoryStats
+  SYMBOL ea=0x105BB21E4 name=BigWorldNPCManagerSystem::execDEBUG_GetPatrolNPCStateList
+  SYMBOL ea=0x105BB231C name=BigWorldNPCManagerSystem::execDEBUG_GetVehicleInstIDs
+  SYMBOL ea=0x105BB23E0 name=BigWorldNPCManagerSystem::execDEBUG_GetVehicleLampSlotCount
+  SYMBOL ea=0x105BB24B4 name=BigWorldNPCManagerSystem::execDEBUG_GetVehiclePlateComponentCount
+  SYMBOL ea=0x105BB25DC name=BigWorldNPCManagerSystem::execDEBUG_ResetVehiclePresentation
+  SYMBOL ea=0x105BB26BC name=BigWorldNPCManagerSystem::execDEBUG_SetPatrolForcedAngle
+  SYMBOL ea=0x105BB27E8 name=BigWorldNPCManagerSystem::execDEBUG_SetPatrolNPCAnimState
+  SYMBOL ea=0x105BB295C name=BigWorldNPCManagerSystem::execDEBUG_SetVehicleColor
+  SYMBOL ea=0x105BB2A90 name=BigWorldNPCManagerSystem::execDEBUG_SetVehicleCurvatureSweep
+  SYMBOL ea=0x105BB2BC0 name=BigWorldNPCManagerSystem::execDEBUG_SetVehicleLightState
+  SYMBOL ea=0x105BB2D34 name=BigWorldNPCManagerSystem::execDEBUG_SetVehicleLOD
+  SYMBOL ea=0x105BB2E5C name=BigWorldNPCManagerSystem::execDEBUG_SetVehicleMoveParam
+  SYMBOL ea=0x105BB30B0 name=BigWorldNPCManagerSystem::execDEBUG_SetVehiclePlate
+  SYMBOL ea=0x105BB31D8 name=BigWorldNPCManagerSystem::execDEBUG_TriggerVehicleHit
+  SYMBOL ea=0x105BB32F8 name=BigWorldNPCManagerSystem::execDestroyNPC
+  SYMBOL ea=0x105BB33BC name=BigWorldNPCManagerSystem::execDestroyNPCs
+  SYMBOL ea=0x105BB34F0 name=BigWorldNPCManagerSystem::execEnterTimeDilation
+  SYMBOL ea=0x105BB3548 name=BigWorldNPCManagerSystem::execGetActorTypeFromAvatarTypeID
+  SYMBOL ea=0x105BB3628 name=BigWorldNPCManagerSystem::execGetLoadedNPCAvatarAsset
+  SYMBOL ea=0x105BB3754 name=BigWorldNPCManagerSystem::execGetNPCActorType
+  SYMBOL ea=0x105BB3828 name=BigWorldNPCManagerSystem::execGetNPCAssetSpeedOfRunFromAppearanceID
+  SYMBOL ea=0x105BB38FC name=BigWorldNPCManagerSystem::execGetNPCAssetSpeedOfWalkFromAppearanceID
+  SYMBOL ea=0x105BB39D0 name=BigWorldNPCManagerSystem::execGetNPCDefaultHalfHeightFromAppearanceID
+  SYMBOL ea=0x105BB3AA4 name=BigWorldNPCManagerSystem::execGetNPCHalfHeight
+  SYMBOL ea=0x105BB3B78 name=BigWorldNPCManagerSystem::execGetNPCTransform
+  SYMBOL ea=0x105BB3C64 name=BigWorldNPCManagerSystem::execGetVehicleColorCount
+  SYMBOL ea=0x105BB3CDC name=BigWorldNPCManagerSystem::execGetVehiclePlateCount
+  SYMBOL ea=0x105BB3D54 name=BigWorldNPCManagerSystem::execInitNPCBasicGamePlayInfo
+  SYMBOL ea=0x105BB3E24 name=BigWorldNPCManagerSystem::execIsInstReady
+  SYMBOL ea=0x105BB3F04 name=BigWorldNPCManagerSystem::execIsNPCAvatarAssetReady
+  SYMBOL ea=0x105BB3FE4 name=BigWorldNPCManagerSystem::execIsNPCValid
+  SYMBOL ea=0x105BB40C4 name=BigWorldNPCManagerSystem::execIsSystemReady
+  SYMBOL ea=0x105BB4130 name=BigWorldNPCManagerSystem::execPreOrderNPCAvatarAsset
+  SYMBOL ea=0x105BB42C0 name=BigWorldNPCManagerSystem::execPreOrderNPCsAvatarAsset
+  SYMBOL ea=0x105BB4498 name=BigWorldNPCManagerSystem::execPushNPCAnimStateQueue
+  SYMBOL ea=0x105BB45A8 name=BigWorldNPCManagerSystem::execReInitSystem
+  SYMBOL ea=0x105BB460C name=BigWorldNPCManagerSystem::execRestoreNPCLastDeactivateState
+  SYMBOL ea=0x105BB46E0 name=BigWorldNPCManagerSystem::execSetNPCAiming
+  SYMBOL ea=0x105BB47EC name=BigWorldNPCManagerSystem::execSetNPCAnimState
+  SYMBOL ea=0x105BB4948 name=BigWorldNPCManagerSystem::execSetNPCCollisionProfile
+  SYMBOL ea=0x105BB4A70 name=BigWorldNPCManagerSystem::execSetNPCHiddenInGame
+  SYMBOL ea=0x105BB4B90 name=BigWorldNPCManagerSystem::execSetNPCLocation
+  SYMBOL ea=0x105BB4CFC name=BigWorldNPCManagerSystem::execSetNPCLocationAndRotation
+  SYMBOL ea=0x105BB4EA4 name=BigWorldNPCManagerSystem::execSetNPCMoveSpeed
+  SYMBOL ea=0x105BB4FB4 name=BigWorldNPCManagerSystem::execSetNPCRotation
+  SYMBOL ea=0x105BB50C0 name=BigWorldNPCManagerSystem::execSetPatrolNPCPoolLifeTime
+  SYMBOL ea=0x105BB5184 name=BigWorldNPCManagerSystem::execSetSystemConfigPath
+  SYMBOL ea=0x105BB52C4 name=BigWorldNPCManagerSystem::execShowNPCOrNot
+  SYMBOL ea=0x105BB53D8 name=BigWorldNPCManagerSystem::execUnloadSystemConfig
+  SYMBOL ea=0x105C19AFC name=CScenarioPlayer::execRestorePendingWorldActors
+  SYMBOL ea=0x1061BA1D0 name=SPNPCDebugSystem::execGetNPCDebugWorldGridInfo
+  SYMBOL ea=0x10A2899D0 name=aStreamingworld
+  SYMBOL ea=0x10A2920C4 name=aSdpgWorld
+  SYMBOL ea=0x10A2DC775 name=aOwningworld
+  SYMBOL ea=0x10A2F5072 name=aDebugworldpart
+  SYMBOL ea=0x10A359177 name=aAimlagworlddis
+  SYMBOL ea=0x10A36D2E8 name=aPendingworldac
+  SYMBOL ea=0x10A36D307 name=aPendingworldac_0
+  SYMBOL ea=0x10A36D32A name=aPendingworldac_1
+  SYMBOL ea=0x10A36D34A name=aPendingworldac_2
+  SYMBOL ea=0x10A3D1BD3 name=aPendingworldst
+  SYMBOL ea=0x10A3D1BFA name=aPendingworldst_0
+  SYMBOL ea=0x10A3EA6F7 name=aBigworldscstoo
+  SYMBOL ea=0x10A3EA992 name=aBigworldstate
+  SYMBOL ea=0x10A3ED53F name=aBbigworld
+  SYMBOL ea=0x10A3ED583 name=aBinbigworld
+  SYMBOL ea=0x10A402115 name=aBigworldnpcpos
+  SYMBOL ea=0x10A40213A name=aBigworldnpcneg
+  SYMBOL ea=0x10A40215F name=aBigworldnpcmax
+  SYMBOL ea=0x10A402BE4 name=aBigworldnpcman
+  SYMBOL ea=0x10A4A216B name=aEpcgworldquery
+  SYMBOL ea=0x10A4A2213 name=aPcgworldcommon
+  SYMBOL ea=0x10A4A223F name=aPcgworldvolume
+  SYMBOL ea=0x10A4A22CF name=aPcgworldrayhit
+  SYMBOL ea=0x10A4A2B26 name=aEpcgworldquery_0
+  SYMBOL ea=0x10A4A2B4D name=aEpcgworldquery_1
+  SYMBOL ea=0x10A4A2B76 name=aEpcgworldquery_2
+  SYMBOL ea=0x10AA23E08 name=aRwpackifgworld
+  SYMBOL ea=0x10AA2408C name=aWpackspgworldo
+  SYMBOL ea=0x10ACC0A3C name=aOgworld
+  SYMBOL ea=0x10ACC5424 name=aOgworldcomposi
+  SYMBOL ea=0x10ACC9D04 name=aLogworldpartit
+  SYMBOL ea=0x10ACCD800 name=aLogworldsettin
+  SYMBOL ea=0x10AD60884 name=aUllingworldspa
+  SYMBOL ea=0x10AD6DEB8 name=aMissingWorldFo
+  SYMBOL ea=0x10ADADD80 name=aLogworldsubsys
+  SYMBOL ea=0x10ADE37E0 name=aBigworldnpcman_0
+  SYMBOLS_TRUNCATED shown=100 total=144
+RELATED_WORLD_CAMERA_SYMBOLS=86
+  SYMBOL ea=0x103727E48 name=PlayerCameraManager_ExecGetViewRotation
+  SYMBOL ea=0x10372C0A8 name=Widget::execGetGameInstance
+  SYMBOL ea=0x1038AD7EC name=MediaPlayer::execGetViewRotation
+  SYMBOL ea=0x103CECAA8 name=HYP_WorldContext_FromOwner
+  SYMBOL ea=0x103E16864 name=SplineComponent::execGetWorldDirectionAtDistanceAlongSpline
+  SYMBOL ea=0x103E16A68 name=SplineComponent::execGetWorldDirectionAtTime
+  SYMBOL ea=0x103E16B98 name=SplineComponent::execGetWorldLocationAtDistanceAlongSpline
+  SYMBOL ea=0x103E16D18 name=SplineComponent::execGetWorldLocationAtSplinePoint
+  SYMBOL ea=0x103E16EC8 name=SplineComponent::execGetWorldLocationAtTime
+  SYMBOL ea=0x103E17104 name=SplineComponent::execGetWorldRotationAtDistanceAlongSpline
+  SYMBOL ea=0x103E1720C name=SplineComponent::execGetWorldRotationAtTime
+  SYMBOL ea=0x103E1733C name=SplineComponent::execGetWorldTangentAtDistanceAlongSpline
+  SYMBOL ea=0x103F314FC name=TypedElementWorldInterface::execGetWorldTransform
+  SYMBOL ea=0x103FA4C0C name=GameplayStatics::execGetGameInstance
+  SYMBOL ea=0x103FA5C44 name=GameplayStatics_GetPlayerCameraManager_Reflected
+  SYMBOL ea=0x103FA7768 name=GameplayStatics::execGetWorldDeltaSeconds
+  SYMBOL ea=0x103FA78A0 name=GameplayStatics::execGetWorldOriginLocation
+  SYMBOL ea=0x1041551D8 name=LevelInstanceInterface::execGetWorldAsset
+  SYMBOL ea=0x10415B08C name=LevelStreaming::execGetWorldAssetPackageFName
+  SYMBOL ea=0x10472655C name=SubsystemBlueprintLibrary::execGetGameInstanceSubsystem
+  SYMBOL ea=0x104726E7C name=SubsystemBlueprintLibrary::execGetWorldSubsystem
+  SYMBOL ea=0x1047876E8 name=HYP_EngineWorldContextLookup
+  SYMBOL ea=0x1047A5700 name=GetWorld_FromContextObject
+  SYMBOL ea=0x104828EDC name=World::execK2_GetWorldSettings
+  SYMBOL ea=0x104F45994 name=ManaPlayer::execGetViewRotation
+  SYMBOL ea=0x105C14EA4 name=CScenarioPlayer::execGetWorldActorOriginalHidden
+  SYMBOL ea=0x105C9C2E8 name=InputEventSubSystem::execGetWorldStateManager
+  SYMBOL ea=0x105DB43D4 name=ScenarioPlayerManager::execGetWorldActor
+  SYMBOL ea=0x105DB4514 name=ScenarioPlayerManager::execGetWorldActorByUOLPath
+  SYMBOL ea=0x105DB464C name=ScenarioPlayerManager::execGetWorldActorOriginalHidden
+  SYMBOL ea=0x105F6E324 name=SPCaseInspectAlternateLightSystem::execGetWorldDirectionByScreenPosition
+  SYMBOL ea=0x105F8C304 name=SPCharacterInterrogateComponent::execGetWorldStateManager
+  SYMBOL ea=0x106237718 name=SPPuzzleSystem::execGetWorldLocationAdhereToViewDirection
+  SYMBOL ea=0x10635124C name=SPStructComponentBridge::execOnHealthWidgetWorldStateEnter
+  SYMBOL ea=0x106406784 name=SPWorldSubRegionSystem::execGetWorldOceanHorizonByWorldID
+  SYMBOL ea=0x106408B90 name=SPWPSewerRegionStreamingManager::execGetWorldIDChangeCount
+  SYMBOL ea=0x10A268AE3 name=aWorldcontextob
+  SYMBOL ea=0x10A28DD67 name=aWorldcontext
+  SYMBOL ea=0x10A2CAFE3 name=aGetworlddirect
+  SYMBOL ea=0x10A2CB00A name=aGetworlddirect_0
+  SYMBOL ea=0x10A2CB022 name=aGetworldlocati
+  SYMBOL ea=0x10A2CB048 name=aGetworldlocati_0
+  SYMBOL ea=0x10A2CB066 name=aGetworldlocati_1
+  SYMBOL ea=0x10A2CB07D name=aGetworldrotati
+  SYMBOL ea=0x10A2CB0A3 name=aGetworldrotati_0
+  SYMBOL ea=0x10A2CB0BA name=aGetworldtangen
+  SYMBOL ea=0x10A2CEB36 name=aGetworldtransf
+  SYMBOL ea=0x10A2D1EE4 name=aGetworlddeltas
+  SYMBOL ea=0x10A2D1EF9 name=aGetworldorigin
+  SYMBOL ea=0x10A2DD276 name=aGetworldasset
+  SYMBOL ea=0x10A2DD44E name=aGetworldassetp
+  SYMBOL ea=0x10A2EFE53 name=aGetworldsubsys
+  SYMBOL ea=0x10A2F2EEA name=aK2Getworldsett
+  SYMBOL ea=0x10A30C13D name=aGetworld
+  SYMBOL ea=0x10A321DC5 name=aGetworldveloci
+  SYMBOL ea=0x10A3282D9 name=aGetworldnormal
+  SYMBOL ea=0x10A328E07 name=aGetworldbboxsi
+  SYMBOL ea=0x10A335097 name=aEyetargetworld
+  SYMBOL ea=0x10A36BC07 name=aGetworldactoro
+  SYMBOL ea=0x10A3755D9 name=aGetworldstatem
+  SYMBOL ea=0x10A38BB68 name=aGetworldactor
+  SYMBOL ea=0x10A38BB76 name=aGetworldactorb
+  SYMBOL ea=0x10A38D793 name=aInworldcontext
+  SYMBOL ea=0x10A3A9604 name=aInworldcontext_0
+  SYMBOL ea=0x10A3AF04D name=aGetworlddirect_1
+  SYMBOL ea=0x10A3BF62C name=aIntargetworldt
+  SYMBOL ea=0x10A3D171B name=aTargetworldid
+  SYMBOL ea=0x10A3E2F30 name=aGetworldlocati_2
+  SYMBOL ea=0x10A40003C name=aGetworldoceanh
+  SYMBOL ea=0x10A40042E name=aGetworldidchan
+  SYMBOL ea=0x10A46E56F name=aTargetworld
+  SYMBOL ea=0x10A475FC4 name=aWorldcontextwi
+  SYMBOL ea=0x10A4DA98C name=aBpGetworldrota
+  SYMBOL ea=0x10A4DAA9B name=aBpGetworldposi
+  SYMBOL ea=0x10A4DAB03 name=aBpGetworldvelo
+  SYMBOL ea=0x10ABEC000 name=aOWorldContext
+  SYMBOL ea=0x10AC22A98 name=aGetworldtoloca
+  SYMBOL ea=0x10AC22B08 name=aGetworldpositi
+  SYMBOL ea=0x10ACB1D48 name=aWorldcontextRe
+  SYMBOL ea=0x10ACB1DB0 name=aWorldcontextRe_0
+  SYMBOL ea=0x10AD25C00 name=aGetworldrotati_1
+  SYMBOL ea=0x10AD25C74 name=aGetworlddirect_2
+  SYMBOL ea=0x10B027BE0 name=aGetworldIsNull
+  SYMBOL ea=0x10B14509C name=aBpGetworldrota_0
+  SYMBOL ea=0x10B14523C name=aBpGetworldposi_0
+  SYMBOL ea=0x10B1453E8 name=aBpGetworldvelo_0
+
+=== SUMMARY ===
+TARGET_FIELDS=9
+PROPERTY_XREFS=94
+EXPECTED_METADATA_OFFSET_MATCHES=11
+GWORLD_NAMED_SYMBOLS=144
+GWORLD_LITERAL_STRINGS=112
+OWNER_VALIDATION=NOT_PERFORMED_FOR_SDK_CANDIDATE_FIELDS
+GWorld_GLOBAL_ADDRESS=NOT_RESOLVED_BY_NAME_SEARCH_ALONE
+STATIC_IDB_ONLY=YES
+AUDIT_STATUS=COMPLETE
