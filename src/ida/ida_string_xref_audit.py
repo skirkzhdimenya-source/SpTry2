@@ -1107,8 +1107,8 @@ CAMERA_PITCH_FOCUS_FUNCTION_RE = re.compile(
     r"LimitPitchMin|LimitPitchMax)", re.IGNORECASE
 )
 CAMERA_PITCH_OFFSETS = {
-    0x3ACC: "ViewPitchMin candidate from SDK Preview 1.0.0.41",
-    0x3AD0: "ViewPitchMax candidate from SDK Preview 1.0.0.41",
+    0x3ACC: "PlayerCameraManager.ViewPitchMin Offset_Internal candidate from SDK Preview 1.0.0.41",
+    0x3AD0: "PlayerCameraManager.ViewPitchMax Offset_Internal candidate from SDK Preview 1.0.0.41",
 }
 CAMERA_PITCH_OFFSET_MIN = 0x3AAC
 CAMERA_PITCH_OFFSET_MAX = 0x3AF0
@@ -1617,8 +1617,8 @@ def scan_camera_pitch_offset_operands(function_starts, scan_label):
     scanned_instructions = 0
     add("=" * 96)
     add("ARM64 PITCH-OFFSET OPERAND SCAN: " + scan_label)
-    add("SCOPE=CAMERA_CANDIDATE_FUNCTIONS_ONLY; NO_WHOLE_IDB_INSTRUCTION_SCAN")
-    add("HISTORICAL_SDK41_CANDIDATES=ViewPitchMin:0x3ACC,ViewPitchMax:0x3AD0")
+    add("SCOPE=CAMERA_CANDIDATE_FUNCTIONS_ONLY; SEPARATE_EXACT_SWEEP_COVERS_DEFINED___text_FUNCTIONS")
+    add("SDK41_PLAYER_CAMERA_MANAGER_OFFSET_CANDIDATES=ViewPitchMin:0x3ACC,ViewPitchMax:0x3AD0")
     add("FUNCTIONS_SELECTED=%d" % len(starts))
     for function_index, function_ea in enumerate(starts, 1):
         if function_index % 10 == 0:
@@ -1862,6 +1862,8 @@ def scan_camera_pitch_exact_offsets_in_text():
         return
 
     starts = set()
+    scan_errors = 0
+    enumeration_errors = 0
     for seg in text_segments:
         try:
             for function_ea in idautils.Functions(seg.start_ea, seg.end_ea):
@@ -1885,8 +1887,6 @@ def scan_camera_pitch_exact_offsets_in_text():
     functions_scanned = 0
     instructions_checked = 0
     instruction_limit_hit = False
-    scan_errors = 0
-    enumeration_errors = 0
 
     for function_index, function_ea in enumerate(ordered_starts, 1):
         if function_index == 1 or function_index % 128 == 0:
@@ -1984,7 +1984,11 @@ def main_camera_pitch():
     add("IMAGEBASE=0x%X" % ida_nalt.get_imagebase())
     add("READ_ONLY_IDB=YES BYTE_PATCHES=NO IDB_RENAMES=NO IDB_COMMENTS=NO")
     add("PROCESS_ATTACH=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITE=NO")
-    add("SDK41_OFFSET_CANDIDATES_UNVERIFIED_FOR_CURRENT_BUILD=YES")
+    add("MACHO_1_0_0_41_AND_1_0_0_46_BYTE_IDENTITY=USER_VERIFIED")
+    add("SDK41_PLAYER_CAMERA_MANAGER_LAYOUT_APPLIES_TO_CURRENT_BUILD=YES")
+    add("SDK41_FIELD_OFFSETS=ViewPitchMin:0x3ACC_CANDIDATE,ViewPitchMax:0x3AD0_CANDIDATE")
+    add("SDK_HEADER_FIELD_OWNER=PlayerCameraManager")
+    add("SDK_OFFSET_INTERNAL_SEMANTICALLY_PROMOTED=NO")
     add("OFFSET_SEARCH=CAMERA_CANDIDATES_PLUS_EXACT_0x3ACC_0x3AD0_ACROSS___text")
     add("EXACT_TEXT_SCAN_LIMITS=functions:%d instructions:%d" % (
         CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS,
@@ -2106,12 +2110,18 @@ def main_camera_pitch():
     add("CURRENT_BUILD_EXACT_OFFSET_CODE_REFERENCES_FOUND=%s" % (
         camera_pitch_global_exact_hit_count > 0
     ))
-    add("CURRENT_BUILD_FIELD_OWNER_CONFIRMED=NO")
+    add("SDK41_LAYOUT_APPLIES_TO_CURRENT_BUILD=YES (byte-identical Mach-O .41/.46 was user-verified)")
+    add("SDK_HEADER_FIELD_OWNER=PlayerCameraManager")
+    add("SDK_OFFSET_INTERNAL_SEMANTICALLY_PROMOTED=NO (Preview marks +0x44 as candidate)")
+    add("IDA_METADATA_TO_SDK_FIELD_MAPPING_CONFIRMED=NO")
     add("CURRENT_BUILD_RUNTIME_OBJECT_CONFIRMED=NO")
-    add("CURRENT_BUILD_OFFSETS_CONFIRMED=NO (not yet a safe runtime patch target)")
     add("OPEN_WORLD_CLAMP_IMPLEMENTATION_CONFIRMED=NO")
-    add("OFFSET_SCAN_SCOPE=ONLY_FUNCTIONS_DISCOVERED_FROM_CAMERA_STRINGS_XREFS_NAMES_AND_SELECTED_DIRECT_CALLEES")
-    add("NO_GLOBAL_INSTRUCTION_SWEEP=YES")
+    add("OFFSET_SCAN_SCOPE=CAMERA_CANDIDATES_PLUS_ALL_DEFINED___text_FUNCTIONS_FOR_EXACT_0x3ACC_0x3AD0_OPERANDS")
+    add("NO_WHOLE_IDB_SWEEP=YES; GLOBAL_EXACT_SWEEP=DEFINED___text_FUNCTIONS_ONLY")
+    add("GLOBAL_EXACT_SWEEP_LIMITS=functions:%d instructions:%d" % (
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_FUNCTIONS,
+        CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS
+    ))
     add("FUNCTION_PSEUDOCODE_CHARACTER_TRUNCATION=NONE")
     add("READ_ONLY=YES (IDB and executable unchanged; no process/runtime memory access)")
 
