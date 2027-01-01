@@ -40,7 +40,7 @@ VERSION = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", ROOT_NAME)
 BUILD = VERSION.group(1) if VERSION else "unknown"
 OUTPUT = REPORT_DIR / (BUILD + "_CameraPitch_Audit_" + STAMP + ".txt")
 
-MAX_FUNCTIONS = 12
+MAX_FUNCTIONS = 18
 MAX_INSTRUCTIONS_PER_FUNCTION = 420
 MAX_CALLERS_PER_FUNCTION = 64
 MAX_DATA_REFS_PER_FUNCTION = 96
@@ -65,10 +65,16 @@ FUNCTION_TARGETS = (
      "PlayerCameraManager reflected GetViewRotation"),
     ("PlayerCameraManager::execGetCameraRotation",
      "PlayerCameraManager native GetCameraRotation"),
-    ("HYP_Resolve_ContextObject_FromHandle", "resolve FWorldContext owner handle"),
+    ("HYP_Resolve_ContextObject_FromHandle", "resolve UObject from validated object handle and locate Engine_Level outer"),
     ("Validate_PlayerController_Class", "validate candidate PlayerController object"),
     ("Get_Validated_LocalPlayer", "retrieve validated LocalPlayer from PlayerController"),
     ("sub_1012DCEBC", "conditional helper used by GetPlayerCameraManager wrapper"),
+    ("HYP_FindOuterObjectByClass", "find an outer UObject by exact UClass"),
+    ("Engine_World_StaticClass", "resolve Engine.World UClass"),
+    ("sub_1047A5838", "UEngine caller that creates/registers a world-context record"),
+    ("sub_1047A5A98", "UEngine caller that creates/registers a world-context record"),
+    ("sub_1047A5BA4", "UEngine caller with repeated world-context lookup/registration"),
+    ("sub_1047A6064", "UEngine caller that creates/registers a world-context record"),
 )
 
 # SDK Preview values are still candidates until their owning reflected type is
@@ -342,10 +348,11 @@ def audit_global_slot(symbol, label):
         return
 
     GLOBAL_SLOTS_FOUND += 1
-    emit("SLOT_EA=0x%X SEGMENT=%s" % (
-        slot, clean(idc.get_segm_name(slot) or "<unknown>", 80)
-    ))
-    if symbol.startswith("byte_"):
+    segment_name = idc.get_segm_name(slot) or "<unknown>"
+    emit("SLOT_EA=0x%X SEGMENT=%s" % (slot, clean(segment_name, 80)))
+    if segment_name == "__common":
+        emit("STATIC_IDB_VALUE=UNAVAILABLE_COMMON_STORAGE")
+    elif symbol.startswith("byte_"):
         try:
             emit("STATIC_IDB_BYTE=0x%02X" % int(ida_bytes.get_byte(slot)))
         except Exception as exc:
@@ -586,7 +593,9 @@ def main():
     emit("DATA_REFERENCE_TARGETS_TOTAL=%d" % TOTAL_DATA_REFS)
     emit("GLOBAL_SLOTS_FOUND=%d" % GLOBAL_SLOTS_FOUND)
     emit("GLOBAL_SLOT_INCOMING_XREFS=%d" % GLOBAL_SLOT_XREFS)
-    emit("GLOBAL_SLOT_OWNER_FUNCTIONS=%d" % GLOBAL_SLOT_OWNER_FUNCTIONS)
+    emit("GLOBAL_SLOT_OWNER_FUNCTIONS_SAMPLED=%d" % GLOBAL_SLOT_OWNER_FUNCTIONS)
+    emit("GLOBAL_SLOT_XREF_SAMPLE_LIMIT_PER_SYMBOL=%d" % MAX_GLOBAL_SLOT_XREFS)
+    emit("GLOBAL_SLOT_XREF_SAMPLING_EXHAUSTIVE=NO")
     emit("GWorld_GLOBAL_ADDRESS=NOT_ASSERTED; qword_10D57B620 role requires xref interpretation")
     emit("SDK_CANDIDATE_FIELD_OWNERS=NOT_AUTO_CONFIRMED_BY_OFFSET_MATCH")
     emit("PITCH_OFFSETS=0x3ACC_AND_0x3AD0_CONFIRMED_BY_PRIOR_CURRENT_BUILD_METADATA")
