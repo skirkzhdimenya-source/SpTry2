@@ -1088,28 +1088,50 @@ CAMERA_PITCH_STRING_RE = re.compile(
     r"ViewPitchMin|ViewPitchMax|GetViewRotation|GetControlRotation|"
     r"GetPlayerViewPoint|ViewRotation|ControlRotation|DesiredRotation|"
     r"CameraManager|CameraView|AddPitchInput|AddYawInput|"
-    r"SetControlRotation|PitchMin|PitchMax)", re.IGNORECASE
+    r"SetControlRotation|PitchMin|PitchMax|"
+    r"ClampPitchAngle|PovPitchLimit|PitchLimitRange|CameraCorrectPitchClamp|"
+    r"SPCameraFocusComponent|DebugFocusTarget)", re.IGNORECASE
 )
 CAMERA_PITCH_FUNCTION_RE = re.compile(
     r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
     r"LimitPitchMin|LimitPitchMax|ProcessViewRotation|LimitViewPitch|"
     r"ViewPitchMin|ViewPitchMax|PlayerCameraManager|GetViewRotation|"
     r"GetControlRotation|GetPlayerViewPoint|SetControlRotation|"
-    r"AddPitchInput|AddYawInput)", re.IGNORECASE
+    r"AddPitchInput|AddYawInput|ClampPitchAngle|PovPitchLimit|"
+    r"CameraCorrectPitchClamp|SPCameraFocusComponent|DebugFocusTarget)",
+    re.IGNORECASE
 )
 CAMERA_PITCH_FOCUS_STRING_RE = re.compile(
     r"(?:LimitPitchMin|LimitPitchMax|ViewPitchMin|ViewPitchMax|"
-    r"UpdateViewRotation|RecoverViewRotation|SPPlayerCameraManager)",
+    r"UpdateViewRotation|RecoverViewRotation|SPPlayerCameraManager|"
+    r"ClampPitchAngle|PovPitchLimit|PitchLimitRange|CameraCorrectPitchClamp|"
+    r"SPCameraFocusComponent|DebugFocusTarget)",
     re.IGNORECASE
 )
 CAMERA_PITCH_FOCUS_FUNCTION_RE = re.compile(
     r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
-    r"LimitPitchMin|LimitPitchMax)", re.IGNORECASE
+    r"LimitPitchMin|LimitPitchMax|ClampPitchAngle|PovPitchLimit|"
+    r"CameraCorrectPitchClamp|SPCameraFocusComponent|DebugFocusTarget)",
+    re.IGNORECASE
+)
+CAMERA_PITCH_PRIORITY_FOCUS_STRING_RE = re.compile(
+    r"(?:ClampPitchAngle|PovPitchLimit|CameraCorrectPitchClamp)",
+    re.IGNORECASE
 )
 CAMERA_PITCH_OFFSETS = {
+    0x40: "PovPitchLimit current-build reflected offset candidate #3; owner unresolved",
+    0x80: "PovPitchLimit current-build reflected offset candidate #2; owner unresolved",
+    0x100: "PovPitchLimit current-build reflected offset candidate #1; owner unresolved",
+    0x290: "PrimitiveComponent bClampPitchAngle / bOverrideClampPitchAngle SDK Preview offset candidate",
+    0x294: "PrimitiveComponent.ClampPitchAngleMin SDK Preview and current-build metadata offset",
+    0x298: "PrimitiveComponent.ClampPitchAngleMax SDK Preview and current-build metadata offset",
     0x3ACC: "PlayerCameraManager.ViewPitchMin Offset_Internal candidate from SDK Preview 1.0.0.41",
     0x3AD0: "PlayerCameraManager.ViewPitchMax Offset_Internal candidate from SDK Preview 1.0.0.41",
 }
+# Keep the expensive all-__text exact sweep restricted to the two PlayerCameraManager
+# fields. The smaller component/Pov candidates are checked only inside discovered
+# camera/pitch-related functions and their selected direct callees.
+CAMERA_PITCH_GLOBAL_EXACT_OFFSETS = {0x3ACC, 0x3AD0}
 CAMERA_PITCH_OFFSET_MIN = 0x3AAC
 CAMERA_PITCH_OFFSET_MAX = 0x3AF0
 
@@ -1138,6 +1160,9 @@ CAMERA_PITCH_METADATA_NAME_SYMBOLS = {
     "aViewyawmax": ("ViewYawMax", 0x3AD8),
     "aViewrollmin": ("ViewRollMin", 0x3ADC),
     "aViewrollmax": ("ViewRollMax", 0x3AE0),
+    "aClamppitchangl": ("ClampPitchAngleMin", 0x294),
+    "aClamppitchangl_0": ("ClampPitchAngleMax", 0x298),
+    "aPovpitchlimit": ("PovPitchLimit", None),
 }
 CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES = 0x10000
 CAMERA_PITCH_STRONG_RE = re.compile(
@@ -1378,11 +1403,17 @@ def dump_camera_pitch_data_record(slot_ea, label):
                 actual_offset = (encoded >> 16) & 0xFFFF
                 marker = encoded & 0xFFFF
                 camera_pitch_metadata_field_offsets[field_name] = actual_offset
-                add("    REFLECTED_PROPERTY_OFFSET FIELD=%s NAME_SYMBOL=%s NAME_SLOT=0x%X OFFSET_SLOT=0x%X RAW=%s VALUE=0x%016X ENCODED_OFFSET=0x%X MARKER=0x%X EXPECTED_SDK41=0x%X MATCH=%s" % (
-                    field_name, clean(name_symbol, 120), center, offset_ea,
-                    offset_raw.hex(), encoded, actual_offset, marker,
-                    expected_offset, actual_offset == expected_offset
-                ))
+                if expected_offset is None:
+                    add("    REFLECTED_PROPERTY_OFFSET FIELD=%s NAME_SYMBOL=%s NAME_SLOT=0x%X OFFSET_SLOT=0x%X RAW=%s VALUE=0x%016X CURRENT_BUILD_METADATA_OFFSET=0x%X MARKER=0x%X SDK_EXPECTATION=OWNER_AND_OFFSET_UNRESOLVED" % (
+                        field_name, clean(name_symbol, 120), center, offset_ea,
+                        offset_raw.hex(), encoded, actual_offset, marker
+                    ))
+                else:
+                    add("    REFLECTED_PROPERTY_OFFSET FIELD=%s NAME_SYMBOL=%s NAME_SLOT=0x%X OFFSET_SLOT=0x%X RAW=%s VALUE=0x%016X ENCODED_OFFSET=0x%X MARKER=0x%X EXPECTED_SDK41=0x%X MATCH=%s" % (
+                        field_name, clean(name_symbol, 120), center, offset_ea,
+                        offset_raw.hex(), encoded, actual_offset, marker,
+                        expected_offset, actual_offset == expected_offset
+                    ))
 
 
 def dump_camera_pitch_forward_metadata_records(table_ea, root_value):
@@ -1503,7 +1534,14 @@ def trace_camera_pitch_data_reference_chains():
         (ea, value) for ea, value in camera_pitch_string_hits
         if CAMERA_PITCH_FOCUS_STRING_RE.search(value)
     ]
-    focus_hits = focus_hits[:12]
+    priority_hits = [
+        hit for hit in focus_hits
+        if CAMERA_PITCH_PRIORITY_FOCUS_STRING_RE.search(hit[1])
+    ]
+    secondary_hits = [hit for hit in focus_hits if hit not in priority_hits]
+    # Do not let the earlier ViewPitch/manager names crowd the newly targeted
+    # ClampPitchAngle and PovPitchLimit fields out of the bounded reference pass.
+    focus_hits = (priority_hits + secondary_hits)[:24]
     add("=" * 96)
     add("CAMERA PITCH FIELD / METHOD METADATA — BOUNDED INCOMING DATA-XREF CHAINS")
     add("FOCUS_STRINGS=%d MAX_DEPTH=%d MAX_NODES_PER_ROOT=%d MAX_XREFS_PER_NODE=%d" % (
@@ -1666,6 +1704,11 @@ def scan_camera_pitch_offset_operands(function_starts, scan_label):
     add("ARM64 PITCH-OFFSET OPERAND SCAN: " + scan_label)
     add("SCOPE=CAMERA_CANDIDATE_FUNCTIONS_ONLY; SEPARATE_EXACT_SWEEP_COVERS_DEFINED___text_FUNCTIONS")
     add("SDK41_PLAYER_CAMERA_MANAGER_OFFSET_CANDIDATES=ViewPitchMin:0x3ACC,ViewPitchMax:0x3AD0")
+    add("ADDITIONAL_COMPONENT_AND_POV_CANDIDATE_OFFSETS=" + ",".join(
+        "0x%X:%s" % (offset, clean(label, 140))
+        for offset, label in sorted(CAMERA_PITCH_OFFSETS.items())
+        if offset not in CAMERA_PITCH_GLOBAL_EXACT_OFFSETS
+    ))
     add("FUNCTIONS_SELECTED=%d" % len(starts))
     for function_index, function_ea in enumerate(starts, 1):
         if function_index % 10 == 0:
@@ -1700,7 +1743,8 @@ def scan_camera_pitch_offset_operands(function_starts, scan_label):
                 if kind not in accepted:
                     continue
                 value = int(idc.get_operand_value(insn, operand))
-                if not (CAMERA_PITCH_OFFSET_MIN <= value <= CAMERA_PITCH_OFFSET_MAX):
+                if (value not in CAMERA_PITCH_OFFSETS
+                        and not (CAMERA_PITCH_OFFSET_MIN <= value <= CAMERA_PITCH_OFFSET_MAX)):
                     continue
                 is_displ = kind == displ
                 exact = value in CAMERA_PITCH_OFFSETS
@@ -1944,7 +1988,7 @@ def scan_camera_pitch_exact_offsets_in_text():
                         if kind not in accepted:
                             continue
                         value = int(idc.get_operand_value(insn, operand))
-                        if value not in CAMERA_PITCH_OFFSETS:
+                        if value not in CAMERA_PITCH_GLOBAL_EXACT_OFFSETS:
                             continue
 
                         is_displ = displ is not None and kind == displ
@@ -2038,10 +2082,14 @@ def main_camera_pitch():
     add("PROCESS_ATTACH=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITE=NO")
     add("MACHO_1_0_0_41_AND_1_0_0_46_BYTE_IDENTITY=USER_VERIFIED")
     add("SDK41_PLAYER_CAMERA_MANAGER_LAYOUT_APPLIES_TO_CURRENT_BUILD=YES")
+    add("SDK41_CLAMP_FIELD_OWNER_CANDIDATE=PrimitiveComponent; RUNTIME_OBJECT_NOT_CONFIRMED")
+    add("POV_PITCH_LIMIT_OWNER_CLASS=UNRESOLVED")
     add("SDK41_FIELD_OFFSETS=ViewPitchMin:0x3ACC_CANDIDATE,ViewPitchMax:0x3AD0_CANDIDATE")
-    add("SDK_HEADER_FIELD_OWNER=PlayerCameraManager")
+    add("SDK_HEADER_FIELD_OWNER_FOR_VIEWPITCH=PlayerCameraManager")
     add("SDK_OFFSET_INTERNAL_SEMANTICALLY_PROMOTED=NO")
-    add("OFFSET_SEARCH=CAMERA_CANDIDATES_PLUS_EXACT_0x3ACC_0x3AD0_ACROSS___text")
+    add("OFFSET_SEARCH=CAMERA_CANDIDATES_FOR_VIEWPITCH_AND_COMPONENT_CLAMP_FIELDS_PLUS_EXACT_0x3ACC_0x3AD0_GLOBAL_SWEEP")
+    add("COMPONENT_CLAMP_SDK41_CANDIDATES=PrimitiveComponent.bClampPitchAngle:+0x290,PrimitiveComponent.bOverrideClampPitchAngle:+0x290,ClampPitchAngleMin:+0x294,ClampPitchAngleMax:+0x298")
+    add("POV_PITCH_LIMIT_CURRENT_BUILD_METADATA_CANDIDATES=+0x40,+0x80,+0x100; OWNER_UNRESOLVED")
     add("EXACT_TEXT_SCAN_LIMITS=defined_code_instructions:%d" % (
         CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS
     ))
@@ -2177,7 +2225,7 @@ def main_camera_pitch():
         if "ViewPitchMax" in camera_pitch_metadata_field_offsets else "UNRESOLVED"
     ))
     add("SDK41_LAYOUT_APPLIES_TO_CURRENT_BUILD=YES (byte-identical Mach-O .41/.46 was user-verified)")
-    add("SDK_HEADER_FIELD_OWNER=PlayerCameraManager")
+    add("SDK_HEADER_FIELD_OWNER_FOR_VIEWPITCH=PlayerCameraManager")
     add("SDK_OFFSET_INTERNAL_SEMANTICALLY_PROMOTED=NO (Preview exporter labels +0x44 values as candidates)")
     add("IDA_METADATA_TO_SDK_FIELD_MAPPING_CONFIRMED=%s (encoded offset at name slot +0x30)" % pitch_metadata_offsets_match)
     add("CURRENT_BUILD_FIELD_OWNER_CONFIRMED=YES (SDK header owner; same Mach-O)")
@@ -2194,7 +2242,8 @@ def main_camera_pitch():
         exact_scan_result = "INCOMPLETE_NO_HITS_IN_SCANNED_SUBSET"
     add("CURRENT_BUILD_EXACT_OFFSET_GLOBAL_RESULT=" + exact_scan_result)
     add("OPEN_WORLD_CLAMP_IMPLEMENTATION_CONFIRMED=NO")
-    add("OFFSET_SCAN_SCOPE=CAMERA_CANDIDATES_PLUS_ALL_DEFINED_CODE_HEADS_IN___text_FOR_EXACT_0x3ACC_0x3AD0_OPERANDS")
+    add("PITCH_CLAMP_RUNTIME_OWNER_AND_CALL_PATH_CONFIRMED=NO; CANDIDATE_OFFSETS_ONLY")
+    add("OFFSET_SCAN_SCOPE=CAMERA_CANDIDATES_FOR_COMPONENT_CLAMP_AND_POV_OFFSETS_PLUS_ALL_DEFINED_CODE_HEADS_IN___text_FOR_EXACT_0x3ACC_0x3AD0_OPERANDS")
     add("NO_WHOLE_IDB_SWEEP=YES; GLOBAL_EXACT_SWEEP=DEFINED_CODE_HEADS_IN___text_ONLY")
     add("GLOBAL_EXACT_SWEEP_LIMITS=code_instructions:%d" % (
         CAMERA_PITCH_MAX_GLOBAL_EXACT_INSTRUCTIONS
