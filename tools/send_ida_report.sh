@@ -24,7 +24,8 @@ else
         -name 'IDA_StringXrefAudit_*.txt' -o \
         -name 'IDA_FramePacer_AutoTrace_*.txt' -o \
         -name '*_TexturePoolSiteConfirmation_*.txt' -o \
-        -name '*_FPS_TextureStreaming_Audit_*.txt' \
+        -name '*_FPS_TextureStreaming_Audit_*.txt' -o \
+        -name '*_CameraPitch_Audit_*.txt' \
     \) -exec /usr/bin/stat -f '%m %N' {} + 2>/dev/null | /usr/bin/sort -nr | /usr/bin/head -n 1 | /usr/bin/cut -d' ' -f2- || true)"
 fi
 
@@ -38,9 +39,9 @@ REPORT_NAME="$(basename "$REPORT")"
 
 if [ "$REPORT_PARENT" = "$IDA_REPORT_DIR" ]; then
     case "$REPORT_NAME" in
-        *_TexturePoolSiteConfirmation_*.txt|*_FPS_TextureStreaming_Audit_*.txt) ;;
+        *_TexturePoolSiteConfirmation_*.txt|*_FPS_TextureStreaming_Audit_*.txt|*_CameraPitch_Audit_*.txt) ;;
         *)
-            echo "ERROR: reports/ida accepts only build-labelled texture-pool or FPS/texture-streaming reports"
+            echo "ERROR: reports/ida accepts only supported build-labelled IDA reports"
             exit 2
             ;;
     esac
@@ -77,6 +78,7 @@ test "$(git branch --show-current)" = "$BRANCH" || {
 case "$REPORT_NAME" in
     *_TexturePoolSiteConfirmation_*.txt|IDA_TexturePoolSiteConfirmation_*.txt) COMMIT_MESSAGE="Archive IDA texture-pool confirmation report" ;;
     *_FPS_TextureStreaming_Audit_*.txt) COMMIT_MESSAGE="Archive IDA FPS and texture-streaming audit report" ;;
+    *_CameraPitch_Audit_*.txt) COMMIT_MESSAGE="Archive IDA camera-pitch audit report" ;;
     IDA_StringXrefAudit_*.txt) COMMIT_MESSAGE="Archive IDA string/xref audit report" ;;
     IDA_FramePacer_AutoTrace_*.txt) COMMIT_MESSAGE="Archive IDA frame-pacer autotrace report" ;;
     *) echo "ERROR: unsupported IDA report prefix"; exit 2 ;;
