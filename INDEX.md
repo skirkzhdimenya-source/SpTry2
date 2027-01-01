@@ -95,6 +95,7 @@
 - game-data/items-rewards/c_itemuitable.data
 - game-data/items-rewards/c_itemuitable.json
 - game-data/items-rewards/p_characterskintable.data
+- game-data/items-rewards/p_characterskintable.json
 - game-data/items-rewards/p_collectiondroptable.data
 - game-data/items-rewards/p_collectiondroptable.json
 - game-data/items-rewards/p_droptable.data
@@ -181,6 +182,7 @@
 - game-data/puzzles-safes/c_interactingobjectentrytableqd.data
 - game-data/puzzles-safes/c_interactingobjecttypetable.data
 - game-data/puzzles-safes/c_interactingobjecttypetableqd.data
+- reports/CharacterSkin_Ashley_20270101.md
 - reports/IDA_FPS_FramePacing_InitFunc_10321_20261230.md
 - reports/IDA_FramePacer_AutoTrace_20261230_214649_561197.txt
 - reports/IDA_FramePacer_AutoTrace_20261230_220147_123980.txt
