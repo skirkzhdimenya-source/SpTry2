@@ -1140,6 +1140,7 @@ camera_pitch_string_count = 0
 camera_pitch_xref_count = 0
 camera_pitch_string_hits = []
 camera_pitch_data_chain_functions = set()
+camera_pitch_metadata_code_functions = set()
 camera_pitch_data_chain_root_count = 0
 camera_pitch_data_chain_node_count = 0
 camera_pitch_data_chain_xref_count = 0
@@ -1321,6 +1322,19 @@ def dump_camera_pitch_data_record(slot_ea, label):
             ea, raw.hex(), value, clean(target_name, 180),
             clean(target_segment, 80)
         ))
+        if target_seg is not None and target_segment == "__text":
+            target_func = owner(value)
+            if target_func:
+                camera_pitch_metadata_code_functions.add(target_func[0])
+                camera_pitch_data_chain_functions.add(target_func[0])
+                reason = "code pointer in %s metadata qword 0x%X -> 0x%X" % (
+                    clean(label, 140), ea, value
+                )
+                add_camera_pitch_candidate(target_func, reason)
+                add("      CODE_POINTER_CANDIDATE=0x%X FUNCTION=0x%X-0x%X %s" % (
+                    value, target_func[0], target_func[1],
+                    clean(target_func[2], 220)
+                ))
 
 
 def trace_camera_pitch_data_reference_chains():
@@ -1398,6 +1412,9 @@ def trace_camera_pitch_data_reference_chains():
             add("  DATA_CHAIN_NODE DEPTH=%d EA=0x%X %s" % (
                 depth + 1, node_ea, segment_info(node_ea)
             ))
+            dump_camera_pitch_data_record(
+                node_ea, "incoming-xref chain node depth %d" % (depth + 1)
+            )
             try:
                 backrefs = list(idautils.XrefsTo(node_ea, 0))
                 backrefs.sort(key=lambda x: (
@@ -1730,15 +1747,17 @@ def main_camera_pitch():
         combined = name + " " + reason_text
         if CAMERA_PITCH_FOCUS_FUNCTION_RE.search(combined):
             return 0
+        if start in camera_pitch_metadata_code_functions:
+            return 1
         if start in camera_pitch_offset_functions and any(
             reason.startswith("displacement operand") for reason in reasons
         ):
-            return 1
+            return 2
         if CAMERA_PITCH_STRONG_RE.search(combined):
-            return 2
+            return 3
         if start in camera_pitch_data_chain_functions:
-            return 2
-        return 3
+            return 3
+        return 4
 
     ordered = []
     for start, reasons in camera_pitch_candidates.items():
@@ -1800,8 +1819,9 @@ def main_camera_pitch():
     add("NAMED_CAMERA_FUNCTIONS=%d CANDIDATE_FUNCTIONS=%d TRACED=%d HELPERS=%d PSEUDOCODE=%d" % (
         named_functions, len(ordered), trace_count, len(helper_items), pseudocode_count
     ))
-    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d" % (
-        data_chain_roots, data_chain_nodes, data_chain_xrefs, data_chain_functions
+    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d METADATA_CODE_POINTER_FUNCTIONS=%d" % (
+        data_chain_roots, data_chain_nodes, data_chain_xrefs, data_chain_functions,
+        len(camera_pitch_metadata_code_functions)
     ))
     add("OFFSET_SCAN_FUNCTIONS=%d OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION_MAX=%d" % (
         len(camera_pitch_offset_scanned),
