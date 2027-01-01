@@ -36,3 +36,20 @@ Raw report: [unknown_CameraPitch_Audit_20270101_203918_710178.txt](unknown_Camer
 - `ViewPitchMin +0x3ACC` and `ViewPitchMax +0x3AD0` remain confirmed current-build reflected metadata offsets. The runtime camera-manager instance and open-world pitch clamp remain unresolved.
 
 Next static pass: inspect the UEngine callers of `HYP_EngineWorldContextLookup` and the outer-object helper to tie an allocated context record to its current `UWorld`; then confirm the live camera-cache field path before adding any V4.4 reads.
+
+
+## Direct GEngine → GameViewport → camera chain — 2027-01-01
+
+The user redirected the acquisition path to:
+
+`qword_10D57B620` (candidate GEngine) → `GameViewport` → `GameInstance` → `LocalPlayers` → `PlayerController` → `PlayerCameraManager`.
+
+The existing `src/ida/ida_camera_world_chain_trace.py` was repurposed for this pass; no duplicate script was added. It audits exact reflected property-name records using the current-build encoded offset at name-pointer slot `+0x30`. It enumerates all discovered `GameViewport` records, checks `GameInstance` against the SDK Preview .41 candidate `+0x78`, and cross-checks `LocalPlayers +0x38`, `PlayerController +0x30`, `PlayerCameraManager +0x348`, `ViewPitchMin +0x3ACC`, and `ViewPitchMax +0x3AD0`.
+
+SDK Preview .41 currently lists `GameViewportClient.GameInstance +0x78` and `GameInstance.LocalPlayers +0x38`; these are not treated as current-build confirmed until the IDA metadata report shows the matching encoded offsets. The current-build `GameViewport` offset remains to be found in reflected metadata.
+
+`qword_10D57B620` remains a candidate GEngine global. The previous report counted 2,987 incoming xrefs, but only 192 were emitted with instruction contexts; this pass also reports all xref-type counts and owner-function evidence. No static value is read from its `__common` storage.
+
+WorldContexts and UWorld resolution are explicitly out of scope at the user's direction. No live memory access or game-memory writes occur in the IDA pass.
+
+Next: run the existing script in the open IDA database with **File → Script file...**. After the offsets and GEngine candidate are correlated, add the 1 Hz read-only runtime sampler to SpMap V4.4 using the FIOSAsyncTask callback drained from `MainAppThread` as the Game Thread execution point. The sampler must null-check every pointer and log the chain addresses plus `ViewPitchMin` / `ViewPitchMax`; current pitch is optional. No game-memory writes.

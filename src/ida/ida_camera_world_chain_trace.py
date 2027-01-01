@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Focused read-only IDAPython trace for the Silver Palace World -> CameraManager path.
+Focused read-only IDAPython audit for the direct camera acquisition chain:
+GEngine -> GameViewport -> GameInstance -> LocalPlayers ->
+PlayerController -> PlayerCameraManager.
 
-This is separate from ida_camera_pitch_chain_quick_check.py because the first
-pass only enumerates reflected offsets and names. This pass disassembles a short
-allowlist of already identified World/Camera functions, records their callers,
-direct code/data xrefs and optional pseudocode, and prints small static metadata
-windows for matching camera-chain fields.
+The pass checks reflected property metadata using the current-build encoded
+offset at name-pointer slot +0x30, compares known chain fields with their
+expected offsets, enumerates all observed GameViewport/GameInstance records,
+and audits qword_10D57B620 as a candidate GEngine singleton.
 
 Run in the existing SilverPalaceClient IDB: IDA -> File -> Script file...
 No IDB edits, renames, comments, patches, process attachment, live-memory reads,
-or game-memory writes. No full code-segment scan.
+or game-memory writes. WorldContexts and UWorld resolution are deliberately
+outside this pass; no full code-segment scan is performed.
 """
 
 import datetime
@@ -40,62 +42,35 @@ VERSION = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", ROOT_NAME)
 BUILD = VERSION.group(1) if VERSION else "unknown"
 OUTPUT = REPORT_DIR / (BUILD + "_CameraPitch_Audit_" + STAMP + ".txt")
 
-MAX_FUNCTIONS = 18
+MAX_FUNCTIONS = 0
 MAX_INSTRUCTIONS_PER_FUNCTION = 420
 MAX_CALLERS_PER_FUNCTION = 64
 MAX_DATA_REFS_PER_FUNCTION = 96
 MAX_PSEUDOCODE_CHARS = 10000
-MAX_METADATA_RECORDS_PER_FIELD = 4
+MAX_METADATA_RECORDS_PER_FIELD = 16
 MAX_GLOBAL_SLOT_XREFS = 192
-MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS = 20
+MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS = 24
 MAX_GLOBAL_SLOT_PSEUDOCODE_CHARS = 6000
 METADATA_OFFSET_DELTA = 0x30
 
-# Resolve by current IDA names. No preferred VAs from another build are baked in.
-FUNCTION_TARGETS = (
-    ("GetWorld_FromContextObject", "World resolution from a context object"),
-    ("HYP_EngineWorldContextLookup", "FWorldContext allocation and registration helper"),
-    ("HYP_WorldContext_FromOwner", "World-context lookup from owner"),
-    ("GameplayStatics::execGetGameInstance", "GameplayStatics GetGameInstance"),
-    ("GameplayStatics_GetPlayerController_Lookup",
-     "resolve PlayerController from World and local player index"),
-    ("GameplayStatics_GetPlayerCameraManager_Reflected",
-     "GameplayStatics reflected GetPlayerCameraManager"),
-    ("PlayerCameraManager_ExecGetViewRotation",
-     "PlayerCameraManager reflected GetViewRotation"),
-    ("PlayerCameraManager::execGetCameraRotation",
-     "PlayerCameraManager native GetCameraRotation"),
-    ("HYP_Resolve_ContextObject_FromHandle", "resolve UObject from validated object handle and locate Engine_Level outer"),
-    ("Validate_PlayerController_Class", "validate candidate PlayerController object"),
-    ("Get_Validated_LocalPlayer", "retrieve validated LocalPlayer from PlayerController"),
-    ("sub_1012DCEBC", "conditional helper used by GetPlayerCameraManager wrapper"),
-    ("HYP_FindOuterObjectByClass", "find an outer UObject by exact UClass"),
-    ("Engine_World_StaticClass", "resolve Engine.World UClass"),
-    ("sub_1047A5838", "UEngine caller that creates/registers a world-context record"),
-    ("sub_1047A5A98", "UEngine caller that creates/registers a world-context record"),
-    ("sub_1047A5BA4", "UEngine caller with repeated world-context lookup/registration"),
-    ("sub_1047A6064", "UEngine caller that creates/registers a world-context record"),
-)
-
-# SDK Preview values are still candidates until their owning reflected type is
-# established in this IDB. The two pitch fields have separate confirmed evidence.
+# The exact reflected property name is located in IDB Strings; the encoded
+# Offset_Internal candidate is read from the qword at name-pointer slot +0x30.
+# GameViewport has no SDK-derived expected offset, so every metadata record is
+# emitted. GameInstance is checked against the SDK Preview .41 candidate +0x78.
 PROPERTY_TARGETS = {
-    "OwningGameInstance": (0x2B0, "SDK Preview candidate"),
-    "LocalPlayers": (0x38, "SDK Preview candidate"),
-    "PlayerController": (0x30, "SDK Preview candidate"),
-    "PlayerCameraManager": (0x348, "SDK Preview candidate"),
-    "CameraCachePrivate": (0x1EB0, "SDK Preview candidate"),
-    "POV": (0x10, "SDK Preview candidate"),
-    "Rotation": (0x18, "SDK Preview candidate"),
+    "GameViewport": (None, "UEngine.GameViewport — resolve from current-build reflected metadata"),
+    "GameInstance": (0x78, "SDK Preview .41 GameViewportClient.GameInstance candidate"),
+    "LocalPlayers": (0x38, "SDK Preview .41 GameInstance.LocalPlayers; code path previously confirmed"),
+    "PlayerController": (0x30, "SDK Preview .41 LocalPlayer.PlayerController; code path previously confirmed"),
+    "PlayerCameraManager": (0x348, "SDK Preview .41 PlayerController.PlayerCameraManager; code path previously confirmed"),
     "ViewPitchMin": (0x3ACC, "confirmed current-build PlayerCameraManager metadata"),
     "ViewPitchMax": (0x3AD0, "confirmed current-build PlayerCameraManager metadata"),
 }
 
-# Symbol names were observed as data references in the previous focused report.
-# Their roles are intentionally not promoted without incoming-xref evidence.
+# Current static IDA evidence treats this as a GEngine candidate, not a proven
+# symbol identity. Its incoming references and owner functions are inspected.
 GLOBAL_SLOT_TARGETS = (
-    ("qword_10D57B620", "global passed as first argument to GetWorld_FromContextObject; role unresolved"),
-    ("byte_10D5244C8", "flag checked before the PlayerCameraManager helper call"),
+    ("qword_10D57B620", "candidate GEngine singleton; check Engine-style member accesses and call contexts"),
 )
 
 LINES = []
@@ -384,6 +359,23 @@ def audit_global_slot(symbol, label):
     GLOBAL_SLOT_XREFS += len(refs)
     emit("INCOMING_XREFS=%d" % len(refs))
 
+    ref_type_counts = {}
+    code_ref_count = 0
+    for ref in refs:
+        try:
+            ref_type = int(ref.type)
+        except Exception:
+            ref_type = -1
+        ref_type_counts[ref_type] = ref_type_counts.get(ref_type, 0) + 1
+        if bool(getattr(ref, "iscode", False)):
+            code_ref_count += 1
+    emit("INCOMING_XREF_TYPE_COUNTS=%s" % clean(
+        ",".join("0x%X:%d" % (key, ref_type_counts[key]) for key in sorted(ref_type_counts)),
+        1000
+    ))
+    emit("INCOMING_CODE_REFS=%d" % code_ref_count)
+    emit("XREF_SAMPLE_LIMIT=%d" % MAX_GLOBAL_SLOT_XREFS)
+
     owners = {}
     owner_sources = {}
     for ref in refs[:MAX_GLOBAL_SLOT_XREFS]:
@@ -452,8 +444,15 @@ def audit_global_slots():
 
 
 def dump_metadata_window(slot, field, expected, actual):
-    emit("  MATCH_RECORD field=%s slot=0x%X encoded_offset=0x%X expected=0x%X" % (
-        field, slot, actual, expected
+    encoded = qword(slot + METADATA_OFFSET_DELTA)
+    expected_text = "ANY" if expected is None else "0x%X" % expected
+    status = "UNFILTERED" if expected is None else (
+        "MATCH" if actual == expected else "MISMATCH"
+    )
+    emit("  METADATA_RECORD field=%s slot=0x%X encoded_offset=0x%X encoded_qword=%s expected=%s status=%s" % (
+        field, slot, actual,
+        ("0x%016X" % encoded) if encoded is not None else "<unavailable>",
+        expected_text, status
     ))
     start = slot - 0x40
     end = slot + 0x50
@@ -484,7 +483,7 @@ def dump_metadata_window(slot, field, expected, actual):
 def audit_property_context():
     emit("")
     emit("=" * 104)
-    emit("REFLECTED FIELD RECORD CONTEXT")
+    emit("REFLECTED FIELD RECORD CONTEXT — DIRECT GENGINE CAMERA CHAIN")
     string_addresses = {field: [] for field in PROPERTY_TARGETS}
     try:
         for item in idautils.Strings():
@@ -498,16 +497,18 @@ def audit_property_context():
         emit("STRING_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
         return
 
-    total_matches = 0
+    total_records = 0
     for field, (expected, basis) in PROPERTY_TARGETS.items():
         emit("")
-        emit("FIELD=%s EXPECTED=0x%X BASIS=%s" % (field, expected, basis))
+        emit("FIELD=%s SDK_EXPECTED_OFFSET=%s BASIS=%s" % (
+            field, ("ANY" if expected is None else "0x%X" % expected), clean(basis, 320)
+        ))
         addresses = string_addresses[field]
         if not addresses:
             emit("  STRING_NOT_FOUND")
             continue
-        seen = set()
-        matches = 0
+
+        records = {}
         for string_ea in addresses:
             try:
                 refs = list(idautils.XrefsTo(string_ea, 0))
@@ -517,31 +518,83 @@ def audit_property_context():
                 if getattr(ref, "iscode", False):
                     continue
                 slot = int(ref.frm) & ~7
-                if slot in seen:
-                    continue
-                seen.add(slot)
                 if qword(slot) != string_ea:
                     continue
                 encoded = qword(slot + METADATA_OFFSET_DELTA)
                 if encoded is None:
                     continue
                 actual = (encoded >> 16) & 0xFFFF
-                if actual != expected:
-                    continue
-                matches += 1
-                total_matches += 1
-                if matches <= MAX_METADATA_RECORDS_PER_FIELD:
-                    dump_metadata_window(slot, field, expected, actual)
-        emit("  EXACT_OFFSET_MATCHES=%d RECORDS_ENUMERATED=%d" % (matches, len(seen)))
-        if matches > MAX_METADATA_RECORDS_PER_FIELD:
-            emit("  MATCH_CONTEXTS_OMITTED=%d" % (matches - MAX_METADATA_RECORDS_PER_FIELD))
+                records[slot] = (encoded, actual)
+
+        offsets = sorted(set(value[1] for value in records.values()))
+        matches = sorted(slot for slot, value in records.items()
+                         if expected is not None and value[1] == expected)
+        emit("  NAME_STRINGS=%d METADATA_RECORDS=%d" % (len(addresses), len(records)))
+        emit("  OBSERVED_ENCODED_OFFSETS=%s" % (
+            ",".join("0x%X" % value for value in offsets) if offsets else "<none>"
+        ))
+        if expected is not None:
+            emit("  SDK_OFFSET_MATCHES=%d" % len(matches))
+
+        # For a known SDK candidate, show exact matches when available. If no
+        # exact match exists, show the discovered records instead of hiding them.
+        selected = matches if (expected is not None and matches) else sorted(records)
+        if not selected:
+            emit("  NO_REFLECTED_NAME_POINTER_RECORDS")
+            continue
+
+        total_records += len(records)
+        for slot in selected[:MAX_METADATA_RECORDS_PER_FIELD]:
+            actual = records[slot][1]
+            dump_metadata_window(slot, field, expected, actual)
+        if len(selected) > MAX_METADATA_RECORDS_PER_FIELD:
+            emit("  RECORD_CONTEXTS_OMITTED=%d" % (
+                len(selected) - MAX_METADATA_RECORDS_PER_FIELD
+            ))
+        if expected is None and len(offsets) == 1:
+            emit("  UNIQUE_CURRENT_BUILD_OFFSET_CANDIDATE=0x%X" % offsets[0])
+        elif expected is not None and matches:
+            emit("  CURRENT_BUILD_METADATA_CONFIRMS_SDK_OFFSET=0x%X" % expected)
+        elif expected is not None:
+            emit("  CURRENT_BUILD_METADATA_MATCH=NO")
+
     emit("")
-    emit("TOTAL_EXACT_OFFSET_MATCHES=%d" % total_matches)
+    emit("TOTAL_REFLECTED_METADATA_RECORDS=%d" % total_records)
+
+
+def audit_engine_name_presence():
+    emit("")
+    emit("=" * 104)
+    emit("GENGINE / GAME VIEWPORT SYMBOL AND STRING CHECK")
+    name_hits = []
+    try:
+        for ea, name in idautils.Names():
+            if any(term in str(name).lower() for term in ("gengine", "gameviewport")):
+                name_hits.append((int(ea), str(name)))
+    except Exception as exc:
+        emit("NAME_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
+    emit("ENGINE_NAME_HITS=%d" % len(name_hits))
+    for ea, name in name_hits[:128]:
+        emit("  NAME=0x%X %s" % (ea, clean(name, 240)))
+
+    string_hits = []
+    try:
+        for item in idautils.Strings():
+            try:
+                value = str(item)
+            except Exception:
+                continue
+            if "gengine" in value.lower():
+                string_hits.append((int(item.ea), value))
+    except Exception as exc:
+        emit("STRING_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
+    emit("GENGINE_LITERAL_STRINGS=%d" % len(string_hits))
+    for ea, value in string_hits[:64]:
+        emit("  STRING=0x%X VALUE=%s" % (ea, clean(value, 300)))
 
 
 def main():
-    global FUNCTIONS_FOUND
-    emit("SILVER PALACE — FOCUSED WORLD / CAMERA CHAIN TRACE")
+    emit("SILVER PALACE — DIRECT GENGINE / GAME VIEWPORT / CAMERA CHAIN METADATA AUDIT")
     emit("=" * 104)
     emit("DATABASE=" + clean(idc.get_root_filename(), 240))
     emit("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 500))
@@ -551,54 +604,27 @@ def main():
     emit("PROCESS_ATTACH=NO")
     emit("LIVE_MEMORY_READ=NO")
     emit("GAME_MEMORY_WRITE=NO")
-    emit("FULL_CODE_SCAN=NO")
-    emit("TARGET_FUNCTION_LIMIT=%d" % MAX_FUNCTIONS)
-
-    names = list(idautils.Names())
-    resolved = []
-    missing = []
-    for symbol, label in FUNCTION_TARGETS:
-        ea = resolve_named_function(symbol, names)
-        if ea is None:
-            missing.append((symbol, label))
-        else:
-            resolved.append((ea, symbol, label))
-
-    emit("")
-    emit("FUNCTION SYMBOL RESOLUTION")
-    for ea, symbol, label in resolved:
-        owner = function_owner(ea)
-        emit("  FOUND=0x%X SYMBOL=%s LABEL=%s OWNER=%s" % (
-            ea, symbol, label,
-            (("0x%X-0x%X %s" % owner) if owner else "<none>")
-        ))
-    for symbol, label in missing:
-        emit("  NOT_FOUND SYMBOL=%s LABEL=%s" % (symbol, label))
-
-    emit("")
-    emit("TARGET FUNCTION BODIES / CALLERS / DATA REFERENCES")
-    for ea, symbol, label in resolved[:MAX_FUNCTIONS]:
-        if dump_function(ea, symbol + " — " + label):
-            FUNCTIONS_FOUND += 1
+    emit("WORLD_CONTEXTS_ANALYSIS=SKIPPED_BY_REQUEST")
+    emit("UWORLD_RESOLUTION_ANALYSIS=SKIPPED_BY_REQUEST")
+    emit("FUNCTION_BODY_TRACE=SKIPPED; this pass is limited to global xrefs and reflected property metadata")
+    emit("METADATA_OFFSET_RULE=name-pointer slot +0x%X" % METADATA_OFFSET_DELTA)
 
     audit_global_slots()
     audit_property_context()
+    audit_engine_name_presence()
 
     emit("")
     emit("=" * 104)
     emit("SUMMARY")
-    emit("FUNCTIONS_FOUND=%d" % FUNCTIONS_FOUND)
-    emit("FUNCTION_SYMBOLS_NOT_FOUND=%d" % len(missing))
-    emit("DIRECT_CODE_TARGETS_TOTAL=%d" % TOTAL_CODE_REFS)
-    emit("DATA_REFERENCE_TARGETS_TOTAL=%d" % TOTAL_DATA_REFS)
     emit("GLOBAL_SLOTS_FOUND=%d" % GLOBAL_SLOTS_FOUND)
     emit("GLOBAL_SLOT_INCOMING_XREFS=%d" % GLOBAL_SLOT_XREFS)
     emit("GLOBAL_SLOT_OWNER_FUNCTIONS_SAMPLED=%d" % GLOBAL_SLOT_OWNER_FUNCTIONS)
     emit("GLOBAL_SLOT_XREF_SAMPLE_LIMIT_PER_SYMBOL=%d" % MAX_GLOBAL_SLOT_XREFS)
     emit("GLOBAL_SLOT_XREF_SAMPLING_EXHAUSTIVE=NO")
-    emit("GWorld_GLOBAL_ADDRESS=NOT_ASSERTED; qword_10D57B620 role requires xref interpretation")
-    emit("SDK_CANDIDATE_FIELD_OWNERS=NOT_AUTO_CONFIRMED_BY_OFFSET_MATCH")
-    emit("PITCH_OFFSETS=0x3ACC_AND_0x3AD0_CONFIRMED_BY_PRIOR_CURRENT_BUILD_METADATA")
+    emit("GENGINE_CANDIDATE=qword_10D57B620")
+    emit("GENGINE_IDENTITY=NOT_PROMOTED_UNTIL_FIELD_ACCESS_AND_OWNER_EVIDENCE_ARE_CORRELATED")
+    emit("GAMEVIEWPORT_AND_GAMEINSTANCE_OFFSETS=SEE_REFLECTED_FIELD_RECORD_CONTEXT")
+    emit("VIEW_PITCH_OFFSETS=0x3ACC_AND_0x3AD0_EXPECTED_CURRENT_BUILD_METADATA_MATCH")
     emit("STATIC_IDB_ANALYSIS_ONLY=YES")
     emit("AUDIT_STATUS=COMPLETE")
 
