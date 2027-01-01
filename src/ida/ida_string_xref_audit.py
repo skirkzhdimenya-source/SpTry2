@@ -1869,6 +1869,7 @@ def scan_camera_pitch_exact_offsets_in_text():
                 if func is not None and seg.start_ea <= func.start_ea < seg.end_ea:
                     starts.add(func.start_ea)
         except Exception as exc:
+            enumeration_errors += 1
             add("GLOBAL_EXACT_FUNCTION_ENUMERATION_ERROR=%s" % clean(exc, 400))
 
     ordered_starts = sorted(starts)
@@ -1885,6 +1886,7 @@ def scan_camera_pitch_exact_offsets_in_text():
     instructions_checked = 0
     instruction_limit_hit = False
     scan_errors = 0
+    enumeration_errors = 0
 
     for function_index, function_ea in enumerate(ordered_starts, 1):
         if function_index == 1 or function_index % 128 == 0:
@@ -1941,7 +1943,7 @@ def scan_camera_pitch_exact_offsets_in_text():
             break
 
     hits.sort(key=lambda hit: (hit[3], hit[0], hit[4]))
-    truncated = function_limit_hit or instruction_limit_hit
+    truncated = function_limit_hit or instruction_limit_hit or scan_errors > 0 or enumeration_errors > 0
     add("GLOBAL_EXACT_OFFSET_FUNCTIONS_SCANNED=%d INSTRUCTIONS_CHECKED=%d" % (
         functions_scanned, instructions_checked
     ))
@@ -1950,8 +1952,8 @@ def scan_camera_pitch_exact_offsets_in_text():
         camera_pitch_global_exact_displacements,
         camera_pitch_global_exact_immediates
     ))
-    add("GLOBAL_EXACT_OFFSET_UNIQUE_FUNCTIONS=%d SCAN_ERRORS=%d TRUNCATED=%s" % (
-        len(camera_pitch_global_exact_offset_functions), scan_errors, truncated
+    add("GLOBAL_EXACT_OFFSET_UNIQUE_FUNCTIONS=%d SCAN_ERRORS=%d ENUMERATION_ERRORS=%d TRUNCATED=%s" % (
+        len(camera_pitch_global_exact_offset_functions), scan_errors, enumeration_errors, truncated
     ))
     for index, hit in enumerate(hits):
         start, end, name, insn, operand, value, is_displ, operand_text = hit
