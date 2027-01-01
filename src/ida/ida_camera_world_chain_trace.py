@@ -40,12 +40,15 @@ VERSION = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", ROOT_NAME)
 BUILD = VERSION.group(1) if VERSION else "unknown"
 OUTPUT = REPORT_DIR / (BUILD + "_CameraPitch_Audit_" + STAMP + ".txt")
 
-MAX_FUNCTIONS = 8
+MAX_FUNCTIONS = 12
 MAX_INSTRUCTIONS_PER_FUNCTION = 420
 MAX_CALLERS_PER_FUNCTION = 64
 MAX_DATA_REFS_PER_FUNCTION = 96
 MAX_PSEUDOCODE_CHARS = 10000
 MAX_METADATA_RECORDS_PER_FIELD = 4
+MAX_GLOBAL_SLOT_XREFS = 192
+MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS = 20
+MAX_GLOBAL_SLOT_PSEUDOCODE_CHARS = 6000
 METADATA_OFFSET_DELTA = 0x30
 
 # Resolve by current IDA names. No preferred VAs from another build are baked in.
@@ -62,6 +65,10 @@ FUNCTION_TARGETS = (
      "PlayerCameraManager reflected GetViewRotation"),
     ("PlayerCameraManager::execGetCameraRotation",
      "PlayerCameraManager native GetCameraRotation"),
+    ("HYP_Resolve_ContextObject_FromHandle", "resolve FWorldContext owner handle"),
+    ("Validate_PlayerController_Class", "validate candidate PlayerController object"),
+    ("Get_Validated_LocalPlayer", "retrieve validated LocalPlayer from PlayerController"),
+    ("sub_1012DCEBC", "conditional helper used by GetPlayerCameraManager wrapper"),
 )
 
 # SDK Preview values are still candidates until their owning reflected type is
@@ -78,10 +85,20 @@ PROPERTY_TARGETS = {
     "ViewPitchMax": (0x3AD0, "confirmed current-build PlayerCameraManager metadata"),
 }
 
+# Symbol names were observed as data references in the previous focused report.
+# Their roles are intentionally not promoted without incoming-xref evidence.
+GLOBAL_SLOT_TARGETS = (
+    ("qword_10D57B620", "global passed as first argument to GetWorld_FromContextObject; role unresolved"),
+    ("byte_10D5244C8", "flag checked before the PlayerCameraManager helper call"),
+)
+
 LINES = []
 FUNCTIONS_FOUND = 0
 TOTAL_DATA_REFS = 0
 TOTAL_CODE_REFS = 0
+GLOBAL_SLOTS_FOUND = 0
+GLOBAL_SLOT_XREFS = 0
+GLOBAL_SLOT_OWNER_FUNCTIONS = 0
 
 
 def emit(value=""):
@@ -276,6 +293,157 @@ def dump_function(ea, label):
     return True
 
 
+
+def emit_xref_instruction_context(ea, owner):
+    """Emit a small read-only instruction window around a data xref."""
+    func_start, func_end, _ = owner
+    before = []
+    cursor = int(ea)
+    for _ in range(4):
+        try:
+            prev = int(ida_bytes.prev_head(cursor, func_start))
+        except Exception:
+            break
+        if prev == idc.BADADDR or prev >= cursor:
+            break
+        before.append(prev)
+        cursor = prev
+    before.reverse()
+
+    addresses = before + [int(ea)]
+    cursor = int(ea)
+    for _ in range(6):
+        try:
+            nxt = int(ida_bytes.next_head(cursor, func_end))
+        except Exception:
+            break
+        if nxt == idc.BADADDR or nxt <= cursor:
+            break
+        addresses.append(nxt)
+        cursor = nxt
+
+    for insn_ea in addresses:
+        disasm = idc.generate_disasm_line(insn_ea, 0) or ""
+        emit("      CONTEXT 0x%X %s" % (insn_ea, clean(disasm, 300)))
+
+
+def audit_global_slot(symbol, label):
+    global GLOBAL_SLOTS_FOUND, GLOBAL_SLOT_XREFS, GLOBAL_SLOT_OWNER_FUNCTIONS
+
+    emit("")
+    emit("=" * 104)
+    emit("GLOBAL DATA SLOT=%s LABEL=%s" % (symbol, clean(label, 320)))
+    try:
+        slot = int(idc.get_name_ea_simple(symbol))
+    except Exception:
+        slot = idc.BADADDR
+    if slot == idc.BADADDR:
+        emit("SLOT_NOT_FOUND=YES")
+        return
+
+    GLOBAL_SLOTS_FOUND += 1
+    emit("SLOT_EA=0x%X SEGMENT=%s" % (
+        slot, clean(idc.get_segm_name(slot) or "<unknown>", 80)
+    ))
+    if symbol.startswith("byte_"):
+        try:
+            emit("STATIC_IDB_BYTE=0x%02X" % int(ida_bytes.get_byte(slot)))
+        except Exception as exc:
+            emit("STATIC_IDB_BYTE_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
+    else:
+        value = qword(slot)
+        emit("STATIC_IDB_QWORD=%s" % (
+            ("0x%016X" % value) if value is not None else "<unavailable>"
+        ))
+
+    try:
+        refs = list(idautils.XrefsTo(slot, 0))
+    except Exception as exc:
+        emit("INCOMING_XREF_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
+        return
+
+    def ref_key(ref):
+        try:
+            source = int(ref.frm)
+        except Exception:
+            source = 0
+        try:
+            ref_type = int(ref.type)
+        except Exception:
+            ref_type = -1
+        return source, ref_type
+
+    refs.sort(key=ref_key)
+    GLOBAL_SLOT_XREFS += len(refs)
+    emit("INCOMING_XREFS=%d" % len(refs))
+
+    owners = {}
+    owner_sources = {}
+    for ref in refs[:MAX_GLOBAL_SLOT_XREFS]:
+        try:
+            src = int(ref.frm)
+            ref_type = int(ref.type)
+        except Exception:
+            continue
+        owner = function_owner(src)
+        owner_text = (
+            "0x%X %s" % (owner[0], clean(owner[2], 180))
+            if owner else "<data>"
+        )
+        is_code = bool(getattr(ref, "iscode", False))
+        emit("  XREF_FROM=0x%X REF_TYPE=0x%X ISCODE=%s OWNER=%s INSN=%s" % (
+            src, ref_type, "YES" if is_code else "NO", owner_text,
+            clean(idc.generate_disasm_line(src, 0) or "", 300)
+        ))
+        if owner:
+            owners[owner[0]] = owner
+            owner_sources.setdefault(owner[0], set()).add(src)
+            emit_xref_instruction_context(src, owner)
+        else:
+            emit("    SOURCE=%s" % describe_address(src))
+
+    if len(refs) > MAX_GLOBAL_SLOT_XREFS:
+        emit("  XREFS_OMITTED=%d" % (len(refs) - MAX_GLOBAL_SLOT_XREFS))
+
+    GLOBAL_SLOT_OWNER_FUNCTIONS += len(owners)
+    emit("UNIQUE_OWNER_FUNCTIONS=%d" % len(owners))
+    if ida_hexrays is None:
+        emit("OWNER_PSEUDOCODE=UNAVAILABLE")
+        return
+
+    for owner in sorted(owners.values(), key=lambda item: item[0])[
+        :MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS
+    ]:
+        start, end, name = owner
+        sources = sorted(owner_sources.get(start, ()))
+        emit("")
+        emit("  OWNER_PSEUDOCODE=0x%X-0x%X NAME=%s XREF_SOURCES=%s" % (
+            start, end, clean(name, 220),
+            ",".join("0x%X" % ea for ea in sources)
+        ))
+        try:
+            pseudocode = str(ida_hexrays.decompile(start))
+            if len(pseudocode) > MAX_GLOBAL_SLOT_PSEUDOCODE_CHARS:
+                pseudocode = pseudocode[:MAX_GLOBAL_SLOT_PSEUDOCODE_CHARS] + "\n...<PSEUDOCODE_TRUNCATED>"
+            emit(pseudocode)
+        except Exception as exc:
+            emit("  DECOMPILE_ERROR=%s:%s" % (type(exc).__name__, clean(exc, 1000)))
+
+    if len(owners) > MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS:
+        emit("  OWNER_PSEUDOCODE_OMITTED=%d" % (
+            len(owners) - MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS
+        ))
+
+
+def audit_global_slots():
+    emit("")
+    emit("=" * 104)
+    emit("INCOMING XREF AUDIT FOR OBSERVED GLOBAL DATA SLOTS")
+    emit("STATIC_IDB_ONLY=YES")
+    for symbol, label in GLOBAL_SLOT_TARGETS:
+        audit_global_slot(symbol, label)
+
+
 def dump_metadata_window(slot, field, expected, actual):
     emit("  MATCH_RECORD field=%s slot=0x%X encoded_offset=0x%X expected=0x%X" % (
         field, slot, actual, expected
@@ -406,6 +574,7 @@ def main():
         if dump_function(ea, symbol + " — " + label):
             FUNCTIONS_FOUND += 1
 
+    audit_global_slots()
     audit_property_context()
 
     emit("")
@@ -415,7 +584,10 @@ def main():
     emit("FUNCTION_SYMBOLS_NOT_FOUND=%d" % len(missing))
     emit("DIRECT_CODE_TARGETS_TOTAL=%d" % TOTAL_CODE_REFS)
     emit("DATA_REFERENCE_TARGETS_TOTAL=%d" % TOTAL_DATA_REFS)
-    emit("GWorld_GLOBAL_ADDRESS=NOT_ASSERTED; inspect listed function data references")
+    emit("GLOBAL_SLOTS_FOUND=%d" % GLOBAL_SLOTS_FOUND)
+    emit("GLOBAL_SLOT_INCOMING_XREFS=%d" % GLOBAL_SLOT_XREFS)
+    emit("GLOBAL_SLOT_OWNER_FUNCTIONS=%d" % GLOBAL_SLOT_OWNER_FUNCTIONS)
+    emit("GWorld_GLOBAL_ADDRESS=NOT_ASSERTED; qword_10D57B620 role requires xref interpretation")
     emit("SDK_CANDIDATE_FIELD_OWNERS=NOT_AUTO_CONFIRMED_BY_OFFSET_MATCH")
     emit("PITCH_OFFSETS=0x3ACC_AND_0x3AD0_CONFIRMED_BY_PRIOR_CURRENT_BUILD_METADATA")
     emit("STATIC_IDB_ANALYSIS_ONLY=YES")
