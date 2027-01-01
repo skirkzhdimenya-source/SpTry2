@@ -1098,8 +1098,9 @@ CAMERA_PITCH_FUNCTION_RE = re.compile(
     r"AddPitchInput|AddYawInput)", re.IGNORECASE
 )
 CAMERA_PITCH_FOCUS_STRING_RE = re.compile(
-    r"(?:LimitPitchMin|LimitPitchMax|UpdateViewRotation|"
-    r"RecoverViewRotation|SPPlayerCameraManager)", re.IGNORECASE
+    r"(?:LimitPitchMin|LimitPitchMax|ViewPitchMin|ViewPitchMax|"
+    r"UpdateViewRotation|RecoverViewRotation|SPPlayerCameraManager)",
+    re.IGNORECASE
 )
 CAMERA_PITCH_FOCUS_FUNCTION_RE = re.compile(
     r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
@@ -1126,6 +1127,7 @@ CAMERA_PITCH_MAX_DECOMPILE_FUNCTIONS = 16
 CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH = 2
 CAMERA_PITCH_MAX_DATA_CHAIN_NODES = 24
 CAMERA_PITCH_MAX_DATA_CHAIN_XREFS = 32
+CAMERA_PITCH_MAX_FORWARD_METADATA_RECORDS = 24
 CAMERA_PITCH_MAX_DECOMPILE_FUNCTION_BYTES = 0x10000
 CAMERA_PITCH_STRONG_RE = re.compile(
     r"(?:SPPlayerCameraManager|UpdateViewRotation|RecoverViewRotation|"
@@ -1144,6 +1146,9 @@ camera_pitch_metadata_code_functions = set()
 camera_pitch_data_chain_root_count = 0
 camera_pitch_data_chain_node_count = 0
 camera_pitch_data_chain_xref_count = 0
+camera_pitch_forward_metadata_tables_seen = set()
+camera_pitch_forward_metadata_records_seen = set()
+camera_pitch_forward_metadata_record_count = 0
 camera_pitch_exact_displacements = 0
 camera_pitch_near_displacements = 0
 camera_pitch_exact_immediates = 0
@@ -1337,6 +1342,62 @@ def dump_camera_pitch_data_record(slot_ea, label):
                 ))
 
 
+def dump_camera_pitch_forward_metadata_records(table_ea, root_value):
+    global camera_pitch_forward_metadata_record_count
+    seg = ida_segment.getseg(table_ea)
+    if seg is None or idc.get_segm_name(table_ea) != "__const":
+        add("  FORWARD_METADATA_TABLE_SKIPPED=NO_CONST_SEGMENT EA=0x%X" % table_ea)
+        return
+
+    center = int(table_ea) & ~7
+    table_key = center & ~0x3F
+    if table_key in camera_pitch_forward_metadata_tables_seen:
+        add("  FORWARD_METADATA_TABLE_ALREADY_EXPANDED=0x%X ROOT=%s" % (
+            table_key, clean(root_value, 120)
+        ))
+        return
+    camera_pitch_forward_metadata_tables_seen.add(table_key)
+
+    first = max(seg.start_ea, center - 0x20)
+    first = (first + 7) & ~7
+    last = min(seg.end_ea, center + 0x30)
+    add("  FORWARD_METADATA_TABLE EA=0x%X KEY=0x%X ROOT=%s RANGE=0x%X-0x%X SOURCE=IDB_STATIC_BYTES" % (
+        table_ea, table_key, clean(root_value, 120), first, last
+    ))
+
+    for slot_ea in range(first, last, 8):
+        raw = ida_bytes.get_bytes(slot_ea, 8)
+        if raw is None or len(raw) != 8:
+            continue
+        target_ea = int.from_bytes(raw, "little")
+        if target_ea == 0 or (target_ea & 7) != 0:
+            continue
+        target_seg = ida_segment.getseg(target_ea)
+        if target_seg is None or idc.get_segm_name(target_ea) != "__const":
+            continue
+        if abs(target_ea - center) > 0x1000:
+            continue
+
+        add("    FORWARD_METADATA_TARGET SLOT=0x%X TARGET=0x%X NAME=%s" % (
+            slot_ea, target_ea, clean(idc.get_name(target_ea) or "", 160)
+        ))
+        if target_ea in camera_pitch_forward_metadata_records_seen:
+            add("      FORWARD_METADATA_RECORD_ALREADY_DUMPED=0x%X" % target_ea)
+            continue
+        if camera_pitch_forward_metadata_record_count >= CAMERA_PITCH_MAX_FORWARD_METADATA_RECORDS:
+            add("    FORWARD_METADATA_RECORD_LIMIT_REACHED=%d" % (
+                CAMERA_PITCH_MAX_FORWARD_METADATA_RECORDS
+            ))
+            break
+
+        camera_pitch_forward_metadata_records_seen.add(target_ea)
+        camera_pitch_forward_metadata_record_count += 1
+        dump_camera_pitch_data_record(
+            target_ea,
+            "forward sibling metadata from %s table 0x%X" % (root_value, table_ea)
+        )
+
+
 def trace_camera_pitch_data_reference_chains():
     global camera_pitch_data_chain_root_count
     global camera_pitch_data_chain_node_count
@@ -1352,7 +1413,7 @@ def trace_camera_pitch_data_reference_chains():
         len(focus_hits), CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH,
         CAMERA_PITCH_MAX_DATA_CHAIN_NODES, CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
     ))
-    add("PURPOSE=Resolve code consumers and containing static metadata for LimitPitchMin/Max, UpdateViewRotation, RecoverViewRotation, and SPPlayerCameraManager.")
+    add("PURPOSE=Resolve code consumers for LimitPitchMin/Max, ViewPitchMin/Max, UpdateViewRotation, RecoverViewRotation, and SPPlayerCameraManager; boundedly expand sibling property records from nearby const tables.")
     add("STATIC_BYTES_SOURCE=IDB_ONLY; NOT RUNTIME MEMORY")
     for root_index, (string_ea, value) in enumerate(focus_hits, 1):
         report_progress("Tracing pitch field metadata references", root_index, len(focus_hits), force=True)
@@ -1415,6 +1476,11 @@ def trace_camera_pitch_data_reference_chains():
             dump_camera_pitch_data_record(
                 node_ea, "incoming-xref chain node depth %d" % (depth + 1)
             )
+            if depth >= 1 and re.search(
+                r"(?:LimitPitchMin|LimitPitchMax|ViewPitchMin|ViewPitchMax)",
+                value, re.IGNORECASE
+            ):
+                dump_camera_pitch_forward_metadata_records(node_ea, value)
             try:
                 backrefs = list(idautils.XrefsTo(node_ea, 0))
                 backrefs.sort(key=lambda x: (
@@ -1465,9 +1531,10 @@ def trace_camera_pitch_data_reference_chains():
             add("  NO_DIRECT_XREFS_RETURNED_BY_IDA")
         add("")
 
-    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d" % (
+    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d FORWARD_METADATA_RECORDS=%d" % (
         camera_pitch_data_chain_root_count, camera_pitch_data_chain_node_count,
-        camera_pitch_data_chain_xref_count, len(camera_pitch_data_chain_functions)
+        camera_pitch_data_chain_xref_count, len(camera_pitch_data_chain_functions),
+        camera_pitch_forward_metadata_record_count
     ))
     add("")
     report_progress("Pitch metadata reference chains complete", force=True)
@@ -1730,6 +1797,7 @@ def main_camera_pitch():
         CAMERA_PITCH_MAX_DATA_CHAIN_DEPTH, CAMERA_PITCH_MAX_DATA_CHAIN_NODES,
         CAMERA_PITCH_MAX_DATA_CHAIN_XREFS
     ))
+    add("FORWARD_METADATA_RECORD_LIMIT=%d" % CAMERA_PITCH_MAX_FORWARD_METADATA_RECORDS)
 
     total_strings = scan_camera_pitch_strings()
     named_functions = scan_camera_pitch_function_names()
@@ -1819,9 +1887,10 @@ def main_camera_pitch():
     add("NAMED_CAMERA_FUNCTIONS=%d CANDIDATE_FUNCTIONS=%d TRACED=%d HELPERS=%d PSEUDOCODE=%d" % (
         named_functions, len(ordered), trace_count, len(helper_items), pseudocode_count
     ))
-    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d METADATA_CODE_POINTER_FUNCTIONS=%d" % (
+    add("DATA_CHAIN_ROOTS=%d DATA_CHAIN_NODES=%d INCOMING_XREFS=%d CODE_FUNCTIONS=%d METADATA_CODE_POINTER_FUNCTIONS=%d FORWARD_METADATA_RECORDS=%d" % (
         data_chain_roots, data_chain_nodes, data_chain_xrefs, data_chain_functions,
-        len(camera_pitch_metadata_code_functions)
+        len(camera_pitch_metadata_code_functions),
+        camera_pitch_forward_metadata_record_count
     ))
     add("OFFSET_SCAN_FUNCTIONS=%d OFFSET_SCAN_INSTRUCTIONS_PER_FUNCTION_MAX=%d" % (
         len(camera_pitch_offset_scanned),
