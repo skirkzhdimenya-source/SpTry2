@@ -42,7 +42,7 @@ VERSION = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", ROOT_NAME)
 BUILD = VERSION.group(1) if VERSION else "unknown"
 OUTPUT = REPORT_DIR / (BUILD + "_CameraPitch_Audit_" + STAMP + ".txt")
 
-MAX_FUNCTIONS = 8
+MAX_FUNCTIONS = 13
 MAX_INSTRUCTIONS_PER_FUNCTION = 420
 MAX_CALLERS_PER_FUNCTION = 64
 MAX_DATA_REFS_PER_FUNCTION = 96
@@ -56,14 +56,19 @@ METADATA_OFFSET_DELTA = 0x30
 # Small set of metadata-associated functions. Their bodies/callers can
 # identify which UClass owns each duplicate GameViewport property record.
 FUNCTION_TARGETS = (
-    ("sub_103975418", "function pointer adjacent to GameViewport metadata candidate +0x200"),
-    ("sub_103FC02C4", "shared function pointer adjacent to both GameViewport metadata records"),
-    ("sub_1011E9D7C", "function pointer adjacent to GameViewport metadata candidate +0xAB0"),
+    ("sub_103975418", "lazy getter referenced before the GameViewport +0x200 metadata record; inspect descriptor context"),
+    ("sub_103FC02C4", "shared field-type getter resolving Engine.GameViewportClient for both GameViewport records; not an owner-class resolver"),
+    ("sub_1011E9D7C", "lazy getter referenced before the GameViewport +0xAB0 metadata record; inspect descriptor context"),
     ("sub_104829114", "function pointer adjacent to GameViewportClient.World metadata"),
     ("sub_103F8A50C", "function pointer adjacent to GameViewportClient.GameInstance metadata"),
     ("sub_104189CAC", "function pointer adjacent to GameInstance.LocalPlayers metadata"),
     ("sub_10443DA1C", "function pointer adjacent to LocalPlayer.PlayerController metadata"),
     ("sub_1039F9CB0", "function pointer adjacent to PlayerController.PlayerCameraManager metadata"),
+    ("sub_1039749C4", "function referenced by the static table containing the GameViewport +0x200 record"),
+    ("sub_1039757DC", "additional function referenced by the static table containing the GameViewport +0x200 record"),
+    ("sub_104A3773C", "consumer that reads an object at offset +0xAB0; trace the object pointer provenance"),
+    ("sub_106896F04", "direct GEngine global load followed by a +0xAB0 pointer read and null check"),
+    ("sub_1068D0E48", "second direct GEngine global load followed by a +0xAB0 pointer read and null check"),
 )
 
 # The exact reflected property name is located in IDB Strings; the encoded

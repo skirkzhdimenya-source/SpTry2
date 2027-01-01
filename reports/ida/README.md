@@ -66,3 +66,15 @@ The `qword_10D57B620` candidate has 2,987 incoming xrefs. The first report count
 The existing `src/ida/ida_camera_world_chain_trace.py` has been extended in place to inspect metadata-table ownership links and the small set of functions adjacent to these property records. It continues to avoid WorldContexts, UWorld resolution, process attachment, live-memory reads, IDB edits, and game writes.
 
 Next: run this updated existing script in the already-open IDA database. Only after the owner of the correct `GameViewport` record and the global singleton are resolved should the V4.4 FIOSAsyncTask 1 Hz sampler be integrated.
+
+## Direct GEngine identity / duplicate GameViewport cross-check — 01.01.2027
+
+Raw report: `unknown_CameraPitch_Audit_20270101_210323_582300.txt` (329 638 bytes, blob SHA `d35a899f5e028aad0d16f11d28782c2dd80884d4`, archived on `main` by commit `3003cdc287eeece1460839df8b745164d12a4cb5`). The pass completed (`AUDIT_STATUS=COMPLETE`), resolved 8/8 configured functions, and remained static IDB-only.
+
+- **`qword_10D57B620` is confirmed as GEngine.** In `sub_104A36CC0` (Engine startup), the code constructs `/Script/Engine.Engine` named `GameEngine`, stores the resulting pointer in this slot, then calls `GEngine->ParseCommandline()` and virtual `GEngine->Init`. `sub_1047A1328` clears the slot during teardown. The slot is in `__common`; no static value is claimed.
+- Current-build metadata confirms `GameInstance +0x78`, `LocalPlayers +0x38`, `PlayerController +0x30`, `PlayerCameraManager +0x348`, `ViewPitchMin +0x3ACC`, and `ViewPitchMax +0x3AD0`.
+- Two exact `GameViewport` metadata records remain: `+0x200` at name slot `0x10B918130` and `+0xAB0` at `0x10B91B738`. The shared getter `sub_103FC02C4` constructs the `Engine.GameViewportClient` type for both entries; it does not identify their owner UClass.
+- In `sub_106896F04` and `sub_1068D0E48`, code first loads `qword_10D57B620` (now confirmed GEngine), then reads a pointer at `GEngine+0xAB0` and null-checks it. This is strong cross-correlation with the `GameViewport +0xAB0` metadata record, but consumer semantics and metadata ownership still need to be closed before hardcoding the offset.
+- `sub_104A3773C` also reads an object at `+0xAB0`; its pointer provenance is to be traced. The static table associated with the `+0x200` metadata record references `sub_1039749C4` and `sub_1039757DC`; those functions are added to the next pass.
+- The same existing script `src/ida/ida_camera_world_chain_trace.py` was extended in place with these five function targets. Run it in the already-open IDA database with **File → Script file...**. The next report should establish whether the directly accessed `GEngine+0xAB0` member is the desired `UGameViewportClient` and identify the other record's owner.
+- Do not add the V4.4 runtime sampler until this last field is resolved. No WorldContexts/UWorld analysis, process attachment, live reads, IDB edits, or game-memory writes are introduced.
