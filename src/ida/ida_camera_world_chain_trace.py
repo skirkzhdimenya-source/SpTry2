@@ -51,9 +51,11 @@ METADATA_OFFSET_DELTA = 0x30
 # Resolve by current IDA names. No preferred VAs from another build are baked in.
 FUNCTION_TARGETS = (
     ("GetWorld_FromContextObject", "World resolution from a context object"),
-    ("HYP_EngineWorldContextLookup", "Engine world-context lookup helper"),
+    ("HYP_EngineWorldContextLookup", "FWorldContext allocation and registration helper"),
     ("HYP_WorldContext_FromOwner", "World-context lookup from owner"),
     ("GameplayStatics::execGetGameInstance", "GameplayStatics GetGameInstance"),
+    ("GameplayStatics_GetPlayerController_Lookup",
+     "resolve PlayerController from World and local player index"),
     ("GameplayStatics_GetPlayerCameraManager_Reflected",
      "GameplayStatics reflected GetPlayerCameraManager"),
     ("PlayerCameraManager_ExecGetViewRotation",
