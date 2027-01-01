@@ -14,3 +14,5 @@ The user confirmed that the 1.0.0.41 and 1.0.0.46 Mach-O binaries are byte-ident
 Runtime camera object and open-world clamp call path remain unresolved; qword windows show static IDB bytes, not runtime values.
 
 Both IDAPython scripts operate on the already-open IDA database. They do not attach to the game, read live process memory, modify the executable, patch instructions, rename IDB items, or write IDB comments. Hex-Rays is optional; when unavailable, xrefs and disassembly are still collected.
+
+- \`ida_camera_pitch_chain_quick_check.py\` — fast standalone read-only check of the nine camera-chain reflected property names/offset metadata and GWorld/world/camera IDA names. Run it in the already-open IDA database with **File → Script file...**. It saves a build-labelled \`*_CameraPitch_Audit_*.txt\` report under \`reports/ida/\` and invokes \`tools/send_ida_report.sh\`; it does not scan all code heads, decompile functions, attach to the game, or read live memory.
