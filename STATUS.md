@@ -785,3 +785,12 @@ Evidence:
 - `qword_10D57B620` остаётся кандидатом на GEngine. Предыдущий IDA report насчитал 2 987 входящих xrefs, но подробно вывел только 192; новый проход дополнительно покажет типы всех xrefs и контексты owner-функций. Identity этого глобала ещё не повышать до подтверждённой.
 - Пользовательский execution contract для следующего runtime probe: FIOSAsyncTask block, который исполняется из `MainAppThread`, считать Game Thread. Будущий probe — строго read-only, с частотой 1 Hz; логировать указатели всей цепочки и `ViewPitchMin` / `ViewPitchMax`, проверяя каждый указатель на null. Текущий pitch необязателен. Никаких записей в игровую память.
 - Следующий шаг: запустить существующий IDA script через **File → Script file...**. После подтверждения `GameViewport` / `GameInstance` offsets и кандидата GEngine добавить runtime sampler в SpMap V4.4; до этого непроверенные offsets в dylib не вставлять.
+
+
+## Open-world camera pitch — resolve duplicate GameViewport records (01.01.2027)
+
+- Первый прямой IDA-проход опубликован: `reports/ida/unknown_CameraPitch_Audit_20270101_205659_906707.txt`. Подтверждены текущими metadata `GameInstance +0x78`, `LocalPlayers +0x38`, `PlayerController +0x30`, `PlayerCameraManager +0x348`, `ViewPitchMin +0x3ACC`, `ViewPitchMax +0x3AD0`.
+- Для exact property-name `GameViewport` найдены две metadata-записи: `+0x200` и `+0xAB0`. Их owning UClass пока не определён; ни одно значение ещё не объявляется смещением `GEngine.GameViewport`.
+- `qword_10D57B620` имеет 2 987 входящих xrefs; типы из IDA: `0x1:1312`, `0x2:3`, `0x3:1672`. В первом проходе выборка 192 xrefs была отсортирована от младших адресов и не покрывала равномерно весь image. Поэтому глобал остаётся кандидатом GEngine, пока не проверены все три type-2 write references и обращения в коде инициализации/жизненного цикла GEngine.
+- Существующий `src/ida/ida_camera_world_chain_trace.py` дополнен проверкой owner links двух GameViewport metadata records, телами и callers восьми связанных descriptor functions, равномерной выборкой xrefs по всему диапазону и xrefs строк `Create GEngine`, `GEngine->Init`, `GEngine->Start`. Новый скрипт/путь не создавался.
+- FIOSAsyncTask блок из `MainAppThread` пользователь разрешил считать Game Thread. Частота будущего read-only sampler — 1 Hz. Логировать указатели цепочки и pitch min/max с null checks; current pitch необязателен. До разрешения двух GameViewport records sampler в V4.4 не добавлять, чтобы не зашить непроверенный offset.

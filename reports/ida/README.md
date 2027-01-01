@@ -53,3 +53,16 @@ SDK Preview .41 currently lists `GameViewportClient.GameInstance +0x78` and `Gam
 WorldContexts and UWorld resolution are explicitly out of scope at the user's direction. No live memory access or game-memory writes occur in the IDA pass.
 
 Next: run the existing script in the open IDA database with **File → Script file...**. After the offsets and GEngine candidate are correlated, add the 1 Hz read-only runtime sampler to SpMap V4.4 using the FIOSAsyncTask callback drained from `MainAppThread` as the Game Thread execution point. The sampler must null-check every pointer and log the chain addresses plus `ViewPitchMin` / `ViewPitchMax`; current pitch is optional. No game-memory writes.
+
+
+## Direct GEngine route — metadata-owner follow-up (2027-01-01)
+
+The first direct-chain metadata pass completed as `reports/ida/unknown_CameraPitch_Audit_20270101_205659_906707.txt`. It confirmed current-build encoded offsets `GameInstance +0x78`, `LocalPlayers +0x38`, `PlayerController +0x30`, `PlayerCameraManager +0x348`, `ViewPitchMin +0x3ACC`, and `ViewPitchMax +0x3AD0`.
+
+The exact `GameViewport` property name occurs in two reflected records with different offsets, `+0x200` and `+0xAB0`. The current report does not yet identify their owning UClasses, so neither is promoted to the GEngine.GameViewport offset. The SDK Preview .41 does not provide a usable UEngine class layout for resolving this ambiguity.
+
+The `qword_10D57B620` candidate has 2,987 incoming xrefs. The first report counted xref types `0x1:1312`, `0x2:3`, `0x3:1672`; its original detailed sample was address-biased toward the lowest addresses. The follow-up pass includes all type-2 write references, a stratified sample across the full incoming-xref address range, and xrefs from GEngine lifecycle strings.
+
+The existing `src/ida/ida_camera_world_chain_trace.py` has been extended in place to inspect metadata-table ownership links and the small set of functions adjacent to these property records. It continues to avoid WorldContexts, UWorld resolution, process attachment, live-memory reads, IDB edits, and game writes.
+
+Next: run this updated existing script in the already-open IDA database. Only after the owner of the correct `GameViewport` record and the global singleton are resolved should the V4.4 FIOSAsyncTask 1 Hz sampler be integrated.

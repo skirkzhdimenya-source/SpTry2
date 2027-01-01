@@ -42,16 +42,29 @@ VERSION = re.search(r"(?<!\d)(\d+\.\d+\.\d+\.\d+)(?!\d)", ROOT_NAME)
 BUILD = VERSION.group(1) if VERSION else "unknown"
 OUTPUT = REPORT_DIR / (BUILD + "_CameraPitch_Audit_" + STAMP + ".txt")
 
-MAX_FUNCTIONS = 0
+MAX_FUNCTIONS = 8
 MAX_INSTRUCTIONS_PER_FUNCTION = 420
 MAX_CALLERS_PER_FUNCTION = 64
 MAX_DATA_REFS_PER_FUNCTION = 96
 MAX_PSEUDOCODE_CHARS = 10000
 MAX_METADATA_RECORDS_PER_FIELD = 16
 MAX_GLOBAL_SLOT_XREFS = 192
-MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS = 24
+MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS = 40
 MAX_GLOBAL_SLOT_PSEUDOCODE_CHARS = 6000
 METADATA_OFFSET_DELTA = 0x30
+
+# Small set of metadata-associated functions. Their bodies/callers can
+# identify which UClass owns each duplicate GameViewport property record.
+FUNCTION_TARGETS = (
+    ("sub_103975418", "function pointer adjacent to GameViewport metadata candidate +0x200"),
+    ("sub_103FC02C4", "shared function pointer adjacent to both GameViewport metadata records"),
+    ("sub_1011E9D7C", "function pointer adjacent to GameViewport metadata candidate +0xAB0"),
+    ("sub_104829114", "function pointer adjacent to GameViewportClient.World metadata"),
+    ("sub_103F8A50C", "function pointer adjacent to GameViewportClient.GameInstance metadata"),
+    ("sub_104189CAC", "function pointer adjacent to GameInstance.LocalPlayers metadata"),
+    ("sub_10443DA1C", "function pointer adjacent to LocalPlayer.PlayerController metadata"),
+    ("sub_1039F9CB0", "function pointer adjacent to PlayerController.PlayerCameraManager metadata"),
+)
 
 # The exact reflected property name is located in IDB Strings; the encoded
 # Offset_Internal candidate is read from the qword at name-pointer slot +0x30.
@@ -308,6 +321,16 @@ def emit_xref_instruction_context(ea, owner):
         emit("      CONTEXT 0x%X %s" % (insn_ea, clean(disasm, 300)))
 
 
+def xref_type_name(ref):
+    try:
+        return str(idautils.XrefTypeName(int(ref.type)))
+    except Exception:
+        try:
+            return "0x%X" % int(ref.type)
+        except Exception:
+            return "UNKNOWN"
+
+
 def audit_global_slot(symbol, label):
     global GLOBAL_SLOTS_FOUND, GLOBAL_SLOT_XREFS, GLOBAL_SLOT_OWNER_FUNCTIONS
 
@@ -327,11 +350,6 @@ def audit_global_slot(symbol, label):
     emit("SLOT_EA=0x%X SEGMENT=%s" % (slot, clean(segment_name, 80)))
     if segment_name == "__common":
         emit("STATIC_IDB_VALUE=UNAVAILABLE_COMMON_STORAGE")
-    elif symbol.startswith("byte_"):
-        try:
-            emit("STATIC_IDB_BYTE=0x%02X" % int(ida_bytes.get_byte(slot)))
-        except Exception as exc:
-            emit("STATIC_IDB_BYTE_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
     else:
         value = qword(slot)
         emit("STATIC_IDB_QWORD=%s" % (
@@ -361,24 +379,50 @@ def audit_global_slot(symbol, label):
 
     ref_type_counts = {}
     code_ref_count = 0
+    write_refs = []
     for ref in refs:
         try:
             ref_type = int(ref.type)
         except Exception:
             ref_type = -1
-        ref_type_counts[ref_type] = ref_type_counts.get(ref_type, 0) + 1
+        type_name = xref_type_name(ref)
+        ref_type_counts[(ref_type, type_name)] = ref_type_counts.get((ref_type, type_name), 0) + 1
         if bool(getattr(ref, "iscode", False)):
             code_ref_count += 1
+        if "write" in type_name.lower() or ref_type == 2:
+            write_refs.append(ref)
+
     emit("INCOMING_XREF_TYPE_COUNTS=%s" % clean(
-        ",".join("0x%X:%d" % (key, ref_type_counts[key]) for key in sorted(ref_type_counts)),
-        1000
+        ",".join("0x%X/%s:%d" % (key[0], key[1], ref_type_counts[key])
+                 for key in sorted(ref_type_counts)),
+        1800
     ))
     emit("INCOMING_CODE_REFS=%d" % code_ref_count)
+    emit("WRITE_XREFS=%d" % len(write_refs))
     emit("XREF_SAMPLE_LIMIT=%d" % MAX_GLOBAL_SLOT_XREFS)
+
+    # Spread the sample across the complete sorted xref list instead of
+    # reporting only the lowest-address consumers. Always include every write.
+    sample_count = min(MAX_GLOBAL_SLOT_XREFS, len(refs))
+    sample = []
+    if sample_count == len(refs):
+        sample = list(refs)
+    elif sample_count == 1:
+        sample = [refs[len(refs) // 2]]
+    elif sample_count > 1:
+        indices = {
+            int(round(index * (len(refs) - 1) / float(sample_count - 1)))
+            for index in range(sample_count)
+        }
+        sample = [refs[index] for index in sorted(indices)]
+    selected_by_key = {ref_key(ref): ref for ref in sample}
+    for ref in write_refs:
+        selected_by_key[ref_key(ref)] = ref
+    selected = sorted(selected_by_key.values(), key=ref_key)
 
     owners = {}
     owner_sources = {}
-    for ref in refs[:MAX_GLOBAL_SLOT_XREFS]:
+    for ref in selected:
         try:
             src = int(ref.frm)
             ref_type = int(ref.type)
@@ -390,10 +434,13 @@ def audit_global_slot(symbol, label):
             if owner else "<data>"
         )
         is_code = bool(getattr(ref, "iscode", False))
-        emit("  XREF_FROM=0x%X REF_TYPE=0x%X ISCODE=%s OWNER=%s INSN=%s" % (
-            src, ref_type, "YES" if is_code else "NO", owner_text,
-            clean(idc.generate_disasm_line(src, 0) or "", 300)
+        type_name = xref_type_name(ref)
+        emit("  XREF_FROM=0x%X REF_TYPE=0x%X TYPE_NAME=%s ISCODE=%s OWNER=%s INSN=%s" % (
+            src, ref_type, clean(type_name, 100), "YES" if is_code else "NO",
+            owner_text, clean(idc.generate_disasm_line(src, 0) or "", 300)
         ))
+        if "write" in type_name.lower() or ref_type == 2:
+            emit("    GLOBAL_WRITE_REFERENCE=YES")
         if owner:
             owners[owner[0]] = owner
             owner_sources.setdefault(owner[0], set()).add(src)
@@ -401,24 +448,39 @@ def audit_global_slot(symbol, label):
         else:
             emit("    SOURCE=%s" % describe_address(src))
 
-    if len(refs) > MAX_GLOBAL_SLOT_XREFS:
-        emit("  XREFS_OMITTED=%d" % (len(refs) - MAX_GLOBAL_SLOT_XREFS))
+    emit("STRATIFIED_XREF_SAMPLE=%d" % sample_count)
+    emit("FORCED_WRITE_XREFS=%d" % len(write_refs))
+    if len(refs) > sample_count:
+        emit("XREFS_NOT_IN_STRATIFIED_SAMPLE=%d" % (len(refs) - sample_count))
 
     GLOBAL_SLOT_OWNER_FUNCTIONS += len(owners)
-    emit("UNIQUE_OWNER_FUNCTIONS=%d" % len(owners))
+    emit("UNIQUE_OWNER_FUNCTIONS_IN_SAMPLE=%d" % len(owners))
     if ida_hexrays is None:
         emit("OWNER_PSEUDOCODE=UNAVAILABLE")
         return
 
-    for owner in sorted(owners.values(), key=lambda item: item[0])[
-        :MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS
-    ]:
+    owners_ordered = sorted(owners.values(), key=lambda item: item[0])
+    write_owner_starts = set()
+    for ref in write_refs:
+        owner = function_owner(int(ref.frm))
+        if owner:
+            write_owner_starts.add(owner[0])
+    selected_owners = {item[0]: item for item in owners_ordered}
+    for start in write_owner_starts:
+        owner = function_owner(start)
+        if owner:
+            selected_owners[start] = owner
+
+    ordered_owner_items = list(selected_owners.values())
+    ordered_owner_items.sort(key=lambda item: (0 if item[0] in write_owner_starts else 1, item[0]))
+    for owner in ordered_owner_items[:MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS]:
         start, end, name = owner
         sources = sorted(owner_sources.get(start, ()))
         emit("")
-        emit("  OWNER_PSEUDOCODE=0x%X-0x%X NAME=%s XREF_SOURCES=%s" % (
+        emit("  OWNER_PSEUDOCODE=0x%X-0x%X NAME=%s XREF_SOURCES=%s WRITE_OWNER=%s" % (
             start, end, clean(name, 220),
-            ",".join("0x%X" % ea for ea in sources)
+            ",".join("0x%X" % ea for ea in sources),
+            "YES" if start in write_owner_starts else "NO"
         ))
         try:
             pseudocode = str(ida_hexrays.decompile(start))
@@ -428,9 +490,9 @@ def audit_global_slot(symbol, label):
         except Exception as exc:
             emit("  DECOMPILE_ERROR=%s:%s" % (type(exc).__name__, clean(exc, 1000)))
 
-    if len(owners) > MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS:
+    if len(ordered_owner_items) > MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS:
         emit("  OWNER_PSEUDOCODE_OMITTED=%d" % (
-            len(owners) - MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS
+            len(ordered_owner_items) - MAX_GLOBAL_SLOT_PSEUDOCODE_FUNCTIONS
         ))
 
 
@@ -441,6 +503,75 @@ def audit_global_slots():
     emit("STATIC_IDB_ONLY=YES")
     for symbol, label in GLOBAL_SLOT_TARGETS:
         audit_global_slot(symbol, label)
+
+
+def audit_metadata_owner_links(field, slot):
+    """Trace the static pointer-table cells that reference a reflected name slot."""
+    try:
+        refs = list(idautils.XrefsTo(int(slot), 0))
+    except Exception as exc:
+        emit("    OWNER_LINK_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
+        return
+
+    emit("    OWNER_LINK_NAME_SLOT_XREFS=%d" % len(refs))
+    for index, ref in enumerate(refs[:12], 1):
+        try:
+            source = int(ref.frm)
+        except Exception:
+            continue
+        emit("    OWNER_LINK[%02d] CELL=0x%X SEGMENT=%s TYPE=%s INS=%s" % (
+            index, source, clean(idc.get_segm_name(source) or "<unknown>", 80),
+            clean(xref_type_name(ref), 100),
+            clean(idc.generate_disasm_line(source, 0) or "", 260)
+        ))
+
+        # Show static words on both sides of the pointer cell. This may expose
+        # the property array header or a pointer to its owning class descriptor.
+        for ea in range(source - 0x60, source + 0x68, 8):
+            value = qword(ea)
+            if value is None:
+                continue
+            target_segment = idc.get_segm_name(value) if value >= 0x100000000 else ""
+            target_name = idc.get_name(value) if value >= 0x100000000 else ""
+            emit("      TABLE_QWORD EA=0x%X VALUE=0x%016X TARGET_SEGMENT=%s TARGET_NAME=%s" % (
+                ea, value, clean(target_segment or "", 60), clean(target_name or "", 140)
+            ))
+
+        try:
+            cell_refs = list(idautils.XrefsTo(source, 0))
+        except Exception:
+            cell_refs = []
+        emit("      XREFS_TO_POINTER_CELL=%d" % len(cell_refs))
+        for parent_ref in cell_refs[:24]:
+            parent_ea = int(parent_ref.frm)
+            parent_owner = function_owner(parent_ea)
+            emit("        CELL_PARENT_XREF FROM=0x%X TYPE=%s OWNER=%s INS=%s" % (
+                parent_ea, clean(xref_type_name(parent_ref), 100),
+                (("0x%X %s" % (parent_owner[0], parent_owner[2]))
+                 if parent_owner else "<data>"),
+                clean(idc.generate_disasm_line(parent_ea, 0) or "", 260)
+            ))
+
+        bases = sorted(set((source & ~0xF, source & ~0x3F, source & ~0xFF)))
+        for base in bases:
+            if base == source:
+                continue
+            try:
+                base_refs = list(idautils.XrefsTo(base, 0))
+            except Exception:
+                base_refs = []
+            if not base_refs:
+                continue
+            emit("      XREFS_TO_TABLE_BASE EA=0x%X COUNT=%d" % (base, len(base_refs)))
+            for base_ref in base_refs[:12]:
+                base_from = int(base_ref.frm)
+                base_owner = function_owner(base_from)
+                emit("        TABLE_BASE_XREF FROM=0x%X TYPE=%s OWNER=%s INS=%s" % (
+                    base_from, clean(xref_type_name(base_ref), 100),
+                    (("0x%X %s" % (base_owner[0], base_owner[2]))
+                     if base_owner else "<data>"),
+                    clean(idc.generate_disasm_line(base_from, 0) or "", 260)
+                ))
 
 
 def dump_metadata_window(slot, field, expected, actual):
@@ -473,11 +604,14 @@ def dump_metadata_window(slot, field, expected, actual):
         for ref in refs[:24]:
             src = int(ref.frm)
             owner = function_owner(src)
-            emit("      FROM=0x%X OWNER=%s INSN=%s" % (
+            emit("      FROM=0x%X OWNER=%s TYPE=%s INSN=%s" % (
                 src,
                 (("0x%X %s" % (owner[0], owner[2])) if owner else "<data>"),
+                clean(xref_type_name(ref), 100),
                 clean(idc.generate_disasm_line(src, 0) or "", 260)
             ))
+        if label == "NAME_SLOT":
+            audit_metadata_owner_links(field, slot)
 
 
 def audit_property_context():
@@ -589,12 +723,34 @@ def audit_engine_name_presence():
     except Exception as exc:
         emit("STRING_ENUM_ERROR=%s:%s" % (type(exc).__name__, clean(exc)))
     emit("GENGINE_LITERAL_STRINGS=%d" % len(string_hits))
-    for ea, value in string_hits[:64]:
+    lifecycle_re = re.compile(r"(?:Create GEngine|GEngine->ParseCommandline|GEngine->Init|GEngine->Start)")
+    lifecycle_count = 0
+    for ea, value in string_hits:
         emit("  STRING=0x%X VALUE=%s" % (ea, clean(value, 300)))
+        if not lifecycle_re.search(value):
+            continue
+        lifecycle_count += 1
+        try:
+            refs = list(idautils.XrefsTo(ea, 0))
+        except Exception:
+            refs = []
+        emit("    GENGINE_LIFECYCLE_STRING_XREFS=%d" % len(refs))
+        for ref in refs[:24]:
+            source = int(ref.frm)
+            owner = function_owner(source)
+            emit("      LIFECYCLE_XREF FROM=0x%X TYPE=%s OWNER=%s INS=%s" % (
+                source, clean(xref_type_name(ref), 100),
+                (("0x%X %s" % (owner[0], owner[2])) if owner else "<data>"),
+                clean(idc.generate_disasm_line(source, 0) or "", 280)
+            ))
+            if owner:
+                emit_xref_instruction_context(source, owner)
+    emit("GENGINE_LIFECYCLE_STRINGS_WITH_XREFS=%d" % lifecycle_count)
 
 
 def main():
-    emit("SILVER PALACE — DIRECT GENGINE / GAME VIEWPORT / CAMERA CHAIN METADATA AUDIT")
+    global FUNCTIONS_FOUND
+    emit("SILVER PALACE — DIRECT GENGINE / GAME VIEWPORT / CAMERA CHAIN METADATA OWNER AUDIT")
     emit("=" * 104)
     emit("DATABASE=" + clean(idc.get_root_filename(), 240))
     emit("INPUT_PATH=" + clean(ida_nalt.get_input_file_path(), 500))
@@ -606,8 +762,32 @@ def main():
     emit("GAME_MEMORY_WRITE=NO")
     emit("WORLD_CONTEXTS_ANALYSIS=SKIPPED_BY_REQUEST")
     emit("UWORLD_RESOLUTION_ANALYSIS=SKIPPED_BY_REQUEST")
-    emit("FUNCTION_BODY_TRACE=SKIPPED; this pass is limited to global xrefs and reflected property metadata")
     emit("METADATA_OFFSET_RULE=name-pointer slot +0x%X" % METADATA_OFFSET_DELTA)
+
+    names = list(idautils.Names())
+    resolved = []
+    missing = []
+    for symbol, label in FUNCTION_TARGETS:
+        ea = resolve_named_function(symbol, names)
+        if ea is None:
+            missing.append((symbol, label))
+        else:
+            resolved.append((ea, symbol, label))
+    emit("")
+    emit("METADATA-ASSOCIATED FUNCTION TARGETS")
+    for ea, symbol, label in resolved:
+        owner = function_owner(ea)
+        emit("  FOUND=0x%X SYMBOL=%s LABEL=%s OWNER=%s" % (
+            ea, symbol, clean(label, 280),
+            (("0x%X-0x%X %s" % owner) if owner else "<none>")
+        ))
+    for symbol, label in missing:
+        emit("  NOT_FOUND SYMBOL=%s LABEL=%s" % (symbol, clean(label, 280)))
+    emit("")
+    emit("METADATA-ASSOCIATED FUNCTION BODIES / CALLERS / DATA REFERENCES")
+    for ea, symbol, label in resolved[:MAX_FUNCTIONS]:
+        if dump_function(ea, symbol + " — " + label):
+            FUNCTIONS_FOUND += 1
 
     audit_global_slots()
     audit_property_context()
@@ -616,15 +796,18 @@ def main():
     emit("")
     emit("=" * 104)
     emit("SUMMARY")
+    emit("FUNCTIONS_FOUND=%d" % FUNCTIONS_FOUND)
+    emit("FUNCTION_SYMBOLS_NOT_FOUND=%d" % len(missing))
     emit("GLOBAL_SLOTS_FOUND=%d" % GLOBAL_SLOTS_FOUND)
     emit("GLOBAL_SLOT_INCOMING_XREFS=%d" % GLOBAL_SLOT_XREFS)
     emit("GLOBAL_SLOT_OWNER_FUNCTIONS_SAMPLED=%d" % GLOBAL_SLOT_OWNER_FUNCTIONS)
     emit("GLOBAL_SLOT_XREF_SAMPLE_LIMIT_PER_SYMBOL=%d" % MAX_GLOBAL_SLOT_XREFS)
-    emit("GLOBAL_SLOT_XREF_SAMPLING_EXHAUSTIVE=NO")
+    emit("GLOBAL_SLOT_XREF_SAMPLING=STRATIFIED_ACROSS_ALL_XREFS_PLUS_ALL_WRITES")
     emit("GENGINE_CANDIDATE=qword_10D57B620")
-    emit("GENGINE_IDENTITY=NOT_PROMOTED_UNTIL_FIELD_ACCESS_AND_OWNER_EVIDENCE_ARE_CORRELATED")
-    emit("GAMEVIEWPORT_AND_GAMEINSTANCE_OFFSETS=SEE_REFLECTED_FIELD_RECORD_CONTEXT")
-    emit("VIEW_PITCH_OFFSETS=0x3ACC_AND_0x3AD0_EXPECTED_CURRENT_BUILD_METADATA_MATCH")
+    emit("GENGINE_IDENTITY=ASSESS_WRITE_XREFS_LIFECYCLE_CALLS_AND_MEMBER_ACCESS_CONTEXTS")
+    emit("GAMEVIEWPORT_DUPLICATE_METADATA_OWNERS=SEE_OWNER_LINK_AND_ASSOCIATED_FUNCTION_SECTIONS")
+    emit("GAMEINSTANCE_AND_CAMERA_CHAIN_OFFSETS=SEE_REFLECTED_FIELD_RECORD_CONTEXT")
+    emit("VIEW_PITCH_OFFSETS=0x3ACC_AND_0x3AD0_CONFIRMED_BY_CURRENT_BUILD_METADATA")
     emit("STATIC_IDB_ANALYSIS_ONLY=YES")
     emit("AUDIT_STATUS=COMPLETE")
 
